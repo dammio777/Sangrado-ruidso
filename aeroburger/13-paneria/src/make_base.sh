@@ -7,14 +7,14 @@ E=../11-enganche/out                       # tomas de la Airbus ya hechas (macro
 GR="eq=contrast=1.04:saturation=1.08:gamma=0.98,format=yuv420p"
 enc(){ ffmpeg -nostdin -v error -y "$@" -c:v libx264 -crf 12 -preset slow -pix_fmt yuv420p -r 30 -an; }
 if [ "${1:-}" = preview ]; then
-  P="crop=392:697:0:75,scale=1080:1920:flags=lanczos,fps=30,setsar=1,$GR"
+  P="crop=392:696:0:76,scale=1080:1920:flags=lanczos,fps=30,setsar=1,$GR"
   enc -ss 1.0  -t 4.5  -i $V1 -vf "$P" out/b_s1.mp4
   enc -ss 3.2  -t 4.5  -i $V2 -vf "$P" out/b_s2.mp4
   enc -ss 14.0 -t 2.25 -i $V1 -vf "$P" out/b_s3.mp4
 else
-  enc -i out/sr_s1.mp4 -frames:v 135 -vf "$GR" out/b_s1.mp4
-  enc -i out/sr_s2.mp4 -frames:v 135 -vf "$GR" out/b_s2.mp4
-  enc -i out/sr_s3.mp4 -frames:v 67  -vf "$GR" out/b_s3.mp4
+  enc -i out/sr_s1.mp4 -frames:v 135 -vf "tpad=stop_mode=clone:stop=2,$GR" out/b_s1.mp4
+  enc -i out/sr_s2.mp4 -frames:v 135 -vf "tpad=stop_mode=clone:stop=2,$GR" out/b_s2.mp4
+  enc -i out/sr_s3.mp4 -frames:v 68  -vf "tpad=stop_mode=clone:stop=2,$GR" out/b_s3.mp4
 fi
 enc -i $E/hp1.mp4 -frames:v 56 -vf "fps=30,$GR" out/b_h1.mp4
 enc -i $E/hR1.mp4 -frames:v 56 -vf "fps=30,$GR" out/b_h2.mp4
