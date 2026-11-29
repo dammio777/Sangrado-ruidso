@@ -75,8 +75,6 @@ export const ARTISTAS = [
   { id: 'a2', nombre: 'Rhipsalis', disciplina: 'Arte, diseño y ropa', bio: 'Marca donde el arte se transforma en materia para habitar el cuerpo: objetos, pinturas e imágenes intervenidas.', instagram: null, foto: 'img/ec-rhipsalis.jpg' },
   { id: 'a5', nombre: 'ALIMA', disciplina: 'Cosmética natural', bio: 'Alquimia de montaña: cuidado natural para el cuerpo, hecho desde el territorio.', instagram: null, foto: 'img/ec-alima.jpg' },
   { id: 'a6', nombre: 'Pargo Viche', disciplina: 'Sabores del Pacífico', bio: 'Nace en Puerto Saija, Timbiquí. Lleva el sabor y el espíritu del territorio a nuevos lugares.', instagram: null, foto: 'img/ec-pargo-viche.jpg' },
-  { id: 'a7', nombre: 'Diego Pérez Osorno', disciplina: 'Sensopia · audiovisual y arte', bio: 'Comunicador audiovisual, artista y docente. Creador de Sensopia, experiencias inmersivas mediadas por la tecnología.', instagram: null, foto: 'img/ec-sensopia.jpg' },
-  { id: 'a8', nombre: 'Marae Pineda', disciplina: 'Música en vivo', bio: 'Cantautora colombiana que interpreta la sensibilidad femenina y las experiencias de las mujeres.', instagram: null, foto: 'img/ec-marae-pineda.jpg' },
   { id: 'a0', nombre: 'Casa Amiga', disciplina: 'Obras de la casa', oculto: true, instagram: INSTAGRAM, foto: null },
 ]
 
@@ -95,7 +93,6 @@ export const EVENTOS = [
   { id: 'e2', titulo: 'Taller cartográfico sensorial', tipo: 'Taller', inicio: '2026-09-20T11:00:00-05:00', hora: '11:00 a. m. – 12:00 m.', cupos: null, precio: 0, pasado: true },
   { id: 'e3', titulo: 'DJ set · Cristian Calle Busta', tipo: 'DJ set', inicio: '2026-09-20T13:00:00-05:00', hora: '1:00 – 2:00 p. m.', cupos: null, precio: 0, pasado: true },
   { id: 'e4', titulo: 'Ilustración infantil: Espíritus del bosque', tipo: 'Niños', inicio: '2026-09-20T14:00:00-05:00', hora: '2:00 – 3:00 p. m.', cupos: null, precio: 0, pasado: true }, // [CONFIRMAR: la agenda dice 2:00–2:30]
-  { id: 'e5', titulo: 'Música en vivo · Marae Pineda', tipo: 'Concierto', inicio: '2026-09-20T15:00:00-05:00', hora: '3:00 – 4:00 p. m.', cupos: null, precio: 0, pasado: true },
   { id: 'e6', titulo: 'Diagnóstico Express para emprendimientos', tipo: 'Asesoría', inicio: '2026-09-20T15:00:00-05:00', hora: '3:00 – 5:00 p. m.', cupos: null, precio: 0, pasado: true },
   { id: 'e7', titulo: 'Taller de germinados', tipo: 'Taller', inicio: '2026-09-20T15:30:00-05:00', hora: '3:30 – 4:30 p. m.', cupos: null, precio: 0, pasado: true },
   { id: 'e8', titulo: 'Música tradicional · Aleli + Sara Chacón', tipo: 'Concierto', inicio: '2026-09-20T17:00:00-05:00', hora: '5:00 – 7:00 p. m.', cupos: null, precio: 0, pasado: true },
@@ -119,7 +116,7 @@ export const FERIA_FOTOS = [
 
 /* ---------- Cifras (derivadas del programa de la feria) ---------- */
 export const CIFRAS = [
-  { value: 8, label: 'actividades en un solo día' },
+  { value: 7, label: 'actividades en un solo día' },
   { value: 9, label: 'horas de feria, de 10 a. m. a 7 p. m.' },
   { value: 1, label: 'casa en la Vereda El Placer' },
 ]
