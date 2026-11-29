@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Aero Burger — Del horno a tu mesa (capa de animación)</title>
+<style>
+@font-face{font-family:'AirbusSlab';src:url('../assets/Bevan-Regular.ttf')}
+html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1080px;height:1920px;background:transparent}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* =========================================================================
+   Aero Burger · «Del horno a tu mesa» (panes de Tairo Burger + la Airbus) · capa de animación transparente 1080x1920
+   El video va en PRIMER PLANO a pantalla completa; aquí solo se anima lo que pasa por encima:
+   línea de vuelo con avión (progreso), pase de abordar, textos, transiciones de nube con avión y tarjeta final con el logo.
+   Determinista: window.seek(t). Cortes del video base: 4,5 · 9,0 · 11,25 · 15,0 · 19,5 s (compases de 3 s a 80 BPM).
+   ========================================================================= */
+const W=1080, H=1920, DUR=24.0; window.DURATION=DUR;
+const FONT='"Inter Display","Inter",sans-serif', SLAB='"AirbusSlab",serif';
+const WHITE='#FFFFFF', AMBER='#FFC46B', CREAM='#F7F0E6', INK='#2A221B';
+const CUTS=[4.5,9.0,11.25,15.0], END=19.5;                      // cortes del video; END = tarjeta final
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), prog=(t,a,b)=>clamp((t-a)/(b-a)), lerp=(a,b,e)=>a+(b-a)*e;
+const eOut=x=>1-Math.pow(1-x,3), eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
+const tk=document.createElement('canvas'); tk.width=900; tk.height=300; const tx=tk.getContext('2d');   // pase de abordar (fuera de pantalla)
+let LOGO;
+function rng(seed){ let a=seed>>>0; return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+
+// ---------- avión (silueta vista desde arriba, apunta a +x)
+function plane(c,x,y,s,rot,col,shadow=true){
+  c.save(); c.translate(x,y); c.rotate(rot); c.scale(s,s); c.fillStyle=col; if(shadow){ c.shadowColor='rgba(0,0,0,.45)'; c.shadowBlur=14/s; c.shadowOffsetY=3/s; }
+  c.beginPath(); c.ellipse(0,0,0.5,0.065,0,0,Math.PI*2); c.fill();
+  for(const k of [1,-1]){
+    c.beginPath(); c.moveTo(0.12,-0.05*k); c.lineTo(-0.12,-0.48*k); c.lineTo(-0.24,-0.48*k); c.lineTo(-0.12,-0.05*k); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(-0.36,-0.04*k); c.lineTo(-0.47,-0.2*k); c.lineTo(-0.53,-0.2*k); c.lineTo(-0.49,-0.04*k); c.closePath(); c.fill();
+  }
+  c.restore(); }
+function logo(x,y,r,a=1){ if(!LOGO||a<=0) return; ctx.save(); ctx.globalAlpha*=a; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.clip(); ctx.drawImage(LOGO,x-r,y-r,2*r,2*r); ctx.restore(); }
+
+// ---------- textos con entrada de «pop»
+function fitSize(s,w,size,maxW){ ctx.font=`${w} ${size}px ${FONT}`; const mw=ctx.measureText(s).width; return mw>maxW?size*maxW/mw:size; }
+function beat(b,t){
+  if(t<b.t0||t>b.t1) return;
+  const pin=prog(t,b.t0,b.t0+0.30), pout=prog(t,b.t1-0.30,b.t1), a=clamp(pin*3.2)*(1-eInOut(pout))*(b.a??1); if(a<=0) return;
+  const size=fitSize(b.s,b.w,b.size,900), sc=b.size>=100?(0.86+0.14*eBack(pin)):(0.96+0.04*eOut(pin)), dy=(1-eOut(pin))*22-eInOut(pout)*16;
+  ctx.save(); ctx.globalAlpha=a; ctx.font=`${b.w} ${size}px ${FONT}`; ctx.textAlign='center'; ctx.translate(540,b.y+dy); ctx.scale(sc,sc);
+  ctx.lineJoin='round'; ctx.lineWidth=Math.max(6,size*0.07); ctx.strokeStyle='rgba(8,5,3,.38)'; ctx.strokeText(b.s,0,0);
+  ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=size*0.22; ctx.shadowOffsetY=size*0.03; ctx.fillStyle=b.c; ctx.fillText(b.s,0,0); ctx.restore(); }
+const BEATS=[
+  {s:'Todo vuelo',               y:430, size:150, c:WHITE, w:800, t0:0.10, t1:4.15},
+  {s:'empieza en el pan.',       y:572, size:100, c:AMBER, w:800, t0:0.75, t1:4.15},
+  {s:'Del horno…',               y:430, size:128, c:WHITE, w:800, t0:9.20, t1:11.00},
+  {s:'…a tu mesa.',              y:430, size:128, c:AMBER, w:800, t0:11.42, t1:13.00},
+  {s:'Airbus',                   y:1290, size:118, c:WHITE, w:800, t0:13.35, t1:19.20},
+  {s:'Doble carne · doble cheddar · tocineta', y:1352, size:40, c:WHITE, w:600, a:.92, t0:13.85, t1:19.20},
+  {s:'Ven por la tuya.',         y:430, size:104, c:WHITE, w:800, t0:15.35, t1:19.20},
+  {s:'Domicilios solo en Santa Elena', y:1432, size:34, c:WHITE, w:600, a:.9, t0:16.30, t1:19.20},
+];
+function win(t,a,b,mx,f=0.35){ return mx*eInOut(prog(t,a,a+f))*(1-eInOut(prog(t,b-f,b))); }
+function scrims(t){
+  const at=win(t,0,19.6,0.60), ab=Math.max(win(t,4.7,9.0,0.62),win(t,13.2,19.4,0.62));
+  if(at>0){ const g=ctx.createLinearGradient(0,0,0,700); g.addColorStop(0,`rgba(10,6,4,${at*1.2})`); g.addColorStop(.55,`rgba(10,6,4,${at*.5})`); g.addColorStop(1,'rgba(10,6,4,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,700); }
+  if(ab>0){ const g=ctx.createLinearGradient(0,1000,0,H); g.addColorStop(0,'rgba(10,6,4,0)'); g.addColorStop(.42,`rgba(10,6,4,${ab*.78})`); g.addColorStop(.7,`rgba(10,6,4,${ab})`); g.addColorStop(1,`rgba(10,6,4,${ab*.8})`); ctx.fillStyle=g; ctx.fillRect(0,1000,W,H-1000); }
+}
+
+// ---------- línea de vuelo (progreso) arriba: puntos, avión y paradas en cada corte
+function flightPath(t){
+  const a=eInOut(prog(t,0.5,1.1))*(1-eInOut(prog(t,19.0,19.5))); if(a<=0) return;
+  const x0=150, x1=950, y=150, px=lerp(x0,x1,clamp(t/END,0,1));
+  ctx.save(); ctx.globalAlpha=a; ctx.lineCap='round';
+  ctx.strokeStyle='rgba(255,255,255,.45)'; ctx.lineWidth=4; ctx.setLineDash([2,12]); ctx.beginPath(); ctx.moveTo(px,y); ctx.lineTo(x1,y); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle='rgba(255,255,255,.95)'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(x0,y); ctx.lineTo(px,y); ctx.stroke();
+  for(const c of [0,...CUTS,END]){ const cx=lerp(x0,x1,c/END); ctx.fillStyle=t>=c?'#FFFFFF':'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.arc(cx,y,6,0,Math.PI*2); ctx.fill(); }
+  plane(ctx,px,y,46,0,WHITE); logo(84,y,34); ctx.restore(); }
+
+// ---------- pase de abordar (se dibuja una vez en un lienzo aparte y se desliza)
+function drawTicket(){
+  tx.clearRect(0,0,900,300); tx.fillStyle=CREAM; tx.beginPath(); tx.roundRect(0,0,900,300,28); tx.fill();
+  tx.globalCompositeOperation='destination-out'; for(const [cx,cy] of [[650,0],[650,300]]){ tx.beginPath(); tx.arc(cx,cy,20,0,Math.PI*2); tx.fill(); } tx.globalCompositeOperation='source-over';
+  tx.strokeStyle='rgba(42,34,27,.35)'; tx.lineWidth=3; tx.setLineDash([2,10]); tx.lineCap='round'; tx.beginPath(); tx.moveTo(650,28); tx.lineTo(650,272); tx.stroke(); tx.setLineDash([]);
+  tx.fillStyle='rgba(42,34,27,.6)'; tx.font=`600 21px ${FONT}`; tx.letterSpacing='6px'; tx.textAlign='left'; tx.fillText('PASE DE ABORDAR',44,56); tx.letterSpacing='0px';
+  tx.fillStyle=INK; let size=70; tx.font=`800 ${size}px ${FONT}`; const mw=tx.measureText('PAN ARTESANAL').width; if(mw>560) size=70*560/mw; tx.font=`800 ${size}px ${FONT}`; tx.fillText('PAN ARTESANAL',44,134);
+  tx.fillStyle='rgba(42,34,27,.78)'; tx.font=`600 33px ${FONT}`; tx.fillText('Hecho a mano · Tairo Burger',44,186);
+  tx.strokeStyle='rgba(42,34,27,.18)'; tx.lineWidth=2; tx.beginPath(); tx.moveTo(44,216); tx.lineTo(610,216); tx.stroke();
+  const cols=[['VUELO','AB-001'],['PISTA','01'],['DESTINO','TU MESA']]; let x=44; for(const [k,v] of cols){ tx.fillStyle='rgba(42,34,27,.55)'; tx.font=`600 17px ${FONT}`; tx.letterSpacing='3px'; tx.fillText(k,x,246); tx.letterSpacing='0px'; tx.fillStyle=INK; tx.font=`800 28px ${FONT}`; tx.fillText(v,x,278); x+=k==='DESTINO'?0:(k==='VUELO'?190:150); }
+  plane(tx,775,96,92,-0.35,INK,false);
+  const r=rng(7); let bx=690; tx.fillStyle=INK; while(bx<860){ const w=1+Math.floor(r()*4); tx.fillRect(bx,150,w,70); bx+=w+2+Math.floor(r()*4); }
+  tx.fillStyle='rgba(42,34,27,.6)'; tx.font=`600 18px ${FONT}`; tx.letterSpacing='4px'; tx.textAlign='center'; tx.fillText('AB·001',775,256); tx.letterSpacing='0px'; tx.textAlign='left'; }
+function ticket(t){
+  const t0=4.95, t1=8.75; if(t<t0||t>t1) return;
+  const pin=eOut(prog(t,t0,t0+0.55)), pout=eInOut(prog(t,t1-0.45,t1)), y=lerp(1130+330,1130,pin)+pout*330, a=clamp(pin*2)*(1-pout);
+  ctx.save(); ctx.globalAlpha=a; ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=36; ctx.shadowOffsetY=12; ctx.translate(540,y+150); ctx.rotate((1-pin)*0.03); ctx.drawImage(tk,-450,-150); ctx.restore(); }
+
+// ---------- transición: banda de nube con un avión a la cabeza, en diagonal (oculta el corte)
+const TH=-0.62, DX=Math.cos(TH), DY=Math.sin(TH);                                  // dirección: de abajo-izquierda a arriba-derecha
+const PR=[[0,0],[W,0],[0,H],[W,H]].map(p=>p[0]*DX+p[1]*DY), PMIN=Math.min(...PR), PL=Math.max(...PR)-PMIN;
+const SC=W/2*DX+H/2*DY;                                                              // proyección del centro de la pantalla
+const ptC=(u,v=0)=>({x:W/2+DX*(PMIN+u*PL-SC)-DY*v, y:H/2+DY*(PMIN+u*PL-SC)+DX*v});   // punto a lo largo del eje que pasa por el centro (v = desplazamiento lateral)
+function cloud(t,tc){
+  const t0=tc-0.30, t1=tc+0.35; if(t<t0||t>t1) return;
+  const c=lerp(-0.2,2.2,prog(t,t0,t1)), wd=1.3;                                    // c: frente de la nube (0..1 = ancho de la pantalla); el corte (bajo la nube) ocurre con c≈0,9
+  const g0=ptC(c-wd), g1=ptC(c), g=ctx.createLinearGradient(g0.x,g0.y,g1.x,g1.y);
+  g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(.22,'rgba(255,255,255,.78)'); g.addColorStop(.97,'rgba(255,255,255,.82)'); g.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.save(); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  const r=rng(Math.round(tc*100)); for(let i=0;i<16;i++){ const p=ptC(c-r()*0.2,(r()-0.5)*PL*1.1), rad=100+r()*120, gg=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,rad); gg.addColorStop(0,'rgba(255,255,255,.45)'); gg.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=gg; ctx.fillRect(p.x-rad,p.y-rad,2*rad,2*rad); }
+  ctx.restore();
+  if(c>-0.15&&c<1.2){ const p=ptC(c); plane(ctx,p.x,p.y,190,TH,'#2A221B'); } }
+
+// ---------- tarjeta final con el logo
+function endCard(t){
+  if(t<END-0.35) return; const a=eInOut(prog(t,END-0.35,END+0.35));
+  ctx.fillStyle=`rgba(12,8,5,${0.62*a})`; ctx.fillRect(0,0,W,H);
+  const pl=eBack(prog(t,END+0.25,END+0.9)), la=eOut(prog(t,END+0.25,END+0.7));
+  ctx.save(); ctx.globalAlpha=la; ctx.translate(540,690); ctx.scale(0.7+0.3*pl,0.7+0.3*pl); ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowBlur=40; ctx.beginPath(); ctx.arc(0,0,128,0,Math.PI*2); ctx.fillStyle='#0d0b0a'; ctx.fill(); ctx.shadowBlur=0; ctx.restore();
+  ctx.save(); ctx.translate(540,690); ctx.scale(0.7+0.3*pl,0.7+0.3*pl); logo(0,0,124,la); ctx.restore();
+  const tt=(s,y,font,col,t0,o={})=>{ const k=eOut(prog(t,t0,t0+0.5)); if(k<=0) return; ctx.save(); ctx.globalAlpha=k; ctx.font=font; ctx.textAlign='center'; ctx.fillStyle=col; if(o.ls) ctx.letterSpacing=o.ls+'px'; ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowBlur=20; ctx.fillText(s,540,y+(1-k)*18); ctx.restore(); };
+  tt('AERO BURGER',940,`400 112px ${SLAB}`,CREAM,END+0.7,{ls:4});
+  tt('SANTA ELENA',1004,`600 30px ${FONT}`,'rgba(247,240,230,.85)',END+0.95,{ls:10});
+  // pista con avión que cruza
+  const pa=prog(t,END+1.0,END+2.6); if(pa>0&&pa<1){ ctx.save(); ctx.strokeStyle='rgba(255,255,255,.55)'; ctx.lineWidth=4; ctx.setLineDash([2,12]); ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(150,1090); ctx.lineTo(lerp(150,930,eInOut(pa)),1090); ctx.stroke(); ctx.setLineDash([]); plane(ctx,lerp(150,930,eInOut(pa)),1090,52,0,WHITE); ctx.restore(); }
+  tt('Pan artesanal · Tairo Burger',1190,`600 34px ${FONT}`,'rgba(247,240,230,.92)',END+1.6);
+  tt('@aero.burger',1262,`800 38px ${FONT}`,AMBER,END+2.0);
+}
+
+window.seek=async function(t){
+  ctx.clearRect(0,0,W,H);
+  scrims(t); flightPath(t); ticket(t);
+  for(const b of BEATS) beat(b,t);
+  // despegue: estela de línea punteada que sube durante «Del horno…»
+  const ta=prog(t,9.0,11.25); if(ta>0&&ta<1){ const k=eInOut(ta), x=lerp(110,930,k), y=lerp(1450,820,eOut(k)); ctx.save(); ctx.globalAlpha=Math.min(1,ta*4)*(1-prog(t,10.9,11.25)); ctx.strokeStyle='rgba(255,255,255,.6)'; ctx.lineWidth=4; ctx.setLineDash([2,12]); ctx.lineCap='round'; ctx.beginPath(); for(let i=0;i<=40;i++){ const kk=i/40*k, xx=lerp(110,930,kk), yy=lerp(1450,820,eOut(kk)); i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy); } ctx.stroke(); ctx.setLineDash([]); plane(ctx,x,y,84,-0.5-0.25*(1-k),WHITE); ctx.restore(); }
+  for(const c of CUTS.slice(0,3)) cloud(t,c);
+  endCard(t);
+};
+window.ready=(async()=>{
+  await Promise.all([document.fonts.load('400 80px AirbusSlab'),document.fonts.load('800 80px "Inter Display"'),document.fonts.load('600 30px "Inter Display"')]);
+  LOGO=await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.src='../assets/logo_crop.png'; });
+  drawTicket(); await window.seek(0); return true;
+})();
+</script>
+</body>
+</html>
