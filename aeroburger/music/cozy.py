@@ -731,6 +731,17 @@ def song_panes(out):
     song_gen(out, 80, 0.0, 24.0, V, P, MEL, seed=171, fade_at=22.4, final_bar=7, chop_bars=(2, 6))
 
 
+def song_panes2(out):
+    """Panes + Airbus + Clásica CTA: 25,5 s (8,5 compases de 3 s a 80 BPM), la cola del último acorde se desvanece."""
+    V = {'Gmaj9': (43, [57, 59, 62, 66]), 'Em9': (40, [55, 59, 62, 66]), 'Cmaj9': (36, [55, 59, 62, 64]), 'D9sus': (38, [55, 57, 60, 64])}
+    P = {0: [('Gmaj9', 0, 4)], 1: [('Gmaj9', 0, 4)], 2: [('Em9', 0, 4)], 3: [('Cmaj9', 0, 4)], 4: [('D9sus', 0, 2), ('Gmaj9', 2, 2)],
+         5: [('Em9', 0, 4)], 6: [('Cmaj9', 0, 4)], 7: [('D9sus', 0, 2), ('Gmaj9', 2, 2)], 8: [('Gmaj9', 0, 4)]}
+    MEL = {1: [(0.5, 74, 1.0), (1.5, 71, 1.0), (3.0, 79, 1.0)], 2: [(0.0, 76, 2.0), (2.5, 74, 1.5)], 3: [(0.5, 79, 1.0), (2.0, 74, 2.0)],
+           4: [(0.5, 71, 1.0), (1.5, 74, 1.0), (3.0, 79, 1.0)], 5: [(0.0, 76, 2.0), (2.5, 74, 1.5)], 6: [(0.5, 79, 1.5), (2.5, 81, 1.5)],
+           7: [(0.5, 76, 1.0), (1.5, 74, 1.0), (3.0, 71, 1.0)], 8: [(0.0, 74, 3.5)]}
+    song_gen(out, 80, 0.0, 25.5, V, P, MEL, seed=171, fade_at=23.9, final_bar=8, chop_bars=(2, 7))
+
+
 if __name__ == '__main__':
-    {'menu': song_menu, 'aerosanduche': song_aerosanduche, 'llegar': song_llegar, 'gavilan': song_gavilan, 'partido': song_partido, 'dia': song_dia, 'airbus': song_airbus, 'enganche_airbus': song_enganche_airbus, 'enganche_gavilan': song_enganche_gavilan, 'enganche_gavilan64': song_enganche_gavilan64, 'panes': song_panes}[sys.argv[1]](sys.argv[2])
+    {'menu': song_menu, 'aerosanduche': song_aerosanduche, 'llegar': song_llegar, 'gavilan': song_gavilan, 'partido': song_partido, 'dia': song_dia, 'airbus': song_airbus, 'enganche_airbus': song_enganche_airbus, 'enganche_gavilan': song_enganche_gavilan, 'enganche_gavilan64': song_enganche_gavilan64, 'panes': song_panes, 'panes2': song_panes2}[sys.argv[1]](sys.argv[2])
     print('ok', sys.argv[1], sys.argv[2])
