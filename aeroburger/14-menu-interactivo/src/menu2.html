@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Aero Burger — Menú de a bordo interactivo (capa de animación)</title>
+<style>@font-face{font-family:'AirbusSlab';src:url('../assets/Bevan-Regular.ttf')}
+html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1080px;height:1920px;background:transparent}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* Aero Burger · «Menú de a bordo» interactivo · capa transparente 1080x1920 (30 fps)
+   Gancho con video real (queso de la Airbus) + 6 platos a pantalla completa (fotos fijas) cortados al compás (128 BPM)
+   + cierre en mosaico «comenta el número de tu vuelo». Cada toma dura 56 cuadros (1 compás). Determinista: window.seek(t). */
+const W=1080,H=1920,BAR=56/30,BEAT=BAR/4,DUR=9*BAR; window.DURATION=DUR;
+const FONT='"Inter Display","Inter","Noto Color Emoji",sans-serif', SLAB='"AirbusSlab",serif';
+const WHITE='#FFFFFF', AMBER='#FFC46B', CREAM='#F7F0E6', INK='#2A221B';
+const DISH=[['Airbus','Doble carne · 400 g de res'],['Clásica CTA','Nuestra hamburguesa clásica'],['Sánduche de la casa','Pan artesanal a base de orégano'],
+            ['Torre de control personal','Para ti solo, bien cargada'],['Gavilán','Desgranado especial'],['Bebidas de la casa','Para acompañar el vuelo']];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), prog=(t,a,b)=>clamp((t-a)/(b-a)), lerp=(a,b,e)=>a+(b-a)*e;
+const eOut=x=>1-Math.pow(1-x,3), eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, eBack=x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const canvas=document.getElementById('c'), ctx=canvas.getContext('2d'); let LOGO;
+const pulse=t=>{ const k=((t%BEAT)+BEAT)%BEAT; return Math.exp(-k/0.09); };          // golpe en cada tiempo
+function plane(x,y,s,rot,col){ ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.scale(s,s); ctx.fillStyle=col; ctx.beginPath(); ctx.ellipse(0,0,.5,.065,0,0,7); ctx.fill();
+  for(const k of [1,-1]){ ctx.beginPath(); ctx.moveTo(.12,-.05*k); ctx.lineTo(-.12,-.48*k); ctx.lineTo(-.24,-.48*k); ctx.lineTo(-.12,-.05*k); ctx.fill(); ctx.beginPath(); ctx.moveTo(-.36,-.04*k); ctx.lineTo(-.47,-.2*k); ctx.lineTo(-.53,-.2*k); ctx.lineTo(-.49,-.04*k); ctx.fill(); } ctx.restore(); }
+function logo(x,y,r,a=1){ if(!LOGO||a<=0) return; ctx.save(); ctx.globalAlpha*=a; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.clip(); ctx.drawImage(LOGO,x-r,y-r,2*r,2*r); ctx.restore(); }
+function text(s,x,y,size,col,w=800,a=1,o={}){ if(a<=0) return; ctx.save(); ctx.globalAlpha=a; let f=`${w} ${size}px ${o.font||FONT}`; ctx.font=f; const mw=ctx.measureText(s).width, mx=o.max||960; if(mw>mx){ size*=mx/mw; ctx.font=`${w} ${size}px ${o.font||FONT}`; }
+  ctx.textAlign=o.align||'center'; ctx.translate(x,y); const sc=o.sc||1; ctx.scale(sc,sc); if(o.ls) ctx.letterSpacing=o.ls+'px';
+  if(!o.flat){ ctx.lineJoin='round'; ctx.lineWidth=Math.max(5,size*.07); ctx.strokeStyle='rgba(8,5,3,.4)'; ctx.strokeText(s,0,0); ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=size*.22; }
+  ctx.fillStyle=col; ctx.fillText(s,0,0); ctx.restore(); }
+function pop(t,t0,d=.3){ const p=prog(t,t0,t0+d); return {a:clamp(p*3.5), sc:.82+.18*eBack(p), dy:(1-eOut(p))*20}; }
+function scrim(y0,y1,a,top){ const g=ctx.createLinearGradient(0,y0,0,y1); g.addColorStop(top?0:1,`rgba(10,6,4,${a})`); g.addColorStop(top?1:0,'rgba(10,6,4,0)'); ctx.fillStyle=g; ctx.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0)); }
+function badge(n,x,y,r,t,t0){ const p=pop(t,t0,.32), b=1+.07*pulse(t)*(t>t0+.3?1:0); if(p.a<=0) return;
+  ctx.save(); ctx.globalAlpha=p.a; ctx.translate(x,y); ctx.scale(p.sc*b,p.sc*b);
+  const rp=prog(t,t0+BEAT*2,t0+BEAT*2+.5); if(rp>0&&rp<1){ ctx.strokeStyle=`rgba(255,196,107,${1-rp})`; ctx.lineWidth=6; ctx.beginPath(); ctx.arc(0,0,r*(1+rp*.9),0,7); ctx.stroke(); }   // «toque»
+  ctx.shadowColor='rgba(0,0,0,.45)'; ctx.shadowBlur=24; ctx.fillStyle=AMBER; ctx.beginPath(); ctx.arc(0,0,r,0,7); ctx.fill(); ctx.shadowBlur=0;
+  ctx.fillStyle=INK; ctx.font=`400 ${r*1.15}px ${SLAB}`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(String(n),0,r*.06); ctx.restore(); }
+// marcador de vuelos arriba (1..6), con avión que salta al vuelo actual
+function board(t,k){ const a=eOut(prog(t,BAR,BAR+.3))*(1-eInOut(prog(t,7*BAR-.2,7*BAR+.1))); if(a<=0) return;
+  ctx.save(); ctx.globalAlpha=a; text('MENÚ DE A BORDO',540,132,26,WHITE,600,.9,{ls:8,flat:false});
+  for(let i=0;i<6;i++){ const x=240+i*120, on=i+1===k, done=i+1<k; ctx.fillStyle=on?AMBER:done?'rgba(255,255,255,.9)':'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.arc(x,190,on?13:8,0,7); ctx.fill(); }
+  const px=lerp(240+(k-2)*120,240+(k-1)*120,eOut(prog(t,k*BAR,k*BAR+.35))); plane(clamp(px,180,900),230,52,0,WHITE); ctx.restore(); }
+
+window.seek=async t=>{
+  ctx.clearRect(0,0,W,H); const k=Math.floor(t/BAR+1e-6);
+  // destello corto en cada corte
+  const fl=Math.exp(-((t%BAR)+0)/0.07)*(k>0?1:0); if(fl>.01){ ctx.fillStyle=`rgba(255,255,255,${.28*fl})`; ctx.fillRect(0,0,W,H); }
+  if(k===0){                                            // gancho
+    scrim(0,760,.62,true);
+    let p=pop(t,.06); text('¿Cuál pides?',540,420+p.dy,168,WHITE,800,p.a,{sc:p.sc});
+    p=pop(t,.55); text('Elige tu vuelo ✈️',540,545+p.dy,76,AMBER,800,p.a,{sc:p.sc});
+    p=pop(t,1.0); text('y coméntalo 👇',540,630+p.dy,52,WHITE,700,p.a*.95,{sc:p.sc});
+  } else if(k<=6){                                      // platos
+    const t0=k*BAR, [name,desc]=DISH[k-1]; scrim(0,330,.55,true); scrim(1000,1940,.82,false); board(t,k);
+    badge(k,540,1140,78,t,t0);
+    let p=pop(t,t0+.1); text(name,540,1310+p.dy,name.length>16?76:96,WHITE,800,p.a,{sc:p.sc});
+    p=pop(t,t0+.3); text(desc,540,1378+p.dy,40,'rgba(255,255,255,.92)',600,p.a);
+    p=pop(t,t0+BEAT*2); text(`Comenta «${k}» si es tu vuelo`,540,1452+p.dy,34,AMBER,700,p.a*.95);
+  } else {                                              // cierre en mosaico
+    const t0=7*BAR; ctx.fillStyle=`rgba(10,6,4,${.25*eOut(prog(t,t0,t0+.4))})`; ctx.fillRect(0,0,W,H);
+    for(let i=0;i<6;i++) badge(i+1,(i%2)*540+92,(i/2|0)*640+92,54,t,t0+i*BEAT*.5);
+    const pa=eOut(prog(t,t0+BEAT*3,t0+BEAT*3+.4)); if(pa>0){ ctx.save(); ctx.globalAlpha=pa; ctx.fillStyle='rgba(12,8,5,.82)'; ctx.beginPath(); ctx.roundRect(110,790,860,340,40); ctx.fill(); ctx.restore();
+      let p=pop(t,t0+BEAT*3+.05); text('¿Cuál es tu vuelo?',540,900+p.dy,84,WHITE,800,p.a,{sc:p.sc,max:780});
+      p=pop(t,t0+BEAT*4); text('Comenta el número 👇',540,990+p.dy,58,AMBER,800,p.a,{sc:p.sc,max:780});
+      p=pop(t,t0+BEAT*5); logo(318,1068,34,p.a); text('@aero.burger · Santa Elena',368,1080,34,CREAM,700,p.a,{flat:true,align:'left'}); }
+  }
+};
+window.ready=(async()=>{ await Promise.all([document.fonts.load('400 80px AirbusSlab'),document.fonts.load('800 80px "Inter Display"')]);
+  LOGO=await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.src='../assets/logo_crop.png'; }); await window.seek(0); return true; })();
+</script>
+</body>
+</html>
