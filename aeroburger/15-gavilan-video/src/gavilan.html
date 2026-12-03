@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Aero Burger — Gavilán (capa de texto)</title>
+<style>@font-face{font-family:'AirbusSlab';src:url('../assets/Bevan-Regular.ttf')}
+html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1080px;height:1920px;background:transparent}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* Aero Burger · Gavilán · capa transparente sobre el video a pantalla completa (no recorta el video).
+   Título «GAVILÁN» con las letras de la Airbus (Bevan + degradado ámbar doble, letras escalonadas que suben),
+   lista «LO QUE LLEVA» que se arma cuando cada ingrediente aparece en el video, y cierre con logo. */
+const W=1080,H=1920,DUR=17.0; window.DURATION=DUR;
+const SLAB='"AirbusSlab",serif', FONT='"Inter Display","Inter",sans-serif', ORANGE='#C2700F', ORANGE2='#DB8D20', CREAM='#F7F0E6';
+const ING=[['Papas a la francesa',1.95],['Salsas de la casa',2.55],['Pollo desmechado',4.2],['Maicitos',4.9],['Salchicha ranchera',11.6],['Plátano maduro',12.9],['Queso',14.05]];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), prog=(t,a,b)=>clamp((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3), eInOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const ctx=document.getElementById('c').getContext('2d'); let LOGO;
+const amberGrad=(y,size)=>{ const cy=y-size*1.6, R=size*3.0, g=ctx.createRadialGradient(540,cy,0,540,cy,R);
+  g.addColorStop(0,'#FFC255'); g.addColorStop(.27,'#F2A436'); g.addColorStop(.5,'#D4800F'); g.addColorStop(.78,'#AE5F0A'); g.addColorStop(1,'#8A4A08'); return g; };
+// letra que sube dentro de su renglón (máscara), como en el video de la Airbus
+function masked(ch,x,y,size,t,tIn,tOut){ const pIn=eOut(prog(t,tIn,tIn+.6)), pOut=tOut==null?0:eInOut(prog(t,tOut,tOut+.3)); if(pIn<=0||pOut>=1) return;
+  const lh=size*1.25; ctx.save(); ctx.beginPath(); ctx.rect(0,y-size*1.32,W,lh+size*0.3); ctx.clip(); ctx.font=`400 ${size}px ${SLAB}`; ctx.letterSpacing='3px'; ctx.textAlign='left';
+  ctx.globalAlpha=clamp(pIn*1.6)*(1-pOut); ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowBlur=30; ctx.shadowOffsetY=4; ctx.fillStyle=amberGrad(y,size); ctx.fillText(ch,x,y+(1-pIn)*lh-pOut*lh); ctx.restore(); }
+function bigWord(word,y,size,t,tIn,tOut,st=.055){ ctx.save(); ctx.font=`400 ${size}px ${SLAB}`; ctx.letterSpacing='3px'; let x=540-ctx.measureText(word).width/2; const ws=[...word].map(c=>ctx.measureText(c).width); ctx.restore();
+  [...word].forEach((c,i)=>{ masked(c,x,y,size,t,tIn+i*st,tOut==null?null:tOut+i*.025); x+=ws[i]; }); }
+function txt(s,x,y,font,col,a,o={}){ if(a<=0) return; ctx.save(); ctx.globalAlpha=a; ctx.font=font; ctx.textAlign=o.align||'center'; if(o.ls) ctx.letterSpacing=o.ls+'px'; ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=18; ctx.shadowOffsetY=2; ctx.fillStyle=col; ctx.fillText(s,x,y+(o.dy||0)); ctx.restore(); }
+function scrim(y0,y1,a){ const g=ctx.createLinearGradient(0,y0,0,y1); g.addColorStop(0,'rgba(10,6,4,0)'); g.addColorStop(1,`rgba(10,6,4,${a})`); ctx.fillStyle=g; ctx.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0)); }
+function logo(x,y,r,a){ if(!LOGO||a<=0) return; ctx.save(); ctx.globalAlpha=a; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.clip(); ctx.drawImage(LOGO,x-r,y-r,2*r,2*r); ctx.restore(); }
+window.seek=async t=>{
+  ctx.clearRect(0,0,W,H);
+  // título de apertura
+  const ta=1-eInOut(prog(t,1.75,2.1)); if(ta>0){ scrim(620,1000,.6*ta); scrim(1380,1000,.6*ta); }
+  bigWord('GAVILÁN',1040,190,t,.05,1.75);
+  const sp=eOut(prog(t,.5,.9))*(1-eInOut(prog(t,1.75,2.05))); txt('DESGRANADO ESPECIAL',540,1130+(1-sp)*14,`600 34px ${FONT}`,CREAM,sp,{ls:9});
+  // lista que se arma
+  const la=eOut(prog(t,1.85,2.2))*(1-eInOut(prog(t,14.9,15.3)));
+  if(la>0){ ctx.save(); ctx.globalAlpha=la; const g=ctx.createLinearGradient(0,0,620,0); g.addColorStop(0,'rgba(10,6,4,.6)'); g.addColorStop(1,'rgba(10,6,4,0)'); ctx.fillStyle=g; ctx.fillRect(0,1060,620,600); ctx.restore();
+    txt('LO QUE LLEVA',90,1110,`700 28px ${FONT}`,ORANGE2,la,{align:'left',ls:6});
+    ING.forEach(([s,t0],i)=>{ const p=eOut(prog(t,t0,t0+.45)); if(p<=0) return; const y=1180+i*64, fresh=1-prog(t,t0+.45,t0+1.6);
+      ctx.save(); ctx.globalAlpha=la*p; ctx.fillStyle=ORANGE2; ctx.beginPath(); ctx.arc(104,y-14+(1-p)*18,9+5*fresh*fresh,0,7); ctx.fill(); ctx.restore();
+      txt(s,130,y,`700 ${44+6*fresh*fresh}px ${FONT}`,'#FFFFFF',la*p,{align:'left',dy:(1-p)*18}); }); }
+  // cierre sobre el último cuadro
+  const ea=eInOut(prog(t,15.0,15.5)); if(ea>0){ ctx.fillStyle=`rgba(12,8,5,${.5*ea})`; ctx.fillRect(0,0,W,H);
+    bigWord('GAVILÁN',900,170,t,15.15,null); logo(540,1060,62,eOut(prog(t,15.7,16.1)));
+    txt('Aero Burger · Santa Elena',540,1190,`700 40px ${FONT}`,CREAM,eOut(prog(t,15.9,16.3)));
+    txt('@aero.burger',540,1250,`800 38px ${FONT}`,ORANGE2,eOut(prog(t,16.1,16.5))); }
+};
+window.ready=(async()=>{ await Promise.all([document.fonts.load('400 80px AirbusSlab'),document.fonts.load('700 40px "Inter Display"')]);
+  LOGO=await new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.src='../assets/logo_crop.png'; }); await window.seek(0); return true; })();
+</script>
+</body>
+</html>
