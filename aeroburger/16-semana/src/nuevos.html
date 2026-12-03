@@ -50,7 +50,7 @@ function pov(t){
 function vs(t){
   ctx.fillStyle='#120B07'; ctx.fillRect(0,0,W,H); const r=Math.min(Math.floor(t/(2*BAR)),3);
   if(r<3){ const t0=r*2*BAR, [[n1,k1],[n2,k2]]=VS[r], sl=eOut(prog(t,t0,t0+.35));
-    ctx.save(); ctx.translate(-(1-sl)*W,0); cover(IMG[k1],0,0,W,958); ctx.restore(); ctx.save(); ctx.translate((1-sl)*W,0); cover(IMG[k2],0,962,W,958); ctx.restore();
+    ctx.save(); ctx.translate(-(1-sl)*W,0); ctx.drawImage(IMG[k1],0,0,W,958); ctx.restore(); ctx.save(); ctx.translate((1-sl)*W,0); ctx.drawImage(IMG[k2],0,962,W,958); ctx.restore();
     grad(560,958,.65); grad(1520,1920,.7);
     const b1=pop(t,t0+BEAT), b2=pop(t,t0+BEAT*2);
     for(const [n,y,num,p] of [[n1,880,'1',b1],[n2,1840,'2',b2]]){ ctx.save(); ctx.globalAlpha=p.a; ctx.fillStyle=AMBER; ctx.beginPath(); ctx.arc(110,y-30,46,0,7); ctx.fill(); ctx.fillStyle=INK; ctx.font=`400 52px ${SLAB}`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(num,110,y-26); ctx.restore(); text(n,180,y+p.dy,74,WHITE,800,p.a,{align:'left',max:840}); }
@@ -70,7 +70,7 @@ window.seek=async t=>{ ctx.clearRect(0,0,W,H); if(V==='pov') pov(t); else if(V==
 window.ready=(async()=>{ await Promise.all([document.fonts.load('400 80px AirbusSlab'),document.fonts.load('800 80px "Inter Display"')]);
   const L=s=>new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.src=s; });
   IMG.logo=await L('../assets/logo_crop.png');
-  if(V==='vs'){ for(const k of ['d1','d2','d3','d4','d5']) IMG[k]=await L(`../../14-menu-interactivo/out/${k}.png`); IMG.aero=await L('../../07-aerosanduche/assets/combo_close_sr.png'); }
+  if(V==='vs'){ for(const k of ['d1','d2','d3','d4','d5']) IMG[k]=await L(`../out/vs/${k}.png`); IMG.aero=await L('../out/vs/aero.png'); }
   if(V==='story') IMG.local=await L('../assets/local.jpg');
   await window.seek(0); return true; })();
 </script>
