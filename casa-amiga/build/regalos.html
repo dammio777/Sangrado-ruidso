@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Video 1 · "Regalos con historia": guía de regalos navideña de Casa Amiga -->
+<link rel="stylesheet" href="assets/local.css"><link rel="stylesheet" href="kit.css">
+<style>
+#I .t{position:absolute;left:80px;right:80px;top:470px}
+#I .t .mono{font-size:26px;color:var(--ink);margin-bottom:30px}
+#I .t .anton{font-size:200px;color:var(--ink)}
+#I .t .anton em{font-style:normal;color:#fff3e0}
+#I .t .vibes{font-size:140px;color:#fff3e0;margin-top:10px}
+.spark{position:absolute;width:22px;height:22px;background:#fff3e0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.G .head{position:absolute;left:80px;right:80px;top:300px}
+.G .head .vibes{font-size:110px;color:var(--ink)}
+.G .head .anton{font-size:150px;color:var(--ink);margin-top:-6px}
+.G .chips{position:absolute;left:80px;right:80px;top:1585px;display:flex;flex-wrap:wrap;gap:16px}
+.G .num{position:absolute;right:80px;top:330px;font-size:26px}
+#F .t1{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:120px}
+#F .t2{position:absolute;left:0;right:0;top:450px;text-align:center;font-size:130px;color:#fff3e0}
+#F .logo{top:640px}
+#F .t3{position:absolute;left:0;right:0;top:1080px;text-align:center;font-size:30px}
+#F .t4{position:absolute;left:0;right:0;top:1130px;text-align:center;font-size:120px}
+#F .cta{position:absolute;left:0;right:0;top:1330px;text-align:center}
+#F .ig{margin-top:26px;font-size:30px;font-weight:700}
+</style></head><body>
+<div id="stage">
+  <div class="layer" id="I">
+    <div id="sparks"></div>
+    <div class="t"><div class="mono" id="Im">Navidad · Casa Amiga</div>
+      <div class="anton"><span class="mask"><span class="ch" id="I1">¿Qué le</span></span><br><span class="mask"><span class="ch" id="I2"><em>regalas</em></span></span><br><span class="mask"><span class="ch" id="I3">a…?</span></span></div>
+      <div class="vibes" id="Iv">esta Navidad</div></div>
+  </div>
+  <div id="gifts"></div>
+  <div class="layer fin" id="F">
+    <div class="anton t1"><span class="mask"><span class="ch" id="F1">Regalos hechos</span></span></div>
+    <div class="vibes t2" id="F2">a mano en Santa Elena</div>
+    <img class="logo" id="Flogo" src="assets/logo-circulo.png">
+    <div class="mono t3" id="F3">Encuéntralos en</div>
+    <div class="vibes t4" id="F4">Casa Amiga</div>
+    <div class="cta" id="Fc"><div class="url"><span id="Fu"></span></div><div class="ig">@galeria.casaamiga</div></div>
+  </div>
+  <div id="badge"><img src="assets/logo-circulo.png"><span id="badgeTxt">Esto lo encuentras en Casa Amiga</span></div>
+  <div id="vig"></div><div id="grain"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+// Cada regalo: para quién, foto grande, foto pequeña, marcas (solo marcas que vende Casa Amiga)
+const GIFTS = [
+  { para: 'el cafetero', col: '#D99A6C', big: ['assets/img/cafe.jpg', '45% 60%'], small: ['assets/img/d5-cafe-la-cabana-bolsas.jpg', '50% 45%'], marcas: ['Montaña, Frío & Café', 'Café La Cabaña'] },
+  { para: 'quien cocina', col: '#E9C6BA', big: ['assets/brands/saboryarte/vid.jpg', '50% 50%'], small: ['assets/brands/saboryarte/oro.jpg', '50% 50%'], marcas: ['SaboryArte'] },
+  { para: 'quien se cuida', col: '#CFA3AC', big: ['assets/img/d5-alima-exhibidor.jpg', '50% 60%'], small: ['assets/brands/hizca/extractos.jpg', '50% 55%'], marcas: ['Alima', 'Hizca'] },
+  { para: 'quien ama las plantas', col: '#B9D39A', big: ['assets/img/macetas-luna.jpg', '40% 50%'], small: ['assets/img/macetas-trio.jpg', '45% 70%'], marcas: ['Casa Suculenta · Macetas 3D'] },
+  { para: 'el que no encaja', col: '#E9A26C', big: ['assets/brands/arcoiris/fuego1.jpg', '50% 45%'], small: ['assets/brands/rhipsalis/lamina.jpg', '50% 45%'], marcas: ['Arcoíris Negro', 'Rhipsalis'] },
+  { para: 'quien ama a su mascota', col: '#A9B37E', big: ['assets/img/boceto2.jpg', '40% 45%'], small: ['assets/img/perros.jpg', '40% 50%'], marcas: ['Retratos a lápiz por encargo'] },
+];
+const GD = 3.8, G0 = 4.0;
+const S = { I: [0, G0 + .3] }; GIFTS.forEach((g, i) => S['G' + i] = [G0 + i * GD, G0 + (i + 1) * GD + .3]); const FEND = G0 + GIFTS.length * GD; S.F = [FEND, FEND + 7.2];
+const DUR = S.F[1];
+const show = makeShow(S);
+GIFTS.forEach((g, i) => {
+  const d = document.createElement('div'); d.className = 'layer G'; d.id = 'G' + i;
+  const long = g.para.length > 11, dy = long ? 130 : 0;
+  d.innerHTML = `<div class="head"><div class="vibes"><span class="mask"><span class="ch">Para</span></span></div><div class="anton" style="font-size:${long ? 122 : 150}px;max-width:900px">${g.para.split(' ').reduce((a,w)=>{const l=a[a.length-1];if(l&&(l+' '+w).length<=12)a[a.length-1]=l+' '+w;else a.push(w);return a},[]).map(l=>`<span class="mask"><span class="ch">${l}</span></span>`).join('<br>')}</div></div>
+   <div class="mono num">${String(i + 1).padStart(2, '0')}/${String(GIFTS.length).padStart(2, '0')}</div>
+   <div class="pol pb" style="left:80px;top:${640 + dy}px;width:620px;height:${820 - dy * .5}px"><div class="ph">${g.big[0] ? img(...g.big) : pronto('Foto de ' + g.marcas[0])}</div><div class="cap">${g.marcas[0]}</div></div>
+   <div class="pol ps" style="left:600px;top:${1000 + dy * .7}px;width:400px;height:500px"><div class="ph">${g.small[0] ? img(...g.small) : pronto('Foto')}</div><div class="cap">${g.marcas[1] || '🎁'}</div></div>
+   <div class="chips">${g.marcas.map(m => `<span class="chip dark">${m}</span>`).join('')}</div>`;
+  $('gifts').appendChild(d); poster('G' + i, g.col, 'Regalo', null);
+});
+poster('I', '#EE8A2C', 'Navidad', null); poster('F', '#E6A765', 'Amiga', null);
+for (let k = 0; k < 18; k++) { const s = document.createElement('div'); s.className = 'spark'; s.style.left = (60 + (k * 173) % 960) + 'px'; s.style.top = (180 + (k * 389) % 1500) + 'px'; $('sparks').appendChild(s); }
+async function render(t) {
+  let u;
+  if ((u = show('I', t)) !== null) {
+    $('Im').style.opacity = p(u, .1, .5);
+    ['I1', 'I2', 'I3'].forEach((id, k) => rise($(id), p(u, .3 + k * .18, .95 + k * .18)));
+    const v = p(u, 1.1, 1.8); $('Iv').style.opacity = v; $('Iv').style.transform = `translateY(${(1 - eo(v)) * 30}px)`;
+    [...$('sparks').children].forEach((s, k) => { const tw = .5 + .5 * Math.sin(u * 3 + k * 1.7); s.style.opacity = p(u, .2 + k * .04, .6 + k * .04) * (.35 + .65 * tw); s.style.transform = `scale(${.6 + .8 * tw}) rotate(${u * 40 + k * 20}deg)` });
+  }
+  GIFTS.forEach((g, i) => {
+    const id = 'G' + i; if ((u = show(id, t)) === null) return; const L = $(id);
+    L.style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 50%)`;
+    [...L.querySelectorAll('.head .ch')].forEach((c, k) => rise(c, p(u, .3 + k * .12, .8 + k * .12)));
+    L.querySelector('.num').style.opacity = p(u, .3, .7);
+    slideIn(L.querySelector('.pb'), p(u, .45, 1.3), -700, -16, -4, u, 0); L.querySelector('.pb img') && (L.querySelector('.pb img').style.transform = `scale(${lerp(1.18, 1.04, eo(p(u, .45, 3.8)))})`);
+    slideIn(L.querySelector('.ps'), p(u, .8, 1.6), 700, 14, 5, u, 2);
+    [...L.querySelectorAll('.chip')].forEach((c, k) => { const z = p(u, 1.3 + k * .2, 1.8 + k * .2); c.style.opacity = z; c.style.transform = `translateY(${(1 - eo(z)) * 40}px) scale(${lerp(.8, 1, soft(z))})` });
+  });
+  if ((u = show('F', t)) !== null) {
+    $('F').style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 50%)`;
+    rise($('F1'), p(u, .3, .9)); const a = p(u, .6, 1.2); $('F2').style.opacity = a;
+    const l = p(u, .9, 2.0); $('Flogo').style.opacity = eo(p(u, .9, 1.3)); $('Flogo').style.transform = `scale(${lerp(.5, 1, soft(l))})`;
+    $('F3').style.opacity = p(u, 1.6, 2.1); const b = p(u, 1.8, 2.4); $('F4').style.opacity = b; $('F4').style.transform = `translateY(${(1 - eo(b)) * 30}px)`;
+    const c = p(u, 2.3, 2.9); $('Fc').style.opacity = c; $('Fc').style.transform = `translateY(${(1 - eo(c)) * 60}px)`;
+    $('Fu').textContent = URL_CA.slice(0, Math.floor(clamp((u - 2.8) / 1.3) * URL_CA.length));
+  }
+  badge(t, 4.2, FEND - .4); grain(t); await waitImgs();
+}
+window.render = render; window.DUR = DUR;
+</script></body></html>
