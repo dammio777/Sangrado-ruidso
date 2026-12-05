@@ -11,7 +11,7 @@ const ctx=document.getElementById('c').getContext('2d');
 function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
 const L=s=>new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.src=s; });
 window.ready=(async()=>{
-  await Promise.all([document.fonts.load('400 80px AirbusSlab'),document.fonts.load('600 24px "Inter"'),document.fonts.load('700 68px "Inter Display"'),document.fonts.load('500 36px "Inter"')]);
+  await Promise.all([document.fonts.load('400 80px AirbusSlab'),document.fonts.load('600 24px "Inter"'),document.fonts.load('700 136px "Inter Display"'),document.fonts.load('500 36px "Inter"')]);
   const IM=await Promise.all(SRC.map(L)), LOGO=await L('../../06-nuevo/assets/logo_crop.png');
   ctx.fillStyle=BG; ctx.fillRect(0,0,W,H);
   const g=ctx.createRadialGradient(540,900,0,540,900,1300); g.addColorStop(0,DARK?'rgba(255,200,130,.08)':'rgba(255,252,246,.4)'); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
@@ -27,7 +27,7 @@ window.ready=(async()=>{
     rr(-w/2-12,-h/2-12,w+24,h+24,26); ctx.fillStyle=DARK?'#1C1714':'#fff'; ctx.fill(); ctx.shadowColor='transparent';
     ctx.save(); rr(-w/2,-h/2,w,h,16); ctx.clip(); ctx.drawImage(im,-w/2,-h/2,w,h); ctx.restore(); ctx.restore(); }
   // título
-  ctx.letterSpacing='2px'; ctx.font='400 112px AirbusSlab'; ctx.fillStyle=INK; ctx.fillText('Menú',540,1440); ctx.fillText('de a bordo',540,1565);
+  ctx.letterSpacing='-4px'; ctx.font='700 136px "Inter Display","Inter"'; ctx.fillStyle=INK; ctx.fillText('Menú',540,1430); ctx.fillText('de a bordo',540,1565);
   ctx.letterSpacing='0px'; ctx.font='500 38px "Inter"'; ctx.fillStyle=SOFT; ctx.fillText('7 platos para tu próximo vuelo',540,1650);
   // llamado a deslizar
   ctx.font='700 34px "Inter"'; const t='Desliza y elige el tuyo  →', tw=ctx.measureText(t).width+80;
