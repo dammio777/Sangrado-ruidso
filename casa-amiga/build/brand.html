@@ -198,7 +198,8 @@ const POSTER={
   alima:{m:'#CFA3AC',c:'#DCC8A8'},        // vino claro + beige de etiqueta
   rhipsalis:{m:'#F2C230',c:'#EB93C8'},    // amarillo + magenta psicodélico
   arcoiris:{m:'#E9A26C',c:'#CBC4BA'},     // naranja quemado claro + gris tinta
-  suculenta:{m:'#B9D39A',c:'#E6AE98'}};   // verde suculenta + terracota claro
+  suculenta:{m:'#B9D39A',c:'#E6AE98'},
+  germinandoando:{m:'#A7BE8A',c:'#E4DDF0'}};   // verde suculenta + terracota claro
 const blurOf=p=>p.startsWith('assets/img/')?p.replace('assets/img/','assets/blur/'):p.replace(/\.jpg$/,'-blur.jpg');
 const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 $('Cbg').src=blurOf(B.travel.cards[0].img);
@@ -216,7 +217,8 @@ const WEEK=[
   {id:'hizca',hint:'Un brebaje del Pacífico para tomar sin prisa',img:'assets/brands/pargoviche/botellas.jpg'},
   {id:'pargoviche',hint:'Alquimia nacida en la montaña',img:'assets/brands/alima/trio.jpg'},
   {id:'alima',hint:'Un universo de colores psicodélicos',img:'assets/brands/rhipsalis/lamina.jpg'},
-  {id:'rhipsalis',hint:'Negro. Fuego. Metal.',img:'assets/brands/arcoiris/fuego1.jpg'},
+  {id:'rhipsalis',hint:'Detrás de cada producto hay tierra, manos y mucho amor',img:'assets/brands/germinandoando/huerta.jpg'},
+  {id:'germinandoando',hint:'Negro. Fuego. Metal.',img:'assets/brands/arcoiris/fuego1.jpg'},
   {id:'arcoiris',hint:null}];
 const DAY=WEEK.findIndex(w=>w.id===B.id)+1, NX=WEEK[DAY-1];
 $('AdayN').textContent='DÍA '+DAY;

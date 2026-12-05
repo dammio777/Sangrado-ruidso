@@ -6,9 +6,9 @@ from scipy.signal import butter, sosfilt, fftconvolve, lfilter
 
 SR = 44100; DUR = float(os.environ.get('DUR', 29.0)); N = int(SR * DUR)
 VAR = sys.argv[2] if len(sys.argv) > 2 else 'pargo'
-BPM = {'pargo': 78, 'hizca': 70, 'arcoiris': 74, 'rhipsalis': 82, 'suculenta': 72}.get(VAR, 74); BEAT = 60 / BPM; BAR = 4 * BEAT
+BPM = {'pargo': 78, 'hizca': 70, 'arcoiris': 74, 'rhipsalis': 82, 'suculenta': 72, 'germinandoando': 76}.get(VAR, 74); BEAT = 60 / BPM; BAR = 4 * BEAT
 VAR = sys.argv[2] if len(sys.argv) > 2 else 'pargo'
-rng = np.random.default_rng({'pargo': 5, 'hizca': 9, 'rhipsalis': 21, 'suculenta': 33}.get(VAR, 13))
+rng = np.random.default_rng({'pargo': 5, 'hizca': 9, 'rhipsalis': 21, 'suculenta': 33, 'germinandoando': 41}.get(VAR, 13))
 t_all = np.arange(N) / SR
 def lp(x, f, o=2): return sosfilt(butter(o, f, 'low', fs=SR, output='sos'), x)
 def hp(x, f, o=2): return sosfilt(butter(o, f, 'high', fs=SR, output='sos'), x)
