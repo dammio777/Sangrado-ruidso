@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Aero Burger — cierre carrusel</title>
+<style>html,body{margin:0;overflow:hidden}canvas{display:block}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+/* Cierre interactivo del carrusel: 7 platos numerados (fotos enteras) + «comenta el número». ?tema=claro|oscuro */
+const DARK=new URLSearchParams(location.search).get('tema')==='oscuro';
+const D=[['Airbus','../../06-nuevo/assets/n_airbus_sr.png'],['Clásica CTA','../../06-nuevo/assets/n_cta.jpg'],['Sánduche de la casa','../../06-nuevo/assets/n_sanduche.jpg'],
+ ['Aerosanduche','../../07-aerosanduche/assets/combo_close_sr.png'],['Torre de control','../../06-nuevo/assets/n_torre_sr.png'],['Gavilán','../../06-nuevo/assets/n_gavilan_sr.png'],['Bebidas','../../06-nuevo/assets/n_bebidas.jpg']];
+const W=1080,H=1920, BG=DARK?'#0E0B09':'#EFE8DE', INK=DARK?'#F7F0E6':'#3B3229', SOFT=DARK?'rgba(247,240,230,.62)':'rgba(59,50,41,.6)', AMBER='#C2700F', CARD=DARK?'#1C1714':'#fff';
+const F='"Inter Display","Inter","Noto Color Emoji",sans-serif';
+const ctx=document.getElementById('c').getContext('2d');
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+const L=s=>new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.src=s; });
+function t(s,x,y,font,col,o={}){ ctx.save(); ctx.font=font; ctx.letterSpacing=(o.ls||0)+'px'; ctx.fillStyle=col; ctx.textAlign=o.align||'center'; ctx.fillText(s,x,y); ctx.restore(); }
+window.ready=(async()=>{
+  await Promise.all([document.fonts.load('700 120px "Inter Display"'),document.fonts.load('600 30px "Inter"'),document.fonts.load('500 30px "Inter"'),document.fonts.load('30px "Noto Color Emoji"')]);
+  const IM=await Promise.all(D.map(d=>L(d[1]))), LOGO=await L('../../06-nuevo/assets/logo_crop.png');
+  ctx.fillStyle=BG; ctx.fillRect(0,0,W,H);
+  const g=ctx.createRadialGradient(540,900,0,540,900,1300); g.addColorStop(0,DARK?'rgba(255,200,130,.08)':'rgba(255,252,246,.4)'); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  t('ÚLTIMA PARADA',540,190,'600 26px "Inter"',SOFT,{ls:6});
+  t('¿Cuál es',540,330,`700 124px ${F}`,INK,{ls:-4}); t('tu vuelo?',540,460,`700 124px ${F}`,INK,{ls:-4});
+  t('Comenta el número 👇',540,555,`600 50px ${F}`,AMBER);
+  // cuadrícula 4 + 3: cada foto entera dentro de su celda, con número
+  const CW=212, CHmax=250, GAP=24;
+  const rows=[[0,1,2,3],[4,5,6]];
+  rows.forEach((row,ri)=>{ const total=row.length*CW+(row.length-1)*GAP; let x=(W-total)/2; const yc=ri===0?820:1200;
+    for(const i of row){ const im=IM[i], s=Math.min(CW/im.width,CHmax/im.height), w=im.width*s, h=im.height*s, cx=x+CW/2, x0=cx-w/2, y0=yc-h/2;
+      ctx.save(); ctx.shadowColor=DARK?'rgba(0,0,0,.7)':'rgba(59,50,41,.2)'; ctx.shadowBlur=36; ctx.shadowOffsetY=12; rr(x0-8,y0-8,w+16,h+16,22); ctx.fillStyle=CARD; ctx.fill(); ctx.restore();
+      ctx.save(); rr(x0,y0,w,h,14); ctx.clip(); ctx.drawImage(im,x0,y0,w,h); ctx.restore();
+      // número
+      ctx.save(); ctx.shadowColor='rgba(0,0,0,.35)'; ctx.shadowBlur=12; ctx.fillStyle=AMBER; ctx.beginPath(); ctx.arc(x0+6,y0+6,34,0,7); ctx.fill(); ctx.restore();
+      t(String(i+1),x0+6,y0+20,'800 40px "Inter Display","Inter"','#fff');
+      t(D[i][0],cx,yc+CHmax/2+52,`600 ${D[i][0].length>14?24:28}px "Inter"`,INK);
+      x+=CW+GAP; } });
+  // acciones
+  const acts=[['💬','Comenta el número de tu vuelo'],['📤','Mándaselo a quien te acompaña'],['🔖','Guárdalo para tu próxima visita']];
+  let y=1530; ctx.save(); rr(110,y-70,860,300,36); ctx.fillStyle=DARK?'rgba(247,240,230,.06)':'rgba(255,255,255,.6)'; ctx.fill(); ctx.restore();
+  for(const [e,s] of acts){ t(e,190,y+12,'44px "Noto Color Emoji"',INK); t(s,250,y,`600 36px "Inter"`,INK,{align:'left'}); y+=90; }
+  ctx.save(); ctx.beginPath(); ctx.arc(420,1850,30,0,7); ctx.clip(); ctx.drawImage(LOGO,390,1820,60,60); ctx.restore();
+  t('@aero.burger · Santa Elena',465,1862,'600 30px "Inter"',SOFT,{align:'left'});
+  return true; })();
+</script></body></html>
