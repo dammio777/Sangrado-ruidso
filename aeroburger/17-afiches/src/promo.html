@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Aero Burger — promo 2x1</title>
+<style>@font-face{font-family:'AirbusSlab';src:url('../../06-nuevo/assets/Bevan-Regular.ttf')}html,body{margin:0;overflow:hidden}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script>
+/* Afiche 2x1 (solo lo confirmado: miércoles, jueves y viernes). ?tema=claro|oscuro &f=story|feed */
+const P=new URLSearchParams(location.search), DARK=P.get('tema')==='oscuro', FEED=P.get('f')==='feed';
+const W=1080,H=FEED?1350:1920, cv=document.getElementById('c'); cv.width=W; cv.height=H;
+const BG=DARK?'#0E0B09':'#EFE8DE', INK=DARK?'#F7F0E6':'#3B3229', SOFT=DARK?'rgba(247,240,230,.62)':'rgba(59,50,41,.6)', AMBER='#C2700F', AMB2=DARK?'#E8A13A':'#C2700F';
+const ctx=cv.getContext('2d');
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function plane(x,y,s,rot,col){ ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.scale(s,s); ctx.fillStyle=col; ctx.beginPath(); ctx.ellipse(0,0,.5,.065,0,0,7); ctx.fill();
+  for(const k of [1,-1]){ ctx.beginPath(); ctx.moveTo(.12,-.05*k); ctx.lineTo(-.12,-.48*k); ctx.lineTo(-.24,-.48*k); ctx.lineTo(-.12,-.05*k); ctx.fill(); ctx.beginPath(); ctx.moveTo(-.36,-.04*k); ctx.lineTo(-.47,-.2*k); ctx.lineTo(-.53,-.2*k); ctx.lineTo(-.49,-.04*k); ctx.fill(); } ctx.restore(); }
+const L=s=>new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.src=s; });
+function t(s,x,y,font,col,ls=0){ ctx.save(); ctx.font=font; ctx.letterSpacing=ls+'px'; ctx.fillStyle=col; ctx.textAlign='center'; ctx.fillText(s,x,y); ctx.restore(); }
+window.ready=(async()=>{
+  await Promise.all([document.fonts.load('400 80px AirbusSlab'),document.fonts.load('700 120px "Inter Display"'),document.fonts.load('600 30px "Inter"')]);
+  const LOGO=await L('../../06-nuevo/assets/logo_crop.png');
+  ctx.fillStyle=BG; ctx.fillRect(0,0,W,H);
+  const g=ctx.createRadialGradient(540,H*.45,0,540,H*.45,1300); g.addColorStop(0,DARK?'rgba(255,200,130,.09)':'rgba(255,252,246,.45)'); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  const o=FEED?-250:110;   // en el feed todo sube
+  ctx.save(); ctx.beginPath(); ctx.arc(540,FEED?150:250,FEED?64:72,0,7); ctx.clip(); const r=FEED?64:72, cy=FEED?150:250; ctx.drawImage(LOGO,540-r,cy-r,2*r,2*r); ctx.restore();
+  t('AERO BURGER · EN LA CARTA',540,FEED?290:400,'600 24px "Inter"',SOFT,5);
+  plane(540,FEED?400:660,FEED?120:150,-0.25,AMB2);
+  t('2x1',540,950+o,'400 400px AirbusSlab',INK,4);
+  t('ESTA SEMANA',540,950+o+50,'600 30px "Inter"',SOFT,8);
+  const dy=1150+o; ctx.save(); rr(110,dy-70,860,110,55); ctx.fillStyle=AMBER; ctx.fill(); ctx.restore();
+  t('Miércoles · Jueves · Viernes',540,dy+5,'700 52px "Inter Display","Inter"','#fff',-1);
+  t('Tráete a tu copiloto ✈️',540,dy+150,'600 44px "Inter Display","Inter","Noto Color Emoji"',INK,-.5);
+  t('Santa Elena · Terraza al aire libre · Petfriendly',540,dy+235,'500 30px "Inter"',SOFT,0);
+  t('@aero.burger',540,FEED?1290:1830,'700 34px "Inter"',INK,0);
+  return true; })();
+</script></body></html>
