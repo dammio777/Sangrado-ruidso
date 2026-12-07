@@ -63,15 +63,17 @@
 <script>
 // Cada regalo: para quién, foto grande, foto pequeña, marcas (solo marcas que vende Casa Amiga)
 const GIFTS = [
-  { para: 'el cafetero', col: '#B3261E', big: ['assets/img/cafe.jpg', '45% 60%'], small: ['assets/img/d5-cafe-la-cabana-bolsas.jpg', '50% 45%'], marcas: ['Montaña, Frío & Café', 'Café La Cabaña'] },
-  { para: 'quien cocina', col: '#2F5D3A', big: ['assets/brands/saboryarte/vid.jpg', '50% 50%'], small: ['assets/brands/saboryarte/oro.jpg', '50% 50%'], marcas: ['SaboryArte'] },
-  { para: 'quien se cuida', col: '#C9973F', big: ['assets/img/d5-alima-exhibidor.jpg', '50% 60%'], small: ['assets/brands/hizca/extractos.jpg', '50% 55%'], marcas: ['Alima', 'Hizca'] },
-  { para: 'quien ama las plantas', col: '#B3261E', big: ['assets/img/macetas-luna.jpg', '40% 50%'], small: ['assets/img/macetas-trio.jpg', '45% 70%'], marcas: ['Casa Suculenta · Macetas 3D'] },
-  { para: 'quien tiene estilo propio', col: '#2F5D3A', big: ['assets/brands/arcoiris/fuego1.jpg', '50% 45%'], small: ['assets/brands/rhipsalis/lamina.jpg', '50% 45%'], marcas: ['Arcoíris Negro', 'Rhipsalis'] },
-  { para: 'quien ama a su mascota', col: '#C9973F', big: ['assets/img/boceto2.jpg', '40% 45%'], small: ['assets/img/perros.jpg', '40% 50%'], marcas: ['Retratos a lápiz por encargo'] },
+  { para: 'quien ama las plantas', d: 4.4, col: '#2F5D3A', big: ['assets/img/n-dragones.jpg', '45% 55%'], small: ['assets/img/n-torres-ballena.jpg', '50% 55%'], marcas: ['Macetas 3D · Casa Suculenta'] },
+  { para: 'quien ama a su mascota', d: 4.4, col: '#B3261E', big: ['assets/img/boceto2.jpg', '40% 45%'], small: ['assets/img/perros.jpg', '40% 50%'], marcas: ['Retratos a lápiz por encargo'] },
+  { para: 'el cafetero', d: 3.4, col: '#C9973F', big: ['assets/img/cafe.jpg', '45% 60%'], small: ['assets/img/n-cafetera-cabana.jpg', '50% 45%'], marcas: ['Montaña, Frío & Café', 'Café La Cabaña'] },
+  { para: 'quien cocina', d: 3.4, col: '#2F5D3A', big: ['assets/brands/saboryarte/vid.jpg', '50% 50%'], small: ['assets/brands/saboryarte/oro.jpg', '50% 50%'], marcas: ['SaboryArte'] },
+  { para: 'quien ama a los perros', d: 4.4, col: '#B3261E', big: ['assets/img/boceto1.jpg', '55% 45%'], small: ['assets/img/n-perrito-maceta.jpg', '60% 50%'], marcas: ['Retratos a lápiz', 'Macetas 3D'] },
+  { para: 'quien se cuida', d: 3.4, col: '#C9973F', big: ['assets/img/d5-alima-exhibidor.jpg', '50% 60%'], small: ['assets/brands/hizca/extractos.jpg', '50% 55%'], marcas: ['Alima', 'Hizca'] },
+  { para: 'quien tiene estilo propio', d: 3.4, col: '#2F5D3A', big: ['assets/brands/arcoiris/fuego1.jpg', '50% 45%'], small: ['assets/img/n-rhipsalis.jpg', '50% 40%'], marcas: ['Arcoíris Negro', 'Rhipsalis'] },
+  { para: 'quien ama los detalles', d: 4.4, col: '#B3261E', big: ['assets/img/n-torre-bonsai.jpg', '50% 50%'], small: ['assets/img/n-robot-cactus.jpg', '50% 50%'], marcas: ['Macetas 3D · Casa Suculenta'] },
 ];
 const GD = 3.8, G0 = 4.0;
-const S = { I: [0, G0 + .3] }; GIFTS.forEach((g, i) => S['G' + i] = [G0 + i * GD, G0 + (i + 1) * GD + .3]); const FEND = G0 + GIFTS.length * GD; S.F = [FEND, FEND + 7.2];
+const S = { I: [0, G0 + .3] }; let acc = G0; GIFTS.forEach((g, i) => { S['G' + i] = [acc, acc + g.d + .3]; acc += g.d; }); const FEND = acc; S.F = [FEND, FEND + 7.2];
 const DUR = S.F[1];
 const show = makeShow(S);
 GIFTS.forEach((g, i) => {

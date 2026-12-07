@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<!-- Video 3 · "El anfitrión de Casa Amiga": el perro presenta la casa en primera persona -->
+<!-- Video 3 · "Gordo · El anfitrión de Casa Amiga": el perro presenta la casa en primera persona -->
 <link rel="stylesheet" href="assets/local.css"><link rel="stylesheet" href="kit.css">
 <style>
 #I .card{left:120px;top:520px;width:840px;height:840px;border-radius:50%}
@@ -28,28 +28,28 @@
 <div id="stage">
   <div class="layer" id="I">
     <div class="t"><div class="vibes" id="I0">Hola,</div></div>
-    <div class="card" id="Icard"><img id="Iimg" src="assets/img/inicio.jpg" style="object-position:80% 88%"></div>
-    <div class="t2"><div class="anton"><span class="mask"><span class="ch" id="I1">Soy <em>[NOMBRE]</em></span></span><br><span class="mask"><span class="ch" id="I2">y esta es mi casa</span></span></div></div>
+    <div class="card" id="Icard"><img id="Iimg" src="assets/img/n-gordo-cerca.jpg" style="object-position:50% 45%"></div>
+    <div class="t2"><div class="anton"><span class="mask"><span class="ch" id="I1">Soy <em>Gordo</em></span></span><br><span class="mask"><span class="ch" id="I2">y esta es mi casa</span></span></div></div>
     <div id="paws"></div>
   </div>
   <div id="rooms"></div>
   <div class="layer fin" id="F">
     <div class="t1"><div class="vibes" id="F0">Ven a</div><div class="anton"><span class="mask"><span class="ch" id="F1">visitarme 🐾</span></span></div></div>
-    <div class="duo"><div class="dog" id="Fdog"><img src="assets/img/inicio.jpg" style="object-position:82% 90%;transform:scale(1.9);transform-origin:82% 90%"></div><img class="logo" id="Flogo" src="assets/logo-circulo.png"></div>
+    <div class="duo"><div class="dog" id="Fdog"><img src="assets/img/n-gordo-cerca.jpg" style="object-position:50% 45%"></div><img class="logo" id="Flogo" src="assets/logo-circulo.png"></div>
     <div class="cta" id="Fc"><div class="mono" style="font-size:26px;margin-bottom:20px">Vereda El Placer · Santa Elena</div><div class="url"><span id="Fu"></span></div><div class="ig">@galeria.casaamiga</div></div>
   </div>
-  <div id="badge"><img src="assets/logo-circulo.png"><span id="badgeTxt">El anfitrión de Casa Amiga</span></div>
+  <div id="badge"><img src="assets/logo-circulo.png"><span id="badgeTxt">Gordo · El anfitrión de Casa Amiga</span></div>
   <div id="vig"></div><div id="grain"></div>
 </div>
 <script src="kit.js"></script>
 <script>
 // "Pensamientos" del perro sobre cada rincón (textos propuestos, para aprobar)
 const ROOMS = [
-  { k: 'Mi rincón favorito', t: 'Aquí duermo yo', img: ['assets/img/d5-interior-lampara-tapete-vertical.jpg', '60% 85%'], col: '#E6A765' },
-  { k: 'Mi olfato dice', t: 'Aquí huele a café', img: ['assets/img/d5-cafe-la-cabana-bolsas.jpg', '50% 45%'], col: '#D99A6C' },
+  { k: 'Mi trabajo', t: 'Yo recibo a todos', img: ['assets/img/n-gordo-puerta.jpg', '50% 55%'], col: '#E6A765' },
+  { k: 'Mi olfato dice', t: 'Aquí huele a café', img: ['assets/img/n-cafetera-cabana.jpg', '50% 45%'], col: '#D99A6C' },
   { k: 'Mis amigos', t: 'Aquí están mis amigos', img: ['assets/img/perros.jpg', '40% 50%'], col: '#A9B37E' },
-  { k: 'Regla de la casa', t: 'Esto no se toca', img: ['assets/img/vasija.jpg', '50% 55%'], col: '#EE8A2C' },
-  { k: 'Mi trabajo', t: 'Yo cuido la entrada', img: ['assets/img/z-montaje-01.jpg', '70% 75%'], col: '#E9C6BA' },
+  { k: 'Regla de la casa', t: 'Esto no se toca', img: ['assets/img/n-vasija.jpg', '50% 45%'], col: '#EE8A2C' },
+  { k: 'Mi momento', t: 'Aquí me consienten', img: ['assets/img/n-gordo-visitas.jpg', '55% 45%'], col: '#E9C6BA' },
 ];
 const RD = 3.0;
 const S = { I: [0, 4.6] }; ROOMS.forEach((r, i) => S['R' + i] = [4.4 + i * RD, 4.4 + (i + 1) * RD + .3]); const FS = 4.4 + ROOMS.length * RD; S.F = [FS, FS + 6.5];
@@ -64,7 +64,7 @@ async function render(t) {
   let u;
   if ((u = show('I', t)) !== null) {
     const h = p(u, .1, .7); $('I0').style.opacity = h; $('I0').style.transform = `translateY(${(1 - eo(h)) * 40}px)`;
-    const c = p(u, .2, 1.4); $('Icard').style.opacity = eo(p(u, .2, .6)); $('Icard').style.transform = `scale(${lerp(.6, 1, soft(c))})`; $('Iimg').style.transformOrigin='80% 88%';$('Iimg').style.transform = `scale(${lerp(2.2, 1.9, eo(p(u, .2, 4.6)))})`;
+    const c = p(u, .2, 1.4); $('Icard').style.opacity = eo(p(u, .2, .6)); $('Icard').style.transform = `scale(${lerp(.6, 1, soft(c))})`; $('Iimg').style.transformOrigin='50% 45%';$('Iimg').style.transform = `scale(${lerp(1.35, 1.1, eo(p(u, .2, 4.6)))})`;
     rise($('I1'), p(u, 1.1, 1.7)); rise($('I2'), p(u, 1.3, 1.9));
     [...$('paws').children].forEach((pw, k) => { pw.style.opacity = p(u, 2.2 + k * .25, 2.4 + k * .25) * (1 - p(u, 4.0, 4.5)) });
   }
