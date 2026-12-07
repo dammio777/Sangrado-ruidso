@@ -45,11 +45,11 @@
 const SECS = [
   { n: '01', who: '[Artista 1]', titulo: 'Barro grabado', col: '#EE8A2C', colQ: '#E6A765',
     escenas: [
-      { k: 'Vasija grabada', t: 'Dibujada a mano', s: 'línea por línea', a: ['assets/img/n-vasija.jpg', '50% 45%'], b: ['assets/img/n-vasija-tigre.jpg', '50% 50%'] },
+      { k: 'Vasija grabada', t: 'Hecha a mano', s: 'para tocarla', clipA: 'barro-vasija', a: ['assets/clips/barro-vasija/0001.jpg', '50% 50%'], b0: 1, b: ['assets/img/n-vasija.jpg', '50% 45%'] },
       { k: 'Detalle', t: 'Tigres, aves', s: 'y estrellas', a: ['assets/img/n-vasija-tigre.jpg', '40% 50%'], b: ['assets/img/n-vasija-noche.jpg', '50% 50%'] } ] },
   { n: '02', who: '[Artista 2]', titulo: 'Figuras de barro', col: '#A9B37E', colQ: '#E6A765',
     escenas: [
-      { k: 'Figuras', t: 'Memoria', s: 'hecha arcilla', a: ['assets/img/n-figuras.jpg', '50% 50%'], b: ['assets/img/n-figura-flauta.jpg', '50% 45%'] },
+      { k: 'Figuras', t: 'Memoria', s: 'hecha arcilla', clipA: 'barro-figura', a: ['assets/clips/barro-figura/0001.jpg', '50% 45%'], b0: 1, b: ['assets/img/n-figuras.jpg', '50% 50%'] },
       { k: 'Detalle', t: 'Espirales', s: 'y texturas', a: ['assets/img/n-figura-negra.jpg', '50% 40%'], b: ['assets/img/n-figuras.jpg', '20% 70%'] } ] },
 ];
 const DD = 2.6, QD = 3.6;
@@ -83,6 +83,7 @@ async function render(t) {
       L.querySelector('.head .mono').style.opacity = p(u, .2, .5); rise(L.querySelector('.head .ch'), p(u, .3, .85));
       const v = L.querySelector('.head .vibes'), vv = p(u, .6, 1.1); v.style.opacity = vv; v.style.transform = `translateY(${(1 - eo(vv)) * 24}px)`;
       slideIn(L.querySelector('.pa'), p(u, .4, 1.2), -700, -12, -3, u, 0); slideIn(L.querySelector('.pb'), p(u, .8, 1.6), 700, 14, 5, u, 2);
+      if (e.clipA) setClip(L.querySelector('.pa img'), e.clipA, u - .4);
       L.querySelectorAll('.ph img').forEach((im, k) => im.style.transform = `scale(${lerp(1.18, 1.04, eo(p(u, .4 + k * .4, QD + .3)))})`); });
   });
   if ((u = show('F', t)) !== null) {

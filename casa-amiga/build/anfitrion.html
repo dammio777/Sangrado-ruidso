@@ -49,7 +49,8 @@ const ROOMS = [
   { k: 'Mi olfato dice', t: 'Aquí huele a café', img: ['assets/img/n-cafetera-cabana.jpg', '50% 45%'], col: '#D99A6C' },
   { k: 'Mis amigos', t: 'Aquí están mis amigos', img: ['assets/img/perros.jpg', '40% 50%'], col: '#A9B37E' },
   { k: 'Regla de la casa', t: 'Esto no se toca', img: ['assets/img/n-vasija.jpg', '50% 45%'], col: '#EE8A2C' },
-  { k: 'Mi momento', t: 'Aquí me consienten', img: ['assets/img/n-gordo-visitas.jpg', '55% 45%'], col: '#E9C6BA' },
+  { k: 'Mi momento', t: 'Aquí me consienten', clip: 'gordo-caricia', img: ['assets/clips/gordo-caricia/0001.jpg', '50% 50%'], col: '#E9C6BA' },
+  { k: 'Mi talento', t: 'Hago amigos', clip: 'gordo-perro', img: ['assets/clips/gordo-perro/0001.jpg', '50% 55%'], col: '#A9B37E' },
 ];
 const RD = 3.0;
 const S = { I: [0, 4.6] }; ROOMS.forEach((r, i) => S['R' + i] = [4.4 + i * RD, 4.4 + (i + 1) * RD + .3]); const FS = 4.4 + ROOMS.length * RD; S.F = [FS, FS + 6.5];
@@ -73,7 +74,7 @@ async function render(t) {
     const b = L.querySelector('.bubble'), bz = p(u, .25, .8); b.style.opacity = bz; b.style.transform = `scale(${lerp(.7, 1, soft(bz))})`; b.style.transformOrigin = '0 100%';
     rise(L.querySelector('.bubble .ch'), p(u, .45, 1.0));
     const c = L.querySelector('.card'), z = p(u, .4, 1.1), ii = (1 - eo(z)) * 50; c.style.clipPath = `inset(${ii}% ${ii}% ${ii}% ${ii}% round 48px)`;
-    const im = c.querySelector('img'); im && (im.style.transform = `scale(${lerp(1.25, 1.04, eo(p(u, .4, RD + .3)))})`); });
+    const im = c.querySelector('img'); if (r.clip) setClip(im, r.clip, u - .4); im && (im.style.transform = `scale(${lerp(1.25, 1.04, eo(p(u, .4, RD + .3)))})`); });
   if ((u = show('F', t)) !== null) {
     $('F').style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 50%)`;
     $('F0').style.opacity = p(u, .2, .7); rise($('F1'), p(u, .4, 1.0));

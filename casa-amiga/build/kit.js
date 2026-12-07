@@ -26,3 +26,7 @@ function badge(t, on, off, text) {
 }
 function grain(t) { const g = $('grain'); if (g) g.style.transform = `translate(${(Math.floor(t * 30) * 37) % 200 - 100}px,${(Math.floor(t * 30) * 61) % 200 - 100}px)` }
 async function waitImgs() { await Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => { }))) }
+// clips de video (cuadros a 30 fps en assets/clips/<nombre>/0001.jpg…)
+const CLIPN = { 'gordo-visitas': 120, 'gordo-caricia': 141, 'gordo-perro': 120, 'barro-vasija': 139, 'barro-figura': 132, 'llegar-dia': 221, 'llegar-noche': 225, 'interior': 270 };
+const clipSrc = (name, t) => `assets/clips/${name}/${String(clamp(Math.floor(t * 30) + 1, 1, CLIPN[name])).padStart(4, '0')}.jpg`;
+function setClip(imgEl, name, t) { if (!imgEl) return; const s = clipSrc(name, t); if (imgEl.getAttribute('src') !== s) imgEl.setAttribute('src', s); }

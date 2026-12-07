@@ -40,8 +40,9 @@
     <div class="pin" id="Ipin"></div>
   </div>
   <div class="layer" id="M">
-    <div class="head"><div class="mono" id="Mm">Paso 1 · La ruta</div><div class="anton"><span class="mask"><span class="ch" id="M1">Sube a Santa Elena</span></span></div></div>
-    <div class="map" id="Map">
+    <div class="head"><div class="mono" id="Mm">La ruta · Santa Elena</div><div class="anton"><span class="mask"><span class="ch" id="M1">Sube a Santa Elena</span></span></div></div>
+    <div class="card" id="Mvid" style="left:70px;top:520px;width:940px;height:1100px"><img id="MvidImg" src="assets/clips/llegar-dia/0001.jpg"></div>
+    <div class="map" id="Map" style="display:none">
       <!-- MAPA: reemplazar por el mapa ilustrado de Casa Amiga cuando lo tengamos (assets/img/mapa.jpg). Mientras tanto, ruta esquemática -->
       <svg viewBox="0 0 960 1060"><g id="hills" fill="none" stroke="#E6A765" stroke-width="3" opacity=".7"></g>
         <path id="route" d="M150 960 C 260 820, 120 700, 330 610 S 700 520, 640 380 S 780 160, 820 120" fill="none" stroke="#4A1F0E" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/></svg>
@@ -53,7 +54,7 @@
     <div class="mono note" id="Mn">Vereda El Placer · Sector Amor y Amistad</div>
   </div>
   <div class="layer" id="A">
-    <div class="card" id="Acard" style="left:70px;top:720px;width:940px;height:940px"><img id="Aimg" src="assets/img/inicio.jpg" style="object-position:56% 50%"></div>
+    <div class="card" id="Acard" style="left:70px;top:720px;width:940px;height:940px"><img id="Aimg" src="assets/clips/llegar-noche/0001.jpg" style="object-position:50% 55%"></div>
     <div class="hello"><div class="vibes" id="A1">Llegaste</div><div class="anton"><span class="mask"><span class="ch" id="A2">Bienvenido</span></span></div></div>
   </div>
   <div id="tour"></div>
@@ -73,7 +74,8 @@
 <script src="kit.js"></script>
 <script>
 const TOUR = [
-  { t: 'La lámpara', s: 'que nos recibe', img: ['assets/img/d5-interior-lampara-tapete-vertical.jpg', '50% 30%'], col: '#E6A765' },
+  { t: 'Adentro', s: 'nos espera la luz', clip: 'interior', img: ['assets/clips/interior/0001.jpg', '50% 50%'], col: '#E6A765' },
+  { t: 'Y Gordo', s: 'te recibe en la puerta', img: ['assets/img/n-gordo-puerta.jpg', '50% 55%'], col: '#A9B37E' },
   { t: 'Arte local', s: 'en cada pared', img: ['assets/img/ilustra.jpg', '40% 50%'], col: '#A9B37E' },
   { t: 'Marcas', s: 'hechas a mano', img: ['assets/img/d5-interior-estantes-tapete.jpg', '50% 45%'], col: '#EE8A2C' },
   { t: 'Rincones', s: 'para quedarse', img: ['assets/img/d5-interior-tapete-ropa.jpg', '50% 60%'], col: '#E6A765' },
@@ -97,6 +99,7 @@ async function render(t) {
   if ((u = show('M', t)) !== null) {
     $('M').style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 75%)`;
     $('Mm').style.opacity = p(u, .2, .6); rise($('M1'), p(u, .3, .9));
+    { const z = p(u, .4, 1.1); $('Mvid').style.opacity = eo(z); $('Mvid').style.transform = `translateY(${(1 - eo(z)) * 120}px)`; setClip($('MvidImg'), 'llegar-dia', u - .4); }
     const m = p(u, .5, 1.2); $('Map').style.opacity = eo(m); $('Map').style.transform = `translateY(${(1 - eo(m)) * 140}px) scale(${lerp(.94, 1, eo(m))})`;
     const r = eio(p(u, 1.2, 5.4)); route.style.strokeDasharray = `${RL * r} ${RL}`; route.style.strokeDasharray = r < 1 ? `2 26` : `2 26`; route.style.clipPath = `inset(${(1 - r) * 100}% 0 0 0)`;
     [...document.querySelectorAll('#M .stop')].forEach((s, k) => { const z = p(u, 1.4 + k * 1.15, 1.9 + k * 1.15); s.style.opacity = z; s.style.transform = `scale(${lerp(.5, 1, soft(z))})` });
@@ -105,13 +108,13 @@ async function render(t) {
   if ((u = show('A', t)) !== null) {
     $('A').style.clipPath = `circle(${eio(p(u, 0, .5)) * 1500}px at 75% 10%)`;
     const a = p(u, .2, .8); $('A1').style.opacity = a; rise($('A2'), p(u, .5, 1.1));
-    const c = p(u, .3, 1.2), i = (1 - eo(c)) * 50; $('Acard').style.clipPath = `inset(${i}% ${i}% ${i}% ${i}% round 48px)`; $('Aimg').style.transform = `scale(${lerp(1.3, 1.04, eo(p(u, .3, 3.6)))})`;
+    const c = p(u, .3, 1.2), i = (1 - eo(c)) * 50; $('Acard').style.clipPath = `inset(${i}% ${i}% ${i}% ${i}% round 48px)`; setClip($('Aimg'), 'llegar-noche', u + 3.6);
   }
   TOUR.forEach((x, i) => { const id = 'T' + i; if ((u = show(id, t)) === null) return; const L = $(id);
     L.style.clipPath = `inset(0 0 0 ${(1 - eio(p(u, 0, .5))) * 100}%)`;
     const ch = L.querySelector('.head .ch'); rise(ch, p(u, .25, .8)); L.querySelector('.head .vibes').style.opacity = p(u, .5, 1);
     const c = L.querySelector('.card'); const z = p(u, .3, 1.0); c.style.transform = `translateY(${(1 - eo(z)) * 120}px) scale(${lerp(.92, 1, eo(z))})`; c.style.opacity = eo(z);
-    const im = c.querySelector('img'); im && (im.style.transform = `scale(${lerp(1.18, 1.03, eo(p(u, .3, TD + .3)))})`); });
+    const im = c.querySelector('img'); if (x.clip) setClip(im, x.clip, u); im && (im.style.transform = `scale(${lerp(1.18, 1.03, eo(p(u, .3, TD + .3)))})`); });
   if ((u = show('F', t)) !== null) {
     $('F').style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 50%)`;
     rise($('F1'), p(u, .3, .9)); const l = p(u, .6, 1.7); $('Flogo').style.opacity = eo(p(u, .6, 1)); $('Flogo').style.transform = `scale(${lerp(.5, 1, soft(l))})`;
