@@ -2,8 +2,8 @@
 <style>@font-face{font-family:'AirbusSlab';src:url('../../06-nuevo/assets/Bevan-Regular.ttf')}html,body{margin:0;overflow:hidden}canvas{display:block}</style></head><body>
 <canvas id="c"></canvas>
 <script>
-/* Afiche 2x1 (solo lo confirmado: miércoles, jueves y viernes). ?tema=claro|oscuro &f=story|feed */
-const P=new URLSearchParams(location.search), DARK=P.get('tema')==='oscuro', FEED=P.get('f')==='feed';
+/* Afiche 2x1 (solo lo confirmado: miércoles, jueves y viernes). ?tema=claro|oscuro &f=story|feed &dias=texto de la píldora */
+const P=new URLSearchParams(location.search), DARK=P.get('tema')==='oscuro', FEED=P.get('f')==='feed', DIAS=P.get('dias')||'Miércoles · Jueves · Viernes';
 const W=1080,H=FEED?1350:1920, cv=document.getElementById('c'); cv.width=W; cv.height=H;
 const BG=DARK?'#0E0B09':'#EFE8DE', INK=DARK?'#F7F0E6':'#3B3229', SOFT=DARK?'rgba(247,240,230,.62)':'rgba(59,50,41,.6)', AMBER='#C2700F', AMB2=DARK?'#E8A13A':'#C2700F';
 const ctx=cv.getContext('2d');
@@ -24,7 +24,7 @@ window.ready=(async()=>{
   t('2x1',540,950+o,'400 400px AirbusSlab',INK,4);
   t('ESTA SEMANA',540,950+o+50,'600 30px "Inter"',SOFT,8);
   const dy=1150+o; ctx.save(); rr(110,dy-70,860,110,55); ctx.fillStyle=AMBER; ctx.fill(); ctx.restore();
-  t('Miércoles · Jueves · Viernes',540,dy+5,'700 52px "Inter Display","Inter"','#fff',-1);
+  t(DIAS,540,dy+5,'700 52px "Inter Display","Inter"','#fff',-1);
   t('Tráete a tu copiloto ✈️',540,dy+150,'600 44px "Inter Display","Inter","Noto Color Emoji"',INK,-.5);
   t('Santa Elena · Terraza al aire libre · Petfriendly',540,dy+235,'500 30px "Inter"',SOFT,0);
   t('@aero.burger',540,FEED?1290:1830,'700 34px "Inter"',INK,0);
