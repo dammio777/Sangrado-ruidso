@@ -23,18 +23,25 @@
 #F .logo{top:700px}
 #F .cta{position:absolute;left:0;right:0;top:1170px;text-align:center}
 #F .ig{margin-top:26px;font-size:30px;font-weight:700}
+#Iday{position:absolute;left:80px;top:400px;display:flex;align-items:center;gap:18px;padding:16px 36px;border-radius:999px;background:#4A1F0E;color:#FFF3E0;white-space:nowrap}
+#Iday b{font-family:Anton,sans-serif;font-size:72px;font-weight:400;line-height:1}
+#Iday i{font-style:normal;font-family:'Space Mono',monospace;font-size:22px;text-transform:uppercase;letter-spacing:.16em;line-height:1.25}
+#F .dd{position:absolute;left:0;right:0;top:230px;text-align:center;font-family:'Space Mono',monospace;font-weight:700;text-transform:uppercase;letter-spacing:.28em;font-size:24px;color:#4A1F0E}
+#F .fav{margin-top:22px;font-family:'Great Vibes',cursive;font-size:84px;color:#4A1F0E}
 </style></head><body>
 <div id="stage">
   <div class="layer" id="I">
+    <div id="Iday"><b>DÍA 10</b><i>Marcas de<br>Casa Amiga</i></div>
     <div class="t"><div class="mono" id="Im">Casa Amiga presenta</div>
       <div class="anton"><span class="mask"><span class="ch" id="I1">Hecho</span></span><br><span class="mask"><span class="ch" id="I2">en barro</span></span></div>
       <div class="vibes" id="Iv">dos manos, dos miradas</div></div>
   </div>
   <div id="secs"></div>
   <div class="layer fin" id="F">
+    <div class="dd" id="Fdd">Día 10 de 10 · ¡Gracias!</div>
     <div class="t1"><div class="vibes" id="F0">Piezas únicas en</div><div class="anton"><span class="mask"><span class="ch" id="F1">Casa Amiga</span></span></div></div>
     <img class="logo" id="Flogo" src="assets/logo-circulo.png">
-    <div class="cta" id="Fc"><div class="mono" style="font-size:26px;margin-bottom:20px">Vereda El Placer · Santa Elena</div><div class="url"><span id="Fu"></span></div><div class="ig">@galeria.casaamiga</div></div>
+    <div class="cta" id="Fc"><div class="mono" style="font-size:26px;margin-bottom:20px">Vereda El Placer · Santa Elena</div><div class="url"><span id="Fu"></span></div><div class="ig">@galeria.casaamiga</div><div class="fav" id="Ffav">¿Cuál fue tu favorita?</div></div>
   </div>
   <div id="badge"><img src="assets/logo-circulo.png"><span id="badgeTxt">Esto lo encuentras en Casa Amiga</span></div>
   <div id="vig"></div><div id="grain"></div>
@@ -71,7 +78,7 @@ poster('I', '#EE8A2C', 'Barro', null); poster('F', '#EE8A2C', 'Amiga', null);
 $('I').insertAdjacentHTML('afterbegin', '<img class="bgi" src="assets/blur/n-vasija.jpg" style="opacity:.3;mix-blend-mode:multiply">');
 async function render(t) {
   let u;
-  if ((u = show('I', t)) !== null) { $('Im').style.opacity = p(u, .1, .5); rise($('I1'), p(u, .3, .9)); rise($('I2'), p(u, .45, 1.05)); const v = p(u, 1.0, 1.6); $('Iv').style.opacity = v; $('Iv').style.transform = `translateY(${(1 - eo(v)) * 30}px)`; }
+  if ((u = show('I', t)) !== null) { { const k = p(u, 0, .7); $('Iday').style.opacity = eo(k); $('Iday').style.transform = `translateY(${(1 - eo(k)) * -30}px)`; } $('Im').style.opacity = p(u, .1, .5); rise($('I1'), p(u, .3, .9)); rise($('I2'), p(u, .45, 1.05)); const v = p(u, 1.0, 1.6); $('Iv').style.opacity = v; $('Iv').style.transform = `translateY(${(1 - eo(v)) * 30}px)`; }
   SECS.forEach((sec, i) => {
     let id = 'D' + i;
     if ((u = show(id, t)) !== null) { const L = $(id); L.style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 50%)`;
@@ -88,7 +95,7 @@ async function render(t) {
   });
   if ((u = show('F', t)) !== null) {
     $('F').style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 50%)`;
-    $('F0').style.opacity = p(u, .3, .8); rise($('F1'), p(u, .5, 1.1));
+    $('F0').style.opacity = p(u, .3, .8); $('Fdd').style.opacity = p(u, .2, .6); $('Ffav').style.opacity = p(u, 3.6, 4.2); rise($('F1'), p(u, .5, 1.1));
     const l = p(u, .9, 2.0); $('Flogo').style.opacity = eo(p(u, .9, 1.3)); $('Flogo').style.transform = `scale(${lerp(.5, 1, soft(l))})`;
     $('Fc').style.opacity = p(u, 1.8, 2.4); $('Fu').textContent = URL_CA.slice(0, Math.floor(clamp((u - 2.2) / 1.3) * URL_CA.length));
   }

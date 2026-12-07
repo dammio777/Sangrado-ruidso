@@ -219,7 +219,8 @@ const WEEK=[
   {id:'alima',hint:'Un universo de colores psicodélicos',img:'assets/brands/rhipsalis/lamina.jpg'},
   {id:'rhipsalis',hint:'Detrás de cada producto hay tierra, manos y mucho amor',img:'assets/brands/germinandoando/huerta.jpg'},
   {id:'germinandoando',hint:'Negro. Fuego. Metal.',img:'assets/brands/arcoiris/fuego1.jpg'},
-  {id:'arcoiris',hint:null}];
+  {id:'arcoiris',hint:'Dos manos, un mismo barro',img:'assets/img/n-vasija.jpg'},
+  {id:'barro',hint:null}];
 const DAY=WEEK.findIndex(w=>w.id===B.id)+1, NX=WEEK[DAY-1];
 $('AdayN').textContent='DÍA '+DAY;
 $('Fbg').src=NX.hint?blurOf(NX.img):'assets/blur/galeria.jpg';
