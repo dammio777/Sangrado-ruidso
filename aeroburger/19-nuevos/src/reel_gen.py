@@ -22,7 +22,7 @@ SPEC={
            (f'{R}/platos/c_mesa',1,192,[('Chuzo de pollo','bot',0.2,6.3),('Con papas, ensalada y arepa','bot2',0.45,6.3)]),
            (f'{R}/platos/d_patacones',1,83,[('Y de aeroentrada…','top1',0.05,2.75),('Canasta de patacones','bot',0.2,2.75)])],
  'llegas':[(f'{R}/llegas/a_carretera',1,173,[('POV: vas para','top1',0.1,5.7),('Aero Burger','top2',0.35,5.7)]),
-           (f'{R}/llegas/b_llegada',1,210,[('Ya casi…','bot',0.3,2.8),('¿Ves el avión?','bot',3.0,5.0),('Llegaste','bot',5.3,6.9)]),
+           (f'{R}/llegas/b_llegada',1,210,[('Ya casi…','bot',0.3,2.7),('¿Ves el avión?','bot',2.85,4.25),('Ahí está','bot',4.5,5.8),('Llegaste','bot',6.0,6.95)]),
            (f'{R}/llegas/c_local',1,295,[('Bienvenido a bordo','top1',0.2,4.6),('Terraza al aire libre','bot',4.9,9.7),('Petfriendly','bot2',5.2,9.7)])],
 }
 END={'fuego':('Te esperamos','en Santa Elena','Terraza al aire libre · Petfriendly'),
