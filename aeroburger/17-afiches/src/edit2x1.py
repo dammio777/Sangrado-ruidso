@@ -12,7 +12,7 @@ t=np.linspace(0,1,Y1-Y0)[:,None,None]; B=A.copy(); B[Y0:Y1,X0:X1]=top[None]*(1-t
 # alfa de tinta del icono + «VÁLIDO SOLO»
 PX0,PX1=130,446; patch=np.clip((BGL-G[Y0:Y1,PX0:PX1])/(BGL-INK.mean()),0,1)
 f=ImageFont.truetype(FONT,44); TR=0.6
-words=['LUNES','Y','MARTES']; SP=13
+words=(sys.argv[4] if len(sys.argv)>4 else 'LUNES Y MARTES').split(); SP=13
 def width():
     w=0
     for i,wd in enumerate(words):
