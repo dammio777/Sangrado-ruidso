@@ -1,1 +1,2 @@
 Videos originales (2,4 GB) en Drive: https://drive.google.com/drive/folders/1m3oS4yv-42eiS1GC9vj-jLNEY_KXM76P — demasiado pesados para el repo. Clips usados: 175104, 163137, 175323 (Gordo); 162621, 162704 (barro); 160126 (llegada de día), 174303 (llegada de noche), 182516 (interior 360).
+Cómo llegar (v2): cortes a 1x sin acelerar — 160126 en 1.5s, 34.0s, 41.0s, 49.5s (3.2 s c/u); 174303 en 53.2s. Se evitan los tramos con suelo y raíces (160126 ~30-33s; 174303 ~22-30s y 48-53s).

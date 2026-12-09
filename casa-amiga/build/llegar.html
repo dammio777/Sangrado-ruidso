@@ -41,7 +41,7 @@
   </div>
   <div class="layer" id="M">
     <div class="head"><div class="mono" id="Mm">La ruta · Santa Elena</div><div class="anton"><span class="mask"><span class="ch" id="M1">Sube a Santa Elena</span></span></div></div>
-    <div class="card" id="Mvid" style="left:70px;top:520px;width:940px;height:1100px"><img id="MvidImg" src="assets/clips/llegar-dia/0001.jpg"></div>
+    <div class="card" id="Mvid" style="left:70px;top:520px;width:940px;height:1100px"><img id="MvidImg" src="assets/clips/ruta-1/0001.jpg"></div>
     <div class="map" id="Map" style="display:none">
       <!-- MAPA: reemplazar por el mapa ilustrado de Casa Amiga cuando lo tengamos (assets/img/mapa.jpg). Mientras tanto, ruta esquemática -->
       <svg viewBox="0 0 960 1060"><g id="hills" fill="none" stroke="#E6A765" stroke-width="3" opacity=".7"></g>
@@ -51,10 +51,11 @@
       <div class="stop" style="left:610px;top:350px"><i></i><span>[Referencia]</span></div>
       <div class="stop end" style="left:510px;top:60px"><span>Casa Amiga</span><i></i></div>
     </div>
+    <div id="Mflash" style="position:absolute;left:70px;top:520px;width:940px;height:1100px;border-radius:44px;background:#fff3e0;opacity:0;pointer-events:none;z-index:5"></div>
     <div class="mono note" id="Mn">Vereda El Placer · Sector Amor y Amistad</div>
   </div>
   <div class="layer" id="A">
-    <div class="card" id="Acard" style="left:70px;top:720px;width:940px;height:940px"><img id="Aimg" src="assets/clips/llegar-noche/0001.jpg" style="object-position:50% 55%"></div>
+    <div class="card" id="Acard" style="left:70px;top:720px;width:940px;height:940px"><img id="Aimg" src="assets/clips/llegada-noche/0001.jpg" style="object-position:50% 55%"></div>
     <div class="hello"><div class="vibes" id="A1">Llegaste</div><div class="anton"><span class="mask"><span class="ch" id="A2">Bienvenido</span></span></div></div>
   </div>
   <div id="tour"></div>
@@ -81,7 +82,15 @@ const TOUR = [
   { t: 'Rincones', s: 'para quedarse', img: ['assets/img/d5-interior-tapete-ropa.jpg', '50% 60%'], col: '#E6A765' },
 ];
 const TD = 2.6;
-const S = { I: [0, 3.6], M: [3.4, 10.2], A: [10.0, 13.6] }; TOUR.forEach((x, i) => S['T' + i] = [13.4 + i * TD, 13.4 + (i + 1) * TD + .3]); const FS = 13.4 + TOUR.length * TD; S.F = [FS, FS + 6.5];
+// Ruta: cortes a velocidad real (sin acelerar), cada uno con su texto
+const CUTS = [
+  { clip: 'ruta-1', k: '01 · La vía', t: 'Sube a Santa Elena' },
+  { clip: 'ruta-2', k: '02 · La señal', t: 'Busca el letrero' },
+  { clip: 'ruta-3', k: '03 · El camino', t: 'Sigue el sendero' },
+  { clip: 'ruta-4', k: '04 · La cabaña', t: '¡Ya casi llegas!' },
+];
+const CD = 3.2, M0 = 3.4, MD = .4 + CUTS.length * CD + .2, A0 = M0 + MD - .2, T0 = A0 + 3.4;
+const S = { I: [0, 3.6], M: [M0, M0 + MD], A: [A0, A0 + 3.6] }; TOUR.forEach((x, i) => S['T' + i] = [T0 + i * TD, T0 + (i + 1) * TD + .3]); const FS = T0 + TOUR.length * TD; S.F = [FS, FS + 6.5];
 const DUR = S.F[1]; const show = makeShow(S);
 TOUR.forEach((x, i) => { const d = document.createElement('div'); d.className = 'layer'; d.id = 'T' + i;
   d.innerHTML = `<div class="head" id="T"><div class="mono">Adentro · ${String(i + 1).padStart(2, '0')}</div><div class="anton"><span class="mask"><span class="ch">${x.t}</span></span></div><div class="vibes" style="font-size:96px">${x.s}</div></div>
@@ -98,17 +107,21 @@ async function render(t) {
   }
   if ((u = show('M', t)) !== null) {
     $('M').style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 75%)`;
-    $('Mm').style.opacity = p(u, .2, .6); rise($('M1'), p(u, .3, .9));
-    { const z = p(u, .4, 1.1); $('Mvid').style.opacity = eo(z); $('Mvid').style.transform = `translateY(${(1 - eo(z)) * 120}px)`; setClip($('MvidImg'), 'llegar-dia', u - .4); }
+    { const v = u - .4, ci = clamp(Math.floor(v / CD), 0, CUTS.length - 1), cu = v - ci * CD, c = CUTS[ci];
+      if ($('M1').textContent !== c.t) { $('M1').textContent = c.t; $('Mm').textContent = c.k; }
+      const tin = ci === 0 ? p(u, .3, .9) : p(cu, 0, .5); rise($('M1'), tin); $('Mm').style.opacity = ci === 0 ? p(u, .2, .6) : p(cu, 0, .3);
+      const z = p(u, .4, 1.1); $('Mvid').style.opacity = eo(z); $('Mvid').style.transform = `translateY(${(1 - eo(z)) * 120}px)`;
+      setClip($('MvidImg'), c.clip, Math.max(0, cu)); $('MvidImg').style.transform = `scale(${lerp(1.08, 1.0, eo(p(cu, 0, CD)))})`;
+      $('Mflash').style.opacity = ci > 0 ? .85 * (1 - p(cu, 0, .22)) : 0; }
     const m = p(u, .5, 1.2); $('Map').style.opacity = eo(m); $('Map').style.transform = `translateY(${(1 - eo(m)) * 140}px) scale(${lerp(.94, 1, eo(m))})`;
     const r = eio(p(u, 1.2, 5.4)); route.style.strokeDasharray = `${RL * r} ${RL}`; route.style.strokeDasharray = r < 1 ? `2 26` : `2 26`; route.style.clipPath = `inset(${(1 - r) * 100}% 0 0 0)`;
     [...document.querySelectorAll('#M .stop')].forEach((s, k) => { const z = p(u, 1.4 + k * 1.15, 1.9 + k * 1.15); s.style.opacity = z; s.style.transform = `scale(${lerp(.5, 1, soft(z))})` });
-    $('Mn').style.opacity = p(u, 5.2, 5.8);
+    $('Mn').style.opacity = p(u, 1.2, 1.8);
   }
   if ((u = show('A', t)) !== null) {
     $('A').style.clipPath = `circle(${eio(p(u, 0, .5)) * 1500}px at 75% 10%)`;
     const a = p(u, .2, .8); $('A1').style.opacity = a; rise($('A2'), p(u, .5, 1.1));
-    const c = p(u, .3, 1.2), i = (1 - eo(c)) * 50; $('Acard').style.clipPath = `inset(${i}% ${i}% ${i}% ${i}% round 48px)`; setClip($('Aimg'), 'llegar-noche', u + 3.6);
+    const c = p(u, .3, 1.2), i = (1 - eo(c)) * 50; $('Acard').style.clipPath = `inset(${i}% ${i}% ${i}% ${i}% round 48px)`; setClip($('Aimg'), 'llegada-noche', Math.max(0, u - .2));
   }
   TOUR.forEach((x, i) => { const id = 'T' + i; if ((u = show(id, t)) === null) return; const L = $(id);
     L.style.clipPath = `inset(0 0 0 ${(1 - eio(p(u, 0, .5))) * 100}%)`;
