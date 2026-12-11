@@ -55,7 +55,7 @@
     <div class="mono note" id="Mn">Vereda El Placer · Sector Amor y Amistad</div>
   </div>
   <div class="layer" id="A">
-    <div class="card" id="Acard" style="left:70px;top:720px;width:940px;height:940px"><img id="Aimg" src="assets/clips/llegada-noche/0001.jpg" style="object-position:50% 55%"></div>
+    <div class="card" id="Acard" style="left:70px;top:720px;width:940px;height:940px"><img id="Aimg" src="assets/clips/llegada-dia/0001.jpg" style="object-position:50% 22%"></div>
     <div class="hello"><div class="vibes" id="A1">Llegaste</div><div class="anton"><span class="mask"><span class="ch" id="A2">Bienvenido</span></span></div></div>
   </div>
   <div id="tour"></div>
@@ -75,10 +75,10 @@
 <script src="kit.js"></script>
 <script>
 const TOUR = [
-  { t: 'Adentro', s: 'nos espera la luz', clip: 'interior', img: ['assets/clips/interior/0001.jpg', '50% 50%'], col: '#E6A765' },
+  { t: 'Adentro', s: 'arte y luz', img: ['assets/img/d5-interior-estantes-tapete.jpg', '50% 45%'], col: '#E6A765' },
   { t: 'Y Gordo', s: 'te recibe en la puerta', img: ['assets/img/n-gordo-puerta.jpg', '50% 55%'], col: '#A9B37E' },
   { t: 'Arte local', s: 'en cada pared', img: ['assets/img/ilustra.jpg', '40% 50%'], col: '#A9B37E' },
-  { t: 'Marcas', s: 'hechas a mano', img: ['assets/img/d5-interior-estantes-tapete.jpg', '50% 45%'], col: '#EE8A2C' },
+  { t: 'Marcas', s: 'hechas a mano', img: ['assets/img/d5-interior-techo-perro.jpg', '50% 55%'], col: '#EE8A2C' },
   { t: 'Rincones', s: 'para quedarse', img: ['assets/img/d5-interior-tapete-ropa.jpg', '50% 60%'], col: '#E6A765' },
 ];
 const TD = 2.6;
@@ -121,7 +121,7 @@ async function render(t) {
   if ((u = show('A', t)) !== null) {
     $('A').style.clipPath = `circle(${eio(p(u, 0, .5)) * 1500}px at 75% 10%)`;
     const a = p(u, .2, .8); $('A1').style.opacity = a; rise($('A2'), p(u, .5, 1.1));
-    const c = p(u, .3, 1.2), i = (1 - eo(c)) * 50; $('Acard').style.clipPath = `inset(${i}% ${i}% ${i}% ${i}% round 48px)`; setClip($('Aimg'), 'llegada-noche', Math.max(0, u - .2));
+    const c = p(u, .3, 1.2), i = (1 - eo(c)) * 50; $('Acard').style.clipPath = `inset(${i}% ${i}% ${i}% ${i}% round 48px)`; setClip($('Aimg'), 'llegada-dia', Math.max(0, u - .2));
   }
   TOUR.forEach((x, i) => { const id = 'T' + i; if ((u = show(id, t)) === null) return; const L = $(id);
     L.style.clipPath = `inset(0 0 0 ${(1 - eio(p(u, 0, .5))) * 100}%)`;
