@@ -53,6 +53,6 @@ Los PDFs de asistencia e inscripciones del Drive tienen datos personales: **no s
 
 ## Estructura
 
-`src/components/` — una sección por archivo, en el orden del sitio: Preloader → Navbar → Hero (la puerta se abre) → Marquee → Manifiesto → Camino (scroll horizontal del mapa) → Galeria → Artistas → Talleres → LaCasa (día/noche) → Cifras → LibroVisitas → Faq → Ubicacion → CtaFinal → Formulario → Footer + WhatsAppFab + Cursor.
+`src/components/` — una sección por archivo, en el orden del sitio: Preloader → Navbar → Hero (la puerta se abre) → Marquee → Manifiesto → Camino (scroll horizontal del mapa) → Galeria → Artistas → Talleres → LaCasa (galería del espacio) → Cifras → LibroVisitas → Faq → Ubicacion → CtaFinal → Formulario → Footer + WhatsAppFab + Cursor.
 
 `src/components/LogoIcon.jsx` contiene el ícono redibujado como trazos (hojas → manos → casa) que se reutiliza en todo el sitio.
