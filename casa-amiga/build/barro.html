@@ -1,105 +1,162 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<!-- Video · "Hecho en barro": dos creadores de vasijas en un solo video, dividido en dos secciones -->
+<!-- Día 10 · "Hecho en barro": Amasijo de Barro + La Masa Taller, y despedida de la serie.
+     Solo fotos enviadas por la clienta para cada marca (no usar las del perfil de Instagram). -->
 <link rel="stylesheet" href="assets/local.css"><link rel="stylesheet" href="kit.css">
 <style>
-#I .t{position:absolute;left:80px;right:80px;top:540px}
-#I .t .mono{font-size:26px;margin-bottom:30px;color:#FFF3E0}
-#I .t .anton{font-size:210px;color:#FFF3E0}
-#I .t .vibes{font-size:140px;color:#4A1F0E;margin-top:6px}
-#I .t .sub{font-family:'Space Mono',monospace;font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:26px;color:#4A1F0E;margin-top:40px}
-.D .big{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.D .num{font-family:Anton,sans-serif;font-size:300px;color:rgba(255,243,224,.95);line-height:.9}
-.D .mono{font-size:28px;color:#4A1F0E;margin-top:20px}
-.D .anton{font-size:130px;color:#4A1F0E;margin-top:20px}
-.D .who{font-family:'Great Vibes',cursive;font-size:110px;color:#FFF3E0;margin-top:10px}
-.Q .head{position:absolute;left:80px;right:80px;top:300px}
-.Q .head .mono{font-size:24px}
-.Q .head .anton{font-size:120px;margin-top:14px}
-.Q .head .vibes{font-size:88px;margin-top:4px}
-#F .t1{position:absolute;left:0;right:0;top:300px;text-align:center}
-#F .t1 .vibes{font-size:130px;color:#4A1F0E}
-#F .t1 .anton{font-size:150px;color:#FFF3E0}
-#F .logo{top:700px}
-#F .cta{position:absolute;left:0;right:0;top:1170px;text-align:center}
-#F .ig{margin-top:26px;font-size:30px;font-weight:700}
-#Iday{position:absolute;left:80px;top:400px;display:flex;align-items:center;gap:18px;padding:16px 36px;border-radius:999px;background:#4A1F0E;color:#FFF3E0;white-space:nowrap}
-#Iday b{font-family:Anton,sans-serif;font-size:72px;font-weight:400;line-height:1}
-#Iday i{font-style:normal;font-family:'Space Mono',monospace;font-size:22px;text-transform:uppercase;letter-spacing:.16em;line-height:1.25}
-#F .dd{position:absolute;left:0;right:0;top:230px;text-align:center;font-family:'Space Mono',monospace;font-weight:700;text-transform:uppercase;letter-spacing:.28em;font-size:24px;color:#4A1F0E}
-#F .fav{margin-top:22px;font-family:'Great Vibes',cursive;font-size:84px;color:#4A1F0E}
+:root{--barro:#C2673A;--barro2:#E2A06F;--crema:#FFF3E0;--ink:#4A1F0E;--turq:#2E8C9A}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;left:0;right:0;pointer-events:none}
+.shade.top{top:0;height:760px;background:linear-gradient(rgba(74,31,14,.58),rgba(74,31,14,.28) 55%,rgba(74,31,14,0))}
+.shade.bot{bottom:0;height:640px;background:linear-gradient(rgba(74,31,14,0),rgba(74,31,14,.55))}
+.hd{position:absolute;left:80px;right:80px;top:290px;color:var(--crema);text-shadow:0 4px 24px rgba(40,15,5,.45)}
+.hd .mono{font-size:26px}
+.hd .anton{font-size:128px;margin-top:14px}
+.hd .vibes{font-size:92px;margin-top:4px}
+.tag{position:absolute;left:80px;bottom:150px;display:flex;align-items:center;gap:16px;padding:18px 32px;border-radius:999px;background:rgba(255,243,224,.92);color:var(--ink);font-family:'Space Mono',monospace;font-weight:700;font-size:30px;letter-spacing:.06em;box-shadow:0 16px 40px rgba(40,15,5,.3)}
+.tag i{display:block;width:18px;height:18px;border-radius:50%;background:var(--barro)}
+/* intro */
+#I .pill{position:absolute;left:80px;top:300px;display:flex;align-items:center;gap:18px;padding:16px 36px;border-radius:999px;background:var(--crema);color:var(--ink);white-space:nowrap}
+#I .pill b{font-family:Anton,sans-serif;font-size:72px;font-weight:400;line-height:1}
+#I .pill i{font-style:normal;font-family:'Space Mono',monospace;font-size:22px;text-transform:uppercase;letter-spacing:.16em;line-height:1.25}
+#I .t{position:absolute;left:80px;right:80px;bottom:300px;color:var(--crema);text-shadow:0 4px 30px rgba(40,15,5,.5)}
+#I .t .anton{font-size:220px}
+#I .t .vibes{font-size:120px;margin-top:10px}
+/* separadores de sección */
+.D .cont{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink)}
+.D .num{font-family:Anton,sans-serif;font-size:300px;color:rgba(255,243,224,.96);line-height:.9}
+.D .mono{font-size:28px;margin-top:20px}
+.D .anton{font-size:150px;margin-top:18px}
+.D .bio{font-family:'Space Mono',monospace;font-weight:700;font-size:30px;margin-top:26px;letter-spacing:.04em}
+.D .handle{margin-top:34px;padding:20px 40px;border-radius:999px;background:var(--ink);color:var(--crema);font-family:'Space Mono',monospace;font-weight:700;font-size:36px}
+/* clip */
+#B2 .vid{position:absolute;left:90px;top:560px;width:900px;height:1180px;border-radius:48px;overflow:hidden;box-shadow:0 34px 80px rgba(74,31,14,.38);border:3px solid rgba(255,255,255,.9)}
+#B2 .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+#B2 .hd{color:var(--ink);text-shadow:none}
+#B2 .sound{position:absolute;right:120px;top:600px;display:flex;gap:10px;align-items:flex-end;height:80px;z-index:3}
+#B2 .sound span{display:block;width:16px;border-radius:8px;background:var(--crema);box-shadow:0 4px 12px rgba(0,0,0,.25)}
+/* despedida */
+#F .t1{position:absolute;left:0;right:0;top:250px;text-align:center;color:var(--ink)}
+#F .t1 .mono{font-size:26px}
+#F .t1 .anton{font-size:150px;margin-top:10px;color:var(--crema)}
+#F .t1 .vibes{font-size:100px;margin-top:-6px}
+#F .grid{position:absolute;left:70px;right:70px;top:720px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+#F .lg{height:200px;border-radius:30px;background:rgba(255,243,224,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(74,31,14,.22);overflow:hidden}
+#F .lg img{max-width:82%;max-height:78%;object-fit:contain}
+#F .lg.txt{font-family:Anton,sans-serif;text-transform:uppercase;font-size:38px;line-height:1;color:var(--ink);text-align:center;padding:0 10px}
+#F2 .logo{top:560px}
+#F2 .t1{position:absolute;left:0;right:0;top:260px;text-align:center}
+#F2 .t1 .vibes{font-size:120px;color:var(--ink)}
+#F2 .t1 .anton{font-size:130px;color:var(--crema)}
+#F2 .cta{position:absolute;left:0;right:0;top:1030px;text-align:center}
+#F2 .ig{margin-top:26px;font-size:32px;font-weight:700;color:var(--ink)}
+#F2 .fav{position:absolute;left:0;right:0;top:1300px;text-align:center;font-family:'Great Vibes',cursive;font-size:104px;color:var(--ink)}
+#F2 .fav2{position:absolute;left:0;right:0;top:1460px;text-align:center;font-family:'Space Mono',monospace;font-weight:700;font-size:28px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 </style></head><body>
 <div id="stage">
+  <!-- INTRO -->
   <div class="layer" id="I">
-    <div id="Iday"><b>DÍA 10</b><i>Marcas de<br>Casa Amiga</i></div>
-    <div class="t"><div class="mono" id="Im">Casa Amiga presenta</div>
-      <div class="anton"><span class="mask"><span class="ch" id="I1">Hecho</span></span><br><span class="mask"><span class="ch" id="I2">en barro</span></span></div>
-      <div class="vibes" id="Iv">dos manos, dos miradas</div></div>
+    <img class="full" id="Iimg" src="assets/brands/lamasa/vasija-frente.jpg" style="object-position:50% 45%">
+    <div class="shade top"></div><div class="shade bot" style="height:1100px"></div>
+    <div class="pill" id="Ipill"><b>DÍA 10</b><i>Marcas de<br>Casa Amiga</i></div>
+    <div class="t"><div class="anton"><span class="mask"><span class="ch" id="I1">Hecho</span></span><br><span class="mask"><span class="ch" id="I2">en barro</span></span></div>
+      <div class="vibes" id="Iv">dos talleres, un mismo barro</div></div>
   </div>
-  <div id="secs"></div>
-  <div class="layer fin" id="F">
-    <div class="dd" id="Fdd">Día 10 de 10 · ¡Gracias!</div>
-    <div class="t1"><div class="vibes" id="F0">Piezas únicas en</div><div class="anton"><span class="mask"><span class="ch" id="F1">Casa Amiga</span></span></div></div>
-    <img class="logo" id="Flogo" src="assets/logo-circulo.png">
-    <div class="cta" id="Fc"><div class="mono" style="font-size:26px;margin-bottom:20px">Vereda El Placer · Santa Elena</div><div class="url"><span id="Fu"></span></div><div class="ig">@galeria.casaamiga</div><div class="fav" id="Ffav">¿Cuál fue tu favorita?</div></div>
+  <!-- SECCIÓN 1 · AMASIJO DE BARRO -->
+  <div class="layer D" id="D0"><div class="cont"><div class="num">01</div><div class="mono">Sección 1</div>
+    <div class="anton"><span class="mask"><span class="ch">Amasijo</span></span><br><span class="mask"><span class="ch">de Barro</span></span></div>
+    <div class="bio">Taller de alfarería</div><div class="handle">@amasijodebarro</div></div></div>
+  <div class="layer" id="A1">
+    <img class="full" id="A1img" src="assets/brands/amasijo/flautista.jpg" style="object-position:50% 40%">
+    <div class="shade top"></div>
+    <div class="hd"><div class="mono" id="A1m">Amasijo de Barro</div><div class="anton"><span class="mask"><span class="ch" id="A1t">Modelado a mano</span></span></div><div class="vibes" id="A1v">textura por textura</div></div>
+  </div>
+  <div class="layer" id="A2">
+    <img id="A2img" src="assets/brands/amasijo/estante.jpg" style="position:absolute;top:0;height:1920px;width:auto;left:0">
+    <div class="shade top"></div><div class="shade bot"></div>
+    <div class="hd"><div class="mono" id="A2m">Amasijo de Barro</div><div class="anton"><span class="mask"><span class="ch" id="A2t">Piezas únicas</span></span></div><div class="vibes" id="A2v">que cuentan historias</div></div>
+    <div class="tag" id="A2tag"><i></i>@amasijodebarro</div>
+  </div>
+  <!-- SECCIÓN 2 · LA MASA TALLER -->
+  <div class="layer D" id="D1"><div class="cont"><div class="num">02</div><div class="mono">Sección 2</div>
+    <div class="anton"><span class="mask"><span class="ch">La Masa</span></span><br><span class="mask"><span class="ch">Taller</span></span></div>
+    <div class="bio">Clases de cerámica · Piezas artesanales</div><div class="handle">@lamasataller</div></div></div>
+  <div class="layer" id="B1">
+    <img class="full" id="B1img" src="assets/brands/lamasa/vasija-frente.jpg" style="object-position:50% 45%">
+    <div class="shade top"></div>
+    <div class="hd"><div class="mono" id="B1m">La Masa Taller</div><div class="anton"><span class="mask"><span class="ch" id="B1t">Grabada a mano</span></span></div><div class="vibes" id="B1v">tigres, aves y estrellas</div></div>
+  </div>
+  <div class="layer" id="B2">
+    <div class="vid"><img id="B2img" src="assets/clips/udu/0001.jpg"></div>
+    <div class="sound" id="B2snd"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="hd"><div class="mono" id="B2m">La Masa Taller</div><div class="anton"><span class="mask"><span class="ch" id="B2t">¡Y suena!</span></span></div><div class="vibes" id="B2v">una vasija que se toca</div></div>
+  </div>
+  <div class="layer" id="B3">
+    <img class="full" id="B3img" src="assets/brands/lamasa/vasija-arriba.jpg" style="object-position:50% 50%">
+    <div class="shade top"></div><div class="shade bot"></div>
+    <div class="hd"><div class="mono" id="B3m">La Masa Taller · Santa Elena</div><div class="anton"><span class="mask"><span class="ch" id="B3t">Arte de la tierra</span></span></div><div class="vibes" id="B3v">hecho en nuestra vereda</div></div>
+    <div class="tag" id="B3tag"><i></i>@lamasataller</div>
+  </div>
+  <!-- DESPEDIDA DE LA SERIE -->
+  <div class="layer" id="F">
+    <div class="t1"><div class="mono" id="F0">Marcas de Casa Amiga · 10 días</div><div class="anton"><span class="mask"><span class="ch" id="F1">¡Gracias!</span></span></div><div class="vibes" id="Fv">por acompañarnos</div></div>
+    <div class="grid" id="Fgrid"></div>
+  </div>
+  <div class="layer fin" id="F2">
+    <div class="t1"><div class="vibes" id="G0">Todo esto vive en</div><div class="anton"><span class="mask"><span class="ch" id="G1">Casa Amiga</span></span></div></div>
+    <img class="logo" id="Glogo" src="assets/logo-circulo.png">
+    <div class="cta" id="Gc"><div class="mono" style="font-size:26px;margin-bottom:20px;color:var(--ink)">Vereda El Placer · Santa Elena</div><div class="url"><span id="Gu"></span></div><div class="ig">@galeria.casaamiga</div></div>
+    <div class="fav" id="Gfav">¿Cuál fue tu favorita?</div>
+    <div class="fav2" id="Gfav2">Cuéntanos en los comentarios</div>
   </div>
   <div id="badge"><img src="assets/logo-circulo.png"><span id="badgeTxt">Esto lo encuentras en Casa Amiga</span></div>
   <div id="vig"></div><div id="grain"></div>
 </div>
 <script src="kit.js"></script>
 <script>
-// Dos secciones (una por creador). Nombres por confirmar: reemplazar [Artista 1] y [Artista 2].
-const SECS = [
-  { n: '01', who: '[Artista 1]', titulo: 'Barro grabado', col: '#EE8A2C', colQ: '#E6A765',
-    escenas: [
-      { k: 'Vasija grabada', t: 'Hecha a mano', s: 'para tocarla', clipA: 'barro-vasija', a: ['assets/clips/barro-vasija/0001.jpg', '50% 50%'], b0: 1, b: ['assets/img/n-vasija.jpg', '50% 45%'] },
-      { k: 'Detalle', t: 'Tigres, aves', s: 'y estrellas', a: ['assets/img/n-vasija-tigre.jpg', '40% 50%'], b: ['assets/img/n-vasija-noche.jpg', '50% 50%'] } ] },
-  { n: '02', who: '[Artista 2]', titulo: 'Figuras de barro', col: '#A9B37E', colQ: '#E6A765',
-    escenas: [
-      { k: 'Figuras', t: 'Memoria', s: 'hecha arcilla', clipA: 'barro-figura', a: ['assets/clips/barro-figura/0001.jpg', '50% 45%'], b0: 1, b: ['assets/img/n-figuras.jpg', '50% 50%'] },
-      { k: 'Detalle', t: 'Espirales', s: 'y texturas', a: ['assets/img/n-figura-negra.jpg', '50% 40%'], b: ['assets/img/n-figuras.jpg', '20% 70%'] } ] },
-];
-const DD = 2.6, QD = 3.6;
-const S = { I: [0, 3.8] }; let acc = 3.6; const ORDER = [];
-SECS.forEach((sec, i) => { S['D' + i] = [acc, acc + DD + .3]; ORDER.push('D' + i); acc += DD;
-  sec.escenas.forEach((e, j) => { const id = 'Q' + i + j; S[id] = [acc, acc + QD + .3]; ORDER.push(id); acc += QD; }); });
-S.F = [acc, acc + 6.5]; const DUR = S.F[1]; const show = makeShow(S);
-SECS.forEach((sec, i) => {
-  const d = document.createElement('div'); d.className = 'layer D'; d.id = 'D' + i;
-  d.innerHTML = `<div class="big"><div class="num">${sec.n}</div><div class="mono">Sección ${i + 1}</div><div class="anton"><span class="mask"><span class="ch">${sec.titulo}</span></span></div><div class="who">${sec.who}</div></div>`;
-  $('secs').appendChild(d); poster('D' + i, sec.col, 'Barro', null);
-  sec.escenas.forEach((e, j) => { const q = document.createElement('div'); q.className = 'layer Q'; q.id = 'Q' + i + j;
-    q.innerHTML = `<div class="head"><div class="mono">${sec.n} · ${e.k}</div><div class="anton"><span class="mask"><span class="ch">${e.t}</span></span></div><div class="vibes">${e.s}</div></div>
-     <div class="pol pa" style="left:70px;top:700px;width:600px;height:780px"><div class="ph">${img(...e.a)}</div><div class="cap">${sec.who}</div></div>
-     <div class="pol pb" style="left:560px;top:1060px;width:440px;height:520px"><div class="ph">${img(...e.b)}</div><div class="cap">Casa Amiga</div></div>`;
-    $('secs').appendChild(q); poster('Q' + i + j, sec.colQ, 'Barro', null); });
-});
-poster('I', '#EE8A2C', 'Barro', null); poster('F', '#EE8A2C', 'Amiga', null);
-$('I').insertAdjacentHTML('afterbegin', '<img class="bgi" src="assets/blur/n-vasija.jpg" style="opacity:.3;mix-blend-mode:multiply">');
+const S = { I: [0, 4.0], D0: [3.8, 6.9], A1: [6.7, 11.0], A2: [10.8, 15.6], D1: [15.4, 18.5], B1: [18.3, 22.6], B2: [22.4, 27.6], B3: [27.4, 31.6], F: [31.4, 36.0], F2: [35.8, 42.0] };
+const DUR = S.F2[1]; const show = makeShow(S);
+window.UDU = [S.B2[0] + .3, S.B2[1] - .2];   // ventana del sonido real de la vasija (para la mezcla)
+poster('I', '#C2673A', 'Barro', null); poster('D0', '#C2673A', 'Amasijo', null); poster('A1', '#C2673A', 'Barro', null); poster('A2', '#C2673A', 'Barro', null);
+poster('D1', '#2E8C9A', 'La Masa', null); poster('B1', '#E2A06F', 'Barro', null); poster('B2', '#E2A06F', 'Suena', null); poster('B3', '#E2A06F', 'Barro', null);
+poster('F', '#C2673A', 'Gracias', null); poster('F2', '#E2A06F', 'Amiga', null);
+const LOGOS = [['montana', 'Montaña'], ['suculenta', 'Casa Suculenta'], ['saboryarte', 'SaboryArte'], ['hizca', 'Hizca'], ['pargoviche', 'Pargo Viche'], ['alima', 'Alima'], ['rhipsalis', 'Rhipsalis'], ['germinandoando', 'Germinandoando'], ['arcoiris', 'Arcoíris Negro'], [null, 'Amasijo<br>de Barro'], [null, 'La Masa<br>Taller'], [null, '+ lo que<br>viene']];
+$('Fgrid').innerHTML = LOGOS.map(([id, n]) => id ? `<div class="lg"><img src="assets/brands/${id}/logo.png" alt="${n}"></div>` : `<div class="lg txt">${n}</div>`).join('');
+function hdIn(L, u, d0 = .2) { const m = L.querySelector('.hd .mono'), c = L.querySelector('.hd .ch'), v = L.querySelector('.hd .vibes');
+  m.style.opacity = p(u, d0, d0 + .4); rise(c, p(u, d0 + .1, d0 + .7)); const vv = p(u, d0 + .5, d0 + 1.1); v.style.opacity = vv; v.style.transform = `translateY(${(1 - eo(vv)) * 26}px)`; }
+function tagIn(el, u, a) { if (!el) return; const z = p(u, a, a + .5); el.style.opacity = z; el.style.transform = `translateY(${(1 - eo(z)) * 40}px)`; }
 async function render(t) {
   let u;
-  if ((u = show('I', t)) !== null) { { const k = p(u, 0, .7); $('Iday').style.opacity = eo(k); $('Iday').style.transform = `translateY(${(1 - eo(k)) * -30}px)`; } $('Im').style.opacity = p(u, .1, .5); rise($('I1'), p(u, .3, .9)); rise($('I2'), p(u, .45, 1.05)); const v = p(u, 1.0, 1.6); $('Iv').style.opacity = v; $('Iv').style.transform = `translateY(${(1 - eo(v)) * 30}px)`; }
-  SECS.forEach((sec, i) => {
-    let id = 'D' + i;
-    if ((u = show(id, t)) !== null) { const L = $(id); L.style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 50%)`;
-      const n = L.querySelector('.num'), z = p(u, .2, 1.0); n.style.opacity = eo(z); n.style.transform = `scale(${lerp(.6, 1, soft(z))})`;
-      L.querySelector('.mono').style.opacity = p(u, .5, .9); rise(L.querySelector('.anton .ch'), p(u, .6, 1.2));
-      const w = L.querySelector('.who'), wz = p(u, 1.0, 1.6); w.style.opacity = wz; w.style.transform = `translateY(${(1 - eo(wz)) * 30}px)`; }
-    sec.escenas.forEach((e, j) => { id = 'Q' + i + j; if ((u = show(id, t)) === null) return; const L = $(id);
-      L.style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at ${j ? 20 : 80}% 50%)`;
-      L.querySelector('.head .mono').style.opacity = p(u, .2, .5); rise(L.querySelector('.head .ch'), p(u, .3, .85));
-      const v = L.querySelector('.head .vibes'), vv = p(u, .6, 1.1); v.style.opacity = vv; v.style.transform = `translateY(${(1 - eo(vv)) * 24}px)`;
-      slideIn(L.querySelector('.pa'), p(u, .4, 1.2), -700, -12, -3, u, 0); slideIn(L.querySelector('.pb'), p(u, .8, 1.6), 700, 14, 5, u, 2);
-      if (e.clipA) setClip(L.querySelector('.pa img'), e.clipA, u - .4);
-      L.querySelectorAll('.ph img').forEach((im, k) => im.style.transform = `scale(${lerp(1.18, 1.04, eo(p(u, .4 + k * .4, QD + .3)))})`); });
-  });
-  if ((u = show('F', t)) !== null) {
-    $('F').style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 50%)`;
-    $('F0').style.opacity = p(u, .3, .8); $('Fdd').style.opacity = p(u, .2, .6); $('Ffav').style.opacity = p(u, 3.6, 4.2); rise($('F1'), p(u, .5, 1.1));
-    const l = p(u, .9, 2.0); $('Flogo').style.opacity = eo(p(u, .9, 1.3)); $('Flogo').style.transform = `scale(${lerp(.5, 1, soft(l))})`;
-    $('Fc').style.opacity = p(u, 1.8, 2.4); $('Fu').textContent = URL_CA.slice(0, Math.floor(clamp((u - 2.2) / 1.3) * URL_CA.length));
+  if ((u = show('I', t)) !== null) {
+    $('Iimg').style.transform = `scale(${lerp(1.16, 1.04, eo(p(u, 0, 4.2)))})`;
+    { const k = p(u, .1, .8); $('Ipill').style.opacity = eo(k); $('Ipill').style.transform = `translateY(${(1 - eo(k)) * -30}px)`; }
+    rise($('I1'), p(u, .4, 1.0)); rise($('I2'), p(u, .55, 1.15)); const v = p(u, 1.1, 1.7); $('Iv').style.opacity = v; $('Iv').style.transform = `translateY(${(1 - eo(v)) * 30}px)`;
   }
-  badge(t, 4.0, S.F[0]); grain(t); await waitImgs();
+  ['D0', 'D1'].forEach(id => { if ((u = show(id, t)) === null) return; const L = $(id);
+    L.style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 50%)`;
+    const n = L.querySelector('.num'), z = p(u, .2, 1.0); n.style.opacity = eo(z); n.style.transform = `scale(${lerp(.6, 1, soft(z))})`;
+    L.querySelector('.mono').style.opacity = p(u, .45, .8); L.querySelectorAll('.anton .ch').forEach((c, k) => rise(c, p(u, .55 + k * .12, 1.1 + k * .12)));
+    const b = p(u, 1.1, 1.6); L.querySelector('.bio').style.opacity = b; const h = L.querySelector('.handle'), hz = p(u, 1.3, 1.9); h.style.opacity = hz; h.style.transform = `scale(${lerp(.8, 1, soft(hz))})`; });
+  if ((u = show('A1', t)) !== null) { $('A1').style.clipPath = `inset(0 0 0 ${(1 - eio(p(u, 0, .55))) * 100}%)`;
+    $('A1img').style.transform = `scale(${lerp(1.12, 1.0, eo(p(u, 0, 4.5)))})`; hdIn($('A1'), u); }
+  if ((u = show('A2', t)) !== null) { $('A2').style.clipPath = `inset(0 0 0 ${(1 - eio(p(u, 0, .55))) * 100}%)`;
+    const w = 2212 * 1920 / 1659, x = lerp(0, -(w - 1080), eio(p(u, .2, 4.8))); $('A2img').style.transform = `translateX(${x}px)`; hdIn($('A2'), u); tagIn($('A2tag'), u, 1.0); }
+  if ((u = show('B1', t)) !== null) { $('B1').style.clipPath = `inset(0 0 0 ${(1 - eio(p(u, 0, .55))) * 100}%)`;
+    $('B1img').style.transform = `scale(${lerp(1.04, 1.16, eio(p(u, 0, 4.6)))})`; $('B1img').style.transformOrigin = '55% 40%'; hdIn($('B1'), u); }
+  if ((u = show('B2', t)) !== null) { $('B2').style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 60%)`;
+    setClip($('B2img'), 'udu', Math.max(0, u - .3)); const vz = p(u, .2, .9); $('B2').querySelector('.vid').style.transform = `translateY(${(1 - eo(vz)) * 140}px) scale(${lerp(.94, 1, eo(vz))})`;
+    hdIn($('B2'), u); [...$('B2snd').children].forEach((s, k) => s.style.height = `${20 + 60 * Math.abs(Math.sin(t * 7 + k * 1.3)) * p(u, .6, 1.0) * (1 - p(u, 4.8, 5.2))}px`); }
+  if ((u = show('B3', t)) !== null) { $('B3').style.clipPath = `inset(0 0 0 ${(1 - eio(p(u, 0, .55))) * 100}%)`;
+    $('B3img').style.transform = `scale(${lerp(1.15, 1.02, eo(p(u, 0, 4.4)))}) rotate(${lerp(-2, 0, eo(p(u, 0, 4.4)))}deg)`; hdIn($('B3'), u); tagIn($('B3tag'), u, 1.0); }
+  if ((u = show('F', t)) !== null) { $('F').style.clipPath = `circle(${eio(p(u, 0, .6)) * 1500}px at 50% 40%)`;
+    $('F0').style.opacity = p(u, .2, .6); rise($('F1'), p(u, .35, .95)); const v = p(u, .8, 1.3); $('Fv').style.opacity = v;
+    [...$('Fgrid').children].forEach((c, k) => { const z = p(u, .9 + k * .13, 1.35 + k * .13); c.style.opacity = z; c.style.transform = `translateY(${(1 - eo(z)) * 60}px) scale(${lerp(.8, 1, soft(z))})`; }); }
+  if ((u = show('F2', t)) !== null) { $('F2').style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 50%)`;
+    $('G0').style.opacity = p(u, .2, .7); rise($('G1'), p(u, .4, 1.0));
+    const l = p(u, .7, 1.8); $('Glogo').style.opacity = eo(p(u, .7, 1.1)); $('Glogo').style.transform = `scale(${lerp(.5, 1, soft(l))})`;
+    $('Gc').style.opacity = p(u, 1.6, 2.1); $('Gu').textContent = URL_CA.slice(0, Math.floor(clamp((u - 1.9) / 1.3) * URL_CA.length));
+    const f = p(u, 3.2, 3.8); $('Gfav').style.opacity = f; $('Gfav').style.transform = `translateY(${(1 - eo(f)) * 30}px)`; $('Gfav2').style.opacity = p(u, 3.7, 4.2); }
+  badge(t, 4.2, S.F[0]); grain(t); await waitImgs();
 }
 window.render = render; window.DUR = DUR;
 </script></body></html>
