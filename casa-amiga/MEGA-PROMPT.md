@@ -106,6 +106,7 @@ Pega este documento al inicio de un chat nuevo. Resume todo lo que ya se hizo pa
   - Música mística de "alquimia" con handpan y kalimba (Alima).
   - Ukelele alegre de cocina (SaboryArte).
   - Jazz vintage relajado (video de marcas originales; se pidió "más vintage relax").
+- **Día 10 (barro):** pidió una canción "más especial, algo hindú": tanpura de fondo, bansuri (flauta), sitar suave y tabla muy por debajo.
 - Los **platillos y efectos siempre por debajo** de la melodía. La clienta notó cuando la percusión dominaba.
 - **Efectos sincronizados:** whoosh en transiciones, campanitas, tecleo cuando se escribe la web, un toque al "presionar" el enlace.
 - Audio normalizado a −14 LUFS. La música es original, compuesta por código y sin derechos. **No la puedes escuchar**, así que dilo siempre y pídeme que la revise.
@@ -118,7 +119,7 @@ Pega este documento al inicio de un chat nuevo. Resume todo lo que ya se hizo pa
 | Marca | Cuenta | Qué es | Colores | Frases reales |
 |---|---|---|---|---|
 | **Casa Suculenta** | @casa_suculenta_galeria_de_arte | Arte con plantas, diseños biofílicos, macetas 3D, ilustración, retratos a lápiz | verde `#2F4A34`, verde suculenta `#B9D39A`, terracota `#C2573A`, crema | "Arte con plantas" · "Piezas de arte que ayudan a restablecer los vínculos entre la naturaleza y el ser humano" · "Estamos dispuestas a hacer trabajos personalizados" |
-| **Macetas 3D** | (de Casa Suculenta) | Maceta luna con el Principito, animalitos con suculentas | — | "Estamos dispuestas a hacer trabajos personalizados" |
+| **Macetas 3D** | (de Casa Suculenta) | Animalitos con suculentas, dragones, torres y bonsái. **No usar la maceta luna del Principito** (pedido de la clienta) | — | "Estamos dispuestas a hacer trabajos personalizados" |
 | **Arcoíris Negro** | @universo_arcoirisnegro | Camisetas tie-dye, estampados experimentales, tintes y estampación manual | negro `#16191A`, naranja quemado `#D9722F` | "Negro. Fuego. Metal." · "No venimos a encajar" |
 | **Rhipsalis** | @universo_rhipsalis | Ropa psicodélica y accesorios artísticos: láminas, imanes, estampado textil | negro, magenta `#D0208F`, cian `#1FA4E0`, amarillo `#F2C230` | "Ropa psicodélica y accesorios artísticos" |
 | **Ilustración y retrato** | (arte de la casa) | Tríptico abeja, orquídea y diente de león; retratos de perros a lápiz | — | "Lleva el territorio contigo" · "Ilustraciones inspiradas en la naturaleza" |
@@ -133,6 +134,8 @@ Logo de Casa Suculenta: letras divertidas con espirales y una hojita, "Casa Sucu
 | **Hizca** | @hizcafitomedicina | Fitoterapia, cosmética medicinal, herbolaria; extractos (diente de león, cardo mariano, ortiga) y ungüentos | crema `#FCEBD0`, café `#6B3A1B`, salvia `#5F7A5C` | "Medicina con plantas" · "Herbolaria sagrada funcional" |
 | **Pargo Viche** | @pargoviche | Brebajes del Pacífico (viche) | rojo `#B23E2A`, crema papel `#E6DED1` | "Tiempo · Fuego · Sabor" · "Tómelo sin prisa" · "El viche es un amor bailado, de cerca y (despacio)". Su logo es un pez rojo; **falta el logo original en alta**, el actual es provisional |
 | **Alima** | @alimademontana | Alquimia de Montaña: cosmética natural; alcohol para los dolores, bálsamo labial, crema dental | vino `#6E3A46`, beige `#D9C4A3`, salvia `#6F7D4E` | "Cosmética natural · Magia, salud y bienestar" · "Medicinas a base de plantas" |
+
+| **Amasijo de Barro** | @amasijodebarro | Taller de alfarería (artista). Figuras y vasijas de barro hechas a mano: el flautista de terracota con escamas, la vasija azul con tapa y textura, la figura negra con espirales, ocarinas y silbatos en platos; en su cuenta también hay ollas, cucharas de barro con ramas y copas talladas | terracota `#C2673A`, barro oscuro `#3A2A22`, turquesa `#2E8C9A`, verde hoja | "Taller de alfarería". Es la **marca 1 del día 10** (video en 2 secciones, "Hecho en barro"); la sección 2 es otra marca que falta confirmar. La vasija blanca grabada con tigres no se ha confirmado de quién es |
 
 ---
 
@@ -206,3 +209,12 @@ Esto lo puedes encontrar en Casa Amiga.   (o "Marca original de Casa Amiga.")
 - [ ] 1080×1920, 60 fps, verificado completo.
 - [ ] Videos numerados en orden, enviados por el chat, con descripciones listas para copiar (máximo 5 hashtags).
 - [ ] Dije cuánto iba a tardar y avisé al terminar.
+
+---
+
+## 10. Correcciones de la dueña (dic 2026, muy importante)
+- **No usar fotos recortadas ni pequeñas** (marquitos tipo polaroid diminutos). Usar las fotos buenas **completas y grandes**.
+- **Solo mostrar cosas que están a la venta.** Si no se sabe, preguntar antes de usarlas.
+- **Nada oscuro:** la audiencia no responde bien a imágenes oscuras. Preferir fotos de día y claras; tono cálido.
+- No hacer videos finales hasta que la clienta diga "empieza". Primero identificar qué se puede hacer con el material.
+- Fotos nuevas del Drive en `material/fotos-7-drive-dic/` y catálogo visual en `exports/catalogo-fotos/`.
