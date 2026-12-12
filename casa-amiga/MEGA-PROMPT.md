@@ -218,3 +218,5 @@ Esto lo puedes encontrar en Casa Amiga.   (o "Marca original de Casa Amiga.")
 - **Nada oscuro:** la audiencia no responde bien a imágenes oscuras. Preferir fotos de día y claras; tono cálido.
 - No hacer videos finales hasta que la clienta diga "empieza". Primero identificar qué se puede hacer con el material.
 - Fotos nuevas del Drive en `material/fotos-7-drive-dic/` y catálogo visual en `exports/catalogo-fotos/`.
+- **Fotos tomadas por la dueña a su gusto** (11 dic) en `material/fotos-8-duena-navidad/`: son las preferidas para remakes. Productos a la venta que aparecen: Alima, Hizca (+ maceta corsé), Montaña Frío & Café, macetas 3D (Buda, gatitos, bulldog blanco y negro, Yoda, dragón), collares Rhipsalis, Calendario 2027 de Santa Elena, libro ilustrado en acordeón y Tomaseca "Origen de la Tierra". Gordo en la puerta con el tapete "Bienvenido" sirve para intro y cierre.
+- Video de Navidad v2 (`build/regalos.html`): una foto completa por regalo; las horizontales van en tarjeta grande sobre afiche rojo o verde.
