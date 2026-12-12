@@ -1,10 +1,10 @@
 # Folk botánico (guitarra punteada, flauta, pájaros) para videos de marca (plantilla brand.html, 29 s). Libre de derechos.
 # Uso: python3 music_brand_folk.py salida.wav [semilla]
-import sys, wave
+import sys, wave, os
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve, lfilter
 
-SR = 44100; DUR = 29.0; N = int(SR * DUR)
+SR = 44100; DUR = float(os.environ.get('DUR', 29.0)); N = int(SR * DUR)
 BPM = 72; BEAT = 60 / BPM; BAR = 4 * BEAT
 rng = np.random.default_rng(int(sys.argv[2]) if len(sys.argv) > 2 else 11)
 t_all = np.arange(N) / SR

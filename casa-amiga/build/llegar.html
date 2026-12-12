@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<!-- Video 2 · "¿Cómo llegar a Casa Amiga?" -->
-<link rel="stylesheet" href="assets/local.css"><link rel="stylesheet" href="kit.css">
+<!-- Video 2 v2 · "¿Cómo llegar a Casa Amiga?" · recorrido con las fotos nuevas de la dueña (11 dic) a pantalla completa -->
+<link rel="stylesheet" href="assets/local.css"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="full.css">
 <style>
 #I .t{position:absolute;left:80px;right:80px;top:520px}
 #I .t .mono{font-size:26px;margin-bottom:30px}
@@ -64,7 +64,7 @@
     <img class="logo" id="Flogo" src="assets/logo-circulo.png">
     <div class="info glass" id="Finfo">
       <div class="mono">Vereda El Placer · Santa Elena</div>
-      <div class="big">[HORARIO · días y horas]</div>
+      <div class="big">Santa Elena · Medellín</div>
       <div class="mono">Sector Amor y Amistad</div>
     </div>
     <div class="cta" id="Fc"><div class="url"><span id="Fu"></span></div></div>
@@ -72,16 +72,17 @@
   <div id="badge"><img src="assets/logo-circulo.png"><span id="badgeTxt">Galería de arte y diseño</span></div>
   <div id="vig"></div><div id="grain"></div>
 </div>
-<script src="kit.js"></script>
+<script src="kit.js"></script><script src="full.js"></script>
 <script>
+const N = 'assets/navidad/';
 const TOUR = [
-  { t: 'Adentro', s: 'arte y luz', img: ['assets/img/d5-interior-estantes-tapete.jpg', '50% 45%'], col: '#E6A765' },
-  { t: 'Y Gordo', s: 'te recibe en la puerta', img: ['assets/img/n-gordo-puerta.jpg', '50% 55%'], col: '#A9B37E' },
-  { t: 'Arte local', s: 'en cada pared', img: ['assets/img/ilustra.jpg', '40% 50%'], col: '#A9B37E' },
-  { t: 'Marcas', s: 'hechas a mano', img: ['assets/img/d5-interior-techo-perro.jpg', '50% 55%'], col: '#EE8A2C' },
-  { t: 'Rincones', s: 'para quedarse', img: ['assets/img/d5-interior-tapete-ropa.jpg', '50% 60%'], col: '#E6A765' },
+  { mono: 'Adentro · 01', vibes: 'Gordo', lines: ['te recibe'], img: N + 'gordo-puerta-1.jpg', pos: '50% 55%' },
+  { mono: 'Adentro · 02', vibes: 'Marcas', lines: ['hechas a mano'], img: N + 'alima.jpg', pos: '50% 50%', h: true, col: '#E6A765', tag: 'Alima · cosmética natural' },
+  { mono: 'Adentro · 03', vibes: 'Plantas', lines: ['y macetas 3D'], img: N + 'buda.jpg', pos: '50% 60%', tag: 'Casa Suculenta' },
+  { mono: 'Adentro · 04', vibes: 'Arte', lines: ['para llevar'], img: N + 'rhipsalis.jpg', pos: '45% 45%', tag: 'Collares · Rhipsalis' },
+  { mono: 'Adentro · 05', vibes: 'Historias', lines: ['de Santa Elena'], img: N + 'calendario.jpg', pos: '60% 50%', h: true, col: '#A9B37E', tag: 'Calendario 2027' },
 ];
-const TD = 2.6;
+const TD = 2.9;
 // Ruta: cortes a velocidad real (sin acelerar), cada uno con su texto
 const CUTS = [
   { clip: 'ruta-1', k: '01 · La vía', t: 'Sube a Santa Elena' },
@@ -92,10 +93,7 @@ const CUTS = [
 const CD = 3.2, M0 = 3.4, MD = .4 + CUTS.length * CD + .2, A0 = M0 + MD - .2, T0 = A0 + 3.4;
 const S = { I: [0, 3.6], M: [M0, M0 + MD], A: [A0, A0 + 3.6] }; TOUR.forEach((x, i) => S['T' + i] = [T0 + i * TD, T0 + (i + 1) * TD + .3]); const FS = T0 + TOUR.length * TD; S.F = [FS, FS + 6.5];
 const DUR = S.F[1]; const show = makeShow(S);
-TOUR.forEach((x, i) => { const d = document.createElement('div'); d.className = 'layer'; d.id = 'T' + i;
-  d.innerHTML = `<div class="head" id="T"><div class="mono">Adentro · ${String(i + 1).padStart(2, '0')}</div><div class="anton"><span class="mask"><span class="ch">${x.t}</span></span></div><div class="vibes" style="font-size:96px">${x.s}</div></div>
-  <div class="card" style="left:70px;top:640px;width:940px;height:960px">${x.img ? img(...x.img) : pronto(x.t)}</div>`;
-  $('tour').appendChild(d); poster('T' + i, x.col, 'Amiga', null); d.querySelector('.head').style.cssText = 'position:absolute;left:80px;top:300px'; d.querySelector('.head .anton').style.fontSize = '130px'; d.querySelector('.head .mono').style.fontSize = '24px'; });
+buildFull(TOUR, $('tour'), 'T');
 poster('I', '#EE8A2C', 'Llegar', null); poster('M', '#A9B37E', 'Ruta', null); poster('A', '#E6A765', 'Amiga', null); poster('F', '#EE8A2C', 'Amiga', null);
 { let h = ''; for (let k = 0; k < 7; k++) { let y = 180 + k * 140, d = `M0 ${y}`; for (let x = 0; x <= 960; x += 30) d += ` L${x} ${(y + Math.sin((x + k * 90) / 120) * 40 - Math.abs(Math.sin((x + k * 60) / 300)) * 70).toFixed(1)}`; h += `<path d="${d}"/>` } $('hills').innerHTML = h; }
 const route = $('route'), RL = route.getTotalLength();
@@ -106,7 +104,7 @@ async function render(t) {
     const pn = p(u, 1.2, 2.2); $('Ipin').style.opacity = eo(p(u, 1.2, 1.5)); $('Ipin').style.transform = `translateY(${(1 - soft(pn)) * -260 + Math.sin(u * 3) * 8}px) rotate(-45deg)`;
   }
   if ((u = show('M', t)) !== null) {
-    $('M').style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 75%)`;
+    $('M').style.clipPath = `circle(${eio(p(u, 0, .55)) * 2000}px at 50% 75%)`;
     { const v = u - .4, ci = clamp(Math.floor(v / CD), 0, CUTS.length - 1), cu = v - ci * CD, c = CUTS[ci];
       if ($('M1').textContent !== c.t) { $('M1').textContent = c.t; $('Mm').textContent = c.k; }
       const tin = ci === 0 ? p(u, .3, .9) : p(cu, 0, .5); rise($('M1'), tin); $('Mm').style.opacity = ci === 0 ? p(u, .2, .6) : p(cu, 0, .3);
@@ -119,17 +117,13 @@ async function render(t) {
     $('Mn').style.opacity = p(u, 1.2, 1.8);
   }
   if ((u = show('A', t)) !== null) {
-    $('A').style.clipPath = `circle(${eio(p(u, 0, .5)) * 1500}px at 75% 10%)`;
+    $('A').style.clipPath = `circle(${eio(p(u, 0, .5)) * 2000}px at 75% 10%)`;
     const a = p(u, .2, .8); $('A1').style.opacity = a; rise($('A2'), p(u, .5, 1.1));
     const c = p(u, .3, 1.2), i = (1 - eo(c)) * 50; $('Acard').style.clipPath = `inset(${i}% ${i}% ${i}% ${i}% round 48px)`; setClip($('Aimg'), 'llegada-dia', Math.max(0, u - .2));
   }
-  TOUR.forEach((x, i) => { const id = 'T' + i; if ((u = show(id, t)) === null) return; const L = $(id);
-    L.style.clipPath = `inset(0 0 0 ${(1 - eio(p(u, 0, .5))) * 100}%)`;
-    const ch = L.querySelector('.head .ch'); rise(ch, p(u, .25, .8)); L.querySelector('.head .vibes').style.opacity = p(u, .5, 1);
-    const c = L.querySelector('.card'); const z = p(u, .3, 1.0); c.style.transform = `translateY(${(1 - eo(z)) * 120}px) scale(${lerp(.92, 1, eo(z))})`; c.style.opacity = eo(z);
-    const im = c.querySelector('img'); if (x.clip) setClip(im, x.clip, u); im && (im.style.transform = `scale(${lerp(1.18, 1.03, eo(p(u, .3, TD + .3)))})`); });
+  TOUR.forEach((x, i) => { const id = 'T' + i; if ((u = show(id, t)) === null) return; animFull($(id), x, u, TD + .3, u => `inset(0 0 0 ${(1 - eio(p(u, 0, .5))) * 100}%)`); });
   if ((u = show('F', t)) !== null) {
-    $('F').style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 50%)`;
+    $('F').style.clipPath = `circle(${eio(p(u, 0, .55)) * 2000}px at 50% 50%)`;
     rise($('F1'), p(u, .3, .9)); const l = p(u, .6, 1.7); $('Flogo').style.opacity = eo(p(u, .6, 1)); $('Flogo').style.transform = `scale(${lerp(.5, 1, soft(l))})`;
     const f = p(u, 1.3, 2.0); $('Finfo').style.opacity = f; $('Finfo').style.transform = `translateY(${(1 - eo(f)) * 80}px)`;
     $('Fc').style.opacity = p(u, 2.0, 2.5); $('Fu').textContent = URL_CA.slice(0, Math.floor(clamp((u - 2.3) / 1.3) * URL_CA.length));

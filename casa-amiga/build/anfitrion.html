@@ -1,88 +1,77 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<!-- Video 3 · "Gordo · El anfitrión de Casa Amiga": el perro presenta la casa en primera persona -->
-<link rel="stylesheet" href="assets/local.css"><link rel="stylesheet" href="kit.css">
+<!-- Video 3 v2 · "Gordo · El anfitrión de Casa Amiga": el perro presenta la casa en primera persona.
+     Remake con las fotos nuevas de la dueña (11 dic), a pantalla completa. -->
+<link rel="stylesheet" href="assets/local.css"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="full.css">
 <style>
-#I .card{left:120px;top:520px;width:840px;height:840px;border-radius:50%}
-#I .t{position:absolute;left:0;right:0;top:300px;text-align:center}
-#I .t .vibes{font-size:130px}
-#I .t2{position:absolute;left:80px;right:80px;top:1420px;text-align:center}
-#I .t2 .anton{font-size:120px;line-height:1}
-#I .t2 .anton em{font-style:normal;color:#fff3e0}
-.paw{position:absolute;width:70px;height:70px;opacity:0}
-.paw:before{content:'🐾';font-size:64px}
-.R .bubble{position:absolute;left:80px;right:80px;top:300px;border-radius:44px 44px 44px 8px;padding:34px 40px;background:#fff6e8;box-shadow:0 18px 44px rgba(74,31,14,.25)}
-.R .bubble .mono{font-size:22px;margin-bottom:10px;opacity:.8}
-.R .bubble .anton{font-size:96px}
-.R .card{left:70px;top:640px;width:940px;height:1000px}
-#F .t1{position:absolute;left:0;right:0;top:300px;text-align:center}
-#F .t1 .vibes{font-size:140px}
-#F .t1 .anton{font-size:120px}
-#F .duo{position:absolute;left:0;right:0;top:640px;height:460px}
-#F .duo .dog{position:absolute;left:110px;top:20px;width:420px;height:420px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 12px rgba(255,243,224,.9),0 26px 50px rgba(74,31,14,.3)}
-#F .duo .dog img{width:100%;height:100%;object-fit:cover}
-#F .duo .logo{left:auto;right:110px;margin-left:0;top:40px}
-#F .cta{position:absolute;left:0;right:0;top:1200px;text-align:center}
-#F .ig{margin-top:26px;font-size:30px;font-weight:700}
+#I .t{position:absolute;left:80px;right:80px;top:250px;color:var(--crema);text-shadow:0 4px 30px rgba(40,15,5,.55)}
+#I .t .vibes{font-size:150px;color:var(--oro)}
+#I .t .anton{font-size:170px;line-height:1}
+#I .t .anton em{font-style:normal;color:var(--oro)}
+.paw{position:absolute;font-size:64px;opacity:0;filter:drop-shadow(0 4px 10px rgba(0,0,0,.3))}
+#F .t1{position:absolute;left:80px;right:80px;top:250px;color:var(--crema);text-shadow:0 4px 30px rgba(40,15,5,.55)}
+#F .t1 .vibes{font-size:130px;color:var(--oro)}
+#F .t1 .anton{font-size:160px}
+#F .lg{position:absolute;right:70px;top:640px;width:210px;height:210px;border-radius:50%;box-shadow:0 18px 40px rgba(40,15,5,.35)}
+#F .cta{position:absolute;left:0;right:0;bottom:190px;display:flex;flex-direction:column;align-items:center;gap:22px}
+#F .cta .url{background:var(--oro);color:var(--cafe)}
+#F .ig{padding:14px 30px;border-radius:999px;background:rgba(255,243,224,.95);color:var(--cafe);font-family:'Space Mono',monospace;font-size:30px;font-weight:700}
 </style></head><body>
 <div id="stage">
   <div class="layer" id="I">
-    <div class="t"><div class="vibes" id="I0">Hola,</div></div>
-    <div class="card" id="Icard"><img id="Iimg" src="assets/img/n-gordo-cerca.jpg" style="object-position:50% 45%"></div>
-    <div class="t2"><div class="anton"><span class="mask"><span class="ch" id="I1">Soy <em>Gordo</em></span></span><br><span class="mask"><span class="ch" id="I2">y esta es mi casa</span></span></div></div>
+    <img class="full" id="Iimg" src="assets/navidad/gordo-sonrie.jpg" style="object-position:50% 50%">
+    <div class="shade top" style="height:1100px"></div>
+    <div class="t"><div class="vibes" id="I0">Hola,</div>
+      <div class="anton"><span class="mask"><span class="ch" id="I1">soy <em>Gordo</em></span></span><br><span class="mask"><span class="ch" id="I2">y esta es</span></span><br><span class="mask"><span class="ch" id="I3">mi casa</span></span></div></div>
     <div id="paws"></div>
   </div>
   <div id="rooms"></div>
   <div class="layer fin" id="F">
+    <img class="full" id="Fimg" src="assets/navidad/gordo-puerta.jpg" style="object-position:50% 60%">
+    <div class="shade top" style="height:1000px"></div><div class="shade bot"></div>
     <div class="t1"><div class="vibes" id="F0">Ven a</div><div class="anton"><span class="mask"><span class="ch" id="F1">visitarme 🐾</span></span></div></div>
-    <div class="duo"><div class="dog" id="Fdog"><img src="assets/img/n-gordo-cerca.jpg" style="object-position:50% 45%"></div><img class="logo" id="Flogo" src="assets/logo-circulo.png"></div>
-    <div class="cta" id="Fc"><div class="mono" style="font-size:26px;margin-bottom:20px">Vereda El Placer · Santa Elena</div><div class="url"><span id="Fu"></span></div><div class="ig">@galeria.casaamiga</div></div>
+    <img class="lg" id="Flogo" src="assets/logo-circulo.png">
+    <div class="cta" id="Fc"><div class="url"><span id="Fu"></span></div><div class="ig">@galeria.casaamiga · Santa Elena</div></div>
   </div>
   <div id="badge"><img src="assets/logo-circulo.png"><span id="badgeTxt">Gordo · El anfitrión de Casa Amiga</span></div>
   <div id="vig"></div><div id="grain"></div>
 </div>
-<script src="kit.js"></script>
+<script src="kit.js"></script><script src="full.js"></script>
 <script>
-// "Pensamientos" del perro sobre cada rincón (textos propuestos, para aprobar)
+// "Pensamientos" de Gordo sobre cada rincón
+const N = 'assets/navidad/';
 const ROOMS = [
-  { k: 'Mi trabajo', t: 'Yo recibo a todos', img: ['assets/img/n-gordo-puerta.jpg', '50% 55%'], col: '#E6A765' },
-  { k: 'Mi olfato dice', t: 'Aquí huele a café', img: ['assets/img/n-cafetera-cabana.jpg', '50% 45%'], col: '#D99A6C' },
-  { k: 'Mis amigos', t: 'Aquí están mis amigos', img: ['assets/img/perros.jpg', '40% 50%'], col: '#A9B37E' },
-  { k: 'Regla de la casa', t: 'Esto no se toca', img: ['assets/img/n-vasija.jpg', '50% 45%'], col: '#EE8A2C' },
-  { k: 'Mi momento', t: 'Aquí me consienten', clip: 'gordo-caricia', img: ['assets/clips/gordo-caricia/0001.jpg', '50% 50%'], col: '#E9C6BA' },
-  { k: 'Mi talento', t: 'Hago amigos', clip: 'gordo-perro', img: ['assets/clips/gordo-perro/0001.jpg', '50% 55%'], col: '#A9B37E' },
+  { mono: '🐾 Mi trabajo', lines: ['Yo recibo', 'a todos'], img: N + 'gordo-puerta-1.jpg', pos: '50% 55%' },
+  { mono: '🐾 Mi olfato dice', lines: ['Aquí huele', 'a café'], img: N + 'cafe.jpg', pos: '40% 60%', tag: 'Montaña, Frío & Café' },
+  { mono: '🐾 Mi familia', lines: ['Este es', 'mi primo'], img: N + 'gordo-bulldog.jpg', pos: '50% 60%', tag: 'Maceta bulldog · Casa Suculenta' },
+  { mono: '🐾 Confieso', lines: ['Los únicos gatos', 'que me caen bien'], size: 96, img: N + 'gatos.jpg', pos: '50% 55%', h: true, col: '#E6A765', word: 'Guau', tag: 'Macetas gatitos · Casa Suculenta' },
+  { mono: '🐾 Mi momento', lines: ['Aquí me', 'consienten'], clip: 'gordo-caricia', img: 'assets/clips/gordo-caricia/0001.jpg', pos: '50% 50%' },
+  { mono: '🐾 Mi talento', lines: ['Hago', 'amigos'], clip: 'gordo-perro', img: 'assets/clips/gordo-perro/0001.jpg', pos: '50% 55%' },
 ];
-const RD = 3.0;
-const S = { I: [0, 4.6] }; ROOMS.forEach((r, i) => S['R' + i] = [4.4 + i * RD, 4.4 + (i + 1) * RD + .3]); const FS = 4.4 + ROOMS.length * RD; S.F = [FS, FS + 6.5];
+const RD = 3.1, I0 = 4.4;
+const S = { I: [0, I0 + .3] }; ROOMS.forEach((r, i) => S['R' + i] = [I0 + i * RD, I0 + (i + 1) * RD + .3]); const FS = I0 + ROOMS.length * RD; S.F = [FS, FS + 6.6];
 const DUR = S.F[1]; const show = makeShow(S);
-ROOMS.forEach((r, i) => { const d = document.createElement('div'); d.className = 'layer R'; d.id = 'R' + i;
-  d.innerHTML = `<div class="bubble"><div class="mono">🐾 ${r.k}</div><div class="anton"><span class="mask"><span class="ch">${r.t}</span></span></div></div>
-   <div class="card">${r.img ? img(...r.img) : pronto('Foto del perro con visitantes')}</div>`;
-  $('rooms').appendChild(d); poster('R' + i, r.col, 'Guau', null); });
-poster('I', '#E6A765', 'Amiga', null); poster('F', '#A9B37E', 'Amiga', null);
-for (let k = 0; k < 6; k++) { const pw = document.createElement('div'); pw.className = 'paw'; pw.style.left = (140 + k * 150) + 'px'; pw.style.top = (1720 - (k % 2) * 40) + 'px'; pw.style.transform = `rotate(${-20 + k * 8}deg)`; $('paws').appendChild(pw); }
+buildFull(ROOMS, $('rooms'), 'R');
+for (let k = 0; k < 6; k++) { const pw = document.createElement('div'); pw.className = 'paw'; pw.textContent = '🐾'; pw.style.left = (120 + k * 150) + 'px'; pw.style.top = (1680 - (k % 2) * 50) + 'px'; pw.style.transform = `rotate(${-20 + k * 8}deg)`; $('paws').appendChild(pw); }
 async function render(t) {
   let u;
   if ((u = show('I', t)) !== null) {
+    $('Iimg').style.transform = `scale(${lerp(1.14, 1.03, eo(p(u, 0, 4.7)))})`;
     const h = p(u, .1, .7); $('I0').style.opacity = h; $('I0').style.transform = `translateY(${(1 - eo(h)) * 40}px)`;
-    const c = p(u, .2, 1.4); $('Icard').style.opacity = eo(p(u, .2, .6)); $('Icard').style.transform = `scale(${lerp(.6, 1, soft(c))})`; $('Iimg').style.transformOrigin='50% 45%';$('Iimg').style.transform = `scale(${lerp(1.35, 1.1, eo(p(u, .2, 4.6)))})`;
-    rise($('I1'), p(u, 1.1, 1.7)); rise($('I2'), p(u, 1.3, 1.9));
-    [...$('paws').children].forEach((pw, k) => { pw.style.opacity = p(u, 2.2 + k * .25, 2.4 + k * .25) * (1 - p(u, 4.0, 4.5)) });
+    ['I1', 'I2', 'I3'].forEach((id, k) => rise($(id), p(u, .6 + k * .18, 1.2 + k * .18)));
+    [...$('paws').children].forEach((pw, k) => { pw.style.opacity = p(u, 2.0 + k * .25, 2.2 + k * .25) * (1 - p(u, 4.0, 4.5)) });
   }
-  ROOMS.forEach((r, i) => { const id = 'R' + i; if ((u = show(id, t)) === null) return; const L = $(id);
-    L.style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 90%)`;
-    const b = L.querySelector('.bubble'), bz = p(u, .25, .8); b.style.opacity = bz; b.style.transform = `scale(${lerp(.7, 1, soft(bz))})`; b.style.transformOrigin = '0 100%';
-    rise(L.querySelector('.bubble .ch'), p(u, .45, 1.0));
-    const c = L.querySelector('.card'), z = p(u, .4, 1.1), ii = (1 - eo(z)) * 50; c.style.clipPath = `inset(${ii}% ${ii}% ${ii}% ${ii}% round 48px)`;
-    const im = c.querySelector('img'); if (r.clip) setClip(im, r.clip, u - .4); im && (im.style.transform = `scale(${lerp(1.25, 1.04, eo(p(u, .4, RD + .3)))})`); });
+  ROOMS.forEach((r, i) => { const id = 'R' + i; if ((u = show(id, t)) === null) return; animFull($(id), r, u, RD + .3, u => `circle(${eio(p(u, 0, .5)) * 2000}px at 50% 90%)`); });
   if ((u = show('F', t)) !== null) {
-    $('F').style.clipPath = `circle(${eio(p(u, 0, .55)) * 1500}px at 50% 50%)`;
+    $('F').style.clipPath = `circle(${eio(p(u, 0, .5)) * 2000}px at 50% 50%)`;
+    $('Fimg').style.transform = `scale(${lerp(1.12, 1.02, eo(p(u, 0, 6)))})`;
     $('F0').style.opacity = p(u, .2, .7); rise($('F1'), p(u, .4, 1.0));
-    const d = p(u, .7, 1.7), l = p(u, 1.0, 2.0); $('Fdog').style.opacity = eo(p(u, .7, 1.1)); $('Fdog').style.transform = `scale(${lerp(.5, 1, soft(d))})`;
-    $('Flogo').style.opacity = eo(p(u, 1.0, 1.4)); $('Flogo').style.transform = `scale(${lerp(.5, 1, soft(l))})`;
-    $('Fc').style.opacity = p(u, 1.8, 2.4); $('Fu').textContent = URL_CA.slice(0, Math.floor(clamp((u - 2.2) / 1.3) * URL_CA.length));
+    const l = p(u, .9, 1.8); $('Flogo').style.opacity = eo(p(u, .9, 1.2)); $('Flogo').style.transform = `scale(${lerp(.5, 1, soft(l))}) rotate(${(1 - eo(l)) * -30}deg)`;
+    const c = p(u, 1.5, 2.1); $('Fc').style.opacity = c; $('Fc').style.transform = `translateY(${(1 - eo(c)) * 60}px)`;
+    $('Fu').textContent = URL_CA.slice(0, Math.floor(clamp((u - 2.0) / 1.3) * URL_CA.length));
   }
-  badge(t, 4.6, DUR); grain(t); await waitImgs();
+  $('badge').style.top = '150px';
+  badge(t, 4.6, FS - .3); grain(t); await waitImgs();
 }
 window.render = render; window.DUR = DUR;
 </script></body></html>
