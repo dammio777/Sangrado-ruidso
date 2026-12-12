@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Video 2 v2 · "¿Cómo llegar a Casa Amiga?" · recorrido con las fotos nuevas de la dueña (11 dic) a pantalla completa -->
+<link rel="stylesheet" href="assets/local.css"><link rel="stylesheet" href="kit.css"><link rel="stylesheet" href="full.css">
+<style>
+#I .t{position:absolute;left:80px;right:80px;top:520px}
+#I .t .mono{font-size:26px;margin-bottom:30px}
+#I .t .anton{font-size:210px}
+#I .t .anton em{font-style:normal;color:#fff3e0}
+#I .pin{position:absolute;left:50%;top:1300px;width:150px;height:150px;margin-left:-75px;border-radius:50% 50% 50% 0;background:var(--ink);transform:rotate(-45deg)}
+#I .pin:after{content:'';position:absolute;left:45px;top:45px;width:60px;height:60px;border-radius:50%;background:#EE8A2C}
+#M .head{position:absolute;left:80px;right:80px;top:300px}
+#M .head .mono{font-size:24px}
+#M .head .anton{font-size:104px;margin-top:14px;white-space:nowrap}
+#M .map{position:absolute;left:60px;right:60px;top:560px;height:1060px;border-radius:44px;overflow:hidden;background:#fff6e8;box-shadow:0 30px 70px rgba(74,31,14,.3);border:3px solid rgba(255,255,255,.9)}
+#M svg{position:absolute;inset:0;width:100%;height:100%}
+#M .stop{position:absolute;display:flex;align-items:center;gap:14px;white-space:nowrap}
+#M .stop i{display:block;width:34px;height:34px;border-radius:50%;background:var(--ink);border:6px solid #fff3e0;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+#M .stop span{font-family:'Space Mono',monospace;font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:.1em;background:#fff3e0;padding:8px 16px;border-radius:999px}
+#M .stop.end i{width:60px;height:60px;background:#EE8A2C}
+#M .note{position:absolute;left:80px;right:80px;top:1650px;font-size:26px;text-align:center}
+#A .hello{position:absolute;left:0;right:0;top:300px;text-align:center}
+#A .hello .vibes{font-size:150px}
+#A .hello .anton{font-size:120px}
+#T .head{position:absolute;left:80px;top:300px}
+#T .head .mono{font-size:24px}
+#T .head .anton{font-size:130px;margin-top:14px}
+#T .lbl{position:absolute;left:80px;right:80px;top:1610px;text-align:center}
+#F .t1{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:160px}
+#F .logo{top:560px}
+#F .info{position:absolute;left:90px;right:90px;top:1010px;border-radius:44px;padding:40px;text-align:center}
+#F .info .mono{font-size:24px;margin:8px 0}
+#F .info .big{font-size:40px;font-weight:800;margin:8px 0}
+#F .cta{position:absolute;left:0;right:0;top:1440px;text-align:center}
+</style></head><body>
+<div id="stage">
+  <div class="layer" id="I">
+    <div class="t"><div class="mono" id="Im">Santa Elena · Medellín</div>
+      <div class="anton"><span class="mask"><span class="ch" id="I1">¿Cómo</span></span><br><span class="mask"><span class="ch" id="I2"><em>llegar</em> a</span></span><br><span class="mask"><span class="ch" id="I3">Casa Amiga?</span></span></div></div>
+    <div class="pin" id="Ipin"></div>
+  </div>
+  <div class="layer" id="M">
+    <div class="head"><div class="mono" id="Mm">La ruta · Santa Elena</div><div class="anton"><span class="mask"><span class="ch" id="M1">Sube a Santa Elena</span></span></div></div>
+    <div class="card" id="Mvid" style="left:70px;top:520px;width:940px;height:1100px"><img id="MvidImg" src="assets/clips/ruta-1/0001.jpg"></div>
+    <div class="map" id="Map" style="display:none">
+      <!-- MAPA: reemplazar por el mapa ilustrado de Casa Amiga cuando lo tengamos (assets/img/mapa.jpg). Mientras tanto, ruta esquemática -->
+      <svg viewBox="0 0 960 1060"><g id="hills" fill="none" stroke="#E6A765" stroke-width="3" opacity=".7"></g>
+        <path id="route" d="M150 960 C 260 820, 120 700, 330 610 S 700 520, 640 380 S 780 160, 820 120" fill="none" stroke="#4A1F0E" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 26"/></svg>
+      <div class="stop" style="left:118px;top:930px"><i></i><span>[Punto de partida]</span></div>
+      <div class="stop" style="left:300px;top:580px"><i></i><span>[Referencia]</span></div>
+      <div class="stop" style="left:610px;top:350px"><i></i><span>[Referencia]</span></div>
+      <div class="stop end" style="left:510px;top:60px"><span>Casa Amiga</span><i></i></div>
+    </div>
+    <div id="Mflash" style="position:absolute;left:70px;top:520px;width:940px;height:1100px;border-radius:44px;background:#fff3e0;opacity:0;pointer-events:none;z-index:5"></div>
+    <div class="mono note" id="Mn">Vereda El Placer · Sector Amor y Amistad</div>
+  </div>
+  <div class="layer" id="A">
+    <div class="card" id="Acard" style="left:70px;top:720px;width:940px;height:940px"><img id="Aimg" src="assets/clips/llegada-dia/0001.jpg" style="object-position:50% 22%"></div>
+    <div class="hello"><div class="vibes" id="A1">Llegaste</div><div class="anton"><span class="mask"><span class="ch" id="A2">Bienvenido</span></span></div></div>
+  </div>
+  <div id="tour"></div>
+  <div class="layer fin" id="F">
+    <div class="anton t1"><span class="mask"><span class="ch" id="F1">Te esperamos</span></span></div>
+    <img class="logo" id="Flogo" src="assets/logo-circulo.png">
+    <div class="info glass" id="Finfo">
+      <div class="mono">Vereda El Placer · Santa Elena</div>
+      <div class="big">Santa Elena · Medellín</div>
+      <div class="mono">Sector Amor y Amistad</div>
+    </div>
+    <div class="cta" id="Fc"><div class="url"><span id="Fu"></span></div></div>
+  </div>
+  <div id="badge"><img src="assets/logo-circulo.png"><span id="badgeTxt">Galería de arte y diseño</span></div>
+  <div id="vig"></div><div id="grain"></div>
+</div>
+<script src="kit.js"></script><script src="full.js"></script>
+<script>
+const N = 'assets/navidad/';
+const TOUR = [
+  { mono: 'Adentro · 01', vibes: 'Gordo', lines: ['te recibe'], img: N + 'gordo-puerta-1.jpg', pos: '50% 55%' },
+  { mono: 'Adentro · 02', vibes: 'Marcas', lines: ['hechas a mano'], img: N + 'alima.jpg', pos: '50% 50%', h: true, col: '#E6A765', tag: 'Alima · cosmética natural' },
+  { mono: 'Adentro · 03', vibes: 'Plantas', lines: ['y macetas 3D'], img: N + 'buda.jpg', pos: '50% 60%', tag: 'Casa Suculenta' },
+  { mono: 'Adentro · 04', vibes: 'Arte', lines: ['para llevar'], img: N + 'rhipsalis.jpg', pos: '45% 45%', tag: 'Collares · Rhipsalis' },
+  { mono: 'Adentro · 05', vibes: 'Historias', lines: ['de Santa Elena'], img: N + 'calendario.jpg', pos: '60% 50%', h: true, col: '#A9B37E', tag: 'Calendario 2027' },
+];
+const TD = 2.9;
+// Ruta: cortes a velocidad real (sin acelerar), cada uno con su texto
+const CUTS = [
+  { clip: 'ruta-1', k: '01 · La vía', t: 'Sube a Santa Elena' },
+  { clip: 'ruta-2', k: '02 · La señal', t: 'Busca el letrero' },
+  { clip: 'ruta-3', k: '03 · El camino', t: 'Sigue el sendero' },
+  { clip: 'ruta-4', k: '04 · La cabaña', t: '¡Ya casi llegas!' },
+];
+const CD = 3.2, M0 = 3.4, MD = .4 + CUTS.length * CD + .2, A0 = M0 + MD - .2, T0 = A0 + 3.4;
+const S = { I: [0, 3.6], M: [M0, M0 + MD], A: [A0, A0 + 3.6] }; TOUR.forEach((x, i) => S['T' + i] = [T0 + i * TD, T0 + (i + 1) * TD + .3]); const FS = T0 + TOUR.length * TD; S.F = [FS, FS + 6.5];
+const DUR = S.F[1]; const show = makeShow(S);
+buildFull(TOUR, $('tour'), 'T');
+poster('I', '#EE8A2C', 'Llegar', null); poster('M', '#A9B37E', 'Ruta', null); poster('A', '#E6A765', 'Amiga', null); poster('F', '#EE8A2C', 'Amiga', null);
+{ let h = ''; for (let k = 0; k < 7; k++) { let y = 180 + k * 140, d = `M0 ${y}`; for (let x = 0; x <= 960; x += 30) d += ` L${x} ${(y + Math.sin((x + k * 90) / 120) * 40 - Math.abs(Math.sin((x + k * 60) / 300)) * 70).toFixed(1)}`; h += `<path d="${d}"/>` } $('hills').innerHTML = h; }
+const route = $('route'), RL = route.getTotalLength();
+async function render(t) {
+  let u;
+  if ((u = show('I', t)) !== null) {
+    $('Im').style.opacity = p(u, .1, .5); ['I1', 'I2', 'I3'].forEach((id, k) => rise($(id), p(u, .3 + k * .16, .95 + k * .16)));
+    const pn = p(u, 1.2, 2.2); $('Ipin').style.opacity = eo(p(u, 1.2, 1.5)); $('Ipin').style.transform = `translateY(${(1 - soft(pn)) * -260 + Math.sin(u * 3) * 8}px) rotate(-45deg)`;
+  }
+  if ((u = show('M', t)) !== null) {
+    $('M').style.clipPath = `circle(${eio(p(u, 0, .55)) * 2000}px at 50% 75%)`;
+    { const v = u - .4, ci = clamp(Math.floor(v / CD), 0, CUTS.length - 1), cu = v - ci * CD, c = CUTS[ci];
+      if ($('M1').textContent !== c.t) { $('M1').textContent = c.t; $('Mm').textContent = c.k; }
+      const tin = ci === 0 ? p(u, .3, .9) : p(cu, 0, .5); rise($('M1'), tin); $('Mm').style.opacity = ci === 0 ? p(u, .2, .6) : p(cu, 0, .3);
+      const z = p(u, .4, 1.1); $('Mvid').style.opacity = eo(z); $('Mvid').style.transform = `translateY(${(1 - eo(z)) * 120}px)`;
+      setClip($('MvidImg'), c.clip, Math.max(0, cu)); $('MvidImg').style.transform = `scale(${lerp(1.08, 1.0, eo(p(cu, 0, CD)))})`;
+      $('Mflash').style.opacity = ci > 0 ? .85 * (1 - p(cu, 0, .22)) : 0; }
+    const m = p(u, .5, 1.2); $('Map').style.opacity = eo(m); $('Map').style.transform = `translateY(${(1 - eo(m)) * 140}px) scale(${lerp(.94, 1, eo(m))})`;
+    const r = eio(p(u, 1.2, 5.4)); route.style.strokeDasharray = `${RL * r} ${RL}`; route.style.strokeDasharray = r < 1 ? `2 26` : `2 26`; route.style.clipPath = `inset(${(1 - r) * 100}% 0 0 0)`;
+    [...document.querySelectorAll('#M .stop')].forEach((s, k) => { const z = p(u, 1.4 + k * 1.15, 1.9 + k * 1.15); s.style.opacity = z; s.style.transform = `scale(${lerp(.5, 1, soft(z))})` });
+    $('Mn').style.opacity = p(u, 1.2, 1.8);
+  }
+  if ((u = show('A', t)) !== null) {
+    $('A').style.clipPath = `circle(${eio(p(u, 0, .5)) * 2000}px at 75% 10%)`;
+    const a = p(u, .2, .8); $('A1').style.opacity = a; rise($('A2'), p(u, .5, 1.1));
+    const c = p(u, .3, 1.2), i = (1 - eo(c)) * 50; $('Acard').style.clipPath = `inset(${i}% ${i}% ${i}% ${i}% round 48px)`; setClip($('Aimg'), 'llegada-dia', Math.max(0, u - .2));
+  }
+  TOUR.forEach((x, i) => { const id = 'T' + i; if ((u = show(id, t)) === null) return; animFull($(id), x, u, TD + .3, u => `inset(0 0 0 ${(1 - eio(p(u, 0, .5))) * 100}%)`); });
+  if ((u = show('F', t)) !== null) {
+    $('F').style.clipPath = `circle(${eio(p(u, 0, .55)) * 2000}px at 50% 50%)`;
+    rise($('F1'), p(u, .3, .9)); const l = p(u, .6, 1.7); $('Flogo').style.opacity = eo(p(u, .6, 1)); $('Flogo').style.transform = `scale(${lerp(.5, 1, soft(l))})`;
+    const f = p(u, 1.3, 2.0); $('Finfo').style.opacity = f; $('Finfo').style.transform = `translateY(${(1 - eo(f)) * 80}px)`;
+    $('Fc').style.opacity = p(u, 2.0, 2.5); $('Fu').textContent = URL_CA.slice(0, Math.floor(clamp((u - 2.3) / 1.3) * URL_CA.length));
+  }
+  badge(t, 3.8, DUR); grain(t); await waitImgs();
+}
+window.render = render; window.DUR = DUR;
+</script></body></html>
