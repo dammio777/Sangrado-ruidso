@@ -60,6 +60,12 @@
 .hg .jar{position:absolute;top:1150px;width:280px;height:460px;border-radius:30px;overflow:hidden;background:#F6E6D2;box-shadow:0 26px 60px rgba(40,10,40,.35);border:8px solid #fffaf2}
 .hg .jar img{width:100%;height:100%;object-fit:cover}
 .hg .tag{bottom:150px}
+#badge.izq{left:36px;transform:none;padding:8px 22px 8px 8px;gap:12px}
+#badge.izq img{width:64px;height:64px}
+#badge.izq span,#dm span{font-size:18px;line-height:1.3;letter-spacing:.1em}
+#dm{position:absolute;right:36px;top:150px;z-index:55;display:flex;align-items:center;gap:12px;padding:8px 22px 8px 10px;border-radius:999px;background:rgba(255,255,255,.66);border:1.5px solid rgba(74,31,14,.14);white-space:nowrap;opacity:0;color:var(--ink)}
+#dm span{font-family:'Space Mono',monospace;text-transform:uppercase;font-weight:700;text-align:right}
+#dm i{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--rojo)}
 </style></head><body>
 <div id="stage">
   <div class="layer" id="H">
@@ -78,7 +84,8 @@
     <img class="lg" id="Flogo" src="assets/logo-circulo.png">
     <div class="cta" id="Fc"><div class="url"><span id="Fu"></span></div><div class="ig">@galeria.casaamiga · Santa Elena</div></div>
   </div>
-  <div id="badge"><img src="assets/logo-circulo.png"><span id="badgeTxt">Esto lo encuentras en Casa Amiga</span></div>
+  <div id="badge" class="izq"><img src="assets/logo-circulo.png"><span id="badgeTxt">Esto lo encuentras<br>en Casa Amiga</span></div>
+  <div id="dm"><span>Escríbenos por DM<br>para más información</span><i><svg width="34" height="34" viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.5 1.2 4.7 3.2 6.3L4.5 21l3.6-1.8c1.2.4 2.5.6 3.9.6 5.5 0 10-3.9 10-8.7S17.5 3 12 3z" fill="#fff"/></svg></i></div>
   <div id="lights"><svg width="1120" height="120" style="position:absolute;left:0;top:0"><path d="M0 30 Q 140 110 280 40 T 560 40 T 840 40 T 1120 40" fill="none" stroke="#2B1A12" stroke-width="3" opacity=".6"/></svg></div><div id="flash"></div><div id="vig"></div><div id="grain"></div>
 </div>
 <script src="kit.js"></script>
@@ -163,7 +170,8 @@ async function render(t) {
   }
   LI.forEach((e, k) => { const on = bb.i >= 0 ? (k % 2 === bb.i % 2 ? .45 + .55 * pb : .4) : .55 + .45 * Math.sin(t * 6 + k * 1.9); e.style.opacity = on; e.style.boxShadow = `0 0 ${10 + on * 22}px ${e.style.background}`; });
   $('badge').style.top = '150px';
-  badge(t, DB(0) + .4, FEND - .4); grain(t); await waitImgs();
+  { const v = p(t, DB(0) + .4, DB(0) + 1.2) * (1 - p(t, FEND - .4, FEND + .1)); $('badge').style.opacity = v; $('badge').style.transform = `translateY(${(1 - eo(p(t, DB(0) + .4, DB(0) + 1.2))) * -30}px)`;
+    const d = p(t, .4, 1.2) * (1 - p(t, DUR - .6, DUR - .1)); $('dm').style.opacity = d; $('dm').style.transform = `translateY(${(1 - eo(p(t, .4, 1.2))) * -30}px)`; } grain(t); await waitImgs();
 }
 window.render = render; window.DUR = DUR;
 </script></body></html>
