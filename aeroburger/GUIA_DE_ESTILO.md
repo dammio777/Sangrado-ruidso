@@ -12,3 +12,8 @@ Reglas que el dueño de la cuenta fue pidiendo; aplican a todo video nuevo.
 7. **Local:** el restaurante no abre lunes ni martes; no programar publicaciones de plan/visita esos días.
 
 8. **Música:** las canciones que deja el dueño en la carpeta de Drive (`music/canciones/`, NO se suben al repo) se estiran apenas (`music/song_fit.py`) para que el compás caiga en los cortes. Versión con música original cozy como respaldo sin derechos (Instagram puede silenciar canciones con derechos en cuentas de negocio).
+
+9. **Sin cocina ni plancha.** No usar tomas dentro de la cocina (plancha, carne cruda, armado en el mesón): al dueño no le parecen estéticas. Sí sirven la ventanilla donde entregan el plato al mesero, el mesero llevándolo a la mesa, la mesa, la terraza, la llegada y el local.
+10. **Sin speed up.** Los clips van a velocidad real (1x), nunca acelerados.
+11. **Música:** los Reels se entregan sin música y con una canción viral recomendada para cada uno; el dueño la pone en Instagram.
+12. **Promociones:** ninguna promoción (2x1, combos, días) sin que el dueño la apruebe explícitamente.
