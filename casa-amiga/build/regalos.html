@@ -12,8 +12,8 @@
 .shade.top{top:0;height:780px;background:linear-gradient(rgba(110,22,16,.55),rgba(110,22,16,.26) 55%,rgba(110,22,16,0))}
 .shade.bot{bottom:0;height:520px;background:linear-gradient(rgba(110,22,16,0),rgba(110,22,16,.42))}
 .hd{position:absolute;left:80px;right:80px;top:250px;color:var(--crema);text-shadow:0 4px 26px rgba(60,10,6,.5)}
-.hd .vibes{font-size:104px;color:var(--oro)}
-.hd .anton{font-size:132px;margin-top:-4px;line-height:1.02}
+.hd .vibes{font-size:70px;color:var(--oro);line-height:1.25}
+.hd .anton{font-size:132px;margin-top:10px;line-height:1.02}
 .num{position:absolute;right:80px;top:270px;font-size:26px;color:var(--crema);text-shadow:0 2px 12px rgba(60,10,6,.5)}
 .tag{position:absolute;left:80px;bottom:170px;display:flex;align-items:center;gap:16px;padding:18px 34px;border-radius:999px;background:rgba(255,243,224,.95);color:var(--ink);font-family:'Space Mono',monospace;font-weight:700;font-size:30px;letter-spacing:.04em;box-shadow:0 16px 40px rgba(60,10,6,.3);white-space:nowrap}
 .tag i{display:block;width:20px;height:20px;border-radius:50%;background:var(--rojo);box-shadow:0 0 0 5px rgba(179,38,30,.18)}
@@ -69,7 +69,7 @@
 </style></head><body>
 <div id="stage">
   <div class="layer" id="H">
-    <div class="q" id="Hq1" style="top:300px;font-size:150px">¿Otra vez</div>
+    <div class="q" id="Hq1" style="top:260px;font-size:150px">¿Otra vez<br><span style="font-size:96px">vas a regalar</span></div>
     <div class="e" id="He1" style="left:150px;top:720px">🧦</div>
     <div class="e" id="He2" style="right:150px;top:720px">🧴</div>
     <div class="x" id="Hx" style="top:850px"></div>
@@ -95,10 +95,10 @@ const GIFTS = [
   { para: ['quien ama', 'a su mascota'], img: 'retrato', pos: '45% 70%', tag: 'Retratos a lápiz por encargo' },
   { para: ['quien', 'se consiente'], img: 'alima', pos: '50% 50%', h: true, col: '#B3261E', tag: 'Alima · cosmética natural' },
   { para: ['quien ama', 'las plantas'], img: 'buda', pos: '50% 60%', tag: 'Macetas 3D · Casa Suculenta' },
-  { para: ['el', 'cafetero'], img: 'cafe', pos: '88% 72%', tag: 'Montaña, Frío & Café' },
+  { pre: 'Esto se lo puedes regalar', para: ['al', 'cafetero'], img: 'cafe', pos: '88% 72%', tag: 'Montaña, Frío & Café' },
   { para: ['quien ama', 'a su perro'], img: 'bulldog', pos: '55% 62%', tag: 'Maceta bulldog · Casa Suculenta' },
   { para: ['quien ama', 'a los gatos'], img: 'gatos', pos: '50% 55%', h: true, col: '#2F5D3A', tag: 'Macetas gatitos · Casa Suculenta' },
-  { para: ['el fan de', 'la galaxia'], img: 'yoda', pos: '35% 62%', tag: 'Maceta Yoda · Casa Suculenta' },
+  { pre: 'Esto se lo puedes regalar', para: ['al fan de', 'la galaxia'], img: 'yoda', pos: '35% 62%', tag: 'Maceta Yoda · Casa Suculenta' },
   { para: ['quien cree en', 'las plantas'], img: 'hizca', pos: '45% 60%', tag: 'Hizca · medicina con plantas' },
   { para: ['quien busca', 'bienestar natural'], hongos: true, col: '#5B2E7A', tag: 'Hongos adaptógenos · Cordyceps y Tremella' },
   { para: ['quien ama', 'Santa Elena'], img: 'calendario', pos: '60% 50%', h: true, col: '#B3261E', tag: 'Calendario 2027 · Santa Elena' },
@@ -117,7 +117,7 @@ function beatAt(t) { let i = -1; for (let k = 0; k < BT.length; k++) if (BT[k] <
 const show = makeShow(S);
 GIFTS.forEach((g, i) => {
   const d = document.createElement('div'); d.className = 'layer G' + (g.h ? ' h' : ''); d.id = 'G' + i;
-  const head = `<div class="hd"><div class="vibes"><span class="mask"><span class="ch">Para</span></span></div><div class="anton" style="font-size:${g.para[1].length > 12 ? 112 : 132}px">${g.para.map(l => `<span class="mask"><span class="ch">${l}</span></span>`).join('<br>')}</div></div>
+  const head = `<div class="hd"><div class="vibes"><span class="mask"><span class="ch">${g.pre || 'Esto se lo puedes regalar a'}</span></span></div><div class="anton" style="font-size:${g.para[1].length > 12 ? 112 : 132}px">${g.para.map(l => `<span class="mask"><span class="ch">${l}</span></span>`).join('<br>')}</div></div>
     <div class="mono num">${String(i + 1).padStart(2, '0')}/${GIFTS.length}</div>
     <div class="tag"><i></i>${g.tag}</div>`;
   d.innerHTML = g.hongos
