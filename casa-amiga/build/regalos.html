@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<!-- Navidad v2 · "¿Qué le regalas a…?": remake con las fotos que tomó la dueña (Drive, 11 dic).
+<!-- Navidad v3 (versión aprobada): intro "¿otra vez medias y perfume?" + "¿Qué le regalas a…?", sin nieve, marca Hongos Adaptógenos.
+     Música continua: "All I Want for Christmas Is You" desde el segundo 54.2; cortes en los compases.
+     Navidad v2 · "¿Qué le regalas a…?": remake con las fotos que tomó la dueña (Drive, 11 dic).
      Fotos grandes y completas, solo productos a la venta, look claro y cálido. -->
 <link rel="stylesheet" href="assets/local.css"><link rel="stylesheet" href="kit.css">
 <style>
@@ -46,8 +48,27 @@
 #lights{position:absolute;left:-20px;right:-20px;top:0;height:120px;z-index:56;pointer-events:none}
 #lights i{position:absolute;width:26px;height:36px;border-radius:50% 50% 45% 45%}
 .pg.big{color:rgba(255,255,255,.13)!important}
+/* gancho (de la versión comercial) */
+#H{background:radial-gradient(circle at 50% 40%,#E0473B,#B3221A 70%)}
+#H .q{position:absolute;left:70px;right:70px;text-align:center;color:var(--crema);font-family:Anton,sans-serif;text-transform:uppercase;line-height:.98;text-shadow:0 8px 30px rgba(60,10,6,.4)}
+#H .e{position:absolute;font-size:250px;line-height:1;filter:drop-shadow(0 18px 30px rgba(60,10,6,.35))}
+#H .x{position:absolute;left:50%;top:50%;width:900px;height:36px;margin:-18px 0 0 -450px;border-radius:20px;background:var(--oro);box-shadow:0 8px 24px rgba(60,10,6,.4)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:60;pointer-events:none}
+/* marca de hongos: logo + dos frascos */
+.hg .lgc{position:absolute;left:90px;right:90px;top:640px;height:470px;border-radius:36px;overflow:hidden;background:#F6E6D2;box-shadow:0 30px 70px rgba(40,10,40,.35)}
+.hg .lgc img{width:100%;height:100%;object-fit:cover}
+.hg .jar{position:absolute;top:1150px;width:280px;height:460px;border-radius:30px;overflow:hidden;background:#F6E6D2;box-shadow:0 26px 60px rgba(40,10,40,.35);border:8px solid #fffaf2}
+.hg .jar img{width:100%;height:100%;object-fit:cover}
+.hg .tag{bottom:150px}
 </style></head><body>
 <div id="stage">
+  <div class="layer" id="H">
+    <div class="q" id="Hq1" style="top:300px;font-size:150px">¿Otra vez</div>
+    <div class="e" id="He1" style="left:150px;top:720px">🧦</div>
+    <div class="e" id="He2" style="right:150px;top:720px">🧴</div>
+    <div class="x" id="Hx" style="top:850px"></div>
+    <div class="q" id="Hq2" style="top:1100px;font-size:120px">medias y<br>perfume?</div>
+  </div>
   <div class="layer" id="I">
     <img class="full" id="Iimg" src="assets/navidad/gordo-sonrie.jpg" style="object-position:50% 50%">
     <div class="shade top" style="height:1100px"></div>
@@ -65,7 +86,7 @@
     <div class="cta" id="Fc"><div class="url"><span id="Fu"></span></div><div class="ig">@galeria.casaamiga · Santa Elena</div></div>
   </div>
   <div id="badge"><img src="assets/logo-circulo.png"><span id="badgeTxt">Esto lo encuentras en Casa Amiga</span></div>
-  <div id="lights"><svg width="1120" height="120" style="position:absolute;left:0;top:0"><path d="M0 30 Q 140 110 280 40 T 560 40 T 840 40 T 1120 40" fill="none" stroke="#2B1A12" stroke-width="3" opacity=".6"/></svg></div><div id="snow"></div><div id="vig"></div><div id="grain"></div>
+  <div id="lights"><svg width="1120" height="120" style="position:absolute;left:0;top:0"><path d="M0 30 Q 140 110 280 40 T 560 40 T 840 40 T 1120 40" fill="none" stroke="#2B1A12" stroke-width="3" opacity=".6"/></svg></div><div id="flash"></div><div id="vig"></div><div id="grain"></div>
 </div>
 <script src="kit.js"></script>
 <script>
@@ -73,20 +94,26 @@
 const GIFTS = [
   { para: ['quien', 'se consiente'], img: 'alima', pos: '50% 50%', h: true, col: '#B3261E', tag: 'Alima · cosmética natural' },
   { para: ['quien ama', 'las plantas'], img: 'buda', pos: '50% 60%', tag: 'Macetas 3D · Casa Suculenta' },
-  { para: ['el', 'cafetero'], img: 'cafe', pos: '40% 60%', tag: 'Montaña, Frío & Café' },
-  { para: ['quien ama', 'los bulldogs'], img: 'bulldog', pos: '55% 62%', tag: 'Maceta bulldog · Casa Suculenta' },
+  { para: ['el', 'cafetero'], img: 'cafe', pos: '88% 72%', tag: 'Montaña, Frío & Café' },
+  { para: ['quien ama', 'a su perro'], img: 'bulldog', pos: '55% 62%', tag: 'Maceta bulldog · Casa Suculenta' },
   { para: ['quien ama', 'a los gatos'], img: 'gatos', pos: '50% 55%', h: true, col: '#2F5D3A', tag: 'Macetas gatitos · Casa Suculenta' },
   { para: ['el fan de', 'la galaxia'], img: 'yoda', pos: '35% 62%', tag: 'Maceta Yoda · Casa Suculenta' },
-  { para: ['quien ama', 'a su perro'], img: 'retrato', pos: '45% 70%', tag: 'Retratos a lápiz por encargo' },
+  { para: ['quien ama', 'a su mascota'], img: 'retrato', pos: '45% 70%', tag: 'Retratos a lápiz por encargo' },
   { para: ['quien cree en', 'las plantas'], img: 'hizca', pos: '45% 60%', tag: 'Hizca · medicina con plantas' },
+  { para: ['quien busca', 'bienestar natural'], hongos: true, col: '#5B2E7A', tag: 'Hongos adaptógenos · Cordyceps y Tremella' },
   { para: ['quien ama', 'Santa Elena'], img: 'calendario', pos: '60% 50%', h: true, col: '#B3261E', tag: 'Calendario 2027 · Santa Elena' },
   { para: ['quien sueña', 'despierto'], img: 'libro', pos: '55% 45%', h: true, col: '#2F5D3A', tag: 'Libro ilustrado en acordeón' },
   { para: ['quien quiere', 'brindar'], img: 'tomaseca', pos: '50% 62%', tag: 'Tomaseca · Origen de la Tierra' },
   { para: ['quien tiene', 'su propio Gordo'], img: 'gordo-bulldog', pos: '50% 60%', tag: 'Maceta bulldog negra' },
 ];
-const GD = 3.15, G0 = 4.2;
-const S = { I: [0, G0 + .3] }; let acc = G0; GIFTS.forEach((g, i) => { const d = i === GIFTS.length - 1 ? 3.6 : GD; S['G' + i] = [acc, acc + d + .3]; acc += d; }); const FEND = acc; S.F = [FEND, FEND + 7.0];
+const BT = [3.014, 3.409, 3.803, 4.198, 4.593, 5.011, 5.406, 5.8, 6.195, 6.59, 7.008, 7.403, 7.797, 8.192, 8.587, 9.005, 9.399, 9.794, 10.189, 10.584, 10.978, 11.396, 11.791, 12.186, 12.581, 12.999, 13.393, 13.811, 14.206, 14.601, 14.995, 15.39, 15.808, 16.203, 16.598, 16.992, 17.387, 17.782, 18.2, 18.595, 18.989, 19.384, 19.802, 20.197, 20.591, 20.986, 21.404, 21.799, 22.194, 22.588, 22.983, 23.378, 23.796, 24.191, 24.585, 24.98, 25.398, 25.793, 26.187, 26.582, 27.0, 27.395, 27.79, 28.184, 28.602, 28.997, 29.392, 29.787, 30.181, 30.599, 30.994, 31.389, 31.783, 32.201, 32.596, 32.991, 33.386, 33.78, 34.198, 34.593, 34.988, 35.383, 35.801, 36.195, 36.59, 36.985, 37.38, 37.797, 38.192, 38.587, 38.982, 39.4, 39.794, 40.189, 40.584, 40.979, 41.373, 41.791, 42.186, 42.604, 42.999, 43.393, 43.788, 44.183, 44.601, 44.996, 45.39, 45.785, 46.18, 46.575, 46.993, 47.387, 47.782, 48.177, 48.572, 48.989, 49.384, 49.779, 50.197, 50.592, 50.986, 51.381, 51.776, 52.194, 52.589, 52.983, 53.378, 53.773, 54.191, 54.585, 54.98, 55.375, 55.77, 56.188, 56.582, 56.977, 57.372, 57.79, 58.185, 58.603, 58.997, 59.392, 59.787, 60.181, 60.576, 60.971, 61.366, 61.784, 62.178, 62.573, 62.991, 63.386, 63.781, 64.199];   // beats de la canción en el video (BT[0] = entra la batería, segundo 57.2 de la canción)
+const DB = k => BT[4 * k];   // inicio del compás k
+// gancho hasta la batería · título 2 compases · cada regalo 2 compases · cierre
+const S = { H: [0, DB(0)], I: [DB(0), DB(2) + .3] };
+GIFTS.forEach((g, i) => { S['G' + i] = [DB(2 + 2 * i), DB(4 + 2 * i) + .3]; });
+const FEND = DB(2 + 2 * GIFTS.length); S.F = [FEND, FEND + 6.6];
 const DUR = S.F[1];
+function beatAt(t) { let i = -1; for (let k = 0; k < BT.length; k++) if (BT[k] <= t) i = k; else break; return i < 0 ? { i, d: 9 } : { i, d: t - BT[i] }; }
 const show = makeShow(S);
 const BOW = `<svg class="corner" viewBox="0 0 200 200"><path d="M100 100 C60 40 10 60 30 100 C10 140 60 160 100 100Z" fill="#B3261E"/><path d="M100 100 C140 40 190 60 170 100 C190 140 140 160 100 100Z" fill="#B3261E"/><path d="M100 100 L70 190 L90 180 L100 195 L110 180 L130 190Z" fill="#8E1B15"/><circle cx="100" cy="100" r="20" fill="#8E1B15"/></svg>`;
 GIFTS.forEach((g, i) => {
@@ -94,17 +121,28 @@ GIFTS.forEach((g, i) => {
   const head = `<div class="hd"><div class="vibes"><span class="mask"><span class="ch">Para</span></span></div><div class="anton" style="font-size:${g.para[1].length > 12 ? 112 : 132}px">${g.para.map(l => `<span class="mask"><span class="ch">${l}</span></span>`).join('<br>')}</div></div>
     <div class="mono num">${String(i + 1).padStart(2, '0')}/${GIFTS.length}</div>
     <div class="tag"><i></i>${g.tag}</div>`;
-  d.innerHTML = g.h
+  d.innerHTML = g.hongos
+    ? `<div class="lgc"><img src="assets/navidad/hongos-logo.jpg"></div><div class="jar" style="left:220px"><img src="assets/navidad/hongos-cordyceps.jpg"></div><div class="jar" style="right:220px"><img src="assets/navidad/hongos-tremella.jpg"></div>${head}`
+    : g.h
     ? `<div class="card"><div class="bow"><i></i></div><div class="in"><img src="assets/navidad/${g.img}.jpg" style="object-position:${g.pos}"></div></div>${head}`
     : `<img class="full" src="assets/navidad/${g.img}.jpg" style="object-position:${g.pos}"><div class="shade top"></div><div class="shade bot"></div>${BOW}${head}`;
-  $('gifts').appendChild(d); if (g.h) poster('G' + i, g.col, 'Regalo', null);
+  if (g.hongos) d.classList.add('hg', 'h'); $('gifts').appendChild(d); if (g.h || g.hongos) poster('G' + i, g.col, 'Regalo', null);
 });
-// nieve y luces
-const FL = []; for (let k = 0; k < 60; k++) { const e = document.createElement('i'); const r = 5 + (k * 37) % 9; e.style.width = e.style.height = r + 'px'; $('snow').appendChild(e); FL.push({ e, x: (k * 151) % 1080, sp: 60 + (k * 53) % 90, ph: k * 1.3, r }); }
+// luces
 const LC = ['#F2C46B', '#D9443A', '#6FBF73', '#F2C46B', '#E9E2D0'];
 const LI = []; for (let k = 0; k < 16; k++) { const e = document.createElement('i'); const x = 20 + k * 70; const y = 30 + Math.sin((x / 1120) * Math.PI * 4 + .3) * 28 + 22; e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.background = LC[k % 5]; $('lights').appendChild(e); LI.push(e); }
 async function render(t) {
-  let u;
+  let u; const bb = beatAt(t), pb = bb.i >= 0 ? Math.exp(-bb.d * 9) : 0;
+  { const d = t - DB(0); $('flash').style.opacity = d >= 0 && d < .3 ? 1 - d / .3 : 0; }
+  if ((u = show('H', t)) !== null) {
+    rise($('Hq1'), p(u, .05, .45)); $('Hq1').style.transform += ` scale(${1 + .04 * Math.sin(u * 6)})`;
+    const pop = (el, z) => { el.style.opacity = clamp(z * 3); el.style.transform = `scale(${lerp(.4, 1, soft(z))})`; };
+    pop($('He1'), p(u, .55, 1.0)); pop($('He2'), p(u, .8, 1.25));
+    $('He1').style.transform += ` rotate(${Math.sin(u * 5) * 8}deg)`; $('He2').style.transform += ` rotate(${-Math.sin(u * 5) * 8}deg)`;
+    const q2 = p(u, 1.1, 1.6); $('Hq2').style.opacity = q2; $('Hq2').style.transform = `translateY(${(1 - eo(q2)) * 60}px)`;
+    const x = eo(p(u, 2.0, 2.35)); $('Hx').style.transform = `rotate(-14deg) scaleX(${x})`; $('Hx').style.opacity = x > 0 ? 1 : 0;
+    $('H').style.transform = `scale(${1 + eio(p(u, 2.5, 3.0)) * .12})`;
+  }
   if ((u = show('I', t)) !== null) {
     $('Iimg').style.transform = `scale(${lerp(1.14, 1.03, eo(p(u, 0, 4.5)))})`;
     $('Im').style.opacity = p(u, .1, .5);
@@ -116,7 +154,10 @@ async function render(t) {
     L.style.clipPath = `circle(${eio(p(u, 0, .5)) * 1500}px at 50% 50%)`;
     [...L.querySelectorAll('.hd .ch')].forEach((c, k) => rise(c, p(u, .25 + k * .12, .75 + k * .12)));
     L.querySelector('.num').style.opacity = p(u, .3, .7);
-    if (g.h) {
+    if (g.hongos) {
+      const c = L.querySelector('.lgc'), z = p(u, .2, .8); c.style.opacity = eo(p(u, .2, .45)); c.style.transform = `translateY(${(1 - eo(z)) * 200}px)`;
+      L.querySelectorAll('.jar').forEach((j, k) => { const z = p(u, .55 + k * .2, 1.15 + k * .2); j.style.opacity = eo(p(u, .55 + k * .2, .8 + k * .2)); j.style.transform = `translateY(${(1 - eo(z)) * 300}px) rotate(${(k ? 4 : -4) * (1 - eo(z)) + (k ? 2 : -2)}deg)`; });
+    } else if (g.h) {
       const c = L.querySelector('.card'), z = p(u, .2, .9);
       c.style.transform = `translateY(${(1 - eo(z)) * 260}px) rotate(${(1 - eo(z)) * -4}deg)`; c.style.opacity = eo(p(u, .2, .5));
       L.querySelector('.card img').style.transform = `scale(${lerp(1.16, 1.03, eo(p(u, .2, 3.6)))})`;
@@ -135,10 +176,9 @@ async function render(t) {
     const c = p(u, 1.6, 2.2); $('Fc').style.opacity = c; $('Fc').style.transform = `translateY(${(1 - eo(c)) * 60}px)`;
     $('Fu').textContent = URL_CA.slice(0, Math.floor(clamp((u - 2.1) / 1.3) * URL_CA.length));
   }
-  FL.forEach(f => { const y = ((t * f.sp + f.ph * 300) % 2050) - 80; f.e.style.transform = `translate(${f.x + Math.sin(t * .9 + f.ph) * 26}px,${y}px)`; });
-  LI.forEach((e, k) => { const on = .55 + .45 * Math.sin(t * 2.4 + k * 1.9); e.style.opacity = on; e.style.boxShadow = `0 0 ${10 + on * 22}px ${e.style.background}`; });
+  LI.forEach((e, k) => { const on = bb.i >= 0 ? (k % 2 === bb.i % 2 ? .45 + .55 * pb : .4) : .55 + .45 * Math.sin(t * 6 + k * 1.9); e.style.opacity = on; e.style.boxShadow = `0 0 ${10 + on * 22}px ${e.style.background}`; });
   $('badge').style.top = '150px';
-  badge(t, 4.4, FEND - .4); grain(t); await waitImgs();
+  badge(t, DB(2) + .2, FEND - .4); grain(t); await waitImgs();
 }
 window.render = render; window.DUR = DUR;
 </script></body></html>
