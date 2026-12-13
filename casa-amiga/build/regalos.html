@@ -154,7 +154,8 @@ GIFTS.forEach((g, i) => {
     : g.h
     ? `<div class="card"><div class="in"><img src="assets/navidad/${g.img}.jpg" style="object-position:${g.pos}"></div></div>${head}`
     : `<img class="full" src="assets/navidad/${g.img}.jpg" style="object-position:${g.pos}"><div class="shade top"></div><div class="shade bot"></div>${head}`;
-  if (g.hongos) d.classList.add('hg', 'h'); $('gifts').appendChild(d); if (g.h || g.hongos) { poster('G' + i, 'linear-gradient(#FFF3E0,#F3E2CC)', 'Regalo', null); d.classList.add('cr'); const red = g.col === '#B3261E';
+  if (g.hongos) d.classList.add('hg', 'h'); $('gifts').appendChild(d); if (g.h && !g.hongos) poster('G' + i, g.col, 'Regalo', null);
+  if (g.hongos) { poster('G' + i, 'linear-gradient(#FFF3E0,#F3E2CC)', 'Regalo', null); d.classList.add('cr'); const red = g.col === '#B3261E';
     d.style.setProperty('--acc', red ? RJ : VD); d.style.setProperty('--acc2', red ? VD : RJ); d.style.setProperty('--accw', red ? 'rgba(179,38,30,.07)' : 'rgba(47,93,58,.08)');
     d.insertAdjacentHTML('afterbegin', decoSVG(i + 3)); }
 });
