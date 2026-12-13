@@ -1,7 +1,7 @@
 """Reels con video real a velocidad normal (sin speed up), sin cocina ni plancha y sin música:
 la canción la pone el dueño en Instagram. Basados en el plan «Análisis y plan Aero Burger».
 
-  despegue  «Despegue autorizado»: la ventanilla entrega el plato al mesero y él lo lleva a la mesa.
+  despegue  «Despegue autorizado»: la hamburguesa sale de la ventanilla hacia la cámara y aterriza en la mesa.
   ruta      «Ruta de vuelo»: la carretera, la llegada con el avión del mural y la terraza.
 
 Cuadros: scratchpad/real/<toma>/hi (súper-resolución x4 de los clips 10536, 10537, 10528 y 10533 a 30 fps).
@@ -20,10 +20,12 @@ W, H, FPS = 1080, 1920, 30
 INK = (247, 240, 230, 255); SOFT = (247, 240, 230, 185); AMB = (233, 161, 59, 255); BG = (14, 11, 9, 255)
 fH = font('disp', 92); fM = font('disp', 64); fS = font('med', 38); fSm = font('semi', 30)
 
-# toma: (carpeta, [(texto, posición, t0, t1)])
+# toma: (carpeta, [(texto, posición, t0, t1)] [, primer cuadro, último cuadro])
 SPEC = {
-    'despegue': [('ventanilla', [('Torre de control:', 'top1', 0.15, 4.75), ('despegue autorizado', 'top2', 0.35, 4.75)]),
-                 ('mesa', [('Aterrizaje en tu mesa', 'bot', 0.3, 5.65), ('Terraza al aire libre · Santa Elena', 'bot2', 0.6, 5.65)])],
+    # entrega = 10536 10,2–13,3 s (la toma corregida: hamburguesa hacia la cámara y luego en la barra);
+    # mesa desde el cuadro 28 de 10537, cuando entra el plato
+    'despegue': [('entrega', [('Torre de control:', 'top1', 0.15, 2.6), ('despegue autorizado', 'top2', 0.35, 2.6)], 12, 94),
+                 ('mesa', [('Aterrizaje en tu mesa', 'bot', 0.6, 4.0), ('Terraza al aire libre · Santa Elena', 'bot2', 0.9, 4.0)], 28, 150)],
     'ruta': [('carretera', [('Ruta de vuelo:', 'top1', 0.15, 3.0), ('rumbo a Santa Elena', 'top2', 0.35, 3.0)]),
              ('llegada', [('Ya casi…', 'bot', 0.2, 1.7), ('¿Ves el avión?', 'bot', 1.9, 3.95)]),
              ('mural', [('Llegaste a Aero Burger', 'bot', 0.2, 3.5)]),
@@ -33,7 +35,8 @@ END = {'despegue': ('¿Con quién vuelas?', 'Etiquétalo', 'Santa Elena · Petfr
        'ruta': ('Guárdalo para', 'tu próximo plan', 'Santa Elena · @aero.burger', 2.7)}
 
 REEL = sys.argv[1]; SEGS = SPEC[REEL]; PREVIEW = sys.argv[2] == 'stills'
-counts = [len(os.listdir(f'{RL}/{d}/lo')) for d, _ in SEGS]
+RANGE = [(g[2], g[3]) if len(g) > 2 else (1, len(os.listdir(f'{RL}/{g[0]}/lo'))) for g in SEGS]
+counts = [b - a + 1 for a, b in RANGE]
 lens = [c / FPS for c in counts]; starts = np.cumsum([0] + lens); TV = starts[-1]; TEND = END[REEL][3]; DUR = TV + TEND
 
 logo = Image.open(os.path.join(AB, '06-nuevo/assets/logo_crop.png')).convert('RGBA'); logo.thumbnail((240, 240), Image.LANCZOS)
@@ -67,8 +70,8 @@ def getframe(d, i):
 
 
 def vid(t):
-    k = min(len(SEGS) - 1, int(np.searchsorted(starts, t, side='right') - 1)); d, caps = SEGS[k]; u = t - starts[k]
-    im = getframe(d, min(counts[k], 1 + int(u * FPS))); im.alpha_composite(GT); im.alpha_composite(GB)
+    k = min(len(SEGS) - 1, int(np.searchsorted(starts, t, side='right') - 1)); d, caps = SEGS[k][:2]; u = t - starts[k]
+    im = getframe(d, RANGE[k][0] + min(counts[k] - 1, int(u * FPS))); im.alpha_composite(GT); im.alpha_composite(GB)
     for s, pos, t0, t1 in caps:
         y, f, c, tr = POS[pos]; st(im, s, f, y, c, fade(u, t0, t1), tr)
     return im
