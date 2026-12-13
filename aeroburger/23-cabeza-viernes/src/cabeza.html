@@ -1,54 +1,36 @@
 <!doctype html>
-<!-- «Mi cabeza los viernes» · 1080x1350. Texto en Bevan (letra de Aero Burger) naranja,
+<!-- «Mi cabeza los viernes» · 1080x1350. Texto en Bevan (letra de Aero Burger) naranja, cuerpo = foto libre enviada por el dueño (súper-resolución x4, fondo quitado),
      cabeza = Airbus doble carne (foto real recortada), logo en trazo negro sobre crema. -->
 <html><head><meta charset="utf-8">
 <style>
 @font-face{font-family:AirbusSlab;src:url(../assets/Bevan-Regular.ttf)}
-:root{--crema:#F3E8DC;--naranja:#C2700F}
+:root{--crema:#F3E8DC;--naranja:#1E1813}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1350px;background:var(--crema);overflow:hidden;position:relative;font-family:AirbusSlab}
 .t{position:absolute;right:120px;text-align:right;color:var(--naranja);line-height:1;white-space:nowrap}
 #t1{top:330px;font-size:58px;letter-spacing:0}
 #t2{top:402px;font-size:78px;letter-spacing:-1px}
 #cuadros{position:absolute;right:124px;top:530px}
-#cuerpo{position:absolute;left:0;top:0}
-#burger{position:absolute;left:170px;top:712px;width:520px;filter:drop-shadow(0 14px 16px rgba(60,40,20,.18))}
-#logo{position:absolute;right:110px;bottom:110px;width:180px;mix-blend-mode:multiply;opacity:.95}
+#cuerpo{position:absolute;left:-10px;bottom:0;width:840px}
+#burger{position:absolute;left:128px;top:636px;width:620px;filter:drop-shadow(0 14px 16px rgba(60,40,20,.18))}
+#logo{position:absolute;right:84px;bottom:110px;width:170px;mix-blend-mode:multiply;opacity:.95}
 </style></head><body>
 <div class="t" id="t1">MI CABEZA</div>
 <div class="t" id="t2">LOS VIERNES</div>
 <svg id="cuadros" width="200" height="40" viewBox="0 0 200 40"></svg>
 
-<svg id="cuerpo" width="1080" height="1350" viewBox="0 0 1080 1350">
-  <defs>
-    <pattern id="rayas" width="60" height="30" patternUnits="userSpaceOnUse">
-      <rect width="60" height="30" fill="#FBF8F3"/><rect y="12" width="60" height="6" fill="#2A2420"/>
-    </pattern>
-    <linearGradient id="vol" x1="0" x2="1">
-      <stop offset="0" stop-color="#3B2A1C" stop-opacity=".30"/><stop offset=".2" stop-color="#3B2A1C" stop-opacity="0"/>
-      <stop offset=".8" stop-color="#3B2A1C" stop-opacity="0"/><stop offset="1" stop-color="#3B2A1C" stop-opacity=".30"/>
-    </linearGradient>
-    <linearGradient id="arriba" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3B2A1C" stop-opacity=".18"/><stop offset=".25" stop-color="#3B2A1C" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <!-- camiseta de rayas: hombros y cuello redondo -->
-  <path d="M150 1350 L 164 1200 C 170 1150 204 1124 254 1110 L 372 1076 Q 430 1110 488 1076 L 606 1110 C 656 1124 690 1150 696 1200 L 710 1350 Z" fill="url(#rayas)"/>
-  <path d="M150 1350 L 164 1200 C 170 1150 204 1124 254 1110 L 372 1076 Q 430 1110 488 1076 L 606 1110 C 656 1124 690 1150 696 1200 L 710 1350 Z" fill="url(#vol)"/>
-  <path d="M150 1350 L 164 1200 C 170 1150 204 1124 254 1110 L 372 1076 Q 430 1110 488 1076 L 606 1110 C 656 1124 690 1150 696 1200 L 710 1350 Z" fill="url(#arriba)"/>
-  <path d="M372 1076 Q 430 1116 488 1076" fill="none" stroke="#2A2420" stroke-width="9" stroke-linecap="round"/>
-</svg>
+<img id="cuerpo" src="../assets/cuerpo.png">
 
 <img id="burger" src="../assets/airbus_regalo.png">
 <img id="logo" src="../assets/logo_boceto.svg">
 
 <script>
 // ?foto=doble → foto de la Airbus doble carne de frente (versión B)
-if(new URLSearchParams(location.search).get('foto')==='doble'){const b=document.getElementById('burger');b.src='../assets/airbus_doble.png';b.style.left='196px';b.style.top='704px';b.style.width='470px'}
+if(new URLSearchParams(location.search).get('foto')==='doble'){const b=document.getElementById('burger');b.src='../assets/airbus_doble.png';b.style.left='140px';b.style.top='600px';b.style.width='580px'}
 // tira de cuadros (como bandera de meta) en naranja
 const q=document.getElementById('cuadros'); const s=20;
 for(let c=0;c<10;c++)for(let r=0;r<2;r++) if((c+r)%2===0){
   const e=document.createElementNS('http://www.w3.org/2000/svg','rect');
-  e.setAttribute('x',c*s);e.setAttribute('y',r*s);e.setAttribute('width',s);e.setAttribute('height',s);e.setAttribute('fill','#C2700F');q.appendChild(e)}
+  e.setAttribute('x',c*s);e.setAttribute('y',r*s);e.setAttribute('width',s);e.setAttribute('height',s);e.setAttribute('fill','#1E1813');q.appendChild(e)}
 </script>
 </body></html>
