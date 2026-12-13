@@ -57,7 +57,7 @@
 /* marca de hongos: logo + dos frascos */
 .hg .lgc{position:absolute;left:90px;right:90px;top:640px;height:470px;border-radius:36px;overflow:hidden;background:#F6E6D2;box-shadow:0 30px 70px rgba(60,10,6,.35)}
 .hg .lgc img{width:100%;height:100%;object-fit:cover}
-.hg .jar{position:absolute;top:1150px;width:280px;height:460px;border-radius:30px;overflow:hidden;background:#F6E6D2;box-shadow:0 26px 60px rgba(60,10,6,.35);border:8px solid #fffaf2}
+.hg .jar{position:absolute;top:770px;width:370px;height:650px;border-radius:30px;overflow:hidden;background:#F6E6D2;box-shadow:0 26px 60px rgba(60,10,6,.35);border:8px solid #fffaf2}
 .hg .jar img{width:100%;height:100%;object-fit:cover}
 .hg .tag{bottom:150px}
 #badge.izq{left:36px;transform:none;padding:8px 22px 8px 8px;gap:12px}
@@ -150,12 +150,12 @@ GIFTS.forEach((g, i) => {
     <div class="mono num">${String(i + 1).padStart(2, '0')}/${GIFTS.length}</div>
     <div class="tag"><i></i>${g.tag}</div>`;
   d.innerHTML = g.hongos
-    ? `<div class="lgc"><img src="assets/navidad/hongos-logo.jpg"></div><div class="jar" style="left:220px"><img src="assets/navidad/hongos-cordyceps.jpg"></div><div class="jar" style="right:220px"><img src="assets/navidad/hongos-tremella.jpg"></div>${head}`
+    ? `<div class="jar" style="left:140px"><img src="assets/navidad/hongos-cordyceps.jpg"></div><div class="jar" style="right:140px"><img src="assets/navidad/hongos-tremella.jpg"></div>${head}`
     : g.h
     ? `<div class="card"><div class="in"><img src="assets/navidad/${g.img}.jpg" style="object-position:${g.pos}"></div></div>${head}`
     : `<img class="full" src="assets/navidad/${g.img}.jpg" style="object-position:${g.pos}"><div class="shade top"></div><div class="shade bot"></div>${head}`;
-  if (g.hongos) d.classList.add('hg', 'h'); $('gifts').appendChild(d); if (g.h && !g.hongos) poster('G' + i, g.col, 'Regalo', null);
-  if (g.hongos) { poster('G' + i, 'linear-gradient(#FFF3E0,#F3E2CC)', 'Regalo', null); d.classList.add('cr'); const red = g.col === '#B3261E';
+  if (g.hongos) d.classList.add('hg', 'h'); $('gifts').appendChild(d); if (g.h || g.hongos) poster('G' + i, g.col, 'Regalo', null);
+  if (false) { poster('G' + i, 'linear-gradient(#FFF3E0,#F3E2CC)', 'Regalo', null); d.classList.add('cr'); const red = g.col === '#B3261E';
     d.style.setProperty('--acc', red ? RJ : VD); d.style.setProperty('--acc2', red ? VD : RJ); d.style.setProperty('--accw', red ? 'rgba(179,38,30,.07)' : 'rgba(47,93,58,.08)');
     d.insertAdjacentHTML('afterbegin', decoSVG(i + 3)); }
 });
@@ -180,7 +180,7 @@ async function render(t) {
     [...L.querySelectorAll('.hd .ch')].forEach((c, k) => rise(c, p(u, .25 + k * .12, .75 + k * .12)));
     L.querySelector('.num').style.opacity = p(u, .3, .7);
     if (g.hongos) {
-      const c = L.querySelector('.lgc'), z = p(u, .2, .8); c.style.opacity = eo(p(u, .2, .45)); c.style.transform = `translateY(${(1 - eo(z)) * 200}px)`;
+      
       L.querySelectorAll('.jar').forEach((j, k) => { const z = p(u, .55 + k * .2, 1.15 + k * .2); j.style.opacity = eo(p(u, .55 + k * .2, .8 + k * .2)); j.style.transform = `translateY(${(1 - eo(z)) * 300}px) rotate(${(k ? 4 : -4) * (1 - eo(z)) + (k ? 2 : -2)}deg)`; });
     } else if (g.h) {
       const c = L.querySelector('.card'), z = p(u, .2, .9);
