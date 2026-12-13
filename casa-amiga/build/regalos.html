@@ -66,6 +66,16 @@
 #dm{position:absolute;right:36px;top:150px;z-index:55;display:flex;align-items:center;gap:12px;padding:8px 22px 8px 10px;border-radius:999px;background:rgba(255,255,255,.66);border:1.5px solid rgba(74,31,14,.14);white-space:nowrap;opacity:0;color:var(--ink)}
 #dm span{font-family:'Space Mono',monospace;text-transform:uppercase;font-weight:700;text-align:right}
 #dm i{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--rojo)}
+/* fondo crema con detalles rojo/verde (tarjetas con fondo) */
+.G.cr .hd{color:var(--ink);text-shadow:none}
+.G.cr .hd .anton{color:var(--acc)}
+.G.cr .hd .vibes{color:var(--acc2)}
+.G.cr .num{color:var(--ink);text-shadow:none}
+.G.cr .pg.big{color:var(--accw)!important}
+.G.cr .tag{border:2px solid rgba(74,31,14,.12)}
+.G.cr .card{box-shadow:0 30px 70px rgba(74,31,14,.22)}
+.deco{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+.sprig{transform-box:fill-box}
 </style></head><body>
 <div id="stage">
   <div class="layer" id="H">
@@ -115,6 +125,25 @@ const FEND = DB(2 * GIFTS.length); S.F = [FEND, FEND + 6.6];
 const DUR = S.F[1];
 function beatAt(t) { let i = -1; for (let k = 0; k < BT.length; k++) if (BT[k] <= t) i = k; else break; return i < 0 ? { i, d: 9 } : { i, d: t - BT[i] }; }
 const show = makeShow(S);
+// detalles navideños sobre crema
+const RJ = '#B3261E', VD = '#2F5D3A', VD2 = '#4C7A55';
+function sprigSVG(x, y, rot, sc) {
+  const leaf = (a, c) => `<g transform="rotate(${a})"><path d="M0 0 C18 -20 62 -26 104 0 C62 26 18 20 0 0Z" fill="${c}"/><path d="M8 0 L96 0" stroke="rgba(255,243,224,.45)" stroke-width="3"/></g>`;
+  return `<g class="sprig" transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})">${leaf(-150, VD)}${leaf(-30, VD2)}${leaf(-90, VD)}<circle cx="-8" cy="-6" r="15" fill="${RJ}"/><circle cx="12" cy="-12" r="13" fill="#C9362A"/><circle cx="4" cy="12" r="13" fill="${RJ}"/><circle cx="-12" cy="-10" r="4" fill="rgba(255,255,255,.5)"/></g>`;
+}
+function decoSVG(seed) {
+  let r = seed * 9301 + 49297; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  let out = '';
+  for (let k = 0; k < 46; k++) {
+    const x = 30 + rnd() * 1020, y = 220 + rnd() * 1660;
+    if (x < 960 && y > 230 && y < 640) continue;            // no detrás del título
+    const c = k % 2 ? RJ : VD, o = (.22 + rnd() * .22).toFixed(2);
+    if (k % 3 === 0) out += `<path d="M${x} ${y - 12}L${x + 4} ${y - 4}L${x + 12} ${y}L${x + 4} ${y + 4}L${x} ${y + 12}L${x - 4} ${y + 4}L${x - 12} ${y}L${x - 4} ${y - 4}Z" fill="${c}" opacity="${o}"/>`;
+    else out += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(5 + rnd() * 6).toFixed(1)}" fill="${c}" opacity="${o}"/>`;
+  }
+  out += sprigSVG(70, 1850, 20, 1.15) + sprigSVG(1010, 1860, -15, 1.25);
+  return `<svg class="deco" viewBox="0 0 1080 1920">${out}</svg>`;
+}
 GIFTS.forEach((g, i) => {
   const d = document.createElement('div'); d.className = 'layer G' + (g.h ? ' h' : ''); d.id = 'G' + i;
   const head = `<div class="hd"><div class="vibes"><span class="mask"><span class="ch">${g.pre || 'Esto se lo puedes regalar a'}</span></span></div><div class="anton" style="font-size:${g.para[1].length > 12 ? 112 : 132}px">${g.para.map(l => `<span class="mask"><span class="ch">${l}</span></span>`).join('<br>')}</div></div>
@@ -125,7 +154,9 @@ GIFTS.forEach((g, i) => {
     : g.h
     ? `<div class="card"><div class="in"><img src="assets/navidad/${g.img}.jpg" style="object-position:${g.pos}"></div></div>${head}`
     : `<img class="full" src="assets/navidad/${g.img}.jpg" style="object-position:${g.pos}"><div class="shade top"></div><div class="shade bot"></div>${head}`;
-  if (g.hongos) d.classList.add('hg', 'h'); $('gifts').appendChild(d); if (g.h || g.hongos) poster('G' + i, g.col, 'Regalo', null);
+  if (g.hongos) d.classList.add('hg', 'h'); $('gifts').appendChild(d); if (g.h || g.hongos) { poster('G' + i, 'linear-gradient(#FFF3E0,#F3E2CC)', 'Regalo', null); d.classList.add('cr'); const red = g.col === '#B3261E';
+    d.style.setProperty('--acc', red ? RJ : VD); d.style.setProperty('--acc2', red ? VD : RJ); d.style.setProperty('--accw', red ? 'rgba(179,38,30,.07)' : 'rgba(47,93,58,.08)');
+    d.insertAdjacentHTML('afterbegin', decoSVG(i + 3)); }
 });
 // luces
 const LC = ['#F2C46B', '#D9443A', '#6FBF73', '#F2C46B', '#E9E2D0'];
@@ -143,7 +174,7 @@ async function render(t) {
     $('H').style.transform = `scale(${1 + eio(p(u, 3.95, 4.44)) * .12})`;
   }
   GIFTS.forEach((g, i) => {
-    const id = 'G' + i; if ((u = show(id, t)) === null) return; const L = $(id);
+    const id = 'G' + i; if ((u = show(id, t)) === null) return; const L = $(id); { const dc = L.querySelector('.deco'); if (dc) dc.style.transform = `translateY(${-u * 7}px)`; }
     L.style.clipPath = `circle(${eio(p(u, 0, .5)) * 1500}px at 50% 50%)`;
     [...L.querySelectorAll('.hd .ch')].forEach((c, k) => rise(c, p(u, .25 + k * .12, .75 + k * .12)));
     L.querySelector('.num').style.opacity = p(u, .3, .7);
