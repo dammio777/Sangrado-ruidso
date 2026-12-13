@@ -1,0 +1,32 @@
+[
+ {
+  "t0": 0.25,
+  "t1": 3.12,
+  "txt": "Si nunca has venido a Aero Burger, te digo qué pedir."
+ },
+ {
+  "t0": 3.3,
+  "t1": 7.44,
+  "txt": "Si tienes mucha hambre: la Airbus. Doble carne, doble cheddar y tocineta."
+ },
+ {
+  "t0": 7.62,
+  "t1": 11.74,
+  "txt": "Si vienes a compartir: la Torre de Control o el Gavilán, al centro de la mesa."
+ },
+ {
+  "t0": 11.92,
+  "t1": 15.28,
+  "txt": "Si quieres algo distinto: el Aerosánduche, con sus papitas."
+ },
+ {
+  "t0": 15.46,
+  "t1": 17.4,
+  "txt": "Y para picar: patacones y chuzos."
+ },
+ {
+  "t0": 17.58,
+  "t1": 21.05,
+  "txt": "Guárdalo para tu primera visita, y etiqueta a quien vas a traer."
+ }
+]

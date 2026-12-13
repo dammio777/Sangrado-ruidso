@@ -1,0 +1,27 @@
+[
+ {
+  "t0": 0.25,
+  "t1": 4.02,
+  "txt": "Todo el mundo viene a Aero Burger por las hamburguesas… y se pierde esto."
+ },
+ {
+  "t0": 4.2,
+  "t1": 6.12,
+  "txt": "Canastas de patacón, cargaditas."
+ },
+ {
+  "t0": 6.3,
+  "t1": 8.72,
+  "txt": "Y los chuzos, con sus papitas y su ensalada."
+ },
+ {
+  "t0": 8.9,
+  "t1": 11.57,
+  "txt": "Llegan así a la mesa, en la terraza al aire libre."
+ },
+ {
+  "t0": 11.75,
+  "t1": 14.89,
+  "txt": "Escribe PATACÓN o CHUZO, y te digo cuál pedir primero."
+ }
+]
