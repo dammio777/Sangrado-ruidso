@@ -69,13 +69,6 @@
     <div class="x" id="Hx" style="top:850px"></div>
     <div class="q" id="Hq2" style="top:1100px;font-size:120px">medias y<br>perfume?</div>
   </div>
-  <div class="layer" id="I">
-    <img class="full" id="Iimg" src="assets/navidad/gordo-sonrie.jpg" style="object-position:50% 50%">
-    <div class="shade top" style="height:1100px"></div>
-    <div class="t"><div class="mono" id="Im">Navidad · Casa Amiga</div>
-      <div class="anton"><span class="mask"><span class="ch" id="I1">¿Qué le</span></span><br><span class="mask"><span class="ch" id="I2"><em>regalas</em></span></span><br><span class="mask"><span class="ch" id="I3">a…?</span></span></div>
-      <div class="vibes" id="Iv">esta Navidad</div></div>
-  </div>
   <div id="gifts"></div>
   <div class="layer fin" id="F">
     <img class="full" id="Fimg" src="assets/navidad/gordo-puerta.jpg" style="object-position:50% 60%">
@@ -92,13 +85,13 @@
 <script>
 // Un regalo = una foto de la dueña, grande. h:true = foto horizontal (va en tarjeta grande sobre afiche).
 const GIFTS = [
+  { para: ['quien ama', 'a su mascota'], img: 'retrato', pos: '45% 70%', tag: 'Retratos a lápiz por encargo' },
   { para: ['quien', 'se consiente'], img: 'alima', pos: '50% 50%', h: true, col: '#B3261E', tag: 'Alima · cosmética natural' },
   { para: ['quien ama', 'las plantas'], img: 'buda', pos: '50% 60%', tag: 'Macetas 3D · Casa Suculenta' },
   { para: ['el', 'cafetero'], img: 'cafe', pos: '88% 72%', tag: 'Montaña, Frío & Café' },
   { para: ['quien ama', 'a su perro'], img: 'bulldog', pos: '55% 62%', tag: 'Maceta bulldog · Casa Suculenta' },
   { para: ['quien ama', 'a los gatos'], img: 'gatos', pos: '50% 55%', h: true, col: '#2F5D3A', tag: 'Macetas gatitos · Casa Suculenta' },
   { para: ['el fan de', 'la galaxia'], img: 'yoda', pos: '35% 62%', tag: 'Maceta Yoda · Casa Suculenta' },
-  { para: ['quien ama', 'a su mascota'], img: 'retrato', pos: '45% 70%', tag: 'Retratos a lápiz por encargo' },
   { para: ['quien cree en', 'las plantas'], img: 'hizca', pos: '45% 60%', tag: 'Hizca · medicina con plantas' },
   { para: ['quien busca', 'bienestar natural'], hongos: true, col: '#5B2E7A', tag: 'Hongos adaptógenos · Cordyceps y Tremella' },
   { para: ['quien ama', 'Santa Elena'], img: 'calendario', pos: '60% 50%', h: true, col: '#B3261E', tag: 'Calendario 2027 · Santa Elena' },
@@ -108,10 +101,10 @@ const GIFTS = [
 ];
 const BT = [3.014, 3.409, 3.803, 4.198, 4.593, 5.011, 5.406, 5.8, 6.195, 6.59, 7.008, 7.403, 7.797, 8.192, 8.587, 9.005, 9.399, 9.794, 10.189, 10.584, 10.978, 11.396, 11.791, 12.186, 12.581, 12.999, 13.393, 13.811, 14.206, 14.601, 14.995, 15.39, 15.808, 16.203, 16.598, 16.992, 17.387, 17.782, 18.2, 18.595, 18.989, 19.384, 19.802, 20.197, 20.591, 20.986, 21.404, 21.799, 22.194, 22.588, 22.983, 23.378, 23.796, 24.191, 24.585, 24.98, 25.398, 25.793, 26.187, 26.582, 27.0, 27.395, 27.79, 28.184, 28.602, 28.997, 29.392, 29.787, 30.181, 30.599, 30.994, 31.389, 31.783, 32.201, 32.596, 32.991, 33.386, 33.78, 34.198, 34.593, 34.988, 35.383, 35.801, 36.195, 36.59, 36.985, 37.38, 37.797, 38.192, 38.587, 38.982, 39.4, 39.794, 40.189, 40.584, 40.979, 41.373, 41.791, 42.186, 42.604, 42.999, 43.393, 43.788, 44.183, 44.601, 44.996, 45.39, 45.785, 46.18, 46.575, 46.993, 47.387, 47.782, 48.177, 48.572, 48.989, 49.384, 49.779, 50.197, 50.592, 50.986, 51.381, 51.776, 52.194, 52.589, 52.983, 53.378, 53.773, 54.191, 54.585, 54.98, 55.375, 55.77, 56.188, 56.582, 56.977, 57.372, 57.79, 58.185, 58.603, 58.997, 59.392, 59.787, 60.181, 60.576, 60.971, 61.366, 61.784, 62.178, 62.573, 62.991, 63.386, 63.781, 64.199];   // beats de la canción en el video (BT[0] = entra la batería, segundo 57.2 de la canción)
 const DB = k => BT[4 * k];   // inicio del compás k
-// gancho hasta la batería · título 2 compases · cada regalo 2 compases · cierre
-const S = { H: [0, DB(0)], I: [DB(0), DB(2) + .3] };
-GIFTS.forEach((g, i) => { S['G' + i] = [DB(2 + 2 * i), DB(4 + 2 * i) + .3]; });
-const FEND = DB(2 + 2 * GIFTS.length); S.F = [FEND, FEND + 6.6];
+// gancho hasta la batería · cada regalo 2 compases · cierre
+const S = { H: [0, DB(0)] };
+GIFTS.forEach((g, i) => { S['G' + i] = [DB(2 * i), DB(2 + 2 * i) + .3]; });
+const FEND = DB(2 * GIFTS.length); S.F = [FEND, FEND + 6.6];
 const DUR = S.F[1];
 function beatAt(t) { let i = -1; for (let k = 0; k < BT.length; k++) if (BT[k] <= t) i = k; else break; return i < 0 ? { i, d: 9 } : { i, d: t - BT[i] }; }
 const show = makeShow(S);
@@ -143,12 +136,6 @@ async function render(t) {
     const x = eo(p(u, 2.0, 2.35)); $('Hx').style.transform = `rotate(-14deg) scaleX(${x})`; $('Hx').style.opacity = x > 0 ? 1 : 0;
     $('H').style.transform = `scale(${1 + eio(p(u, 2.5, 3.0)) * .12})`;
   }
-  if ((u = show('I', t)) !== null) {
-    $('Iimg').style.transform = `scale(${lerp(1.14, 1.03, eo(p(u, 0, 4.5)))})`;
-    $('Im').style.opacity = p(u, .1, .5);
-    ['I1', 'I2', 'I3'].forEach((id, k) => rise($(id), p(u, .3 + k * .18, .95 + k * .18)));
-    const v = p(u, 1.1, 1.8); $('Iv').style.opacity = v; $('Iv').style.transform = `translateY(${(1 - eo(v)) * 30}px)`;
-  }
   GIFTS.forEach((g, i) => {
     const id = 'G' + i; if ((u = show(id, t)) === null) return; const L = $(id);
     L.style.clipPath = `circle(${eio(p(u, 0, .5)) * 1500}px at 50% 50%)`;
@@ -160,16 +147,16 @@ async function render(t) {
     } else if (g.h) {
       const c = L.querySelector('.card'), z = p(u, .2, .9);
       c.style.transform = `translateY(${(1 - eo(z)) * 260}px) rotate(${(1 - eo(z)) * -4}deg)`; c.style.opacity = eo(p(u, .2, .5));
-      L.querySelector('.card img').style.transform = `scale(${lerp(1.16, 1.03, eo(p(u, .2, 3.6)))})`;
+      L.querySelector('.card img').style.transform = `scale(${lerp(1.07, 1.0, eio(p(u, 0, 3.6)))})`;
     } else {
-      L.querySelector('.full').style.transform = `scale(${lerp(1.16, 1.03, eo(p(u, 0, 3.8)))})`;
+      L.querySelector('.full').style.transform = `scale(${lerp(1.07, 1.0, eio(p(u, 0, 3.8)))})`;
       const b = L.querySelector('.corner'), z = p(u, .7, 1.3); b.style.transform = `scale(${soft(z)}) rotate(${(1 - eo(z)) * 40 - 12}deg)`; b.style.opacity = eo(p(u, .7, .9));
     }
     const tg = L.querySelector('.tag'), z = p(u, .9, 1.4); tg.style.opacity = z; tg.style.transform = `translateY(${(1 - eo(z)) * 40}px) scale(${lerp(.85, 1, soft(z))})`;
   });
   if ((u = show('F', t)) !== null) {
     $('F').style.clipPath = `circle(${eio(p(u, 0, .5)) * 1500}px at 50% 50%)`;
-    $('Fimg').style.transform = `scale(${lerp(1.12, 1.02, eo(p(u, 0, 6)))})`;
+    $('Fimg').style.transform = `scale(${lerp(1.06, 1.0, eio(p(u, 0, 6.6)))})`;
     const a = p(u, .3, .9); $('F0').style.opacity = a; $('F0').style.transform = `translateY(${(1 - eo(a)) * 30}px)`;
     rise($('F1'), p(u, .5, 1.1)); rise($('F2'), p(u, .7, 1.3));
     const l = p(u, 1.1, 2.0); $('Flogo').style.opacity = eo(p(u, 1.1, 1.4)); $('Flogo').style.transform = `scale(${lerp(.5, 1, soft(l))}) rotate(${(1 - eo(l)) * -30}deg)`;
@@ -178,7 +165,7 @@ async function render(t) {
   }
   LI.forEach((e, k) => { const on = bb.i >= 0 ? (k % 2 === bb.i % 2 ? .45 + .55 * pb : .4) : .55 + .45 * Math.sin(t * 6 + k * 1.9); e.style.opacity = on; e.style.boxShadow = `0 0 ${10 + on * 22}px ${e.style.background}`; });
   $('badge').style.top = '150px';
-  badge(t, DB(2) + .2, FEND - .4); grain(t); await waitImgs();
+  badge(t, DB(0) + .4, FEND - .4); grain(t); await waitImgs();
 }
 window.render = render; window.DUR = DUR;
 </script></body></html>
