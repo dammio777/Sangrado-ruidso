@@ -108,7 +108,6 @@ const FEND = DB(2 * GIFTS.length); S.F = [FEND, FEND + 6.6];
 const DUR = S.F[1];
 function beatAt(t) { let i = -1; for (let k = 0; k < BT.length; k++) if (BT[k] <= t) i = k; else break; return i < 0 ? { i, d: 9 } : { i, d: t - BT[i] }; }
 const show = makeShow(S);
-const BOW = `<svg class="corner" viewBox="0 0 200 200"><path d="M100 100 C60 40 10 60 30 100 C10 140 60 160 100 100Z" fill="#B3261E"/><path d="M100 100 C140 40 190 60 170 100 C190 140 140 160 100 100Z" fill="#B3261E"/><path d="M100 100 L70 190 L90 180 L100 195 L110 180 L130 190Z" fill="#8E1B15"/><circle cx="100" cy="100" r="20" fill="#8E1B15"/></svg>`;
 GIFTS.forEach((g, i) => {
   const d = document.createElement('div'); d.className = 'layer G' + (g.h ? ' h' : ''); d.id = 'G' + i;
   const head = `<div class="hd"><div class="vibes"><span class="mask"><span class="ch">Para</span></span></div><div class="anton" style="font-size:${g.para[1].length > 12 ? 112 : 132}px">${g.para.map(l => `<span class="mask"><span class="ch">${l}</span></span>`).join('<br>')}</div></div>
@@ -117,8 +116,8 @@ GIFTS.forEach((g, i) => {
   d.innerHTML = g.hongos
     ? `<div class="lgc"><img src="assets/navidad/hongos-logo.jpg"></div><div class="jar" style="left:220px"><img src="assets/navidad/hongos-cordyceps.jpg"></div><div class="jar" style="right:220px"><img src="assets/navidad/hongos-tremella.jpg"></div>${head}`
     : g.h
-    ? `<div class="card"><div class="bow"><i></i></div><div class="in"><img src="assets/navidad/${g.img}.jpg" style="object-position:${g.pos}"></div></div>${head}`
-    : `<img class="full" src="assets/navidad/${g.img}.jpg" style="object-position:${g.pos}"><div class="shade top"></div><div class="shade bot"></div>${BOW}${head}`;
+    ? `<div class="card"><div class="in"><img src="assets/navidad/${g.img}.jpg" style="object-position:${g.pos}"></div></div>${head}`
+    : `<img class="full" src="assets/navidad/${g.img}.jpg" style="object-position:${g.pos}"><div class="shade top"></div><div class="shade bot"></div>${head}`;
   if (g.hongos) d.classList.add('hg', 'h'); $('gifts').appendChild(d); if (g.h || g.hongos) poster('G' + i, g.col, 'Regalo', null);
 });
 // luces
@@ -150,7 +149,6 @@ async function render(t) {
       L.querySelector('.card img').style.transform = `scale(${lerp(1.07, 1.0, eio(p(u, 0, 3.6)))})`;
     } else {
       L.querySelector('.full').style.transform = `scale(${lerp(1.07, 1.0, eio(p(u, 0, 3.8)))})`;
-      const b = L.querySelector('.corner'), z = p(u, .7, 1.3); b.style.transform = `scale(${soft(z)}) rotate(${(1 - eo(z)) * 40 - 12}deg)`; b.style.opacity = eo(p(u, .7, .9));
     }
     const tg = L.querySelector('.tag'), z = p(u, .9, 1.4); tg.style.opacity = z; tg.style.transform = `translateY(${(1 - eo(z)) * 40}px) scale(${lerp(.85, 1, soft(z))})`;
   });
