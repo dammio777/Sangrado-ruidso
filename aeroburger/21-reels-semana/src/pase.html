@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Carrusel «Tu pase de abordar a Santa Elena» (7 láminas 1080x1350) y post «Pase de abordar» (?s=feed).
+     Fotos completas, sin recorte ni zoom (object-fit: contain). Solo datos confirmados. -->
+<style>
+@font-face{font-family:Disp;src:url(/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf)}
+@font-face{font-family:Med;src:url(/usr/share/fonts/opentype/inter/Inter-Medium.otf)}
+@font-face{font-family:Mono;src:url(/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf)}
+@font-face{font-family:MonoR;src:url(/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf)}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1350px;background:#0e0b09;font-family:Med;color:#1a1410;overflow:hidden;position:relative}
+.pass{position:absolute;left:54px;right:54px;top:54px;bottom:54px;background:#f4efe6;border-radius:34px;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:26px 38px;background:#1a1410;color:#f4efe6;font-family:Mono;font-size:24px;letter-spacing:3px}
+.bar b{color:#f5b034}
+.photo{flex:1;margin:26px 30px 0;border-radius:18px;background:#1a1410 var(--bg) center/cover;position:relative;overflow:hidden}
+.photo::before{content:"";position:absolute;inset:0;backdrop-filter:blur(30px) brightness(.55)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.perf{height:0;border-top:4px dashed #c9bfae;margin:28px 0 0;position:relative}
+.perf::before,.perf::after{content:"";position:absolute;top:-30px;width:56px;height:56px;border-radius:50%;background:#0e0b09}
+.perf::before{left:-28px}.perf::after{right:-28px}
+.stub{padding:24px 44px 34px;display:grid;grid-template-columns:1fr auto;gap:8px 30px;align-items:end}
+.lbl{font-family:MonoR;font-size:22px;letter-spacing:3px;color:#8a7f70}
+.val{font-family:Disp;font-size:62px;line-height:1.02;letter-spacing:-1.5px}
+.sub{font-size:30px;color:#4a4036;margin-top:8px;line-height:1.25}
+.side{text-align:right}
+.side .val{font-family:Mono;font-size:40px;letter-spacing:2px;color:#c56b12}
+.code{display:flex;gap:4px;height:46px;margin-top:12px;justify-content:flex-end}
+.code i{display:block;background:#1a1410}
+/* portada y cierre */
+.cover .photo{margin:0;border-radius:0}
+.big{position:absolute;left:0;right:0;text-align:center;color:#fff;font-family:Disp;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f4efe6;text-align:center;gap:22px}
+.end h1{font-family:Disp;font-size:92px;letter-spacing:-2px;line-height:1}
+.end p{font-size:38px;color:#e7dccb}
+.end .amb{color:#f5b034;font-family:Disp;font-size:60px}
+.end img{width:230px;border-radius:50%;margin-top:30px}
+.end .mono{font-family:Mono;color:#f5b034;font-size:28px;letter-spacing:4px}
+</style></head><body>
+<div id="root"></div>
+<script>
+const A='../../';
+const S=[
+ {kind:'cover',img:A+'06-nuevo/assets/n_intro_terraza.jpg',t1:'Tu pase de abordar',t2:'a Santa Elena',t3:'Desliza para abordar ✈️'},
+ {img:A+'16-semana/assets/local.jpg',lbl:'ASIENTO',val:'Terraza al aire libre',sub:'Para ir sin afán en Santa Elena',code:'A1'},
+ {img:A+'06-nuevo/assets/fire_sr.png',lbl:'CLIMA A BORDO',val:'Chimenea encendida',sub:'Para las noches frías de Santa Elena',code:'B2'},
+ {img:A+'19-nuevos/assets/pared.jpg',lbl:'CABINA',val:'Aviación en cada rincón',sub:'Hélices, radios y carteles de vuelo',code:'C3'},
+ {img:A+'06-nuevo/assets/n_airbus_sr.png',lbl:'MENÚ DE A BORDO',val:'La Airbus',sub:'Doble carne, doble cheddar y tocineta',code:'D4'},
+ {img:A+'19-nuevos/assets/letrero.jpg',lbl:'EQUIPAJE PERMITIDO',val:'Tu perro',sub:'Somos petfriendly 🐶',code:'E5'},
+ {kind:'end'}
+];
+const FEED={img:A+'06-nuevo/assets/n_intro_terraza.jpg',lbl:'PASAJEROS',val:'Tú + tu copiloto',sub:'Destino Santa Elena · Asiento en la terraza',code:'AB'};
+const q=new URLSearchParams(location.search); const key=q.get('s')||'0';
+const code=()=>{let r=7,s='';for(let i=0;i<34;i++){r=r*16807%2147483647;s+=`<i style="width:${2+r%7}px"></i>`}return s};
+const bar=(n)=>`<div class="bar"><span>AERO BURGER · <b>PASE DE ABORDAR</b></span><span>${n}</span></div>`;
+const pass=(d,n)=>`<div class="pass">${bar(n)}<div class="photo" style="--bg:url('${d.img}')"><img src="${d.img}"></div><div class="perf"></div>
+ <div class="stub"><div><div class="lbl">${d.lbl}</div><div class="val">${d.val}</div><div class="sub">${d.sub}</div></div>
+ <div class="side"><div class="lbl">VUELO</div><div class="val">AB-${d.code}</div><div class="code">${code()}</div></div></div></div>`;
+let html='';
+if(key==='feed'){html=pass(FEED,'✈ SANTA ELENA')}
+else{const i=+key,d=S[i],n=`${i+1}/${S.length}`;
+ if(d.kind==='cover') html=`<div class="pass cover">${bar(n)}<div class="photo" style="--bg:url('${d.img}')"><img src="${d.img}">
+  <div class="big" style="top:330px;font-size:96px;letter-spacing:-2px;line-height:1">${d.t1}<br><span style="color:#f5b034">${d.t2}</span></div>
+  <div class="big" style="bottom:70px;font-family:Med;font-size:38px">${d.t3}</div></div></div>`;
+ else if(d.kind==='end') html=`<div class="end"><div class="mono">ABORDAJE ABIERTO</div><h1>¿Con quién<br>vuelas?</h1><div class="amb">Etiquétalo 👇</div>
+  <p>Y guarda este post para tu próximo plan 📌</p><img src="${A}06-nuevo/assets/logo_crop.png"><p style="font-size:30px;color:#b9ad9b">Santa Elena · @aero.burger</p></div>`;
+ else html=pass(d,n);}
+document.getElementById('root').innerHTML=html;
+window.ready=Promise.all([...document.images].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r}))).then(()=>document.fonts.ready);
+</script></body></html>
