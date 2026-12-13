@@ -31,9 +31,10 @@ const fs = require('fs');
     const fps = Number(process.argv[4] || 30);
     const dur = await page.evaluate(() => window.DUR);
     const st = Number(process.env.START || 0);
-    const n = Math.round((dur - st) * fps);
+    const en = Number(process.env.END || dur);
+    const n = Math.round((en - st) * fps);
     const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', process.env.PNG ? 'png' : 'mjpeg', '-i', '-',
-      '-c:v', 'libx264', '-preset', process.env.PRESET || 'slow', '-crf', process.env.CRF || '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', outFile], { stdio: ['pipe', 'inherit', 'inherit'] });
+      ...(process.env.FINAL ? ['-vf', 'unsharp=3:3:0.25:3:3:0,format=yuv420p', '-c:v', 'libx264', '-preset', process.env.PRESET || 'medium', '-crf', '16', '-maxrate', '16M', '-bufsize', '32M', '-profile:v', 'high', '-level', '4.2', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-g', '60', outFile] : ['-c:v', 'libx264', '-preset', process.env.PRESET || 'slow', '-crf', process.env.CRF || '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', outFile])], { stdio: ['pipe', 'inherit', 'inherit'] });
     const t0 = Date.now();
     for (let i = 0; i < n; i++) {
       await page.evaluate(t => window.render(t), st + i / fps);
