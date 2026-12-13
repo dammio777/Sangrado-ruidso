@@ -24,7 +24,7 @@ fH = font('disp', 92); fM = font('disp', 64); fS = font('med', 38); fSm = font('
 SPEC = {
     # entrega = 10536 10,2–13,3 s (la toma corregida: hamburguesa hacia la cámara y luego en la barra);
     # mesa desde el cuadro 28 de 10537, cuando entra el plato
-    'despegue': [('entrega', [('Torre de control:', 'top1', 0.15, 2.6), ('despegue autorizado', 'top2', 0.35, 2.6)], 12, 94),
+    'despegue': [('entrega', [('Tu Airbus:', 'low1', 0.15, 2.6), ('despegue autorizado', 'low2', 0.35, 2.6)], 12, 94),
                  ('mesa', [('Aterrizaje en tu mesa', 'bot', 0.6, 4.0), ('Terraza al aire libre · Santa Elena', 'bot2', 0.9, 4.0)], 28, 150)],
     'ruta': [('carretera', [('Ruta de vuelo:', 'top1', 0.15, 3.0), ('rumbo a Santa Elena', 'top2', 0.35, 3.0)]),
              ('llegada', [('Ya casi…', 'bot', 0.2, 1.7), ('¿Ves el avión?', 'bot', 1.9, 3.95)]),
@@ -52,7 +52,7 @@ def grad(top, amt, span):
 
 GT = grad(True, .55, .3); GB = grad(False, .6, .3)
 def fade(t, a, b, fi=.25, fo=.25): return min(1, max(0, (t - a) / fi)) * min(1, max(0, (b - t) / fo))
-POS = {'top1': (300, fH, INK, -2), 'top2': (405, fH, AMB, -2), 'bot': (1650, fM, INK, -1), 'bot2': (1725, fS, INK, 0)}
+POS = {'low1': (1600, fH, INK, -2), 'low2': (1705, fH, AMB, -2), 'top1': (300, fH, INK, -2), 'top2': (405, fH, AMB, -2), 'bot': (1650, fM, INK, -1), 'bot2': (1725, fS, INK, 0)}
 
 
 def st(im, s, f, y, col, al, tr=0):
