@@ -93,3 +93,13 @@ Pega este documento completo en otra sesión de Claude para que haga videos con 
 - Usa como máximo 5 hashtags y nunca escribas "hecho por la dueña".
 - Look claro y cálido.
 - Todos los textos van en español.
+
+## 11. Versión final en 2K (actualización)
+- Upscale con IA: OpenCV `dnn_superres` con **FSRCNN x2** (modelo `FSRCNN_x2.pb` de github.com/Saafke/FSRCNN_Tensorflow), usando `opencv-contrib-python-headless==4.10.0.84` (la versión 5 no carga el modelo). Script: `build/tools/upscale_ia.py`. Después del upscale se ajusta a 1440x2560 y se aplica un enfoque suave.
+- Render final a **1440x2560 (2K)**: viewport 1080x1920 con `deviceScaleFactor 1.3333333`, x264 nivel 5.1, maxrate 30M, CRF 16.
+- Video de Gordo, versión tierna:
+  - **Sin música**: solo la voz de Sarah con `adelay=500` y −14 LUFS.
+  - Subtítulos en **burbuja crema**: fondo #FFF8EE al 95 %, texto café #4A2A14, 58 px peso 700, radio 42 px. Las palabras que aún no se dicen van al 30 %.
+  - Fundidos de 0,5 s, tono cálido (soft-light naranja al 16 %) y viñeta suave.
+  - Corazones 🧡 que suben mientras lo consienten.
+  - Cierre con la foto de la cabaña al atardecer en tarjeta sobre fondo desenfocado.
