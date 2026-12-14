@@ -20,7 +20,7 @@ CACHE = os.path.join(ROOT, 'voz_cache'); os.makedirs(CACHE, exist_ok=True)
 W, H, FPS = 1080, 1920, 30
 FD = '/usr/share/fonts/opentype/inter/'
 F_CAP = ImageFont.truetype(FD + 'InterDisplay-Bold.otf', 86)
-F_HOOK = ImageFont.truetype(FD + 'InterDisplay-Bold.otf', 64)
+F_HOOK = ImageFont.truetype(FD + 'InterDisplay-Bold.otf', 76)
 F_PILL = ImageFont.truetype(FD + 'InterDisplay-Bold.otf', 58)
 F_CHIP = ImageFont.truetype(FD + 'InterDisplay-SemiBold.otf', 44)
 F_LOC = ImageFont.truetype(FD + 'InterDisplay-SemiBold.otf', 40)
@@ -242,12 +242,26 @@ def captions(im, t):
             p = spring((t - a + 0.03) / 0.22, 12, 7); paste_scaled(im, Lr, W / 2, 1390, 0.88 + 0.12 * p)
             return
 
+def hook_line(text, font):
+    """Texto blanco sin fondo, con sombra suave (como los subtítulos) y emoji Apple en línea."""
+    segs = emoji3d.split(text); tw = sum(font.getlength(x) if k == 't' else font.size * 1.12 for k, x in segs)
+    Lh = Image.new('RGBA', (int(tw + 120), font.size * 2), (0, 0, 0, 0)); cy = Lh.height // 2
+    sh = Image.new('RGBA', Lh.size, (0, 0, 0, 0)); ds = ImageDraw.Draw(sh); x = 60
+    for k, x_ in segs:
+        if k == 't': ds.text((x, cy + 5), x_, font=font, fill=(0, 0, 0, 200), anchor='lm', stroke_width=8, stroke_fill=(0, 0, 0, 200)); x += font.getlength(x_)
+        else: x += font.size * 1.12
+    Lh.alpha_composite(sh.filter(ImageFilter.GaussianBlur(12))); d = ImageDraw.Draw(Lh); x = 60
+    for k, x_ in segs:
+        if k == 't': d.text((x, cy), x_, font=font, fill=WHITE + (255,), anchor='lm', stroke_width=2, stroke_fill=(0, 0, 0, 90)); x += font.getlength(x_)
+        else: e = emoji3d.get(x_, int(font.size * 1.05)); Lh.alpha_composite(e, (int(x + 6), int(cy - e.height / 2))); x += font.size * 1.12
+    return Lh
+HOOK_L = [hook_line(l, F_HOOK) for l in HOOK.split('\n')]
 def hook(im, t):
     if t > 2.7: return
     al = min(1, (2.7 - t) / 0.2)
-    for k, line in enumerate(HOOK.split('\n')):
-        p = spring((t - 0.05 * k) / 0.35); pl = pill(line, F_HOOK, padx=30, pady=16)
-        paste_scaled(im, pl, W / 2, 330 + k * 104, 0.75 + 0.25 * p, (1 - p) * (4 if k else -4), al * min(1, p * 1.6))
+    for k, hl in enumerate(HOOK_L):
+        p = spring((t - 0.06 * k) / 0.35)
+        paste_scaled(im, hl, W / 2, 1010 + k * 100, 0.8 + 0.2 * p, (1 - p) * (4 if k else -4), al * min(1, p * 1.6))
 
 STK = []
 for i, L in enumerate(LINES):
