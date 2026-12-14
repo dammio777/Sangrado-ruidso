@@ -1,0 +1,35 @@
+{
+ "voz": "ElevenLabs",
+ "lineas": [
+  {
+   "t0": 0.15,
+   "t1": 4.45,
+   "txt": "Si vas a ir por primera vez a Aero Burger, no pidas sin ver esto."
+  },
+  {
+   "t0": 4.66,
+   "t1": 10.59,
+   "txt": "Si llegas con mucha hambre: la *Airbus*. Doble carne, doble cheddar y tocineta."
+  },
+  {
+   "t0": 10.8,
+   "t1": 16.09,
+   "txt": "Si vas a compartir: la *Torre de Control*, o el *Gavilán*, al centro de la mesa."
+  },
+  {
+   "t0": 16.33,
+   "t1": 20.3,
+   "txt": "Si quieres algo distinto: el *Aerosánduche*, con sus papitas."
+  },
+  {
+   "t0": 20.35,
+   "t1": 22.88,
+   "txt": "Y para picar: *patacones* y *chuzos*."
+  },
+  {
+   "t0": 23.13,
+   "t1": 27.13,
+   "txt": "Guárdalo, que se te va a olvidar. Y etiqueta a quien vas a llevar. 📌"
+  }
+ ]
+}
