@@ -6,6 +6,7 @@ enteras), stickers de emojis Apple con rebote, subtítulos palabra por palabra e
 voz ElevenLabs con tiempos por palabra, efectos y ambiente generados en ElevenLabs. Final que empalma con el inicio.
 
     cd aeroburger/26-reel-producido && python3 src/reel.py out/PlanDeNoche.mp4
+    GUION=dia python3 src/reel.py out/PlanDeDia.mp4      # segundo reel: plan de domingo (de día)
     python3 src/reel.py stills 0.5 4 9              # cuadros de revisión en el scratchpad
 """
 import os, sys, json, hashlib, base64, re, subprocess, math, urllib.request
@@ -33,8 +34,9 @@ VOZ = os.environ.get('VOZ', 'yfUfwZTRubVrsUZWqzwp')   # Lina — voz de la prime
 # ---------------- guion ----------------
 # shots: ('clip', nombre, inicio_s) | ('card', foto, etiqueta, [chips]) ; trans = transición AL ENTRAR a esa toma
 # sticker: emoji grande que salta en la palabra indicada; caps=False oculta subtítulos (la tarjeta lleva el texto)
-HOOK = 'Plan para esta noche\ncerca de Medellín 👀'
-LINES = [
+# opciones de toma (5.º elemento de un clip): dur=segundos fijos, quieto=sin zoom, claro=comida aclarada sin la gradación oscura
+GUIONES = {}
+GUIONES['noche'] = dict(amb='ambiente_noche.mp3', hook='Plan para esta noche\ncerca de Medellín 👀', lines=[
  dict(say="¿Buscas un plan distinto para esta noche? Mira esto.", sticker=('👀', 'mira'),
       shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut'), ('clip', 'noche_letrero_recorrido', 4.2, 'flash')], punch='mira'),
  dict(say="En Santa Elena: una terraza al aire libre, iluminada con luces cálidas.", sticker=('✨', 'luces'),
@@ -51,7 +53,27 @@ LINES = [
       shots=[('card', 'airbus', 'Airbus', [('doble carne', 'carne'), ('doble cheddar', 'cheddar'), ('tocineta', 'tocineta')], 'whip')]),
  dict(say="Guárdalo y envíaselo a tu copiloto de esta noche.", sticker=('📌', 'Guárdalo'),
       shots=[('clip', 'noche_letrero_recorrido', 17.2, 'flash')], end=True),
-]
+])
+GUIONES['dia'] = dict(amb='ambiente_dia.mp3', hook='Plan de domingo\ncerca de Medellín 👀', lines=[
+ dict(say="¿No sabes qué hacer este domingo? Mira esto.", sticker=('👀', 'Mira'),
+      shots=[('clip', 'llegada_letrero', 4.2, 'cut', dict(dur=1.5)), ('clip', 'ruta_dia', 0.4, 'flash')], punch='Mira'),
+ dict(say="Sube a Santa Elena, entre montañas y aire puro…", sticker=('🌲', 'montañas'),
+      shots=[('clip', 'ruta_dia', 6.0, 'whip')], loc=True),
+ dict(say="y aterriza en Aero Burger.", sticker=('✈️', 'aterriza'),
+      shots=[('clip', 'llegada_letrero', 3.3, 'whip')], punch='Burger'),
+ dict(say="Terraza al aire libre y petfriendly: trae a tu perro.", sticker=('🐶', 'perro'),
+      shots=[('clip', 'llegada_letrero', 6.0, 'whip')]),
+ dict(say="Todo está ambientado en la aviación…", sticker=('🛫', 'aviación'),
+      shots=[('clip', 'llegada_letrero', 2.1, 'whip', dict(dur=1.2)), ('clip', 'dia_ventana_salon', 0.6, 'cut')]),
+ dict(say="pide unos patacones para compartir…", shots=[('clip', 'patacones_4k', 0.0, 'whip', dict(claro=True))]),
+ dict(say="un chuzo con papitas…", shots=[('clip', 'mesa_chuzos', 0.3, 'whip', dict(claro=True))]),
+ dict(say="o la Airbus: doble carne, doble cheddar y tocineta.", sticker=('🔥', 'tocineta'),
+      shots=[('clip', 'mesa_airbus', 2.0, 'whip', dict(claro=True))]),
+ dict(say="Mándaselo a tu parche y cuadren el domingo.", sticker=('📌', 'Mándaselo'),
+      shots=[('clip', 'llegada_letrero', 3.7, 'flash')], end=True),
+])
+GUION = os.environ.get('GUION', 'noche'); G = GUIONES[GUION]
+HOOK, LINES = G['hook'], G['lines']
 
 # ---------------- voz (ElevenLabs con tiempos por carácter) ----------------
 def eleven(text):
@@ -91,7 +113,7 @@ for i, L in enumerate(LINES):
     x = a
     for sh, o in zip(L['shots'], opt):
         d = o.get('dur', (b - a - fija) / max(1, libres))
-        SHOTS.append(dict(a=x, b=x + d, sh=sh[:4] if sh[0] == 'clip' else sh, line=L, trans=sh[3] if sh[0] == 'clip' else sh[-1], quieto=o.get('quieto', False)))
+        SHOTS.append(dict(a=x, b=x + d, sh=sh[:4] if sh[0] == 'clip' else sh, line=L, trans=sh[3] if sh[0] == 'clip' else sh[-1], quieto=o.get('quieto', False), claro=o.get('claro', False)))
         x += d
 PUNCH = [word_t(L, L['punch']) for L in LINES if L.get('punch')]
 
@@ -130,6 +152,18 @@ def realce(im):
     o = (np.clip(a, 0, 1) * 255).astype(np.uint8)
     b = np.asarray(Image.fromarray(o).filter(ImageFilter.GaussianBlur(30)), np.float32)
     return Image.fromarray(np.clip(o + 0.12 * (o.astype(np.float32) - b), 0, 255).astype(np.uint8))
+
+_lc = {}
+def lut_claro(idx):
+    """LUT por toma (desde cuadros de muestra): balance de blancos suave + gamma que lleva la mediana a ~0,5."""
+    if idx not in _lc:
+        fr = clip_frames(idx); a = fr[::max(1, len(fr) // 4), ::6, ::6].astype(np.float32) / 255
+        m = a.reshape(-1, 3).mean(0); gn = 1 + 0.15 * (m.mean() / m - 1)
+        L = (a * gn) @ np.array([0.299, 0.587, 0.114], np.float32)
+        gam = min(1, max(0.8, np.log(0.48) / np.log(max(np.median(L), 1e-3))))
+        x = np.arange(256, dtype=np.float32) / 255
+        _lc[idx] = (np.stack([np.clip(x * g, 0, 1) ** gam for g in gn], 1) * 255 + 0.5).astype(np.uint8)
+    return _lc[idx]
 
 _card = {}
 def card_assets(key):
@@ -183,16 +217,17 @@ def card_frame(s, t):
 # ---------------- gradación, viñeta, grano ----------------
 x = np.linspace(0, 1, 256)
 curve = np.clip(x + 0.08 * np.sin(2 * np.pi * (x - 0.5)) * (x * (1 - x)) * 4, 0, 1)        # contraste suave en S
+if GUION == 'dia': curve = np.clip(curve, 0, 1) ** 0.9                                      # de día: más luz (cielo nublado)
 LUT = np.stack([np.clip(curve * 1.035 + 0.006, 0, 1), curve, np.clip(curve * 0.955 + 0.012, 0, 1)], 1) * 255
 LUT = LUT.astype(np.uint8)
 yy, xx = np.mgrid[0:H, 0:W]; vg = ((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.6)) ** 2
-VIG = (1 - 0.38 * np.clip(vg - 0.25, 0, 1) ** 1.3)[..., None].astype(np.float32)
+VIG = (1 - (0.22 if GUION == 'dia' else 0.38) * np.clip(vg - 0.25, 0, 1) ** 1.3)[..., None].astype(np.float32)
 rng = np.random.default_rng(7); GRAIN = [rng.normal(0, 5.0, (H // 2, W // 2, 1)).astype(np.float32) for _ in range(6)]
 def grade(arr, i, card=False):
     if card:                                                  # tarjetas de comida: sin curva oscura, sin viñeta ni grano
         return arr
     a = LUT[arr, [0, 1, 2]].astype(np.float32)
-    g = a.mean(2, keepdims=True); a = g + (a - g) * 1.08      # saturación
+    g = a.mean(2, keepdims=True); a = g + (a - g) * (1.15 if GUION == 'dia' else 1.08)      # saturación
     a *= VIG; gr = GRAIN[i % 6].repeat(2, 0).repeat(2, 1); a += gr
     return np.clip(a, 0, 255).astype(np.uint8)
 
@@ -206,6 +241,7 @@ def shot_img(idx, t):
     s = SHOTS[idx]; u = max(0, t - s['a']); span = s['b'] - s['a']
     if s['sh'][0] == 'card': return card_frame(s, t).convert('RGB')
     fr = clip_frames(idx); im = Image.fromarray(fr[min(int(u * FPS), len(fr) - 1)])
+    if s['claro']: im = Image.fromarray(lut_claro(idx)[np.asarray(im), [0, 1, 2]])          # comida: más luz, menos naranja
     if s['quieto']: return im                                                # toma sin zoom (tal cual se grabó)
     z = 1.0 + 0.06 * u / max(span, 0.5)                                     # push-in lento
     for tp in PUNCH:                                                          # punch-in en la palabra clave
@@ -309,7 +345,7 @@ def location(im, t):
 def frame(i):
     t = i / FPS
     k = next(k for k, s in enumerate(SHOTS) if s['a'] <= t < s['b'] or k == len(SHOTS) - 1)
-    im = Image.fromarray(grade(base_frame(t), i, SHOTS[k]['sh'][0] == 'card')).convert('RGBA')
+    im = Image.fromarray(grade(base_frame(t), i, SHOTS[k]['sh'][0] == 'card' or SHOTS[k]['claro'])).convert('RGBA')
     hook(im, t); location(im, t); stickers(im, t); captions(im, t)
     return im.convert('RGB')
 
@@ -322,7 +358,7 @@ def mix_audio(path):
     for s in STK: ev.append(('pop.mp3', s['t0'] - 0.02, -10))
     for L in LINES:
         for txt, w in (L['shots'][0][3] if L['shots'][0][0] == 'card' else []): ev.append(('pop.mp3', word_t(L, w) - 0.05, -13))
-    ins = ['-i', VOZ_MP3, '-stream_loop', '-1', '-i', f'{SFX}/ambiente_noche.mp3']; fl = []
+    ins = ['-i', VOZ_MP3, '-stream_loop', '-1', '-i', f'{SFX}/' + G['amb']]; fl = []
     fl.append(f'[0:a]adelay={int(LEAD*1000)}|{int(LEAD*1000)},highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90,volume=1.0[v]')
     fl.append(f'[1:a]atrim=0:{DUR:.2f},afade=t=in:d=0.4,afade=t=out:st={DUR-0.6:.2f}:d=0.6,volume=-24dB[amb]')
     labs = ['[v]', '[amb]']
@@ -333,7 +369,7 @@ def mix_audio(path):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', path], check=True)
 
 if __name__ == '__main__':
-    print('duración', round(DUR, 2), 's · tomas', len(SHOTS), '· voz ElevenLabs', VOZ)
+    print('guion', GUION, '· duración', round(DUR, 2), 's · tomas', len(SHOTS), '· voz ElevenLabs', VOZ)
     if sys.argv[1] == 'stills':
         for x in map(float, sys.argv[2:]): frame(int(x * FPS)).save(f'{SCR}/r_{x}.jpg', quality=88)
         raise SystemExit
