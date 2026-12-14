@@ -1,0 +1,30 @@
+{
+ "voz": "ElevenLabs",
+ "lineas": [
+  {
+   "t0": 0.15,
+   "t1": 4.54,
+   "txt": "Todo el mundo viene a Aero Burger por la hamburguesa… y se pierde esto."
+  },
+  {
+   "t0": 4.78,
+   "t1": 7.73,
+   "txt": "Mira esta canasta de *patacón*, bien cargadita. 🤤"
+  },
+  {
+   "t0": 7.91,
+   "t1": 10.53,
+   "txt": "Y el *chuzo*, con papitas y ensaladita."
+  },
+  {
+   "t0": 10.77,
+   "t1": 13.35,
+   "txt": "Así llega a la mesa, en plena terraza."
+  },
+  {
+   "t0": 13.42,
+   "t1": 18.45,
+   "txt": "¿*Patacón* o *chuzo*? Escríbelo, y te digo cuál pedir primero. 👇"
+  }
+ ]
+}
