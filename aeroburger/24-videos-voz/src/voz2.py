@@ -34,7 +34,8 @@ P = {  # fotos (se muestran enteras, sin recorte)
 }
 
 # Voces: ElevenLabs (ids se fijan con `voz2.py voces`); Kokoro de respaldo
-VOICES = {'f': dict(el=os.environ.get('EL_VOZ_F', ''), kokoro='ef_dora'), 'm': dict(el=os.environ.get('EL_VOZ_M', ''), kokoro='em_alex')}
+# f = Lina (colombiana, acento paisa, redes); m = Juan Pablo (colombiano, conversacional)
+VOICES = {'f': dict(el=os.environ.get('EL_VOZ_F', 'yfUfwZTRubVrsUZWqzwp'), kokoro='ef_dora'), 'm': dict(el=os.environ.get('EL_VOZ_M', 'JmwppWx5vSX4FtbIik4Z'), kokoro='em_alex')}
 EL_MODEL = 'eleven_multilingual_v2'
 
 # Toma: ('clip', nombre_en_biblioteca, inicio_s) | ('foto', clave). Las tomas de una línea se reparten su duración.
