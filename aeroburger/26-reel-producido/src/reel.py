@@ -28,7 +28,7 @@ AMB = (255, 196, 64); WHITE = (255, 255, 255); INK = (17, 17, 17)
 R = lambda p: os.path.join(AB, p)
 FOTOS = {'patacones': R('19-nuevos/raw/patacones_b.jpg'), 'chuzo': R('19-nuevos/raw/chuzo_a.jpg'),
          'torre': R('19-nuevos/raw/torre_b.jpg'), 'airbus': R('18-regalo/assets/airbus_sr.png')}
-VOZ = 'yfUfwZTRubVrsUZWqzwp'   # Lina — colombiana, acento paisa (ElevenLabs)
+VOZ = os.environ.get('VOZ', 'yfUfwZTRubVrsUZWqzwp')   # por defecto Lina; se cambia con la variable VOZ
 
 # ---------------- guion ----------------
 # shots: ('clip', nombre, inicio_s) | ('card', foto, etiqueta, [chips]) ; trans = transición AL ENTRAR a esa toma
@@ -311,7 +311,7 @@ def mix_audio(path):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', path], check=True)
 
 if __name__ == '__main__':
-    print('duración', round(DUR, 2), 's · tomas', len(SHOTS), '· voz ElevenLabs (Lina)')
+    print('duración', round(DUR, 2), 's · tomas', len(SHOTS), '· voz ElevenLabs', VOZ)
     if sys.argv[1] == 'stills':
         for x in map(float, sys.argv[2:]): frame(int(x * FPS)).save(f'{SCR}/r_{x}.jpg', quality=88)
         raise SystemExit
