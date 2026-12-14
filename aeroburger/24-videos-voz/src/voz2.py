@@ -68,7 +68,7 @@ SPEC = {
     ("Y aterriza en la mesa.", [('clip', 'mesa_airbus', 0.9)]),
     ("Mándaselo a tu parche, y cuadren. 📌", [('clip', 'noche_terraza', 0.5)]),
  ]),
- 'niebla': dict(voice='m', hook='Así se siente cenar\nen Santa Elena de noche 🌫️', lines=[
+ 'niebla': dict(voice='m', hook='Así se siente cenar\nen Santa Elena de noche 🥶', lines=[
     ("Así se siente cenar en Santa Elena de noche.", [('clip', 'noche_letrero_recorrido', 0.3)]),
     ("Frío de montaña… las luces prendidas…", [('clip', 'noche_terraza', 0.5), ('clip', 'noche_letrero_recorrido', 5.0)]),
     ("Un fuego calientito… 🔥", [('clip', 'noche_fuego', 1.0)]),
@@ -216,7 +216,7 @@ def draw_rich(layer, cx, cy, segs, font, shadow=True, alpha=255):
         if kind == 't':
             d.text((x, cy), s, font=font, fill=c[0] + (alpha,), anchor='lm', stroke_width=2, stroke_fill=(0, 0, 0, int(alpha * .35))); x += font.getlength(s)
         else:
-            e = emoji3d.emoji(s, int(font.size * 1.0))
+            e = emoji3d.get(s, int(font.size * 1.0))
             if alpha < 255: e = e.copy(); e.putalpha(e.getchannel('A').point(lambda v: v * alpha // 255))
             layer.alpha_composite(e, (int(x + font.size * .04), int(cy - e.height / 2))); x += font.size * 1.08
 
