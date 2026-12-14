@@ -66,29 +66,28 @@ const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const lerp = (a, b, x) => a + (b - a) * x;
 const back = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const VO = 0.35;
-const CAPS = [{"w": [["¿Sabías", 0.35, 0.75], ["que", 0.77, 0.83], ["en", 0.857, 0.91], ["Santa", 0.963, 1.23], ["Elena", 1.297, 1.63]], "e": "🌲"}, {"w": [["hay", 1.69, 1.87], ["una", 1.91, 2.03], ["cabaña", 2.07, 2.43], ["de", 2.457, 2.51], ["madera", 2.55, 2.91]], "e": ""}, {"w": [["llena", 2.95, 3.23], ["de", 3.257, 3.31], ["arte?", 3.39, 4.19]], "e": "🎨"}, {"w": [["Se", 4.217, 4.27], ["llama", 4.363, 4.83], ["Casa", 4.926, 5.31], ["Amiga.", 5.39, 5.95]], "e": "🏡"}, {"w": [["Es", 6.19, 6.67], ["una", 6.71, 6.83], ["galería", 6.883, 7.23], ["pequeñita,", 7.283, 8.27]], "e": ""}, {"w": [["en", 8.297, 8.35], ["la", 8.377, 8.43], ["vereda", 8.47, 8.83], ["El", 8.91, 9.07], ["Placer,", 9.123, 9.95]], "e": "📍"}, {"w": [["con", 10.01, 10.19], ["obras", 10.243, 10.51], ["y", 10.55, 10.59], ["objetos", 10.65, 11.07]], "e": ""}, {"w": [["de", 11.097, 11.15], ["artistas", 11.207, 11.63], ["y", 11.67, 11.71], ["marcas", 11.75, 12.03], ["de", 12.057, 12.11], ["aquí.", 12.174, 12.59]], "e": ""}, {"w": [["Cerámica,", 12.77, 13.79]], "e": "🏺"}, {"w": [["macetas,", 13.89, 14.59]], "e": "🪴"}, {"w": [["ilustración,", 14.617, 15.39]], "e": "✏️"}, {"w": [["cosmética", 15.486, 16.19], ["natural...", 16.26, 17.23]], "e": "🌿"}, {"w": [["cada", 17.262, 17.39], ["cosa", 17.47, 17.79], ["tiene", 17.83, 18.03], ["una", 18.07, 18.19], ["historia.", 18.252, 18.91]], "e": "✨"}, {"w": [["También", 19.01, 19.71], ["hacemos", 19.73, 20.03], ["talleres,", 20.078, 20.67]], "e": ""}, {"w": [["para", 20.734, 20.99], ["que", 21.03, 21.15], ["metas", 21.19, 21.47], ["las", 21.51, 21.63], ["manos", 21.683, 21.95]], "e": "🤲"}, {"w": [["en", 21.977, 22.03], ["el", 22.057, 22.11], ["barro.", 22.17, 22.59]], "e": ""}, {"w": [["Ah,", 22.803, 23.31], ["y", 23.51, 23.71], ["no", 23.763, 23.87], ["te", 23.923, 24.03], ["asustes", 24.083, 24.51], ["con", 24.55, 24.67], ["Gordo.", 24.71, 25.23]], "e": "🐾"}, {"w": [["Es", 25.39, 25.71], ["enorme,", 25.779, 26.59]], "e": ""}, {"w": [["pero", 26.622, 26.75], ["es", 26.803, 26.91], ["el", 26.937, 26.99], ["anfitrión", 27.043, 27.55]], "e": "🐶"}, {"w": [["más", 27.61, 27.79], ["consentido", 27.85, 28.43], ["de", 28.483, 28.59], ["la", 28.617, 28.67], ["casa.", 28.75, 29.23]], "e": "🥹"}];
-const N = { 'ruta-1': 97, 'ruta-3': 97, v1: 98, interior: 270, v3: 80, 'barro-figura': 132, v2: 110, 'barro-vasija': 139, 'gordo-visitas': 120, 'gordo-caricia': 141, 'gordo-perro': 120, 'llegada-dia': 97 };
+const CAPS = [{"w": [["¿Sabías", 0.35, 0.75], ["que", 0.77, 0.83], ["en", 0.857, 0.91], ["Santa", 0.963, 1.23], ["Elena", 1.297, 1.63]], "e": "🌲"}, {"w": [["hay", 1.69, 1.87], ["una", 1.91, 2.03], ["cabaña", 2.07, 2.43], ["de", 2.457, 2.51], ["madera", 2.55, 2.91]], "e": ""}, {"w": [["llena", 2.95, 3.23], ["de", 3.257, 3.31], ["arte?", 3.39, 4.19]], "e": "🎨"}, {"w": [["Se", 4.217, 4.27], ["llama", 4.363, 4.83], ["Casa", 4.926, 5.31], ["Amiga.", 5.39, 5.95]], "e": "🏡"}, {"w": [["Es", 6.19, 6.67], ["una", 6.71, 6.83], ["galería", 6.883, 7.23], ["pequeñita,", 7.283, 8.27]], "e": ""}, {"w": [["en", 8.297, 8.35], ["la", 8.377, 8.43], ["vereda", 8.47, 8.83], ["El", 8.91, 9.07], ["Placer,", 9.123, 9.95]], "e": "📍"}, {"w": [["con", 10.01, 10.19], ["obras", 10.243, 10.51], ["y", 10.55, 10.59], ["objetos", 10.65, 11.07]], "e": ""}, {"w": [["de", 11.097, 11.15], ["artistas", 11.207, 11.63], ["y", 11.67, 11.71], ["marcas", 11.75, 12.03], ["de", 12.057, 12.11], ["aquí.", 12.174, 12.59]], "e": ""}, {"w": [["Cerámica,", 12.77, 13.79]], "e": "🏺"}, {"w": [["macetas,", 13.89, 14.59]], "e": "🪴"}, {"w": [["ilustración,", 14.617, 15.39]], "e": "✏️"}, {"w": [["cosmética", 15.486, 16.19], ["natural...", 16.26, 17.23]], "e": "🌿"}, {"w": [["cada", 17.262, 17.39], ["cosa", 17.47, 17.79], ["tiene", 17.83, 18.03], ["una", 18.07, 18.19], ["historia.", 18.252, 18.91]], "e": "✨"}, {"w": [["Ah,", 19.203, 19.71], ["y", 19.91, 20.11], ["no", 20.163, 20.27], ["te", 20.323, 20.43], ["asustes", 20.483, 20.91], ["con", 20.95, 21.07], ["Gordo.", 21.11, 21.63]], "e": "🐾"}, {"w": [["Es", 21.79, 22.11], ["enorme,", 22.179, 22.99]], "e": ""}, {"w": [["pero", 23.022, 23.15], ["es", 23.203, 23.31], ["el", 23.337, 23.39], ["anfitrión", 23.443, 23.95]], "e": "🐶"}, {"w": [["más", 24.01, 24.19], ["consentido", 24.25, 24.83], ["de", 24.883, 24.99], ["la", 25.017, 25.07], ["casa.", 25.15, 25.63]], "e": "🥹"}];
+const N = { 'ruta-1': 97, 'ruta-3': 97, v1: 98, interior: 270, v3: 80, 'barro-figura': 132, v2: 110, 'barro-vasija': 139, 'gordo-visitas': 120, 'gordo-caricia': 141, 'gordo-perro': 120, 'llegada-dia': 97, 'ruta-2': 97 };
 // tomas: [tipo, fuente, inicio, fin, opciones]
 const SH = [
   ['clip', 'ruta-1', 0, 2.0],
   ['clip', 'ruta-3', 2.0, 4.22],
-  ['clip', 'v1', 4.22, 6.19, { off: 16, rate: .6 }],
+  ['clip', 'ruta-2', 4.22, 6.19, { off: 20 }],
   ['foto', 'assets/fotos-hd/interior-2.jpg', 6.19, 8.2],
-  ['clip', 'v3', 8.2, 10.0, { rate: .4 }],
+  ['foto', 'assets/fotos-hd/interior-3.jpg', 8.2, 10.0],
   ['foto', 'assets/fotos-hd/interior-1.jpg', 10.0, 12.77],
   ['foto', 'assets/fotos-hd/ceramica.jpg', 12.77, 13.89],
   ['foto', 'assets/fotos-hd/maceta-buda.jpg', 13.89, 14.62],
   ['foto', 'assets/fotos-hd/ilustracion.jpg', 14.62, 15.49],
   ['foto', 'assets/fotos-hd/alima.jpg', 15.49, 17.26],
-  ['clip', 'v2', 17.26, 19.01],
-  ['clip', 'barro-vasija', 19.01, 22.8, { off: 22 }],
-  ['foto', 'assets/fotos-hd/gordo-puerta.jpg', 22.8, 25.39],
-  ['foto', 'assets/fotos-hd/gordo-udu.jpg', 25.39, 26.62],
-  ['clip', 'gordo-perro', 26.62, 29.42, { off: 26 }],
-  ['clip', 'llegada-dia', 29.42, 99, { rate: .5 }],
+  ['foto', 'assets/fotos-hd/macetas-trio.jpg', 17.26, 19.2],
+  ['foto', 'assets/fotos-hd/gordo-puerta.jpg', 19.2, 21.79],
+  ['foto', 'assets/fotos-hd/gordo-udu.jpg', 21.79, 23.02],
+  ['clip', 'gordo-perro', 23.02, 25.82, { off: 26 }],
+  ['clip', 'llegada-dia', 25.82, 99, { rate: .5 }],
 ];
 const XF = .28; // fundido entre tomas
-const FIN = 29.42, END = 33.68 + VO + 2.6;
+const FIN = 25.82, END = 33.68 - 3.6 + VO + 2.6;
 window.DUR = END;
 const holder = $('shots');
 SH.forEach((s, i) => {
@@ -143,8 +142,8 @@ async function render(t) {
   { const v = p(t, FIN - .1, FIN + .4); $('fin').style.opacity = v;
     const lg = document.querySelector('#fin .logo'), z = p(t, FIN, FIN + .6); lg.style.transform = `scale(${lerp(.5, 1, back(z))})`; lg.style.opacity = z > 0 ? 1 : 0;
     const rise = (el, a) => { const z = p(t, a, a + .45); el.style.opacity = z; el.style.transform = `translateY(${(1 - eo(z)) * 40}px)`; };
-    rise($('f1'), FIN + .05); rise($('f2'), 30.83 + VO - .05); rise($('f3'), 32.61 + VO - .05);
-    rise($('fp1'), 33.4 + VO); rise($('fp2'), 33.8 + VO); }
+    rise($('f1'), FIN + .05); rise($('f2'), 30.83 - 3.6 + VO - .05); rise($('f3'), 32.61 - 3.6 + VO - .05);
+    rise($('fp1'), 33.4 - 3.6 + VO); rise($('fp2'), 33.8 - 3.6 + VO); }
   await Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => { })));
 }
 window.render = render;
