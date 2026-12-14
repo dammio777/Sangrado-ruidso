@@ -73,16 +73,16 @@ const SH = [
   ['clip', 'ruta-1', 0, 2.0],
   ['clip', 'ruta-3', 2.0, 4.22],
   ['clip', 'ruta-2', 4.22, 6.19, { off: 20 }],
-  ['foto', 'assets/fotos-2k/interior-2.jpg', 6.19, 8.2],
-  ['foto', 'assets/fotos-2k/interior-3.jpg', 8.2, 10.0],
-  ['foto', 'assets/fotos-2k/interior-1.jpg', 10.0, 12.77],
-  ['foto', 'assets/fotos-2k/ceramica.jpg', 12.77, 13.89],
-  ['foto', 'assets/fotos-2k/maceta-buda.jpg', 13.89, 14.62],
-  ['foto', 'assets/fotos-2k/ilustracion.jpg', 14.62, 15.49],
-  ['foto', 'assets/fotos-2k/alima.jpg', 15.49, 17.26],
-  ['foto', 'assets/fotos-2k/macetas-trio.jpg', 17.26, 19.2],
-  ['foto', 'assets/fotos-2k/gordo-puerta.jpg', 19.2, 21.79],
-  ['foto', 'assets/fotos-2k/gordo-udu.jpg', 21.79, 23.02],
+  ['foto', 'assets/fotos-4k/interior-2.jpg', 6.19, 8.2],
+  ['foto', 'assets/fotos-4k/interior-3.jpg', 8.2, 10.0],
+  ['foto', 'assets/fotos-4k/interior-1.jpg', 10.0, 12.77],
+  ['foto', 'assets/fotos-4k/ceramica.jpg', 12.77, 13.89],
+  ['foto', 'assets/fotos-4k/maceta-buda.jpg', 13.89, 14.62],
+  ['foto', 'assets/fotos-4k/ilustracion.jpg', 14.62, 15.49],
+  ['foto', 'assets/fotos-4k/alima.jpg', 15.49, 17.26],
+  ['foto', 'assets/fotos-4k/macetas-trio.jpg', 17.26, 19.2],
+  ['foto', 'assets/fotos-4k/gordo-puerta.jpg', 19.2, 21.79],
+  ['foto', 'assets/fotos-4k/gordo-udu.jpg', 21.79, 23.02],
   ['clip', 'gordo-perro', 23.02, 25.82, { off: 26 }],
   ['clip', 'llegada-dia', 25.82, 99, { rate: .5 }],
 ];
@@ -97,7 +97,7 @@ SH.forEach((s, i) => {
   if (s[0] === 'card') d.innerHTML = `<img class="blur" src="${s[1]}"><div class="card"><img src="${s[1]}"></div>`;
   holder.appendChild(d); s.el = d;
 });
-const src = (n, f) => `assets/clips-2k/${n}/${String(clamp(f, 1, N[n])).padStart(4, '0')}.jpg`;
+const src = (n, f) => `assets/clips-4k/${n}/${String(clamp(f, 1, N[n])).padStart(4, '0')}.jpg`;
 // subtítulos
 const cap = $('cap'); let capIdx = -2;
 function buildCap(i) {

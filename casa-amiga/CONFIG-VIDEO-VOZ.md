@@ -103,3 +103,11 @@ Pega este documento completo en otra sesión de Claude para que haga videos con 
   - Fundidos de 0,5 s, tono cálido (soft-light naranja al 16 %) y viñeta suave.
   - Corazones 🧡 que suben mientras lo consienten.
   - Cierre con la foto de la cabaña al atardecer en tarjeta sobre fondo desenfocado.
+
+## 12. Versión final en 4K con jazz (actualización)
+- Upscale con IA a 2160x3840: `RES=4k python3 tools/upscale_ia.py`, que genera `assets/clips-4k` y `assets/fotos-4k`.
+- Render: `DSF=2 LEVEL=5.2 MAXRATE=60M BUFSIZE=120M bash par_render.sh <pagina> salida.mp4 4 60`. Tarda unos 25 min por video de 30 s.
+- Música: jazz suave que pasó el usuario. Es una pista de 4 min a 105 BPM, repetida 15 veces en el MP3.
+  - **Casa Amiga:** desde el segundo 0 de la canción, a −6,5 dB.
+  - **Gordo:** desde el segundo 213,5, a −9,4 dB, para que el acorde final de la canción caiga justo cuando aparece la tarjeta de cierre (23 s).
+  - En los dos: fade in, fade out de 2,5 s, música unos 14–15 dB por debajo de la voz y mezcla final en −14 LUFS.

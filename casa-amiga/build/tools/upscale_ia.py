@@ -1,8 +1,9 @@
 # Upscale con IA (FSRCNN x2, OpenCV dnn_superres) de clips y fotos a 1440x2560 (2K vertical).
-# Uso: python3 tools/upscale_ia.py   (desde casa-amiga/build). Modelo en /tmp/sr/FSRCNN_x2.pb
+# Uso: python3 tools/upscale_ia.py  (RES=4k para 2160x3840)   (desde casa-amiga/build). Modelo en /tmp/sr/FSRCNN_x2.pb
 import cv2, os, glob, sys
 from multiprocessing import Pool
-W, H = 1440, 2560
+W, H = (2160, 3840) if os.environ.get('RES') == '4k' else (1440, 2560)
+TAG = '4k' if os.environ.get('RES') == '4k' else '2k'
 M = '../material/'
 CLIPS = ['ruta-1', 'ruta-2', 'ruta-3', 'ruta-4', 'gordo-perro', 'llegada-dia']
 FOTOS = {  # nombre: (original, centro x, centro y)
@@ -36,11 +37,11 @@ def job(a):
 if __name__ == '__main__':
     jobs = []
     for n in CLIPS:
-        os.makedirs(f'assets/clips-2k/{n}', exist_ok=True)
-        for f in sorted(glob.glob(f'assets/clips/{n}/*.jpg')): jobs.append(('cover', f, f'assets/clips-2k/{n}/' + os.path.basename(f), .5, .5))
-    os.makedirs('assets/fotos-2k', exist_ok=True)
-    for k, (f, cx, cy) in FOTOS.items(): jobs.append(('cover', M + f, f'assets/fotos-2k/{k}.jpg', cx, cy))
-    jobs.append(('raw', M + 'fotos-3/04-cabana-atardecer-perro.jpg', 'assets/fotos-2k/cabana-atardecer.jpg', .5, .5))
+        os.makedirs(f'assets/clips-{TAG}/{n}', exist_ok=True)
+        for f in sorted(glob.glob(f'assets/clips/{n}/*.jpg')): jobs.append(('cover', f, f'assets/clips-{TAG}/{n}/' + os.path.basename(f), .5, .5))
+    os.makedirs(f'assets/fotos-{TAG}', exist_ok=True)
+    for k, (f, cx, cy) in FOTOS.items(): jobs.append(('cover', M + f, f'assets/fotos-{TAG}/{k}.jpg', cx, cy))
+    jobs.append(('raw', M + 'fotos-3/04-cabana-atardecer-perro.jpg', f'assets/fotos-{TAG}/cabana-atardecer.jpg', .5, .5))
     with Pool(4) as p:
         for i, _ in enumerate(p.imap_unordered(job, jobs)):
             if i % 50 == 0: print(i, '/', len(jobs), flush=True)
