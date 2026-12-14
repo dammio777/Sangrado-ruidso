@@ -71,7 +71,9 @@ def eleven(text):
         req = urllib.request.Request('https://api.elevenlabs.io/v1/audio-isolation', data=body,
                                      headers={'xi-api-key': 'proxy', 'Content-Type': f'multipart/form-data; boundary={bnd}'})
         open(iso, 'wb').write(urllib.request.urlopen(req, timeout=300).read())
-    return iso, r['alignment']
+    limpia = p[:-5] + '_limpia.wav'   # quita el eco propio de la voz (WPE + expansor de colas), misma duración
+    if not os.path.exists(limpia): subprocess.run([sys.executable, os.path.join(HERE, 'dereverb.py'), iso, limpia], check=True)
+    return limpia, r['alignment']
 
 LEAD = 0.12
 FULL = ' '.join(L['say'] for L in LINES)
@@ -314,14 +316,22 @@ def mix_audio(path):
     for L in LINES:
         for txt, w in (L['shots'][0][3] if L['shots'][0][0] == 'card' else []): ev.append(('pop.mp3', word_t(L, w) - 0.05, -13))
     ins = ['-i', VOZ_MP3, '-stream_loop', '-1', '-i', f'{SFX}/ambiente_noche.mp3']; fl = []
-    fl.append(f'[0:a]adelay={int(LEAD*1000)}|{int(LEAD*1000)},highpass=f=95,equalizer=f=250:t=q:w=1.2:g=-4,equalizer=f=3200:t=q:w=1.0:g=4,equalizer=f=9000:t=q:w=1.0:g=2.5,deesser=i=0.3,acompressor=threshold=-22dB:ratio=3:attack=4:release=80:makeup=3,volume=1.0[v]')
+    fl.append(f'[0:a]adelay={int(LEAD*1000)}|{int(LEAD*1000)},highpass=f=95,equalizer=f=250:t=q:w=1.2:g=-4,equalizer=f=3200:t=q:w=1.0:g=4,equalizer=f=9000:t=q:w=1.0:g=2.5,deesser=i=0.3,acompressor=threshold=-18dB:ratio=2:attack=5:release=60:makeup=2,volume=1.0[v]')
     fl.append(f'[1:a]atrim=0:{DUR:.2f},afade=t=in:d=0.4,afade=t=out:st={DUR-0.6:.2f}:d=0.6,volume=-32dB[amb]')
     labs = ['[v]', '[amb]']
     for j, (f, t0, db) in enumerate(ev):
         ins += ['-i', f'{SFX}/{f}']; n = j + 2
         fl.append(f'[{n}:a]adelay={max(0,int(t0*1000))}|{max(0,int(t0*1000))},volume={db}dB[e{j}]'); labs.append(f'[e{j}]')
-    fl.append(f'{"".join(labs)}amix=inputs={len(labs)}:normalize=0:duration=first,apad,atrim=0:{DUR:.2f},loudnorm=I=-14:TP=-1.2:LRA=9[out]')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', path], check=True)
+    fl.append(f'{"".join(labs)}amix=inputs={len(labs)}:normalize=0:duration=first,apad,atrim=0:{DUR:.2f}[out]')
+    pre = path[:-4] + '_pre.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', pre], check=True)
+    # loudnorm en dos pasadas y modo lineal: sube todo parejo, sin levantar las colas (el modo dinámico las hace sonar a eco)
+    err = subprocess.run(['ffmpeg', '-hide_banner', '-i', pre, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'],
+                         capture_output=True, text=True).stderr
+    m = json.loads(err[err.rindex('{'):err.rindex('}') + 1])
+    ln = (f"loudnorm=I=-14:TP=-1.2:LRA=11:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+          f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-af', ln, '-ar', '48000', path], check=True); os.remove(pre)
 
 if __name__ == '__main__':
     print('duración', round(DUR, 2), 's · tomas', len(SHOTS), '· voz ElevenLabs', VOZ)
