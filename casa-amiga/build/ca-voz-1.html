@@ -16,11 +16,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#1a120c}
 .shot .blur{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(40px) brightness(.85) saturate(1.1)}
 .shot .card{position:absolute;left:60px;right:60px;top:420px;height:720px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .shot .card img{width:100%;height:100%;object-fit:cover}
-#shade{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(rgba(20,10,4,0),rgba(20,10,4,.55));pointer-events:none}
+#shade{position:absolute;left:0;right:0;bottom:0;height:1000px;background:linear-gradient(rgba(20,10,4,0),rgba(20,10,4,.42) 45%,rgba(20,10,4,.62));pointer-events:none}
 #shadeT{position:absolute;left:0;right:0;top:0;height:360px;background:linear-gradient(rgba(20,10,4,.35),rgba(20,10,4,0));pointer-events:none}
 /* subtítulos estilo iOS */
-#cap{position:absolute;left:70px;right:70px;top:1280px;text-align:center;color:#fff;font-weight:800;font-size:70px;line-height:1.12;letter-spacing:-.02em;text-shadow:0 3px 18px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35)}
-#cap .w{display:inline-block;margin:0 .12em;opacity:.38;transition:none}
+#cap{position:absolute;left:70px;right:70px;top:1280px;text-align:center;color:#fff;font-weight:800;font-size:70px;line-height:1.12;letter-spacing:-.02em;text-shadow:0 3px 18px rgba(0,0,0,.5),0 1px 4px rgba(0,0,0,.55)}
+#cap .w{display:inline-block;margin:0 .12em;opacity:.55;transition:none}
 #cap .w.on{opacity:1}
 #cap .em{display:inline-block;margin-left:.15em;font-family:'AppleEmoji';font-weight:400;text-shadow:none}
 /* pastillas */
@@ -30,7 +30,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#1a120c}
 #brand{left:44px;top:150px;padding:10px 26px 10px 10px;font-size:28px;opacity:0}
 #brand img{width:64px;height:64px;border-radius:50%}
 /* final */
-#fin{position:absolute;inset:0;opacity:0}
+#fin{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 80% 55% at 50% 52%,rgba(20,10,4,.42),rgba(20,10,4,.12))}
 #fin .logo{position:absolute;left:50%;top:560px;width:300px;height:300px;margin-left:-150px;border-radius:50%;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 #fin .t1{position:absolute;left:0;right:0;top:910px;text-align:center;color:#fff;font-weight:800;font-size:120px;letter-spacing:-.035em;text-shadow:0 4px 24px rgba(0,0,0,.4)}
 #fin .t2{position:absolute;left:0;right:0;top:1060px;text-align:center;color:#fff;font-weight:600;font-size:54px;letter-spacing:-.02em;text-shadow:0 3px 16px rgba(0,0,0,.45)}
@@ -119,7 +119,7 @@ async function render(t) {
       const sname = src(name, f); if (img.getAttribute('src') !== sname) img.setAttribute('src', sname);
       img.style.transform = `scale(${lerp(1.07, 1.0, eio(clamp(u / Math.max(len, 3))))})`;
     } else if (kind === 'foto') {
-      el.querySelector('img.v').style.transform = `scale(${lerp(1.12, 1.02, eio(clamp(u / len)))})`;
+      { const k = eio(clamp(u / len)), dir = i % 2 ? 1 : -1; const sc = i % 2 ? lerp(1.03, 1.12, k) : lerp(1.12, 1.03, k); el.querySelector('img.v').style.transform = `scale(${sc}) translateX(${dir * lerp(-14, 14, k)}px)`; }
     } else {
       const c = el.querySelector('.card'), z = eo(p(u, 0, .45));
       c.style.transform = `translateY(${(1 - z) * 120}px) scale(${lerp(.92, 1, z) * lerp(1, 1.03, clamp(u / len))})`;
