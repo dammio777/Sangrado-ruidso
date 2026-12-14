@@ -28,7 +28,7 @@ AMB = (255, 196, 64); WHITE = (255, 255, 255); INK = (17, 17, 17)
 R = lambda p: os.path.join(AB, p)
 FOTOS = {'patacones': R('19-nuevos/raw/patacones_b.jpg'), 'chuzo': R('19-nuevos/raw/chuzo_a.jpg'),
          'torre': R('19-nuevos/raw/torre_b.jpg'), 'airbus': R('18-regalo/assets/airbus_sr.png')}
-VOZ = os.environ.get('VOZ', '3Fx71T889APcHRu4VtQf')   # voz oficial de Aero Burger: «Medellín» (ElevenLabs, casting 27); se cambia con la variable VOZ
+VOZ = os.environ.get('VOZ', 'CUpuXTxjB4hhpAJNei6V')   # voz de Aero Burger: «Valentina» (ElevenLabs, la más limpia del casting: 30 ms de eco); se cambia con la variable VOZ
 
 # ---------------- guion ----------------
 # shots: ('clip', nombre, inicio_s) | ('card', foto, etiqueta, [chips]) ; trans = transición AL ENTRAR a esa toma
@@ -42,7 +42,7 @@ LINES = [
  dict(say="Todo el lugar está ambientado en la aviación…", sticker=('✈️', 'aviación'),
       shots=[('clip', 'noche_letrero_recorrido', 6.7, 'whip')]),
  dict(say="cada detalle te hace sentir listo para despegar.", sticker=('🛫', 'despegar'),
-      shots=[('clip', 'luna', 1.34, 'flash', dict(dur=0.85, quieto=True)), ('clip', 'noche_lampara_luna', 2.9, 'cut')]),
+      shots=[('clip', 'luna', 1.34, 'flash', dict(dur=0.85, quieto=True)), ('clip', 'noche_lampara_luna', 2.6, 'cut')]),
  dict(say="Y la carta está a la altura.", sticker=('🤤', 'altura'), shots=[('clip', 'noche_letrero_recorrido', 9.6, 'whip')], punch='altura'),
  dict(say="Canasta de patacón…", caps=False, shots=[('card', 'patacones', 'Canasta de patacón', [], 'whip')]),
  dict(say="chuzo con papitas…", caps=False, shots=[('card', 'chuzo', 'Chuzo con papitas', [], 'whip')]),
@@ -50,7 +50,7 @@ LINES = [
  dict(say="y la Airbus: doble carne, doble cheddar y tocineta.", caps=False, sticker=('🔥', 'tocineta'),
       shots=[('card', 'airbus', 'Airbus', [('doble carne', 'carne'), ('doble cheddar', 'cheddar'), ('tocineta', 'tocineta')], 'whip')]),
  dict(say="Guárdalo y envíaselo a tu copiloto de esta noche.", sticker=('📌', 'Guárdalo'),
-      shots=[('clip', 'noche_letrero_recorrido', 17.9, 'flash')], end=True),
+      shots=[('clip', 'noche_letrero_recorrido', 17.2, 'flash')], end=True),
 ]
 
 # ---------------- voz (ElevenLabs con tiempos por carácter) ----------------
