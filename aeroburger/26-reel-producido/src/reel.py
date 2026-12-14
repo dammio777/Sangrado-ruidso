@@ -35,35 +35,43 @@ VOZ = os.environ.get('VOZ', '3Fx71T889APcHRu4VtQf')   # voz oficial de Aero Burg
 # sticker: emoji grande que salta en la palabra indicada; caps=False oculta subtítulos (la tarjeta lleva el texto)
 HOOK = 'Plan para esta noche\ncerca de Medellín 👀'
 LINES = [
- dict(say="Si estás en Medellín y no sabes qué hacer esta noche… mira esto.", sticker=('👀', 'mira'),
+ dict(say="¿Buscas un plan distinto para esta noche? Mira esto.", sticker=('👀', 'mira'),
       shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut'), ('clip', 'noche_letrero_recorrido', 4.2, 'flash')], punch='mira'),
- dict(say="Subes a Santa Elena: terraza al aire libre, llena de lucecitas.", sticker=('✨', 'lucecitas'),
+ dict(say="En Santa Elena: una terraza al aire libre, iluminada con luces cálidas.", sticker=('✨', 'luces'),
       shots=[('clip', 'noche_terraza', 1.6, 'whip')], loc=True),
- dict(say="Un avión en la pared…", sticker=('✈️', 'avión'), shots=[('clip', 'noche_letrero_recorrido', 6.7, 'whip')]),
- dict(say="y una luna gigante adentro.", sticker=('🌕', 'luna'),
-      shots=[('clip', 'luna', 0.0, 'flash'), ('clip', 'noche_lampara_luna', 2.4, 'cut')], punch='gigante'),
- dict(say="Pero lo mejor… es la comida.", sticker=('🤤', 'comida'), shots=[('clip', 'noche_letrero_recorrido', 9.6, 'whip')], punch='comida'),
+ dict(say="Todo el lugar está ambientado en la aviación…", sticker=('✈️', 'aviación'),
+      shots=[('clip', 'noche_letrero_recorrido', 6.7, 'whip')]),
+ dict(say="cada detalle te hace sentir listo para despegar.", sticker=('🛫', 'despegar'),
+      shots=[('clip', 'luna', 1.34, 'flash', dict(dur=0.85, quieto=True)), ('clip', 'noche_lampara_luna', 2.9, 'cut')]),
+ dict(say="Y la carta está a la altura.", sticker=('🤤', 'altura'), shots=[('clip', 'noche_letrero_recorrido', 9.6, 'whip')], punch='altura'),
  dict(say="Canasta de patacón…", caps=False, shots=[('card', 'patacones', 'Canasta de patacón', [], 'whip')]),
  dict(say="chuzo con papitas…", caps=False, shots=[('card', 'chuzo', 'Chuzo con papitas', [], 'whip')]),
  dict(say="la Torre de Control…", caps=False, shots=[('card', 'torre', 'Torre de Control', [], 'whip')]),
  dict(say="y la Airbus: doble carne, doble cheddar y tocineta.", caps=False, sticker=('🔥', 'tocineta'),
       shots=[('card', 'airbus', 'Airbus', [('doble carne', 'carne'), ('doble cheddar', 'cheddar'), ('tocineta', 'tocineta')], 'whip')]),
- dict(say="Guárdalo, y mándaselo a quien te vas a llevar.", sticker=('📌', 'Guárdalo'),
-      shots=[('clip', 'noche_letrero_recorrido', 18.4, 'flash')], end=True),
+ dict(say="Guárdalo y envíaselo a tu copiloto de esta noche.", sticker=('📌', 'Guárdalo'),
+      shots=[('clip', 'noche_letrero_recorrido', 17.9, 'flash')], end=True),
 ]
 
 # ---------------- voz (ElevenLabs con tiempos por carácter) ----------------
 def eleven(text):
-    key = hashlib.md5(f'{VOZ}|v3|{text}'.encode()).hexdigest(); p = f'{CACHE}/{key}.json'
+    key = hashlib.md5(f'{VOZ}|v4|{text}'.encode()).hexdigest(); p = f'{CACHE}/{key}.json'
     if not os.path.exists(p):
         body = dict(text=text, model_id='eleven_multilingual_v2', language_code='es',
-                    voice_settings=dict(stability=0.35, similarity_boost=0.8, style=0.45, use_speaker_boost=True, speed=1.1))
+                    voice_settings=dict(stability=0.5, similarity_boost=0.8, style=0.15, use_speaker_boost=True, speed=1.0))  # velocidad natural: acelerar mete artefactos
         req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOZ}/with-timestamps?output_format=mp3_44100_128',
                                      data=json.dumps(body).encode(), headers={'xi-api-key': 'proxy', 'Content-Type': 'application/json'})
         json.dump(json.loads(urllib.request.urlopen(req, timeout=180).read()), open(p, 'w'))
     r = json.load(open(p)); mp3 = p[:-5] + '.mp3'
     if not os.path.exists(mp3): open(mp3, 'wb').write(base64.b64decode(r['audio_base64']))
-    return mp3, r['alignment']
+    iso = p[:-5] + '_iso.mp3'   # aislador de voz de ElevenLabs: quita eco/sala de la grabación de la voz (misma duración)
+    if not os.path.exists(iso):
+        bnd = 'aeroburgerbnd'; data = open(mp3, 'rb').read()
+        body = (f'--{bnd}\r\nContent-Disposition: form-data; name="audio"; filename="voz.mp3"\r\nContent-Type: audio/mpeg\r\n\r\n').encode() + data + f'\r\n--{bnd}--\r\n'.encode()
+        req = urllib.request.Request('https://api.elevenlabs.io/v1/audio-isolation', data=body,
+                                     headers={'xi-api-key': 'proxy', 'Content-Type': f'multipart/form-data; boundary={bnd}'})
+        open(iso, 'wb').write(urllib.request.urlopen(req, timeout=300).read())
+    return iso, r['alignment']
 
 LEAD = 0.12
 FULL = ' '.join(L['say'] for L in LINES)
@@ -85,9 +93,13 @@ SHOTS = []
 for i, L in enumerate(LINES):
     a = 0.0 if i == 0 else (LINES[i - 1]['t1'] + L['t0']) / 2 - 0.04
     b = DUR if i == len(LINES) - 1 else (L['t1'] + LINES[i + 1]['t0']) / 2 - 0.04
-    n = len(L['shots'])
-    for k, sh in enumerate(L['shots']):
-        SHOTS.append(dict(a=a + (b - a) * k / n, b=a + (b - a) * (k + 1) / n, sh=sh, line=L, trans=sh[-1]))
+    opt = [sh[4] if sh[0] == 'clip' and len(sh) > 4 else {} for sh in L['shots']]
+    fija = sum(o.get('dur', 0) for o in opt); libres = sum(1 for o in opt if 'dur' not in o)
+    x = a
+    for sh, o in zip(L['shots'], opt):
+        d = o.get('dur', (b - a - fija) / max(1, libres))
+        SHOTS.append(dict(a=x, b=x + d, sh=sh[:4] if sh[0] == 'clip' else sh, line=L, trans=sh[3] if sh[0] == 'clip' else sh[-1], quieto=o.get('quieto', False)))
+        x += d
 PUNCH = [word_t(L, L['punch']) for L in LINES if L.get('punch')]
 
 # ---------------- lectura de video (por toma, en memoria solo lo necesario) ----------------
@@ -186,6 +198,7 @@ def shot_img(idx, t):
     s = SHOTS[idx]; u = max(0, t - s['a']); span = s['b'] - s['a']
     if s['sh'][0] == 'card': return card_frame(s, t).convert('RGB')
     fr = clip_frames(idx); im = Image.fromarray(fr[min(int(u * FPS), len(fr) - 1)])
+    if s['quieto']: return im                                                # toma sin zoom (tal cual se grabó)
     z = 1.0 + 0.06 * u / max(span, 0.5)                                     # push-in lento
     for tp in PUNCH:                                                          # punch-in en la palabra clave
         if s['a'] <= tp < s['b'] and t >= tp: z *= 1 + 0.09 * ease_out((t - tp) / 0.12)
@@ -301,8 +314,8 @@ def mix_audio(path):
     for L in LINES:
         for txt, w in (L['shots'][0][3] if L['shots'][0][0] == 'card' else []): ev.append(('pop.mp3', word_t(L, w) - 0.05, -13))
     ins = ['-i', VOZ_MP3, '-stream_loop', '-1', '-i', f'{SFX}/ambiente_noche.mp3']; fl = []
-    fl.append(f'[0:a]adelay={int(LEAD*1000)}|{int(LEAD*1000)},highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90,volume=1.0[v]')
-    fl.append(f'[1:a]atrim=0:{DUR:.2f},afade=t=in:d=0.4,afade=t=out:st={DUR-0.6:.2f}:d=0.6,volume=-24dB[amb]')
+    fl.append(f'[0:a]adelay={int(LEAD*1000)}|{int(LEAD*1000)},highpass=f=95,equalizer=f=250:t=q:w=1.2:g=-4,equalizer=f=3200:t=q:w=1.0:g=4,equalizer=f=9000:t=q:w=1.0:g=2.5,deesser=i=0.3,acompressor=threshold=-22dB:ratio=3:attack=4:release=80:makeup=3,volume=1.0[v]')
+    fl.append(f'[1:a]atrim=0:{DUR:.2f},afade=t=in:d=0.4,afade=t=out:st={DUR-0.6:.2f}:d=0.6,volume=-32dB[amb]')
     labs = ['[v]', '[amb]']
     for j, (f, t0, db) in enumerate(ev):
         ins += ['-i', f'{SFX}/{f}']; n = j + 2
