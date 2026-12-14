@@ -28,7 +28,7 @@ AMB = (255, 196, 64); WHITE = (255, 255, 255); INK = (17, 17, 17)
 R = lambda p: os.path.join(AB, p)
 FOTOS = {'patacones': R('19-nuevos/raw/patacones_b.jpg'), 'chuzo': R('19-nuevos/raw/chuzo_a.jpg'),
          'torre': R('19-nuevos/raw/torre_b.jpg'), 'airbus': R('18-regalo/assets/airbus_sr.png')}
-VOZ = os.environ.get('VOZ', 'CUpuXTxjB4hhpAJNei6V')   # voz de Aero Burger: «Valentina» (ElevenLabs, la más limpia del casting: 30 ms de eco), fluida (sin pausas largas); se cambia con la variable VOZ
+VOZ = os.environ.get('VOZ', 'yfUfwZTRubVrsUZWqzwp')   # Lina — voz de la primera versión (ElevenLabs multilingual v2); se cambia con la variable VOZ
 
 # ---------------- guion ----------------
 # shots: ('clip', nombre, inicio_s) | ('card', foto, etiqueta, [chips]) ; trans = transición AL ENTRAR a esa toma
@@ -55,41 +55,16 @@ LINES = [
 
 # ---------------- voz (ElevenLabs con tiempos por carácter) ----------------
 def eleven(text):
-    """Voz limpia de ElevenLabs, sin procesar (Turbo v2.5, velocidad 1.1). Los «…» se leen como coma (mismo largo: los índices no cambian)."""
-    key = hashlib.md5(f'{VOZ}|v6|{text}'.encode()).hexdigest(); p = f'{CACHE}/{key}.json'
+    key = hashlib.md5(f'{VOZ}|v3|{text}'.encode()).hexdigest(); p = f'{CACHE}/{key}.json'
     if not os.path.exists(p):
-        body = dict(text=text.replace('…', ','), model_id='eleven_turbo_v2_5', language_code='es', voice_settings=dict(speed=1.1))
+        body = dict(text=text, model_id='eleven_multilingual_v2', language_code='es',
+                    voice_settings=dict(stability=0.35, similarity_boost=0.8, style=0.45, use_speaker_boost=True, speed=1.1))
         req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOZ}/with-timestamps?output_format=mp3_44100_128',
                                      data=json.dumps(body).encode(), headers={'xi-api-key': 'proxy', 'Content-Type': 'application/json'})
         json.dump(json.loads(urllib.request.urlopen(req, timeout=180).read()), open(p, 'w'))
     r = json.load(open(p)); mp3 = p[:-5] + '.mp3'
     if not os.path.exists(mp3): open(mp3, 'wb').write(base64.b64decode(r['audio_base64']))
-    return fluida(mp3, r['alignment'], text, p[:-5] + '_fluida.wav')
-
-def fluida(mp3, al, text, out, dentro=0.10, entre=0.22, margen=0.05):
-    """Quita pausas largas cortando SOLO silencio: deja máx. `dentro` s entre palabras y `entre` s tras punto/pregunta.
-    Devuelve el audio y la alineación con los tiempos corridos (los subtítulos siguen cuadrados)."""
-    SR = 44100
-    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', mp3, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
-                                     capture_output=True).stdout, np.float32)
-    cs, ce = al['character_start_times_seconds'], al['character_end_times_seconds']
-    words = [(m.start(), m.end() - 1) for m in re.finditer(r'\S+', text)]
-    cortes = []   # (inicio, fin) en segundos a eliminar
-    for (a0, a1), (b0, b1) in zip(words, words[1:]):
-        g0, g1 = ce[a1], cs[b0]; tope = entre if text[a1] in '.?!' else dentro
-        if g1 - g0 > tope:
-            c0, c1 = g0 + margen, g1 - margen; quitar = (g1 - g0) - tope
-            if quitar <= 0 or c1 <= c0: continue
-            mid = (c0 + c1) / 2; q0, q1 = max(c0, mid - quitar / 2), min(c1, mid + quitar / 2)
-            seg = x[int(q0 * SR):int(q1 * SR)]
-            if len(seg) and np.sqrt((seg ** 2).mean()) < 0.02: cortes.append((q0, q1))   # solo si de verdad es silencio
-    keep, t = [], 0.0
-    for q0, q1 in cortes: keep.append(x[int(t * SR):int(q0 * SR)]); t = q1
-    keep.append(x[int(t * SR):]); y = np.concatenate(keep)
-    def mover(v): return v - sum(min(q1, v) - q0 for q0, q1 in cortes if v > q0)
-    al2 = dict(al, character_start_times_seconds=[mover(v) for v in cs], character_end_times_seconds=[mover(v) for v in ce])
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', out], input=y.tobytes(), check=True)
-    return out, al2
+    return mp3, r['alignment']
 
 LEAD = 0.12
 FULL = ' '.join(L['say'] for L in LINES)
@@ -332,22 +307,14 @@ def mix_audio(path):
     for L in LINES:
         for txt, w in (L['shots'][0][3] if L['shots'][0][0] == 'card' else []): ev.append(('pop.mp3', word_t(L, w) - 0.05, -13))
     ins = ['-i', VOZ_MP3, '-stream_loop', '-1', '-i', f'{SFX}/ambiente_noche.mp3']; fl = []
-    fl.append(f'[0:a]adelay={int(LEAD*1000)}|{int(LEAD*1000)},highpass=f=80[v]')
-    fl.append(f'[1:a]atrim=0:{DUR:.2f},afade=t=in:d=0.4,afade=t=out:st={DUR-0.6:.2f}:d=0.6,volume=-32dB[amb]')
+    fl.append(f'[0:a]adelay={int(LEAD*1000)}|{int(LEAD*1000)},highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90,volume=1.0[v]')
+    fl.append(f'[1:a]atrim=0:{DUR:.2f},afade=t=in:d=0.4,afade=t=out:st={DUR-0.6:.2f}:d=0.6,volume=-24dB[amb]')
     labs = ['[v]', '[amb]']
     for j, (f, t0, db) in enumerate(ev):
         ins += ['-i', f'{SFX}/{f}']; n = j + 2
         fl.append(f'[{n}:a]adelay={max(0,int(t0*1000))}|{max(0,int(t0*1000))},volume={db}dB[e{j}]'); labs.append(f'[e{j}]')
-    fl.append(f'{"".join(labs)}amix=inputs={len(labs)}:normalize=0:duration=first,apad,atrim=0:{DUR:.2f}[out]')
-    pre = path[:-4] + '_pre.wav'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', pre], check=True)
-    # loudnorm en dos pasadas y modo lineal: sube todo parejo, sin levantar las colas (el modo dinámico las hace sonar a eco)
-    err = subprocess.run(['ffmpeg', '-hide_banner', '-i', pre, '-af', 'loudnorm=I=-14:TP=-1.2:LRA=11:print_format=json', '-f', 'null', '-'],
-                         capture_output=True, text=True).stderr
-    m = json.loads(err[err.rindex('{'):err.rindex('}') + 1])
-    ln = (f"loudnorm=I=-14:TP=-1.2:LRA=11:linear=true:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
-          f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}")
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-af', ln, '-ar', '48000', path], check=True); os.remove(pre)
+    fl.append(f'{"".join(labs)}amix=inputs={len(labs)}:normalize=0:duration=first,apad,atrim=0:{DUR:.2f},loudnorm=I=-14:TP=-1.2:LRA=9[out]')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *ins, '-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', path], check=True)
 
 if __name__ == '__main__':
     print('duración', round(DUR, 2), 's · tomas', len(SHOTS), '· voz ElevenLabs', VOZ)
