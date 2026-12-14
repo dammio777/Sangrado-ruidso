@@ -118,15 +118,28 @@ def zoom(img, s, cx=0.5, cy=0.5):
     return img.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + w, y0 + h))
 
 # ---------------- tarjetas de comida ----------------
+def realce(im):
+    """Platos más luminosos y nítidos: quita algo de dominante naranja, sube sombras, contraste local y color."""
+    a = np.asarray(im, np.float32) / 255
+    m = a.reshape(-1, 3).mean(0); a = a * (1 + 0.3 * (m.mean() / m - 1))           # balance de blancos suave (menos naranja = menos "quemado")
+    L = a @ np.array([0.299, 0.587, 0.114], np.float32)
+    gam = min(1, max(0.55, np.log(0.5) / np.log(max(np.percentile(L, 50), 1e-3))))
+    a = a * ((np.clip(L, 1e-4, 1) ** gam) / np.clip(L, 1e-4, None))[..., None]   # exposición (gamma sobre luminancia)
+    a = a / max(np.percentile(a, 99.7), 0.92)
+    g = a.mean(2, keepdims=True); a = g + (a - g) * 1.02
+    o = (np.clip(a, 0, 1) * 255).astype(np.uint8)
+    b = np.asarray(Image.fromarray(o).filter(ImageFilter.GaussianBlur(30)), np.float32)
+    return Image.fromarray(np.clip(o + 0.12 * (o.astype(np.float32) - b), 0, 255).astype(np.uint8))
+
 _card = {}
 def card_assets(key):
     if key not in _card:
-        im = ImageOps.exif_transpose(Image.open(FOTOS[key])).convert('RGB')
+        im = realce(ImageOps.exif_transpose(Image.open(FOTOS[key])).convert('RGB'))
         s = max(W / im.width, H / im.height); bg = im.resize((int(im.width * s) + 2, int(im.height * s) + 2), Image.LANCZOS)
         bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
-        bg = Image.blend(bg.filter(ImageFilter.GaussianBlur(45)), Image.new('RGB', (W, H), (12, 8, 6)), 0.45)
+        bg = Image.blend(bg.filter(ImageFilter.GaussianBlur(45)), Image.new('RGB', (W, H), (12, 8, 6)), 0.40)
         cw, ch = 900, 1120; s = min(cw / im.width, ch / im.height)
-        fg = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS).convert('RGBA')
+        fg = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.1, 85, 2)).convert('RGBA')
         m = Image.new('L', fg.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, fg.width - 1, fg.height - 1), 44, fill=255); fg.putalpha(m)
         pad = 60; sh = Image.new('RGBA', (fg.width + pad * 2, fg.height + pad * 2), (0, 0, 0, 0))
         ImageDraw.Draw(sh).rounded_rectangle((pad, pad + 18, pad + fg.width, pad + fg.height + 18), 44, fill=(0, 0, 0, 170))
@@ -155,8 +168,8 @@ def paste_scaled(base, layer, cx, cy, s, rot=0.0, alpha=1.0):
 def card_frame(s, t):
     _, key, label, chips, _t = s['sh']; bg, cd = card_assets(key); u = t - s['a']; span = s['b'] - s['a']
     base = zoom(bg, 1.04 + 0.03 * u / span).convert('RGBA')
-    p = spring(u / 0.55); sc = 0.82 + 0.18 * p; rot = (1 - p) * -5 + 1.2 * math.sin(u * 1.6) * 0.4
-    paste_scaled(base, cd, W / 2, 860 - (1 - p) * 140, sc * (1 + 0.025 * u / span), rot)
+    p = spring(u / 0.55) if u < 0.75 else 1.0; sc = 0.82 + 0.18 * p; rot = (1 - p) * -5   # al asentarse queda a escala 1:1 → nítida
+    paste_scaled(base, cd, W / 2, 860 - (1 - p) * 140, sc, rot)
     lp = spring((u - 0.12) / 0.5); paste_scaled(base, pill(label, F_PILL), W / 2, 1530, 0.7 + 0.3 * lp, (1 - lp) * 6, min(1, lp * 1.4))
     L = s['line']
     cps = [pill(txt, F_CHIP, fg=INK, bg=AMB + (250,), padx=26, pady=14) for txt, w in chips]; gap = 18
@@ -175,7 +188,9 @@ LUT = LUT.astype(np.uint8)
 yy, xx = np.mgrid[0:H, 0:W]; vg = ((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.6)) ** 2
 VIG = (1 - 0.38 * np.clip(vg - 0.25, 0, 1) ** 1.3)[..., None].astype(np.float32)
 rng = np.random.default_rng(7); GRAIN = [rng.normal(0, 5.0, (H // 2, W // 2, 1)).astype(np.float32) for _ in range(6)]
-def grade(arr, i):
+def grade(arr, i, card=False):
+    if card:                                                  # tarjetas de comida: sin curva oscura, sin viñeta ni grano
+        return arr
     a = LUT[arr, [0, 1, 2]].astype(np.float32)
     g = a.mean(2, keepdims=True); a = g + (a - g) * 1.08      # saturación
     a *= VIG; gr = GRAIN[i % 6].repeat(2, 0).repeat(2, 1); a += gr
@@ -293,7 +308,8 @@ def location(im, t):
 
 def frame(i):
     t = i / FPS
-    im = Image.fromarray(grade(base_frame(t), i)).convert('RGBA')
+    k = next(k for k, s in enumerate(SHOTS) if s['a'] <= t < s['b'] or k == len(SHOTS) - 1)
+    im = Image.fromarray(grade(base_frame(t), i, SHOTS[k]['sh'][0] == 'card')).convert('RGBA')
     hook(im, t); location(im, t); stickers(im, t); captions(im, t)
     return im.convert('RGB')
 
