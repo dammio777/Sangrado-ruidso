@@ -55,25 +55,16 @@ LINES = [
 
 # ---------------- voz (ElevenLabs con tiempos por carácter) ----------------
 def eleven(text):
-    key = hashlib.md5(f'{VOZ}|v4|{text}'.encode()).hexdigest(); p = f'{CACHE}/{key}.json'
+    """Voz limpia de ElevenLabs, sin procesar: modelo Turbo v2.5 con los ajustes de fábrica de la voz (el que menos eco mide)."""
+    key = hashlib.md5(f'{VOZ}|v5|{text}'.encode()).hexdigest(); p = f'{CACHE}/{key}.json'
     if not os.path.exists(p):
-        body = dict(text=text, model_id='eleven_multilingual_v2', language_code='es',
-                    voice_settings=dict(stability=0.5, similarity_boost=0.8, style=0.15, use_speaker_boost=True, speed=1.0))  # velocidad natural: acelerar mete artefactos
+        body = dict(text=text, model_id='eleven_turbo_v2_5', language_code='es')
         req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOZ}/with-timestamps?output_format=mp3_44100_128',
                                      data=json.dumps(body).encode(), headers={'xi-api-key': 'proxy', 'Content-Type': 'application/json'})
         json.dump(json.loads(urllib.request.urlopen(req, timeout=180).read()), open(p, 'w'))
     r = json.load(open(p)); mp3 = p[:-5] + '.mp3'
     if not os.path.exists(mp3): open(mp3, 'wb').write(base64.b64decode(r['audio_base64']))
-    iso = p[:-5] + '_iso.mp3'   # aislador de voz de ElevenLabs: quita eco/sala de la grabación de la voz (misma duración)
-    if not os.path.exists(iso):
-        bnd = 'aeroburgerbnd'; data = open(mp3, 'rb').read()
-        body = (f'--{bnd}\r\nContent-Disposition: form-data; name="audio"; filename="voz.mp3"\r\nContent-Type: audio/mpeg\r\n\r\n').encode() + data + f'\r\n--{bnd}--\r\n'.encode()
-        req = urllib.request.Request('https://api.elevenlabs.io/v1/audio-isolation', data=body,
-                                     headers={'xi-api-key': 'proxy', 'Content-Type': f'multipart/form-data; boundary={bnd}'})
-        open(iso, 'wb').write(urllib.request.urlopen(req, timeout=300).read())
-    limpia = p[:-5] + '_limpia.wav'   # quita el eco propio de la voz (WPE + expansor de colas), misma duración
-    if not os.path.exists(limpia): subprocess.run([sys.executable, os.path.join(HERE, 'dereverb.py'), iso, limpia], check=True)
-    return limpia, r['alignment']
+    return mp3, r['alignment']
 
 LEAD = 0.12
 FULL = ' '.join(L['say'] for L in LINES)
@@ -316,7 +307,7 @@ def mix_audio(path):
     for L in LINES:
         for txt, w in (L['shots'][0][3] if L['shots'][0][0] == 'card' else []): ev.append(('pop.mp3', word_t(L, w) - 0.05, -13))
     ins = ['-i', VOZ_MP3, '-stream_loop', '-1', '-i', f'{SFX}/ambiente_noche.mp3']; fl = []
-    fl.append(f'[0:a]adelay={int(LEAD*1000)}|{int(LEAD*1000)},highpass=f=95,equalizer=f=250:t=q:w=1.2:g=-4,equalizer=f=3200:t=q:w=1.0:g=4,equalizer=f=9000:t=q:w=1.0:g=2.5,deesser=i=0.3,acompressor=threshold=-18dB:ratio=2:attack=5:release=60:makeup=2,volume=1.0[v]')
+    fl.append(f'[0:a]adelay={int(LEAD*1000)}|{int(LEAD*1000)},highpass=f=80[v]')
     fl.append(f'[1:a]atrim=0:{DUR:.2f},afade=t=in:d=0.4,afade=t=out:st={DUR-0.6:.2f}:d=0.6,volume=-32dB[amb]')
     labs = ['[v]', '[amb]']
     for j, (f, t0, db) in enumerate(ev):
