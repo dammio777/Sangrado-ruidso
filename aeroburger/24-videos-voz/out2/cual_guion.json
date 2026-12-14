@@ -1,0 +1,45 @@
+{
+ "voz": "ElevenLabs",
+ "lineas": [
+  {
+   "t0": 0.15,
+   "t1": 3.96,
+   "txt": "Solo puedes pedir uno. Piénsalo bien, que no hay segunda ronda."
+  },
+  {
+   "t0": 4.05,
+   "t1": 8.07,
+   "txt": "Uno: la *Airbus*. Doble carne, doble cheddar y tocineta. 🔥"
+  },
+  {
+   "t0": 8.2,
+   "t1": 9.47,
+   "txt": "Dos: el *Gavilán*."
+  },
+  {
+   "t0": 9.62,
+   "t1": 11.48,
+   "txt": "Tres: la *Torre de Control*."
+  },
+  {
+   "t0": 11.57,
+   "t1": 13.83,
+   "txt": "Cuatro: la canasta de *patacones*."
+  },
+  {
+   "t0": 13.94,
+   "t1": 15.44,
+   "txt": "Cinco: el *chuzo*."
+  },
+  {
+   "t0": 15.56,
+   "t1": 16.79,
+   "txt": "Comenta tu número."
+  },
+  {
+   "t0": 17.0,
+   "t1": 20.3,
+   "txt": "Yo voy con el cuatro… y sé que me van a odiar. 👇"
+  }
+ ]
+}
