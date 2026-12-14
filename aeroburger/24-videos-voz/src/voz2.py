@@ -55,7 +55,8 @@ SPEC = {
     ("Tres: la *Torre de Control*.", [('foto', 'torre')]),
     ("Cuatro: la canasta de *patacones*.", [('foto', 'patacones_b')]),
     ("Cinco: el *chuzo*.", [('foto', 'chuzo_a')]),
-    ("Comenta tu número. Yo voy con el cuatro… y sé que me van a odiar. 👇", [('foto', 'patacones_c'), ('foto', 'airbus'), ('foto', 'gavilan'), ('foto', 'torre')]),
+    ("Comenta tu número.", [('foto', 'airbus'), ('foto', 'gavilan'), ('foto', 'torre')]),
+    ("Yo voy con el cuatro… y sé que me van a odiar. 👇", [('foto', 'patacones_c'), ('foto', 'patacones_b')]),
  ]),
  'ruta': dict(voice='m', hook='El plan de domingo\nque tu parche necesita 📍', lines=[
     ("Si vives en Medellín y no sabes qué hacer este fin de semana… guarda esto.", [('clip', 'ruta_carretera', 9.0)]),
@@ -249,7 +250,8 @@ def caption_layer(CAPS, t):
         if a - 0.04 <= t < b:
             segs = []
             for j, (w, key, (w0, w1)) in enumerate(g):
-                col = AMB if (key or w0 - 0.02 <= t < w1 + 0.05) else WHITE
+                nxt = g[j + 1][2][0] if j + 1 < len(g) else b
+                col = AMB if (key or (w0 - 0.02 <= t < nxt - 0.02)) else WHITE
                 segs += to_segs(('' if j == 0 else ' ') + w.strip('…'), col)
             L = Image.new('RGBA', (W, 260), (0, 0, 0, 0)); draw_rich(L, W // 2, 130, segs, F_CAP)
             pop = min(1, (t - a + 0.04) / 0.1); s = 0.9 + 0.1 * pop
