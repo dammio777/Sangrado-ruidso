@@ -72,18 +72,19 @@ const N = { 'ruta-1': 97, 'ruta-3': 97, v1: 98, interior: 270, v3: 80, 'barro-fi
 const SH = [
   ['clip', 'ruta-1', 0, 2.0],
   ['clip', 'ruta-3', 2.0, 4.22],
-  ['clip', 'v1', 4.22, 6.19],
-  ['clip', 'interior', 6.19, 10.0],
-  ['clip', 'v3', 10.0, 12.77],
-  ['clip', 'barro-figura', 12.77, 13.89],
-  ['foto', '../material/fotos-8-duena-navidad/maceta-buda.jpg', 13.89, 14.62, { pos: '50% 55%' }],
-  ['card', '../material/fotos-8-duena-navidad/libro-ilustrado.jpg', 14.62, 15.49],
-  ['card', '../material/fotos-8-duena-navidad/alima.jpg', 15.49, 17.26],
+  ['clip', 'v1', 4.22, 6.19, { off: 16, rate: .6 }],
+  ['foto', 'assets/fotos-hd/interior-2.jpg', 6.19, 8.2],
+  ['clip', 'v3', 8.2, 10.0, { rate: .4 }],
+  ['foto', 'assets/fotos-hd/interior-1.jpg', 10.0, 12.77],
+  ['foto', 'assets/fotos-hd/ceramica.jpg', 12.77, 13.89],
+  ['foto', 'assets/fotos-hd/maceta-buda.jpg', 13.89, 14.62],
+  ['foto', 'assets/fotos-hd/ilustracion.jpg', 14.62, 15.49],
+  ['foto', 'assets/fotos-hd/alima.jpg', 15.49, 17.26],
   ['clip', 'v2', 17.26, 19.01],
-  ['clip', 'barro-vasija', 19.01, 22.8],
-  ['clip', 'gordo-visitas', 22.8, 25.39],
-  ['clip', 'gordo-caricia', 25.39, 27.6],
-  ['clip', 'gordo-perro', 27.6, 29.42],
+  ['clip', 'barro-vasija', 19.01, 22.8, { off: 22 }],
+  ['foto', 'assets/fotos-hd/gordo-puerta.jpg', 22.8, 25.39],
+  ['foto', 'assets/fotos-hd/gordo-udu.jpg', 25.39, 26.62],
+  ['clip', 'gordo-perro', 26.62, 29.42, { off: 26 }],
   ['clip', 'llegada-dia', 29.42, 99, { rate: .5 }],
 ];
 const XF = .28; // fundido entre tomas
@@ -115,7 +116,7 @@ async function render(t) {
     el.style.zIndex = i;
     const u = t - (a - (i ? XF : 0)), len = b - a + XF;
     if (kind === 'clip') {
-      const img = el.querySelector('img.v'); const f = Math.floor(u * 30 * (o.rate || 1)) + 1;
+      const img = el.querySelector('img.v'); const f = Math.floor(u * 30 * (o.rate || 1)) + 1 + (o.off || 0);
       const sname = src(name, f); if (img.getAttribute('src') !== sname) img.setAttribute('src', sname);
       img.style.transform = `scale(${lerp(1.07, 1.0, eio(clamp(u / Math.max(len, 3))))})`;
     } else if (kind === 'foto') {
