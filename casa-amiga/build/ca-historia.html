@@ -24,8 +24,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#140c07}
 #tag1{position:absolute;left:0;right:0;top:230px;text-align:center;color:var(--brick);font-size:27px;opacity:0}
 #tag1 b{color:var(--orange)}
 /* 2 · se encienden las luces */
-#luz .full{transform-origin:47% 22%}
-#bloom{position:absolute;inset:0;background:radial-gradient(circle at 47% 15%,rgba(255,196,120,.85) 0%,rgba(255,160,80,.35) 14%,rgba(255,140,60,0) 42%);mix-blend-mode:screen;opacity:0}
+#luz .blur{position:absolute;inset:-90px;width:calc(100% + 180px);height:calc(100% + 180px);object-fit:cover;filter:blur(44px) saturate(1.15)}
+#luz .card{position:absolute;left:60px;right:60px;top:750px;height:600px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#luz .card img{width:100%;height:100%;object-fit:cover;transform-origin:50% 45%}
+#bloom{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 42%,rgba(255,196,120,.75) 0%,rgba(255,160,80,.3) 35%,rgba(255,140,60,0) 75%);mix-blend-mode:screen;opacity:0}
 #blk{position:absolute;inset:0;background:#0b0704;opacity:0;pointer-events:none}
 /* 3 · título */
 #tit{position:absolute;inset:0;opacity:0}
@@ -61,14 +63,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#140c07}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse 78% 64% at 50% 45%,rgba(20,10,4,0) 58%,rgba(20,10,4,.38));pointer-events:none;z-index:15}
 .hrt{position:absolute;font-family:'AppleEmoji';font-size:74px;opacity:0;will-change:transform;z-index:16}
 /* 7 · cierre */
-#fin .blur{position:absolute;inset:-90px;width:calc(100% + 180px);height:calc(100% + 180px);object-fit:cover;filter:blur(44px) brightness(.5) saturate(1.15)}
-#fin .card{position:absolute;left:60px;right:60px;top:230px;height:600px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-#fin .card img{width:100%;height:100%;object-fit:cover}
-#fin .lg{position:absolute;left:50%;top:880px;width:520px;margin-left:-260px;filter:drop-shadow(0 6px 22px rgba(0,0,0,.4))}
-#fin .t2{position:absolute;left:0;right:0;top:1265px;text-align:center;color:#fff;font-weight:600;font-size:52px;letter-spacing:-.02em;text-shadow:0 3px 16px rgba(0,0,0,.45)}
-#fin .t3{position:absolute;left:0;right:0;top:1340px;text-align:center;color:#FFD9A8;font-weight:800;font-size:60px;letter-spacing:-.02em;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+#fin .full{transform-origin:50% 30%;filter:brightness(1.18) saturate(1.08)}
+#fin .grad{position:absolute;inset:0;background:linear-gradient(rgba(15,8,4,0) 45%,rgba(15,8,4,.45) 60%,rgba(15,8,4,.7) 100%)}
+#fin .t2{position:absolute;left:0;right:0;top:1150px;text-align:center;color:#fff;font-weight:600;font-size:52px;letter-spacing:-.02em;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+#fin .t3{position:absolute;left:0;right:0;top:1228px;text-align:center;color:#FFD9A8;font-weight:800;font-size:60px;letter-spacing:-.02em;text-shadow:0 3px 16px rgba(0,0,0,.45)}
 #fin .t3 .em{font-family:'AppleEmoji';font-weight:400}
-#fin .pills{position:absolute;left:0;right:0;top:1452px;display:flex;flex-direction:column;align-items:center;gap:16px}
+#fin .pills{position:absolute;left:0;right:0;top:1350px;display:flex;flex-direction:column;align-items:center;gap:16px}
 .pill{display:flex;align-items:center;gap:12px;padding:13px 28px 14px 20px;border-radius:999px;background:rgba(255,248,238,.93);color:var(--ink);font-weight:600;font-size:33px;letter-spacing:-.01em;box-shadow:0 10px 30px rgba(0,0,0,.25);white-space:nowrap;opacity:0}
 .pill .em{font-family:'AppleEmoji';font-weight:400;font-size:34px}
 .pill img{width:46px;height:46px;border-radius:50%}
@@ -77,11 +77,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#140c07}
   <!-- 1 -->
   <div class="L" id="table"><div id="tcam"></div><div class="mono" id="tag1">Santa Elena · <b>el comienzo</b></div></div>
   <!-- 2 + 3 -->
-  <div class="L" id="luz"><img class="full" src="assets/fotos-hist/galeria-luz.jpg"><div id="bloom"></div>
+  <div class="L" id="luz"><img class="blur" src="assets/fotos-hist/cabana.jpg"><div class="card"><img src="assets/fotos-hist/cabana.jpg"><div id="bloom"></div></div>
     <div id="tit"><div class="sh"></div><img class="logo" src="assets/logo-circulo.png"><div class="mono k">Hoy</div>
       <div class="big"><span class="c">CASA</span> <span class="a">AMIGA<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="oval" d="M8,52 C4,18 40,6 62,9 C90,13 99,34 95,58 C91,84 58,95 34,92 C12,89 3,70 9,45 C12,33 22,24 30,21" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:9px"/></svg></span></div>
       <div class="mono sub">Galería de arte y diseño</div></div></div>
-  <div class="L" id="g2"><img class="full" src="assets/fotos-hist/galeria-2.jpg"></div>
+  <div class="L" id="g2"><img class="full" src="assets/fotos-hist/vasija.jpg"></div>
   <!-- 4 -->
   <div id="tour"></div>
   <!-- 5 -->
@@ -89,8 +89,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#140c07}
   <!-- 6 -->
   <div id="gordo"></div>
   <!-- 7 -->
-  <div class="L" id="fin"><img class="blur" src="assets/fotos-hist/cabana.jpg"><div class="card"><img src="assets/fotos-hist/cabana.jpg"></div>
-    <img class="lg" src="assets/logo-trazo-blanco.png">
+  <div class="L" id="fin"><img class="full" src="assets/fotos-hist/entrada-noche.jpg"><div class="grad"></div>
     <div class="t2" id="f2">Arte que se siente en casa</div>
     <div class="t3" id="f3">Te esperamos <span class="em">🧡</span></div>
     <div class="pills">
@@ -112,18 +111,18 @@ const sine = x => -(Math.cos(Math.PI * x) - 1) / 2;
 const lerp = (a, b, x) => a + (b - a) * x;
 const back = (x, c = 1.4) => 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
 const F = 'assets/fotos-hist/';
-let CAPS = [{"w": [["Hace", 0.6, 0.809], ["unos", 0.844, 1.041], ["meses,", 1.111, 1.494]], "e": ""}, {"w": [["aquí", 1.517, 1.715], ["solo", 1.773, 1.947], ["había", 1.97, 2.179], ["tierra,", 2.249, 2.794]], "e": ""}, {"w": [["árboles...", 2.957, 3.537]], "e": "🌲"}, {"w": [["y", 3.723, 3.77], ["una", 3.886, 4.06], ["idea.", 4.083, 4.582]], "e": ""}, {"w": [["Tabla", 4.872, 5.302], ["a", 5.325, 5.348], ["tabla,", 5.453, 5.964]], "e": ""}, {"w": [["la", 6.08, 6.184], ["cabaña", 6.242, 6.591], ["fue", 6.626, 6.753], ["tomando", 6.8, 7.148], ["forma", 7.206, 7.496]], "e": ""}, {"w": [["en", 7.52, 7.566], ["el", 7.612, 7.682], ["bosque", 7.74, 8.042], ["de", 8.1, 8.158], ["Santa", 8.205, 8.46], ["Elena.", 8.495, 8.936]], "e": "🌿"}, {"w": [["Y", 9.157, 9.226], ["un", 9.366, 9.458], ["día...", 9.516, 9.969]], "e": ""}, {"w": [["se", 10.225, 10.329], ["encendieron", 10.352, 11.026], ["las", 11.084, 11.212], ["luces.", 11.316, 11.85]], "e": "✨"}, {"w": [["Hoy", 12.036, 12.338], ["es", 12.407, 12.5], ["Casa", 12.57, 12.837], ["Amiga:", 12.86, 13.348]], "e": ""}, {"w": [["una", 13.51, 13.684], ["galería", 13.742, 14.16], ["de", 14.219, 14.3], ["arte", 14.358, 14.648], ["y", 14.695, 14.718], ["diseño,", 14.787, 15.321]], "e": ""}, {"w": [["hecha", 15.379, 15.658], ["con", 15.716, 15.855], ["cariño.", 15.913, 16.471]], "e": "🧡"}, {"w": [["Aquí", 16.691, 17.016], ["encuentras", 17.063, 17.539], ["retratos,", 17.643, 18.177]], "e": "✏️"}, {"w": [["ilustraciones,", 18.2, 18.955]], "e": "🎨"}, {"w": [["cerámica,", 18.99, 19.536]], "e": "🏺"}, {"w": [["plantas,", 19.57, 20.023]], "e": "🪴"}, {"w": [["ropa", 20.046, 20.267], ["estampada", 20.29, 20.731], ["a", 20.755, 20.778], ["mano...", 20.836, 21.289]], "e": "🤲"}, {"w": [["y", 21.544, 21.614], ["marcas", 21.683, 21.985], ["locales", 22.043, 22.415]], "e": ""}, {"w": [["que", 22.473, 22.543], ["nacen", 22.601, 22.856], ["en", 22.914, 22.96], ["la", 23.007, 23.065], ["montaña.", 23.111, 23.669]], "e": ""}, {"w": [["Y", 23.854, 23.913], ["en", 23.971, 24.029], ["la", 24.087, 24.168], ["puerta,", 24.214, 24.632]], "e": ""}, {"w": [["siempre,", 24.667, 25.166]], "e": ""}, {"w": [["Gordo", 25.201, 25.573], ["te", 25.642, 25.747], ["da", 25.793, 25.851], ["la", 25.898, 25.967], ["bienvenida.", 26.002, 26.722]], "e": "🐾"}, {"w": [["Casa", 26.943, 27.245], ["Amiga.", 27.279, 27.755]], "e": ""}, {"w": [["Arte", 28.011, 28.301], ["que", 28.359, 28.429], ["se", 28.475, 28.557], ["siente", 28.603, 28.905], ["en", 28.94, 28.998], ["casa.", 29.056, 29.474]], "e": ""}, {"w": [["Te", 29.694, 29.81], ["esperamos.", 29.845, 30.646]], "e": ""}];
+let CAPS = [{"w": [["Hace", 0.6, 0.809], ["unos", 0.867, 1.064], ["meses,", 1.146, 1.517]], "e": ""}, {"w": [["aquí", 1.54, 1.738], ["solo", 1.796, 2.016], ["había", 2.063, 2.283], ["tierra,", 2.341, 2.806]], "e": ""}, {"w": [["árboles...", 2.876, 3.502]], "e": "🌲"}, {"w": [["y", 3.607, 3.677], ["una", 3.781, 3.955], ["idea.", 4.002, 4.501]], "e": ""}, {"w": [["Tabla", 4.64, 5.116], ["a", 5.14, 5.163], ["tabla,", 5.232, 5.755]], "e": ""}, {"w": [["la", 5.894, 5.999], ["cabaña", 6.057, 6.463], ["fue", 6.509, 6.626], ["tomando", 6.672, 7.009], ["forma", 7.067, 7.357]], "e": ""}, {"w": [["en", 7.38, 7.438], ["el", 7.496, 7.578], ["bosque", 7.636, 7.949], ["de", 7.996, 8.065], ["Santa", 8.112, 8.367], ["Elena.", 8.402, 8.843]], "e": "🌿"}, {"w": [["Y", 8.982, 9.087], ["un", 9.191, 9.296], ["día...", 9.354, 9.795]], "e": ""}, {"w": [["se", 10.051, 10.167], ["encendieron", 10.201, 10.77], ["las", 10.828, 10.944], ["luces.", 11.014, 11.479]], "e": "✨"}, {"w": [["Hoy", 11.769, 12.024], ["es", 12.129, 12.28], ["Casa", 12.384, 12.698], ["Amiga:", 12.721, 13.185]], "e": ""}, {"w": [["una", 13.243, 13.429], ["galería", 13.487, 13.917], ["de", 13.975, 14.056], ["arte", 14.114, 14.358], ["y", 14.404, 14.439], ["diseño,", 14.497, 14.996]], "e": ""}, {"w": [["hecha", 15.043, 15.275], ["con", 15.321, 15.449], ["cariño.", 15.507, 16.041]], "e": "🧡"}, {"w": [["Aquí", 16.227, 16.54], ["encuentras", 16.599, 17.086], ["retratos,", 17.167, 17.783]], "e": "✏️"}, {"w": [["ilustraciones,", 17.841, 18.77]], "e": "🎨"}, {"w": [["cerámica,", 18.816, 19.524]], "e": "🏺"}, {"w": [["plantas...", 19.606, 20.279]], "e": "🪴"}, {"w": [["y", 20.465, 20.534], ["marcas", 20.604, 20.906], ["locales", 20.964, 21.359]], "e": ""}, {"w": [["que", 21.405, 21.475], ["nacen", 21.533, 21.777], ["en", 21.835, 21.881], ["la", 21.939, 21.997], ["montaña.", 22.055, 22.647]], "e": ""}, {"w": [["Y", 22.81, 22.868], ["en", 22.926, 22.984], ["la", 23.042, 23.1], ["puerta,", 23.158, 23.565]], "e": ""}, {"w": [["siempre,", 23.588, 24.122]], "e": ""}, {"w": [["Gordo", 24.261, 24.598], ["te", 24.644, 24.737], ["da", 24.784, 24.865], ["la", 24.923, 24.993], ["bienvenida.", 25.039, 25.689]], "e": "🐾"}, {"w": [["Casa", 25.794, 26.084], ["Amiga.", 26.107, 26.571]], "e": ""}, {"w": [["Arte", 26.734, 27.013], ["que", 27.059, 27.14], ["se", 27.187, 27.256], ["siente", 27.303, 27.593], ["en", 27.616, 27.674], ["casa.", 27.756, 28.162]], "e": ""}, {"w": [["Te", 28.267, 28.359], ["esperamos.", 28.394, 29.253]], "e": ""}];
 // tiempos (s) — la voz empieza en 0,6 s
-const T_LUZ = 9.05, T_TIT = 11.95, T_G2 = 14.35, T_TOUR = 16.55, T_MARCAS = 21.45, T_GORDO = 23.7, T_FIN = 26.85;
-window.DUR = 34.7;
+const T_LUZ = 8.95, T_TIT = 11.7, T_G2 = 14.85, T_TOUR = 16.1, T_MARCAS = 20.35, T_GORDO = 22.7, T_FIN = 25.7;
+window.DUR = 33.3;
 
 // ---------- 1 · polaroids ----------
 const POL = [
   { f: 'terreno', o: 'L', x: 540, y: 850, r: -4, t: .25, c: 'aquí no había nada' },
-  { f: 'bambu', o: 'P', x: 590, y: 890, r: 5, t: 2.85, c: 'árboles y una idea', pos: '50% 60%' },
-  { f: 'obra-1', o: 'L', x: 520, y: 830, r: 3, t: 4.75, c: 'tabla a tabla' },
-  { f: 'obra-2', o: 'L', x: 565, y: 880, r: -3, t: 6.25, c: 'tomando forma' },
-  { f: 'obra-3', o: 'P', x: 535, y: 880, r: -2, t: 7.55, c: 'en el bosque' },
+  { f: 'bambu', o: 'P', x: 590, y: 890, r: 5, t: 2.8, c: 'árboles y una idea', pos: '50% 60%' },
+  { f: 'obra-1', o: 'L', x: 520, y: 830, r: 3, t: 4.55, c: 'tabla a tabla' },
+  { f: 'obra-2', o: 'L', x: 565, y: 880, r: -3, t: 6.0, c: 'tomando forma' },
+  { f: 'obra-3', o: 'P', x: 535, y: 880, r: -2, t: 7.45, c: 'en el bosque' },
 ];
 POL.forEach(q => {
   const w = q.o === 'L' ? 800 : 600, h = q.o === 'L' ? 600 : 800;
@@ -136,10 +135,9 @@ POL.forEach(q => {
 // ---------- 4 · recorrido ----------
 const TOUR = [
   { f: 'retratos', a: T_TOUR, n: 'Nº 01', t: 'Retratos', e: '✏️', org: '50% 45%' },
-  { f: 'ilustraciones', a: 18.1, n: 'Nº 02', t: 'Ilustración', e: '🎨', org: '45% 50%' },
-  { f: 'ceramica', a: 18.88, n: 'Nº 03', t: 'Cerámica', e: '🏺', org: '50% 62%' },
-  { f: 'plantas', a: 19.48, n: 'Nº 04', t: 'Plantas', e: '🪴', org: '50% 55%' },
-  { f: 'tiedye', a: 20.0, n: 'Nº 05', t: 'Ropa estampada<br>a mano', e: '', org: '50% 50%' },
+  { f: 'ilustraciones', a: 17.75, n: 'Nº 02', t: 'Ilustración', e: '🎨', org: '45% 50%' },
+  { f: 'ceramica', a: 18.7, n: 'Nº 03', t: 'Cerámica', e: '🏺', org: '50% 62%' },
+  { f: 'plantas', a: 19.45, n: 'Nº 04', t: 'Plantas', e: '🪴', org: '50% 55%' },
 ];
 TOUR.forEach((s, i) => {
   s.b = i < TOUR.length - 1 ? TOUR[i + 1].a : T_MARCAS;
@@ -149,20 +147,20 @@ TOUR.forEach((s, i) => {
 });
 
 // ---------- 5 · marcas ----------
-const MAR = [['m-alima', 'Alima'], ['m-montana', 'Montaña, Frío & Café'], ['m-hizca', 'Hizca'], ['m-rhipsalis', 'Rhipsalis'], ['m-pargo', 'Pargo Viche'], ['m-sabor', 'SaboryArte']];
+const MAR = [['m-alima', 'Alima'], ['m-montana', 'Montaña, Frío & Café'], ['m-hizca', 'Hizca'], ['casa-suculenta', 'Casa Suculenta'], ['m-pargo', 'Pargo Viche'], ['m-sabor', 'SaboryArte']];
 const TILES = MAR.map(([f, n], k) => { const d = document.createElement('div'); d.className = 'tile'; d.innerHTML = `<img src="${F}${f}.jpg"><div class="nm">${n}</div>`; $('grid').appendChild(d); return d; });
 
 // ---------- 6 · Gordo ----------
-const GOR = [{ f: 'gordo-1', a: T_GORDO }, { f: 'gordo-2', a: 24.6 }, { f: 'gordo-3', a: 25.35 }];
+const GOR = [{ f: 'assets/fotos-4k/gordo-noche.jpg', a: T_GORDO, z: [1.6, 1.7], org: '35% 75%' }, { f: 'assets/fotos-4k/gordo-udu.jpg', a: 24.05, z: [1.04, 1.2], org: '55% 58%' }];
 GOR.forEach((s, i) => {
   const d = document.createElement('div'); d.className = 'L';
-  d.innerHTML = `<img class="full" src="${F}${s.f}.jpg" style="transform-origin:50% 64%">` + (i === 0 ? '' : '');
+  d.innerHTML = `<img class="full" src="${s.f}" style="transform-origin:${s.org}">`;
   $('gordo').appendChild(d); s.el = d;
 });
 const glab = document.createElement('div'); glab.className = 'lab'; glab.style.opacity = 0; glab.style.zIndex = 5;
 glab.innerHTML = `<div class="n">El anfitrión</div><div class="t">Gordo<span class="em">🐾</span></div>`; $('gordo').appendChild(glab);
 const HR = [];
-for (let k = 0; k < 7; k++) { const h = document.createElement('div'); h.className = 'hrt'; h.textContent = '🧡'; $('hearts').appendChild(h); HR.push({ el: h, st: 25.3 + k * .26, x: [430, 640, 520, 720, 380, 600, 480][k], sw: (k % 2 ? 1 : -1) * (22 + k * 3) }); }
+for (let k = 0; k < 6; k++) { const h = document.createElement('div'); h.className = 'hrt'; h.textContent = '🧡'; $('hearts').appendChild(h); HR.push({ el: h, st: 24.2 + k * .18, x: [430, 640, 520, 720, 380, 600, 480][k], sw: (k % 2 ? 1 : -1) * (22 + k * 3) }); }
 
 function show(el, a, b, fi = .4, fo = 0, z = 1) {
   const vis = window._t >= a - fi && window._t < b + fo;
@@ -178,7 +176,7 @@ async function render(t) {
   // 1 · mesa
   if (show($('table'), 0, T_LUZ + .6, 0, 0, 1)) {
     $('tcam').style.transform = `scale(${lerp(1, 1.07, sine(p(t, 0, T_LUZ)))})`;
-    { const z = p(t, .2, .9); $('tag1').style.opacity = eo(z) * (1 - p(t, 8.6, 9.0)); $('tag1').style.transform = `translateY(${(1 - eo(z)) * -20}px)`; }
+    { const z = p(t, .2, .9); $('tag1').style.opacity = eo(z) * (1 - p(t, 8.3, 8.7)); $('tag1').style.transform = `translateY(${(1 - eo(z)) * -20}px)`; }
     POL.forEach((q, i) => {
       const z = p(t, q.t, q.t + .55); const nxt = POL[i + 1];
       q.el.style.opacity = z > 0 ? clamp(z * 3) : 0;
@@ -189,32 +187,34 @@ async function render(t) {
     });
   }
   // fundido a negro antes de las luces
-  $('blk').style.opacity = p(t, 8.75, 9.3) * (1 - p(t, 9.35, 9.75)) ;
+  $('blk').style.opacity = p(t, 8.45, 9.0) * (1 - p(t, 9.05, 9.5));
   // 2 · luces + 3 · título
-  if (show($('luz'), 9.35, T_G2, 0, .5, 2)) {
+  if (show($('luz'), 9.05, T_G2, 0, .5, 2)) {
     // parpadeo de bombillos y encendido
     let L = .1;
-    if (t > 10.45) L = .1 + .55 * Math.exp(-((t - 10.5) ** 2) / .0018);
-    if (t > 10.62) L = .14 + .7 * Math.exp(-((t - 10.72) ** 2) / .003);
-    if (t > 10.85) L = lerp(.18, 1, eo(p(t, 10.85, 11.5)));
-    const img = $('luz').querySelector('.full');
+    if (t > 10.15) L = .1 + .55 * Math.exp(-((t - 10.2) ** 2) / .0018);
+    if (t > 10.32) L = .14 + .7 * Math.exp(-((t - 10.42) ** 2) / .003);
+    if (t > 10.55) L = lerp(.18, 1, eo(p(t, 10.55, 11.2)));
+    const img = $('luz').querySelector('.card img'), bl = $('luz').querySelector('.blur');
     img.style.filter = `brightness(${L}) saturate(${lerp(.4, 1.05, clamp(L))}) hue-rotate(${(1 - L) * -12}deg)`;
-    img.style.transform = `scale(${lerp(1.16, 1.0, sine(p(t, 9.4, T_G2 + .5)))})`;
-    $('bloom').style.opacity = clamp((L - .1) * 1.2) * (1 - .55 * p(t, 11.6, 12.6));
+    bl.style.filter = `blur(44px) saturate(1.15) brightness(${lerp(.08, .5, clamp(L))})`;
+    img.style.transform = `scale(${lerp(1.12, 1.0, sine(p(t, 9.1, T_G2 + .5)))})`;
+    bl.style.transform = `scale(${lerp(1.0, 1.08, p(t, 9.1, T_G2))})`;
+    $('bloom').style.opacity = clamp((L - .1) * 1.2) * (1 - .6 * p(t, 11.3, 12.3));
     // título
-    const z0 = p(t, T_TIT, T_TIT + .5), out = p(t, 14.05, 14.45);
+    const z0 = p(t, T_TIT, T_TIT + .5), out = p(t, 14.45, 14.85);
     $('tit').style.opacity = eo(z0) * (1 - out);
     $('tit').style.transform = `translateY(${-out * 40}px)`;
     const lg = $('tit').querySelector('.logo'); const zl = p(t, T_TIT, T_TIT + .55); lg.style.transform = `scale(${lerp(.4, 1, back(zl))})`;
     const rise = (el, a, d = 40) => { const z = p(t, a, a + .5); el.style.opacity = eo(z); el.style.transform = `translateY(${(1 - eo(z)) * d}px)`; };
     rise($('tit').querySelector('.k'), T_TIT + .1, 20);
-    rise($('tit').querySelector('.c'), 12.3, 70); rise($('tit').querySelector('.a'), 12.62, 70);
-    rise($('tit').querySelector('.sub'), 13.55, 26);
-    const ov = $('oval'), L2 = 330; ov.style.strokeDasharray = L2; ov.style.strokeDashoffset = L2 * (1 - eo(p(t, 12.95, 13.6)));
+    rise($('tit').querySelector('.c'), 12.3, 70); rise($('tit').querySelector('.a'), 12.65, 70);
+    rise($('tit').querySelector('.sub'), 13.45, 26);
+    const ov = $('oval'), L2 = 330; ov.style.strokeDasharray = L2; ov.style.strokeDashoffset = L2 * (1 - eo(p(t, 12.95, 13.55)));
   }
   if (show($('g2'), T_G2 + .25, T_TOUR, .5, 0, 3)) {
-    const img = $('g2').querySelector('.full'); img.style.transformOrigin = '50% 30%';
-    img.style.transform = `scale(${lerp(1.04, 1.16, sine(p(t, T_G2 - .25, T_TOUR + .3)))})`;
+    const img = $('g2').querySelector('.full'); img.style.transformOrigin = '45% 55%';
+    img.style.transform = `scale(${lerp(1.16, 1.03, sine(p(t, T_G2 - .25, T_TOUR + .3)))})`;
   }
   // 4 · recorrido: entra empujando desde la derecha
   TOUR.forEach((s, i) => {
@@ -240,25 +240,22 @@ async function render(t) {
   GOR.forEach((s, i) => {
     const b = i < GOR.length - 1 ? GOR[i + 1].a : T_FIN;
     if (!show(s.el, s.a, b, i ? .25 : .45, 0, 11 + i)) return;
-    s.el.querySelector('.full').style.transform = `scale(${lerp(1.0, 1.22, p(t, T_GORDO - .45, T_FIN + .5))})`;
+    s.el.querySelector('.full').style.transform = `scale(${lerp(s.z[0], s.z[1], sine(p(t, s.a - .45, b + .3)))})`;
   });
   { const z = p(t, T_GORDO + .2, T_GORDO + .55); glab.style.display = t > T_GORDO && t < T_FIN + .4 ? 'block' : 'none'; glab.style.zIndex = 20;
     glab.style.opacity = eo(z) * (1 - p(t, T_FIN - .2, T_FIN + .2)); glab.style.transform = `translateX(${(1 - eo(z)) * -40}px) scale(${lerp(.92, 1, back(z))})`; }
-  HR.forEach(h => { const k = (t - h.st) / 2.2; if (k <= 0 || k >= 1) { h.el.style.opacity = 0; return; }
+  HR.forEach(h => { const k = (t - h.st) / 1.5; if (k <= 0 || k >= 1) { h.el.style.opacity = 0; return; }
     h.el.style.opacity = Math.min(1, k / .15) * Math.min(1, (1 - k) / .35);
     h.el.style.left = (h.x + Math.sin(k * Math.PI * 2) * h.sw) + 'px'; h.el.style.top = lerp(1300, 640, eo(k)) + 'px';
     h.el.style.transform = `scale(${lerp(.55, 1.05, eo(Math.min(1, k * 1.6)))}) rotate(${Math.sin(k * 6) * 8}deg)`; });
   // 7 · cierre
   if (show($('fin'), T_FIN, 99, .5, 0, 14)) {
-    const u = t - T_FIN, c = $('fin').querySelector('.card'), z = eo(p(u, 0, .8));
-    c.style.transform = `translateY(${(1 - z) * 80}px) scale(${lerp(.94, 1, z) * lerp(1, 1.05, clamp((u - .8) / 7))})`;
-    $('fin').querySelector('.blur').style.transform = `scale(${lerp(1.0, 1.08, clamp(u / 8))})`;
-    const lg = $('fin').querySelector('.lg'), zl = p(t, 26.95, 27.6); lg.style.opacity = eo(zl); lg.style.transform = `scale(${lerp(.7, 1, back(zl))})`;
+    $('fin').querySelector('.full').style.transform = `scale(${lerp(1.1, 1.0, sine(p(t, T_FIN - .5, window.DUR)))})`;
     const rise = (el, a) => { const z = p(t, a, a + .5); el.style.opacity = z; el.style.transform = `translateY(${(1 - eo(z)) * 36}px)`; };
-    rise($('f2'), 28.0); rise($('f3'), 29.65); rise($('fp1'), 30.6); rise($('fp2'), 30.95); rise($('fp3'), 31.3);
+    rise($('f2'), 26.7); rise($('f3'), 28.25); rise($('fp1'), 29.1); rise($('fp2'), 29.45); rise($('fp3'), 29.8);
   }
   // capa cálida suave en todo menos la mesa de polaroids
-  $('warm').style.opacity = p(t, 11, 12); $('vig').style.opacity = p(t, 9.3, 10);
+  $('warm').style.opacity = p(t, 10.7, 11.7); $('vig').style.opacity = p(t, 9.0, 9.7);
   // subtítulos
   let ci = -1; for (let k = 0; k < CAPS.length; k++) if (t >= CAPS[k].w[0][1] - .15) ci = k;
   if (t >= T_FIN - .1) ci = -1;

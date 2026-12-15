@@ -124,3 +124,4 @@ Pega este documento completo en otra sesión de Claude para que haga videos con 
   - El plan tiene estilos globales y secciones con su duración en ms. Cada sección dura lo mismo que una parte del video (antes, luces, recorrido, Gordo, final).
   - Pide siempre "instrumental" y pon "vocals" en `negative_global_styles`. Al final, pide un acorde sostenido con cola larga para que no se corte.
   - Archivo de ejemplo: el video "Historia" (`build/ca-historia.html`, música en `build/assets/voz-ca/musica-eleven-historia.mp3`).
+- **Marcas que ya no están:** Rhipsalis y Arcoíris Negro salieron de Casa Amiga. No pueden aparecer en ningún momento, tampoco al fondo de una toma. Las fotos de Gordo en la puerta (Navidad) y las del interior de noviembre los muestran al fondo, así que no se usan.

@@ -5,6 +5,8 @@
 **Lema de la web:** "ARTE QUE SE SIENTE EN CASA."
 **Lo que ofrece:** obras, objetos y talleres de artistas locales en una cabaña de madera.
 
+> **Importante (dic. 2026):** las marcas **Rhipsalis** y **Arcoíris Negro** (camisetas) ya no están en Casa Amiga. No se incluyen en ningún video, foto ni texto, ni siquiera al fondo de una toma.
+
 ## Colores (medidos sobre los archivos originales)
 | Rol | HEX | Dónde aparece |
 |---|---|---|
