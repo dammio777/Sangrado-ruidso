@@ -93,13 +93,13 @@ GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Este finde a Santa E
       shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut', dict(dur=1.6)), ('clip', 'noche_letrero_recorrido', 10.0, 'flash')], punch=('Oye', 'Elena')),
  dict(say="Caigamos con el parche a Aero Burger: hamburguesas, lucecitas y aire de montaña…", sticker=('🍔', 'hamburguesas'), stickers=[('✨', 'lucecitas'), ('🌲', 'montaña')],
       shots=[('clip', 'noche_terraza', 0.0, 'whip'), ('clip', 'noche_lampara_luna', 0.5, 'whip')], loc=True, punch='Burger'),
- dict(say="la Clásica CTA: carne de res y cheddar…", caps=False, shots=[('card', 'cta', 'Clásica CTA', [('carne de res', 'res'), ('cheddar', 'cheddar')], 'whip')]),
+ dict(say="la Clásica CTA: carne de res y cheddar…", caps=False, shots=[('card', 'cta', 'Clásica CTA', [('Carne de res 🥩', 'res'), ('Cheddar 🧀', 'cheddar')], 'whip')]),
  dict(say="la Torre de Control personal: papas, salchicha, carne de res, tocineta, guacamole, pico de gallo y queso…",
       say_base="la Torre de Control personal: papas, salchichas, salsas de la casa y queso…", caps=False,
-      shots=[('card', 'torre_hd', 'Torre de Control personal', [('papas', 'papas'), ('salchicha', 'salchicha'), ('carne de res', 'carne'), ('tocineta', 'tocineta'),
-                                                               ('guacamole', 'guacamole'), ('pico de gallo', 'pico'), ('queso', 'queso')], 'whip')]),
+      shots=[('card', 'torre_hd', 'Torre de Control personal', [('Papas 🍟', 'papas'), ('Salchicha 🌭', 'salchicha'), ('Carne de res 🥩', 'carne'), ('Tocineta 🥓', 'tocineta'),
+                                                               ('Guacamole 🥑', 'guacamole'), ('Pico de gallo 🍅', 'pico'), ('Queso 🧀', 'queso')], 'whip')]),
  dict(say="y la Airbus: doble carne, doble cheddar y tocineta.", caps=False, sticker=('🔥', 'tocineta'),
-      shots=[('card', 'airbus', 'Airbus', [('doble carne', 'carne'), ('doble cheddar', 'cheddar'), ('tocineta', 'tocineta')], 'whip')]),
+      shots=[('card', 'airbus', 'Airbus', [('Doble carne 🥩', 'carne'), ('Doble cheddar 🧀', 'cheddar'), ('Tocineta 🥓', 'tocineta')], 'whip')]),
  dict(say="Pidan unos patacones para compartir…", shots=[('clip', 'patacones_4k', 0.0, 'whip', dict(claro=True))]),
  dict(say="armen el parche y traigan al perro: este fin de semana los esperamos en Santa Elena.", sticker=('🐶', 'perro'),
       shots=[('clip', 'noche_letrero_recorrido', 11.2, 'flash', dict(dur=1.5)), ('clip', 'noche_terraza', 2.2, 'whip', dict(dur=1.9)),
@@ -277,21 +277,22 @@ def paste_scaled(base, layer, cx, cy, s, rot=0.0, alpha=1.0):
 def card_frame(s, t):
     _, key, label, chips, _t = s['sh']; bg, cd = card_assets(key); u = t - s['a']; span = s['b'] - s['a']
     base = zoom(bg, 1.04 + 0.03 * u / span).convert('RGBA')
-    p = spring(u / 0.55) if u < 0.75 else 1.0; sc = 0.82 + 0.18 * p; rot = (1 - p) * -5   # al asentarse queda a escala 1:1 → nítida
-    paste_scaled(base, cd, W / 2, 860 - (1 - p) * 140, sc, rot)
-    lp = spring((u - 0.12) / 0.5); paste_scaled(base, pill(label, F_PILL), W / 2, 1530, 0.7 + 0.3 * lp, (1 - lp) * 6, min(1, lp * 1.4))
     L = s['line']
     cps = [pill(txt, F_CHIP, fg=INK, bg=AMB + (250,), padx=26, pady=14) for txt, w in chips]; gap = 18
     filas = [[]]                                               # etiquetas en filas que quepan en pantalla
     for j, c in enumerate(cps):
         if filas[-1] and sum(cps[k].width + gap for k in filas[-1]) + c.width > W - 100: filas.append([])
         filas[-1].append(j)
+    off = 96 * (len(filas) - 1); ks = 1 - 0.07 * (len(filas) - 1)   # varias filas: todo sube (la última queda donde siempre) y la foto se achica un poco
+    p = spring(u / 0.55) if u < 0.75 else 1.0; sc = (0.82 + 0.18 * p) * ks; rot = (1 - p) * -5   # al asentarse queda a escala 1:1 → nítida
+    paste_scaled(base, cd, W / 2, 860 - 0.8 * off - (1 - p) * 140, sc, rot)
+    lp = spring((u - 0.12) / 0.5); paste_scaled(base, pill(label, F_PILL), W / 2, 1530 - off, 0.7 + 0.3 * lp, (1 - lp) * 6, min(1, lp * 1.4))
     for r, fila in enumerate(filas):
         x = W / 2 - (sum(cps[j].width for j in fila) + gap * (len(fila) - 1)) / 2
         for j in fila:
             (txt, w), c = chips[j], cps[j]
             tj = word_t(L, w) - 0.05; cp = spring((t - tj) / 0.45)
-            if t >= tj: paste_scaled(base, c, x + c.width / 2, 1660 + r * 96, 0.6 + 0.4 * cp, (1 - cp) * 8, min(1, cp * 1.5))
+            if t >= tj: paste_scaled(base, c, x + c.width / 2, 1660 - off + r * 96, 0.6 + 0.4 * cp, (1 - cp) * 8, min(1, cp * 1.5))
             x += c.width + gap
     return base
 
