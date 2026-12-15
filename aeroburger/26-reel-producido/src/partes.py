@@ -3,7 +3,8 @@ el resto se toma del master/4K ya hechos. Mucho más rápido que rehacer todo (e
 
     GUION=anuncio python3 src/partes.py viejo_master.mp4 viejo_4K.mp4 nuevo_master.mp4 nuevo_4K.mp4 modelo.onnx 0-8.4 13.6-17.5
 
-Los tramos van en segundos. La voz tiene que ser la misma (mismo texto) para que los tiempos coincidan.
+Los tramos van en segundos. La voz tiene que ser la misma; si UNA frase cambia de texto (say_base en el guion), reel.py
+la regraba sola y la empalma, y aquí se rehace solo esa toma: lo de después se toma del video viejo corrido D cuadros.
 """
 import os, sys, subprocess, time, numpy as np
 from multiprocessing import Pool
@@ -12,7 +13,14 @@ sys.argv = [sys.argv[0], 'x']
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import reel
 W, H, FPS, NF = reel.W, reel.H, reel.FPS, reel.NF
 dur_old = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', old_hd]))
-assert abs(dur_old - reel.DUR) < 0.1, f'la duración cambió ({dur_old} vs {reel.DUR}): hay que renderizar completo'
+RG = reel.REGRAB; D = RG['D'] if RG else 0
+assert abs(dur_old + D / FPS - reel.DUR) < 0.1, f'la duración cambió ({dur_old} vs {reel.DUR}): hay que renderizar completo'
+if RG:   # frase regrabada: se rehace su toma (con margen para las transiciones); lo de después es el video viejo corrido D cuadros
+    ks = [k for k, s in enumerate(reel.SHOTS) if s['line'] is reel.LINES[RG['linea']]]
+    TA, TB = reel.SHOTS[ks[0]]['a'] - 0.35, reel.SHOTS[ks[-1]]['b'] + 0.45
+    tramos = tramos + [f'{TA}-{TB}']; FA, FB = int(TA * FPS), int(TB * FPS) + 1
+def fuente(i):   # cuadro del video viejo que corresponde al cuadro nuevo i
+    return i if not RG or i < FA else i - D
 idx = sorted({i for tr in tramos for i in range(int(float(tr.split('-')[0]) * FPS), min(NF, int(float(tr.split('-')[1]) * FPS) + 1))})
 print('cuadros a rehacer', len(idx), 'de', NF, flush=True)
 
@@ -26,11 +34,15 @@ def empalmar(src, w, h, nuevos, enc_args, dst, audio):
     dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(FPS), '-i', '-',
                             '-i', audio, '-map', '0:v', '-map', '1:a', *enc_args, '-shortest', '-movflags', '+faststart', dst], stdin=subprocess.PIPE)
-    n = w * h * 3
+    n = w * h * 3; cur, b = -1, None
     for i in range(NF):
-        b = dec.stdout.read(n)
-        if len(b) < n: break
-        enc.stdin.write(nuevos(i).tobytes() if i in NUEVOS else b)
+        if i in NUEVOS: enc.stdin.write(nuevos(i).tobytes()); continue
+        j = fuente(i)
+        while cur < j:
+            b = dec.stdout.read(n); cur += 1
+            if len(b) < n: raise SystemExit(f'el video viejo se acabó en el cuadro {cur}')
+        enc.stdin.write(b)
+    dec.stdout.close()
     enc.stdin.close(); enc.wait(); dec.wait()
 
 # audio nuevo (los stickers nuevos traen su «pop»)

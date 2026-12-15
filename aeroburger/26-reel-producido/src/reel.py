@@ -94,8 +94,10 @@ GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Este finde a Santa E
  dict(say="Caigamos con el parche a Aero Burger: hamburguesas, lucecitas y aire de montaña…", sticker=('🍔', 'hamburguesas'), stickers=[('✨', 'lucecitas'), ('🌲', 'montaña')],
       shots=[('clip', 'noche_terraza', 0.0, 'whip'), ('clip', 'noche_lampara_luna', 0.5, 'whip')], loc=True, punch='Burger'),
  dict(say="la Clásica CTA: carne de res y cheddar…", caps=False, shots=[('card', 'cta', 'Clásica CTA', [('carne de res', 'res'), ('cheddar', 'cheddar')], 'whip')]),
- dict(say="la Torre de Control personal: papas, salchichas, salsas de la casa y queso…", caps=False,
-      shots=[('card', 'torre_hd', 'Torre de Control personal', [('papas', 'papas'), ('salchichas', 'salchichas'), ('salsas de la casa', 'salsas'), ('queso', 'queso')], 'whip')]),
+ dict(say="la Torre de Control personal: papas, salchicha, carne de res, tocineta, guacamole, pico de gallo y queso…",
+      say_base="la Torre de Control personal: papas, salchichas, salsas de la casa y queso…", caps=False,
+      shots=[('card', 'torre_hd', 'Torre de Control personal', [('papas', 'papas'), ('salchicha', 'salchicha'), ('carne de res', 'carne'), ('tocineta', 'tocineta'),
+                                                               ('guacamole', 'guacamole'), ('pico de gallo', 'pico'), ('queso', 'queso')], 'whip')]),
  dict(say="y la Airbus: doble carne, doble cheddar y tocineta.", caps=False, sticker=('🔥', 'tocineta'),
       shots=[('card', 'airbus', 'Airbus', [('doble carne', 'carne'), ('doble cheddar', 'cheddar'), ('tocineta', 'tocineta')], 'whip')]),
  dict(say="Pidan unos patacones para compartir…", shots=[('clip', 'patacones_4k', 0.0, 'whip', dict(claro=True))]),
@@ -121,8 +123,36 @@ def eleven(text):
 
 LEAD = 0.12
 FULL = ' '.join(L['say'] for L in LINES)
-VOZ_MP3, AL = eleven(FULL)
-cs, ce = AL['character_start_times_seconds'], AL['character_end_times_seconds']
+FULL_BASE = ' '.join(L.get('say_base', L['say']) for L in LINES)   # say_base: lo que dice la toma de voz ya aprobada
+VOZ_MP3, AL = eleven(FULL_BASE)
+cs, ce = list(AL['character_start_times_seconds']), list(AL['character_end_times_seconds'])
+REGRAB = None
+if FULL_BASE != FULL:
+    # «Regrabar» UNA frase: se genera sola (misma voz y ajustes) y se empalma en la toma aprobada, respetando las pausas.
+    # Todo lo que viene después se corre un número ENTERO de cuadros (D), así el video viejo se reutiliza tal cual.
+    SRA = 44100
+    def pcm(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', str(SRA), '-'],
+                                                    capture_output=True, check=True).stdout, np.float32)
+    ks = [k for k, L in enumerate(LINES) if 'say_base' in L]; assert len(ks) == 1 and 0 < ks[0] < len(LINES) - 1; k = ks[0]
+    pos = 0; bnd = []
+    for L in LINES:
+        t = L.get('say_base', L['say']); i0 = FULL_BASE.index(t, pos); bnd.append((i0, i0 + len(t))); pos = i0 + len(t)
+    i0, i1 = bnd[k]
+    cutA = (ce[bnd[k - 1][1] - 1] + cs[i0]) / 2; cutB = (ce[i1 - 1] + cs[bnd[k + 1][0]]) / 2
+    pre, post = cs[i0] - cutA, cutB - ce[i1 - 1]
+    seg_mp3, al = eleven(LINES[k]['say']); seg = pcm(seg_mp3); ss, se = al['character_start_times_seconds'], al['character_end_times_seconds']
+    s0, s1 = int(round((ss[0] - pre) * SRA)), int(round((se[-1] + post) * SRA))
+    part = np.concatenate([np.zeros(max(0, -s0), np.float32), seg[max(0, s0):s1], np.zeros(max(0, s1 - len(seg)), np.float32)])
+    base = pcm(VOZ_MP3); a_s, b_s = int(round(cutA * SRA)), int(round(cutB * SRA))
+    D = math.ceil((len(part) - (b_s - a_s)) / (SRA / FPS))
+    extra = D * (SRA // FPS) - (len(part) - (b_s - a_s))
+    voz = np.concatenate([base[:a_s], part, np.zeros(extra, np.float32), base[b_s:]])
+    sh = D / FPS; off = a_s / SRA - s0 / SRA
+    cs = cs[:i0] + [t + off for t in ss] + [t + sh for t in cs[i1:]]
+    ce = ce[:i0] + [t + off for t in se] + [t + sh for t in ce[i1:]]
+    VOZ_MP3 = f"{CACHE}/empalme_{hashlib.md5((FULL + VOZ).encode()).hexdigest()}.wav"
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SRA), '-ac', '1', '-i', '-', VOZ_MP3], input=voz.tobytes(), check=True)
+    REGRAB = dict(linea=k, D=D, cutA=cutA + LEAD, cutB=cutB + LEAD)
 pos = 0
 for L in LINES:
     i0 = FULL.index(L['say'], pos); i1 = i0 + len(L['say']); pos = i1
