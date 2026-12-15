@@ -29,7 +29,9 @@ AMB = (255, 196, 64); WHITE = (255, 255, 255); INK = (17, 17, 17)
 R = lambda p: os.path.join(AB, p)
 F = lambda n: os.path.join(ROOT, 'fotos', n)   # fotos de Aero Burger (6-dic, Drive), versionadas con el proyecto
 FOTOS = {'patacones': F('patacones.jpg'), 'chuzo': F('chuzo.jpg'), 'torre': F('torre_1.jpg'), 'airbus': R('18-regalo/assets/airbus_sr.png'),
-         'torre_1': F('torre_1.jpg'), 'torre_2': F('torre_2.jpg'), 'torre_3': F('torre_3.jpg')}
+         'torre_1': F('torre_1.jpg'), 'torre_2': F('torre_2.jpg'), 'torre_3': F('torre_3.jpg'),
+         'cta': R('06-nuevo/assets/n_cta.jpg'), 'torre_hd': R('06-nuevo/assets/n_torre_sr.png'),
+         'boeing': F('boeing737.jpg'), 'hercules': F('hercules.jpg')}
 VOZ = os.environ.get('VOZ', 'yfUfwZTRubVrsUZWqzwp')   # Lina — voz de la primera versión (ElevenLabs multilingual v2); se cambia con la variable VOZ
 
 # ---------------- guion ----------------
@@ -82,6 +84,23 @@ GUIONES['torre'] = dict(amb='ambiente_noche.mp3', hook='¿Adivinas qué trae\nla
  dict(say="Y si no aguantas la curiosidad, ven a probarla a Santa Elena.", sticker=('🤤', 'probarla'),
       shots=[('clip', 'noche_letrero_recorrido', 9.6, 'whip')], loc=True),
  dict(say="Guárdalo para tu próximo plan.", sticker=('📌', 'Guárdalo'), shots=[('clip', 'noche_letrero_recorrido', 17.2, 'flash')], end=True),
+])
+# anuncio pagado (pauta): comercial, invita a subir a Santa Elena el fin de semana y muestra los platos estrella
+GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='Tu plan de este finde\nestá en Santa Elena ✈️', hook_t=3.0, lines=[
+ dict(say="¿Plan para este fin de semana? Súbete a Santa Elena.",
+      shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut', dict(dur=2.0)), ('clip', 'noche_letrero_recorrido', 5.0, 'flash')], punch='Súbete'),
+ dict(say="Montañas, aire puro…", sticker=('🌲', 'Montañas'), shots=[('clip', 'ruta_dia', 0.0, 'whip')], loc=True),
+ dict(say="terraza al aire libre y petfriendly…", sticker=('🐶', 'petfriendly'), shots=[('clip', 'noche_terraza', 1.6, 'whip')]),
+ dict(say="y en Aero Burger despegan nuestras estrellas:", sticker=('🤤', 'estrellas'),
+      shots=[('clip', 'noche_letrero_recorrido', 6.7, 'whip'), ('clip', 'luna', 1.34, 'flash', dict(dur=0.8, quieto=True))], punch='estrellas'),
+ dict(say="la Clásica CTA…", caps=False, shots=[('card', 'cta', 'Clásica CTA', [], 'whip')]),
+ dict(say="la Boeing siete treinta y siete…", caps=False, shots=[('card', 'boeing', 'Boeing 737', [], 'whip')]),
+ dict(say="la Hércules…", caps=False, shots=[('card', 'hercules', 'Hércules', [], 'whip')]),
+ dict(say="la Torre de Control…", caps=False, shots=[('card', 'torre_hd', 'Torre de Control', [], 'whip')]),
+ dict(say="y la Airbus: doble carne, doble cheddar y tocineta.", caps=False, sticker=('🔥', 'tocineta'),
+      shots=[('card', 'airbus', 'Airbus', [('doble carne', 'carne'), ('doble cheddar', 'cheddar'), ('tocineta', 'tocineta')], 'whip')]),
+ dict(say="Arma el parche: este fin de semana te esperamos en Santa Elena.", sticker=('📍', 'esperamos'),
+      shots=[('clip', 'noche_letrero_recorrido', 17.2, 'flash')], end=True),
 ])
 GUION = os.environ.get('GUION', 'noche'); G = GUIONES[GUION]
 HOOK, LINES = G['hook'], G['lines']
@@ -177,9 +196,13 @@ def lut_claro(idx):
     return _lc[idx]
 
 _card = {}
+def pendiente(key):   # foto que el dueño aún no envía: tarjeta provisional (se reemplaza sola al poner la foto en fotos/)
+    im = Image.new('RGB', (900, 1120), (40, 32, 28)); d = ImageDraw.Draw(im)
+    d.text((450, 520), 'FOTO PENDIENTE', font=F_PILL, fill=(255, 196, 64), anchor='mm')
+    d.text((450, 610), os.path.basename(FOTOS[key]), font=F_CHIP, fill=(220, 220, 220), anchor='mm'); return im
 def card_assets(key):
     if key not in _card:
-        im = realce(ImageOps.exif_transpose(Image.open(FOTOS[key])).convert('RGB'))
+        im = pendiente(key) if not os.path.exists(FOTOS[key]) else realce(ImageOps.exif_transpose(Image.open(FOTOS[key])).convert('RGB'))
         s = max(W / im.width, H / im.height); bg = im.resize((int(im.width * s) + 2, int(im.height * s) + 2), Image.LANCZOS)
         bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
         bg = Image.blend(bg.filter(ImageFilter.GaussianBlur(45)), Image.new('RGB', (W, H), (12, 8, 6)), 0.40)
