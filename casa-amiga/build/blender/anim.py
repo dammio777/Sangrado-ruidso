@@ -56,7 +56,8 @@ for f in range(a.de, fin, a.paso):
         return [round(v.x * 1080, 1), round((1 - v.y) * 1920, 1)]
     meta[f] = dict(cabeza=px(R.head.matrix_world.translation), piso=px(R.root.matrix_world.translation))
     if not (os.path.exists(path) and os.path.getsize(path) > 1000):
-        if r.border_max_x > r.border_min_x + 0.002:
+        # solo se renderiza si el personaje ocupa al menos unos píxeles (si no, Blender falla con «Image too small»)
+        if (r.border_max_x - r.border_min_x) * a.w >= 4 and (r.border_max_y - r.border_min_y) * a.h >= 4:
             G.render(R, path)
         k += 1
         if k % 20 == 0:
