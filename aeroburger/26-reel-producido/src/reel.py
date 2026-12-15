@@ -33,6 +33,7 @@ FOTOS = {'patacones': F('patacones.jpg'), 'chuzo': F('chuzo.jpg'), 'torre': F('t
          'torre_hd': R('06-nuevo/assets/n_torre_sr.png'),
          'cta': R('06-nuevo/assets/n_cta.jpg')}
 ORIGINAL = {'cta'}   # fotos que van tal cual, sin realce (pedido del dueño)
+CALIDO = {'torre_hd': 1.5}   # calidez extra por foto (misma luminancia: no se quema)
 VOZ = os.environ.get('VOZ', 'yfUfwZTRubVrsUZWqzwp')   # Lina — voz de la primera versión (ElevenLabs multilingual v2); se cambia con la variable VOZ
 
 # ---------------- guion ----------------
@@ -87,10 +88,10 @@ GUIONES['torre'] = dict(amb='ambiente_noche.mp3', hook='¿Adivinas qué trae\nla
  dict(say="Guárdalo para tu próximo plan.", sticker=('📌', 'Guárdalo'), shots=[('clip', 'noche_letrero_recorrido', 17.2, 'flash')], end=True),
 ])
 # anuncio pagado (pauta): comercial, invita a subir a Santa Elena el fin de semana y muestra los platos estrella
-GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Este finde a Santa Elena?\nVamos a Aero Burger 🍔', hook_t=3.0, lines=[
- dict(say="Oye… ¿este finde subimos a Santa Elena?",
-      shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut', dict(dur=1.6)), ('clip', 'noche_letrero_recorrido', 10.0, 'flash')], punch='Elena'),
- dict(say="Caigamos con el parche a Aero Burger: hamburguesas, lucecitas y aire de montaña…", sticker=('🍔', 'hamburguesas'),
+GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Este finde a Santa Elena? 🌲\nVamos a Aero Burger 🍔✈️', hook_t=3.0, lines=[
+ dict(say="Oye… ¿este finde subimos a Santa Elena?", stickers=[('👀', 'Oye', W / 2 + 290, 640), ('🌙', 'Elena', W / 2 - 290, 700)],
+      shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut', dict(dur=1.6)), ('clip', 'noche_letrero_recorrido', 10.0, 'flash')], punch=('Oye', 'Elena')),
+ dict(say="Caigamos con el parche a Aero Burger: hamburguesas, lucecitas y aire de montaña…", sticker=('🍔', 'hamburguesas'), stickers=[('✨', 'lucecitas'), ('🌲', 'montaña')],
       shots=[('clip', 'noche_terraza', 0.0, 'whip'), ('clip', 'noche_lampara_luna', 0.5, 'whip')], loc=True, punch='Burger'),
  dict(say="la Clásica CTA: carne de res y cheddar…", caps=False, shots=[('card', 'cta', 'Clásica CTA', [('carne de res', 'res'), ('cheddar', 'cheddar')], 'whip')]),
  dict(say="la Torre de Control personal: papas, salchichas, salsas de la casa y queso…", caps=False,
@@ -99,7 +100,8 @@ GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Este finde a Santa E
       shots=[('card', 'airbus', 'Airbus', [('doble carne', 'carne'), ('doble cheddar', 'cheddar'), ('tocineta', 'tocineta')], 'whip')]),
  dict(say="Pidan unos patacones para compartir…", shots=[('clip', 'patacones_4k', 0.0, 'whip', dict(claro=True))]),
  dict(say="armen el parche y traigan al perro: este fin de semana los esperamos en Santa Elena.", sticker=('🐶', 'perro'),
-      shots=[('clip', 'noche_letrero_recorrido', 12.0, 'flash')], end=True),
+      shots=[('clip', 'noche_letrero_recorrido', 11.2, 'flash', dict(dur=1.5)), ('clip', 'noche_terraza', 2.2, 'whip', dict(dur=1.9)),
+             ('clip', 'noche_letrero_recorrido', 0.0, 'flash')], end=True),   # cierra en el letrero: empalma con el inicio
 ])
 GUION = os.environ.get('GUION', 'noche'); G = GUIONES[GUION]
 HOOK, LINES = G['hook'], G['lines']
@@ -144,7 +146,7 @@ for i, L in enumerate(LINES):
         d = o.get('dur', (b - a - fija) / max(1, libres))
         SHOTS.append(dict(a=x, b=x + d, sh=sh[:4] if sh[0] == 'clip' else sh, line=L, trans=sh[3] if sh[0] == 'clip' else sh[-1], quieto=o.get('quieto', False), claro=o.get('claro', False)))
         x += d
-PUNCH = [word_t(L, L['punch']) for L in LINES if L.get('punch')]
+PUNCH = [word_t(L, w) for L in LINES if L.get('punch') for w in ([L['punch']] if isinstance(L['punch'], str) else L['punch'])]   # una o varias palabras
 
 # ---------------- lectura de video (por toma, en memoria solo lo necesario) ----------------
 _mem = {}
@@ -197,6 +199,11 @@ def lut_claro(idx):
         _lc[idx] = (np.stack([np.clip(x * g, 0, 1) ** gam for g in gn], 1) * 255 + 0.5).astype(np.uint8)
     return _lc[idx]
 
+def calido(im, k):
+    a = np.asarray(im, np.float32) / 255; Y = np.array([0.299, 0.587, 0.114], np.float32); L0 = (a @ Y)[..., None]
+    w = a * np.array([1 + 0.07 * k, 1 + 0.015 * k, 1 - 0.1 * k], np.float32); w = w * L0 / np.maximum((w @ Y)[..., None], 1e-4)
+    return Image.fromarray((np.clip(w, 0, 1) * 255 + 0.5).astype(np.uint8))
+
 _card = {}
 def pendiente(key):   # foto que el dueño aún no envía: tarjeta provisional (se reemplaza sola al poner la foto en fotos/)
     im = Image.new('RGB', (900, 1120), (40, 32, 28)); d = ImageDraw.Draw(im)
@@ -206,6 +213,7 @@ def card_assets(key):
     if key not in _card:
         im = pendiente(key) if not os.path.exists(FOTOS[key]) else ImageOps.exif_transpose(Image.open(FOTOS[key])).convert('RGB')
         if key not in ORIGINAL and os.path.exists(FOTOS[key]): im = realce(im)
+        if key in CALIDO: im = calido(im, CALIDO[key])
         s = max(W / im.width, H / im.height); bg = im.resize((int(im.width * s) + 2, int(im.height * s) + 2), Image.LANCZOS)
         bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
         bg = Image.blend(bg.filter(ImageFilter.GaussianBlur(45)), Image.new('RGB', (W, H), (12, 8, 6)), 0.40)
@@ -366,10 +374,14 @@ def hook(im, t):
 
 STK = []
 for i, L in enumerate(LINES):
-    if L.get('sticker'):
-        e, w = L['sticker']; t0 = word_t(L, w); side = 1 if i % 2 == 0 else -1
+    lst = ([L['sticker']] if L.get('sticker') else []) + L.get('stickers', [])   # stickers=[(emoji, palabra[, x, y])]: varios por línea
+    lst = sorted(lst, key=lambda st: word_t(L, st[1]))
+    for j, st in enumerate(lst):
+        e, w = st[:2]; t0 = word_t(L, w); side = (1 if i % 2 == 0 else -1) * (1 if j % 2 == 0 else -1)
         t1 = min(L['t1'] + 0.35, LINES[i + 1]['t0'] - 0.12) if i + 1 < len(LINES) else L['t1'] + 0.35
-        STK.append(dict(e=emoji3d.get(e, 230), t0=t0, t1=t1, x=W / 2 + side * 300, y=1150 if L.get('caps', True) else 470, rot=side * -9))
+        if j + 1 < len(lst): t1 = max(t0 + 0.5, word_t(L, lst[j + 1][1]) - 0.02) if len(lst[j + 1]) < 4 and len(st) < 4 else t1
+        x, y = (st[2], st[3]) if len(st) > 3 else (W / 2 + side * 300, 1150 if L.get('caps', True) else 470)
+        STK.append(dict(e=emoji3d.get(e, 230), t0=t0, t1=t1, x=x, y=y, rot=side * -9))
 def stickers(im, t):
     for s in STK:
         if s['t0'] <= t < s['t1']:
