@@ -147,11 +147,11 @@ TOUR.forEach((s, i) => {
 });
 
 // ---------- 5 · marcas ----------
-const MAR = [['m-alima', 'Alima'], ['m-montana', 'Montaña, Frío & Café'], ['m-hizca', 'Hizca'], ['casa-suculenta', 'Casa Suculenta'], ['m-pargo', 'Pargo Viche'], ['m-sabor', 'SaboryArte']];
+const MAR = [['m-alima', 'Alima'], ['m-montana', 'Montaña, Frío & Café'], ['m-hizca', 'Hizca'], ['casa-suculenta', 'Casa Suculenta'], ['m-pargo', 'Pargo Viche'], ['m-cabana', 'Café La Cabaña']];
 const TILES = MAR.map(([f, n], k) => { const d = document.createElement('div'); d.className = 'tile'; d.innerHTML = `<img src="${F}${f}.jpg"><div class="nm">${n}</div>`; $('grid').appendChild(d); return d; });
 
 // ---------- 6 · Gordo ----------
-const GOR = [{ f: 'assets/fotos-4k/gordo-noche.jpg', a: T_GORDO, z: [1.6, 1.7], org: '35% 75%' }, { f: 'assets/fotos-4k/gordo-udu.jpg', a: 24.05, z: [1.04, 1.2], org: '55% 58%' }];
+const GOR = [{ f: 'assets/fotos-4k/gordo-noche.jpg', a: T_GORDO, z: [1.55, 1.6], org: '35% 100%' }, { f: 'assets/fotos-4k/gordo-udu.jpg', a: 24.05, z: [1.12, 1.25], org: '55% 100%' }];
 GOR.forEach((s, i) => {
   const d = document.createElement('div'); d.className = 'L';
   d.innerHTML = `<img class="full" src="${s.f}" style="transform-origin:${s.org}">`;
