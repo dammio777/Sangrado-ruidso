@@ -88,8 +88,8 @@ GUIONES['torre'] = dict(amb='ambiente_noche.mp3', hook='¿Adivinas qué trae\nla
  dict(say="Guárdalo para tu próximo plan.", sticker=('📌', 'Guárdalo'), shots=[('clip', 'noche_letrero_recorrido', 17.2, 'flash')], end=True),
 ])
 # anuncio pagado (pauta): comercial, invita a subir a Santa Elena el fin de semana y muestra los platos estrella
-GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Este finde a Santa Elena? 🌲\nVamos a Aero Burger 🍔✈️', hook_t=3.0, lines=[
- dict(say="Oye… ¿este finde subimos a Santa Elena?", stickers=[('👀', 'Oye', W / 2 + 290, 640), ('🌙', 'Elena', W / 2 - 290, 700)],
+GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Este finde a Santa Elena?\nVamos a Aero Burger ✈️', hook_t=3.0, lines=[
+ dict(say="Oye… ¿este finde subimos a Santa Elena?", stickers=[('👀', 'Oye', W / 2 + 290, 640)],
       shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut', dict(dur=1.6)), ('clip', 'noche_letrero_recorrido', 10.0, 'flash')], punch=('Oye', 'Elena')),
  dict(say="Caigamos con el parche a Aero Burger: hamburguesas, lucecitas y aire de montaña…", sticker=('🍔', 'hamburguesas'), stickers=[('✨', 'lucecitas'), ('🌲', 'montaña')],
       shots=[('clip', 'noche_terraza', 0.0, 'whip'), ('clip', 'noche_lampara_luna', 0.5, 'whip')], loc=True, punch='Burger'),
