@@ -87,21 +87,19 @@ GUIONES['torre'] = dict(amb='ambiente_noche.mp3', hook='¿Adivinas qué trae\nla
  dict(say="Guárdalo para tu próximo plan.", sticker=('📌', 'Guárdalo'), shots=[('clip', 'noche_letrero_recorrido', 17.2, 'flash')], end=True),
 ])
 # anuncio pagado (pauta): comercial, invita a subir a Santa Elena el fin de semana y muestra los platos estrella
-GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Nos subimos este finde\na Santa Elena? 🤍', hook_t=3.4, lines=[
- dict(say="Oye… ¿y si este fin de semana nos subimos con el parche a Santa Elena?",
-      shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut', dict(dur=2.1)), ('clip', 'noche_terraza', 0.0, 'flash')], punch='parche'),
- dict(say="Montañas, aire puro…", sticker=('🌲', 'Montañas'), shots=[('clip', 'ruta_dia', 0.0, 'whip')], loc=True),
- dict(say="terraza al aire libre y petfriendly…", sticker=('🐶', 'petfriendly'), shots=[('clip', 'noche_terraza', 3.5, 'whip')]),
- dict(say="y en Aero Burger despegan nuestras estrellas:", sticker=('🤤', 'estrellas'),
-      shots=[('clip', 'noche_letrero_recorrido', 6.7, 'whip'), ('clip', 'luna', 1.34, 'flash', dict(dur=0.8, quieto=True))], punch='estrellas'),
+GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Este finde nos subimos\na Aero Burger? 🍔', hook_t=2.9, lines=[
+ dict(say="Oye… ¿este finde nos subimos con el parche a Aero Burger?",
+      shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut', dict(dur=1.6)), ('clip', 'noche_letrero_recorrido', 10.0, 'flash')], punch='Burger'),
+ dict(say="Hamburguesas, lucecitas y aire de montaña en Santa Elena…", sticker=('🍔', 'Hamburguesas'),
+      shots=[('clip', 'noche_terraza', 0.0, 'whip')], loc=True),
  dict(say="la Clásica CTA: carne de res y cheddar…", caps=False, shots=[('card', 'cta', 'Clásica CTA', [('carne de res', 'res'), ('cheddar', 'cheddar')], 'whip')]),
- dict(say="la Torre de Control personal, bien cargada…", caps=False, shots=[('card', 'torre_hd', 'Torre de Control personal', [('bien cargada', 'cargada')], 'whip')]),
+ dict(say="la Torre de Control personal: papas, salchichas, salsas de la casa y queso…", caps=False,
+      shots=[('card', 'torre_hd', 'Torre de Control personal', [('papas', 'papas'), ('salchichas', 'salchichas'), ('salsas de la casa', 'salsas'), ('queso', 'queso')], 'whip')]),
  dict(say="y la Airbus: doble carne, doble cheddar y tocineta.", caps=False, sticker=('🔥', 'tocineta'),
-      shots=[('clip', 'mesa_airbus', 3.0, 'whip', dict(dur=1.7, claro=True)),
-             ('card', 'airbus', 'Airbus', [('doble carne', 'carne'), ('doble cheddar', 'cheddar'), ('tocineta', 'tocineta')], 'cut')]),
+      shots=[('card', 'airbus', 'Airbus', [('doble carne', 'carne'), ('doble cheddar', 'cheddar'), ('tocineta', 'tocineta')], 'whip')]),
  dict(say="Pidan unos patacones para compartir…", shots=[('clip', 'patacones_4k', 0.0, 'whip', dict(claro=True))]),
- dict(say="y armen el parche: este fin de semana los esperamos en Santa Elena.", sticker=('📍', 'esperamos'),
-      shots=[('clip', 'noche_letrero_recorrido', 17.2, 'flash')], end=True),
+ dict(say="armen el parche y traigan al perro: este fin de semana los esperamos.", sticker=('🐶', 'perro'),
+      shots=[('clip', 'noche_letrero_recorrido', 12.0, 'flash')], end=True),
 ])
 GUION = os.environ.get('GUION', 'noche'); G = GUIONES[GUION]
 HOOK, LINES = G['hook'], G['lines']
@@ -243,11 +241,17 @@ def card_frame(s, t):
     lp = spring((u - 0.12) / 0.5); paste_scaled(base, pill(label, F_PILL), W / 2, 1530, 0.7 + 0.3 * lp, (1 - lp) * 6, min(1, lp * 1.4))
     L = s['line']
     cps = [pill(txt, F_CHIP, fg=INK, bg=AMB + (250,), padx=26, pady=14) for txt, w in chips]; gap = 18
-    x = W / 2 - (sum(c.width for c in cps) + gap * (len(cps) - 1)) / 2
-    for j, ((txt, w), c) in enumerate(zip(chips, cps)):
-        tj = word_t(L, w) - 0.05; cp = spring((t - tj) / 0.45)
-        if t >= tj: paste_scaled(base, c, x + c.width / 2, 1660, 0.6 + 0.4 * cp, (1 - cp) * 8, min(1, cp * 1.5))
-        x += c.width + gap
+    filas = [[]]                                               # etiquetas en filas que quepan en pantalla
+    for j, c in enumerate(cps):
+        if filas[-1] and sum(cps[k].width + gap for k in filas[-1]) + c.width > W - 100: filas.append([])
+        filas[-1].append(j)
+    for r, fila in enumerate(filas):
+        x = W / 2 - (sum(cps[j].width for j in fila) + gap * (len(fila) - 1)) / 2
+        for j in fila:
+            (txt, w), c = chips[j], cps[j]
+            tj = word_t(L, w) - 0.05; cp = spring((t - tj) / 0.45)
+            if t >= tj: paste_scaled(base, c, x + c.width / 2, 1660 + r * 96, 0.6 + 0.4 * cp, (1 - cp) * 8, min(1, cp * 1.5))
+            x += c.width + gap
     return base
 
 # ---------------- gradación, viñeta, grano ----------------
