@@ -421,7 +421,7 @@ def build():
     ellipsoid(R, 'nariz_b', (0.030, 0.012, 0.016), R.M_WHT, head, NP + Vector((-0.030, -0.054, 0.034)), seg=16, ring=8, outline=0)
     for sx in (-1, 1):
         for j, (wx, wz) in enumerate([(0.115, -0.005), (0.165, 0.030), (0.170, -0.040)]):
-            ellipsoid(R, f'peca{sx}{j}', (0.011, 0.006, 0.011), R.M_EYE, head, on_muz(sx * wx, wz, 0.002), seg=10, ring=6, outline=0)
+            ellipsoid(R, f'peca{sx}{j}', (0.011, 0.006, 0.011), R.M_EYE, head, on_muz(sx * wx, wz, 0.002), seg=20, ring=10, outline=0)
 
     # boca cerrada: sonrisa en "w"
     R.mouth = {}
@@ -453,8 +453,8 @@ def build():
         e = empty(R, f'ojo{sx}', head, p)
         e.rotation_mode = 'QUATERNION'; e.rotation_quaternion = q
         ball = ellipsoid(R, f'ojo_m{sx}', (0.079, 0.046, 0.118), R.M_EYE, e, seg=32, ring=16, outline=0)
-        b1 = ellipsoid(R, f'ojo_b{sx}', (0.030, 0.014, 0.040), R.M_WHT, e, (-0.022, -0.040, 0.050), seg=16, ring=8, outline=0)
-        b2 = ellipsoid(R, f'ojo_c{sx}', (0.013, 0.008, 0.015), R.M_WHT, e, (0.026, -0.043, -0.040), seg=12, ring=6, outline=0)
+        b1 = ellipsoid(R, f'ojo_b{sx}', (0.030, 0.014, 0.040), R.M_WHT, e, (-0.022, -0.040, 0.050), seg=28, ring=12, outline=0)
+        b2 = ellipsoid(R, f'ojo_c{sx}', (0.013, 0.008, 0.015), R.M_WHT, e, (0.026, -0.043, -0.040), seg=24, ring=10, outline=0)
         arc = line(R, f'ojo_f{sx}', [(-0.085, -0.012, -0.035), (-0.05, -0.022, 0.028), (0, -0.026, 0.052), (0.05, -0.022, 0.028),
                                       (0.085, -0.012, -0.035)], 0.019, e)
         R.eyes[sx] = dict(piv=e, ball=ball, hi=[b1, b2], arc=arc, base=p.copy())
@@ -479,9 +479,9 @@ def build():
                 xx = dx * math.sqrt(max(0, 1 - (yy / 0.113) ** 2 * 0.3))
                 pts.append((xx, yy * math.sqrt(1 - (dx / 0.128) ** 2), 0.055 + (zz - 0.055) * math.sqrt(1 - (dx / 0.128) ** 2)))
             line(R, f'mano_l{sx}{j}', pts, 0.0085, h)
-        ellipsoid(R, f'mano_p{sx}', (0.058, 0.016, 0.050), R.M_BLK, h, (0, -0.104, 0.030), seg=16, ring=8, outline=0)
+        ellipsoid(R, f'mano_p{sx}', (0.058, 0.016, 0.050), R.M_BLK, h, (0, -0.104, 0.030), seg=32, ring=12, outline=0)
         for j, (dx, dz) in enumerate([(-0.066, 0.108), (0, 0.132), (0.066, 0.108)]):
-            ellipsoid(R, f'mano_d{sx}{j}', (0.027, 0.013, 0.030), R.M_BLK, h, (dx, -0.090 + abs(dx) * 0.16, dz), seg=12, ring=6, outline=0)
+            ellipsoid(R, f'mano_d{sx}{j}', (0.027, 0.013, 0.030), R.M_BLK, h, (dx, -0.090 + abs(dx) * 0.16, dz), seg=24, ring=10, outline=0)
         R.hand[sx] = h
 
         f = empty(R, f'pata{sx}', root)
@@ -497,9 +497,9 @@ def build():
                 s = math.sqrt(1 - (dx / 0.19) ** 2)
                 pts.append((dx, yy * s, zz * s))
             line(R, f'pata_l{sx}{j}', pts, 0.0095, f)
-        ellipsoid(R, f'pata_p{sx}', (0.082, 0.085, 0.014), R.M_BLK, f, (0, 0.045, -0.083), seg=16, ring=8, outline=0)
+        ellipsoid(R, f'pata_p{sx}', (0.082, 0.085, 0.014), R.M_BLK, f, (0, 0.045, -0.083), seg=36, ring=12, outline=0)
         for j, (dx, dy) in enumerate([(-0.088, -0.105), (0, -0.150), (0.088, -0.105)]):
-            ellipsoid(R, f'pata_d{sx}{j}', (0.036, 0.042, 0.013), R.M_BLK, f, (dx, dy, -0.077 + abs(dx) * 0.06), seg=12, ring=6, outline=0)
+            ellipsoid(R, f'pata_d{sx}{j}', (0.036, 0.042, 0.013), R.M_BLK, f, (dx, dy, -0.077 + abs(dx) * 0.06), seg=28, ring=10, outline=0)
         R.foot[sx] = f
 
     # sombra de contacto (mancha suave en el piso)
