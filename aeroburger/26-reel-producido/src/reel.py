@@ -87,18 +87,18 @@ GUIONES['torre'] = dict(amb='ambiente_noche.mp3', hook='¿Adivinas qué trae\nla
  dict(say="Guárdalo para tu próximo plan.", sticker=('📌', 'Guárdalo'), shots=[('clip', 'noche_letrero_recorrido', 17.2, 'flash')], end=True),
 ])
 # anuncio pagado (pauta): comercial, invita a subir a Santa Elena el fin de semana y muestra los platos estrella
-GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Este finde nos subimos\na Aero Burger? 🍔', hook_t=2.9, lines=[
- dict(say="Oye… ¿este finde nos subimos con el parche a Aero Burger?",
-      shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut', dict(dur=1.6)), ('clip', 'noche_letrero_recorrido', 10.0, 'flash')], punch='Burger'),
- dict(say="Hamburguesas, lucecitas y aire de montaña en Santa Elena…", sticker=('🍔', 'Hamburguesas'),
-      shots=[('clip', 'noche_terraza', 0.0, 'whip')], loc=True),
+GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Este finde a Santa Elena?\nVamos a Aero Burger 🍔', hook_t=3.0, lines=[
+ dict(say="Oye… ¿este finde subimos a Santa Elena?",
+      shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut', dict(dur=1.6)), ('clip', 'noche_letrero_recorrido', 10.0, 'flash')], punch='Elena'),
+ dict(say="Caigamos con el parche a Aero Burger: hamburguesas, lucecitas y aire de montaña…", sticker=('🍔', 'hamburguesas'),
+      shots=[('clip', 'noche_terraza', 0.0, 'whip'), ('clip', 'noche_lampara_luna', 0.5, 'whip')], loc=True, punch='Burger'),
  dict(say="la Clásica CTA: carne de res y cheddar…", caps=False, shots=[('card', 'cta', 'Clásica CTA', [('carne de res', 'res'), ('cheddar', 'cheddar')], 'whip')]),
  dict(say="la Torre de Control personal: papas, salchichas, salsas de la casa y queso…", caps=False,
       shots=[('card', 'torre_hd', 'Torre de Control personal', [('papas', 'papas'), ('salchichas', 'salchichas'), ('salsas de la casa', 'salsas'), ('queso', 'queso')], 'whip')]),
  dict(say="y la Airbus: doble carne, doble cheddar y tocineta.", caps=False, sticker=('🔥', 'tocineta'),
       shots=[('card', 'airbus', 'Airbus', [('doble carne', 'carne'), ('doble cheddar', 'cheddar'), ('tocineta', 'tocineta')], 'whip')]),
  dict(say="Pidan unos patacones para compartir…", shots=[('clip', 'patacones_4k', 0.0, 'whip', dict(claro=True))]),
- dict(say="armen el parche y traigan al perro: este fin de semana los esperamos.", sticker=('🐶', 'perro'),
+ dict(say="armen el parche y traigan al perro: este fin de semana los esperamos en Santa Elena.", sticker=('🐶', 'perro'),
       shots=[('clip', 'noche_letrero_recorrido', 12.0, 'flash')], end=True),
 ])
 GUION = os.environ.get('GUION', 'noche'); G = GUIONES[GUION]
@@ -180,14 +180,17 @@ def realce(im):
     g = a.mean(2, keepdims=True); a = g + (a - g) * 1.02
     o = (np.clip(a, 0, 1) * 255).astype(np.uint8)
     b = np.asarray(Image.fromarray(o).filter(ImageFilter.GaussianBlur(30)), np.float32)
-    return Image.fromarray(np.clip(o + 0.12 * (o.astype(np.float32) - b), 0, 255).astype(np.uint8))
+    o = np.clip(o + 0.12 * (o.astype(np.float32) - b), 0, 255) / 255
+    Y = np.array([0.299, 0.587, 0.114], np.float32); L0 = (o @ Y)[..., None]          # toque cálido (pedido del dueño) con la MISMA
+    w = o * np.array([1.08, 1.017, 0.89], np.float32); w = w * L0 / np.maximum((w @ Y)[..., None], 1e-4)   # luminancia: no oscurece ni quema
+    return Image.fromarray((np.clip(w, 0, 1) * 255 + 0.5).astype(np.uint8))
 
 _lc = {}
 def lut_claro(idx):
     """LUT por toma (desde cuadros de muestra): balance de blancos suave + gamma que lleva la mediana a ~0,5."""
     if idx not in _lc:
         fr = clip_frames(idx); a = fr[::max(1, len(fr) // 4), ::6, ::6].astype(np.float32) / 255
-        m = a.reshape(-1, 3).mean(0); gn = 1 + 0.15 * (m.mean() / m - 1)
+        m = a.reshape(-1, 3).mean(0); gn = (1 + 0.15 * (m.mean() / m - 1)) * np.array([1.05, 1.01, 0.92], np.float32)   # + toque cálido
         L = (a * gn) @ np.array([0.299, 0.587, 0.114], np.float32)
         gam = min(1, max(0.8, np.log(0.48) / np.log(max(np.median(L), 1e-3))))
         x = np.arange(256, dtype=np.float32) / 255
