@@ -80,7 +80,8 @@ def apple(glyph, size):
             _upscale_rgba(Image.open(f'{APPLE_NPM}/{k}.png').convert('RGBA')).save(p)
         if os.path.exists(p):
             im = Image.open(p).convert('RGBA'); im.thumbnail((size, size), Image.LANCZOS); return im
-    return emoji(glyph, size)   # si no está, usa el Fluent 3D
+    # SIEMPRE emojis de Apple: si falta el paquete, se falla en vez de usar otro estilo
+    raise FileNotFoundError(f'emoji de Apple no disponible: {glyph} — instala el paquete: cd {os.path.dirname(os.path.dirname(os.path.dirname(APPLE_NPM)))}/.. && npm pack emoji-datasource-apple && tar xzf emoji-datasource-apple-*.tgz')
 
-ESTILO = os.environ.get('EMOJI', 'apple')   # 'apple' o 'fluent'
+ESTILO = 'apple'   # regla del cliente: SIEMPRE emojis de Apple
 def get(glyph, size): return apple(glyph, size) if ESTILO == 'apple' else emoji(glyph, size)
