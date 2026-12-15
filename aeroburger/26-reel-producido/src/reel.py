@@ -27,10 +27,9 @@ F_CHIP = ImageFont.truetype(FD + 'InterDisplay-SemiBold.otf', 44)
 F_LOC = ImageFont.truetype(FD + 'InterDisplay-SemiBold.otf', 40)
 AMB = (255, 196, 64); WHITE = (255, 255, 255); INK = (17, 17, 17)
 R = lambda p: os.path.join(AB, p)
-FOTOS = {'patacones': R('19-nuevos/raw/patacones_b.jpg'), 'chuzo': R('19-nuevos/raw/chuzo_a.jpg'),
-         'torre': R('19-nuevos/raw/torre_b.jpg'), 'airbus': R('18-regalo/assets/airbus_sr.png'),
-         'torre_1': R('19-nuevos/raw/dic06/194939.jpg'), 'torre_2': R('19-nuevos/raw/dic06/194936.jpg'),
-         'torre_3': R('19-nuevos/raw/dic06/194944.jpg')}
+F = lambda n: os.path.join(ROOT, 'fotos', n)   # fotos de Aero Burger (6-dic, Drive), versionadas con el proyecto
+FOTOS = {'patacones': F('patacones.jpg'), 'chuzo': F('chuzo.jpg'), 'torre': F('torre_1.jpg'), 'airbus': R('18-regalo/assets/airbus_sr.png'),
+         'torre_1': F('torre_1.jpg'), 'torre_2': F('torre_2.jpg'), 'torre_3': F('torre_3.jpg')}
 VOZ = os.environ.get('VOZ', 'yfUfwZTRubVrsUZWqzwp')   # Lina — voz de la primera versión (ElevenLabs multilingual v2); se cambia con la variable VOZ
 
 # ---------------- guion ----------------
