@@ -1,49 +1,49 @@
 {
- "dur": 26.701999999999998,
+ "dur": 29.348,
  "lineas": [
   {
    "t0": 0.12,
-   "t1": 4.3,
+   "t1": 4.12,
    "say": "Oye… ¿y si este fin de semana nos subimos con el parche a Santa Elena?"
   },
   {
-   "t0": 4.49,
-   "t1": 6.12,
+   "t0": 4.35,
+   "t1": 6.08,
    "say": "Montañas, aire puro…"
   },
   {
-   "t0": 6.29,
-   "t1": 8.49,
+   "t0": 6.26,
+   "t1": 8.36,
    "say": "terraza al aire libre y petfriendly…"
   },
   {
-   "t0": 8.75,
-   "t1": 11.16,
+   "t0": 8.53,
+   "t1": 11.42,
    "say": "y en Aero Burger despegan nuestras estrellas:"
   },
   {
-   "t0": 11.38,
-   "t1": 12.66,
-   "say": "la Clásica CTA…"
+   "t0": 11.67,
+   "t1": 14.63,
+   "say": "la Clásica CTA: carne de res y cheddar…"
   },
   {
-   "t0": 12.88,
-   "t1": 15.84,
+   "t0": 14.92,
+   "t1": 18.14,
    "say": "la Torre de Control personal, bien cargada…"
   },
   {
-   "t0": 16.06,
-   "t1": 19.39,
+   "t0": 18.28,
+   "t1": 21.94,
    "say": "y la Airbus: doble carne, doble cheddar y tocineta."
   },
   {
-   "t0": 19.56,
-   "t1": 21.58,
+   "t0": 22.07,
+   "t1": 24.14,
    "say": "Pidan unos patacones para compartir…"
   },
   {
-   "t0": 21.83,
-   "t1": 25.8,
+   "t0": 24.4,
+   "t1": 28.45,
    "say": "y armen el parche: este fin de semana los esperamos en Santa Elena."
   }
  ]
