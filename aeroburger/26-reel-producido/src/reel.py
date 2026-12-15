@@ -86,11 +86,11 @@ GUIONES['torre'] = dict(amb='ambiente_noche.mp3', hook='¿Adivinas qué trae\nla
  dict(say="Guárdalo para tu próximo plan.", sticker=('📌', 'Guárdalo'), shots=[('clip', 'noche_letrero_recorrido', 17.2, 'flash')], end=True),
 ])
 # anuncio pagado (pauta): comercial, invita a subir a Santa Elena el fin de semana y muestra los platos estrella
-GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='Tu plan de este finde\nestá en Santa Elena ✈️', hook_t=3.0, lines=[
- dict(say="¿Plan para este fin de semana? Súbete a Santa Elena.",
-      shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut', dict(dur=2.0)), ('clip', 'noche_letrero_recorrido', 5.0, 'flash')], punch='Súbete'),
+GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Nos subimos este finde\na Santa Elena? 🤍', hook_t=3.4, lines=[
+ dict(say="Oye… ¿y si este fin de semana nos subimos con el parche a Santa Elena?",
+      shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut', dict(dur=2.1)), ('clip', 'noche_terraza', 0.0, 'flash')], punch='parche'),
  dict(say="Montañas, aire puro…", sticker=('🌲', 'Montañas'), shots=[('clip', 'ruta_dia', 0.0, 'whip')], loc=True),
- dict(say="terraza al aire libre y petfriendly…", sticker=('🐶', 'petfriendly'), shots=[('clip', 'noche_terraza', 1.6, 'whip')]),
+ dict(say="terraza al aire libre y petfriendly…", sticker=('🐶', 'petfriendly'), shots=[('clip', 'noche_terraza', 3.5, 'whip')]),
  dict(say="y en Aero Burger despegan nuestras estrellas:", sticker=('🤤', 'estrellas'),
       shots=[('clip', 'noche_letrero_recorrido', 6.7, 'whip'), ('clip', 'luna', 1.34, 'flash', dict(dur=0.8, quieto=True))], punch='estrellas'),
  dict(say="la Clásica CTA…", caps=False, shots=[('card', 'cta', 'Clásica CTA', [], 'whip')]),
