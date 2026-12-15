@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · «La historia de Casa Amiga» · voz oficial Lina (ElevenLabs multilingual v2) + música Eleven Music.
+     Fotos con upscale IA (FSRCNN x2) en assets/fotos-hist (tools/upscale_historia.py).
+     Render 4K: PAGE=ca-historia.html · DSF=2 LEVEL=5.2 MAXRATE=60M BUFSIZE=120M bash par_render.sh ca-historia.html salida.mp4 4 60 -->
+<link rel="stylesheet" href="assets/local.css">
+<style>
+@font-face{font-family:'AppleEmoji';src:url('assets/fonts/apple-emoji-sub.ttf')}
+@font-face{font-family:'Caveat';font-weight:700;src:url('assets/Caveat-700.woff2') format('woff2')}
+:root{--ink:#4A2A14;--cream:#FFF8EE;--orange:#F29021;--brick:#7A2E17;--paper:#EBDFCB}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#140c07}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#140c07;font-family:Inter,'AppleEmoji',sans-serif;-webkit-font-smoothing:antialiased}
+.L{position:absolute;inset:0;opacity:0;display:none;overflow:hidden}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.mono{font-family:'Space Mono',monospace;font-weight:700;text-transform:uppercase;letter-spacing:.28em}
+/* 1 · mesa con polaroids */
+#table{background:radial-gradient(ellipse 90% 70% at 50% 42%,#F4EBDD 0%,var(--paper) 55%,#D9C7AA 100%)}
+#tcam{position:absolute;inset:0;transform-origin:50% 48%}
+.pol{position:absolute;background:#FFFDF8;padding:26px 26px 0;border-radius:6px;box-shadow:0 26px 60px rgba(60,35,15,.32),0 2px 6px rgba(60,35,15,.2);opacity:0;will-change:transform}
+.pol .ph{overflow:hidden;background:#222}
+.pol .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.22) saturate(.9) contrast(1.03)}
+.pol .cv{height:112px;display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-weight:700;font-size:62px;color:var(--ink);letter-spacing:.01em}
+#tag1{position:absolute;left:0;right:0;top:230px;text-align:center;color:var(--brick);font-size:27px;opacity:0}
+#tag1 b{color:var(--orange)}
+/* 2 · se encienden las luces */
+#luz .full{transform-origin:47% 22%}
+#bloom{position:absolute;inset:0;background:radial-gradient(circle at 47% 15%,rgba(255,196,120,.85) 0%,rgba(255,160,80,.35) 14%,rgba(255,140,60,0) 42%);mix-blend-mode:screen;opacity:0}
+#blk{position:absolute;inset:0;background:#0b0704;opacity:0;pointer-events:none}
+/* 3 · título */
+#tit{position:absolute;inset:0;opacity:0}
+#tit .sh{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(rgba(18,10,5,.62),rgba(18,10,5,0))}
+#tit .logo{position:absolute;left:50%;top:210px;width:150px;height:150px;margin-left:-75px;border-radius:50%;box-shadow:0 14px 36px rgba(0,0,0,.4)}
+#tit .k{position:absolute;left:0;right:0;top:400px;text-align:center;color:#FFD9A8;font-size:28px}
+#tit .big{position:absolute;left:0;right:0;top:450px;text-align:center;font-family:Anton;font-size:178px;line-height:1;color:#fff;letter-spacing:.01em;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+#tit .big span{display:inline-block}
+#tit .big .a{color:var(--orange);position:relative}
+#tit svg{position:absolute;left:-34px;top:-26px;width:calc(100% + 68px);height:calc(100% + 52px);overflow:visible}
+#tit .sub{position:absolute;left:0;right:0;top:668px;text-align:center;color:#fff;font-size:27px;letter-spacing:.22em}
+/* 4 · recorrido por el arte */
+.lab{position:absolute;left:60px;top:230px;padding:18px 30px 22px;border-radius:26px;background:rgba(255,248,238,.94);box-shadow:0 14px 40px rgba(30,15,5,.3);color:var(--ink)}
+.lab .n{font-family:'Space Mono';font-weight:700;font-size:22px;letter-spacing:.22em;color:var(--orange)}
+.lab .t{font-weight:800;font-size:54px;letter-spacing:-.03em;line-height:1.05;margin-top:4px}
+.lab .t .em{font-family:'AppleEmoji';font-weight:400;font-size:46px;margin-left:10px}
+/* 5 · marcas locales */
+#marcas{background:radial-gradient(ellipse 90% 70% at 50% 40%,#FBF4E8,#EADCC4)}
+#marcas .hd{position:absolute;left:0;right:0;top:205px;text-align:center}
+#marcas .hd .k{color:var(--orange);font-size:26px}
+#marcas .hd .h{font-family:Anton;font-size:84px;color:var(--ink);line-height:1.05;margin-top:6px;letter-spacing:.01em}
+#grid{position:absolute;left:70px;right:70px;top:400px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:318px;gap:26px}
+.tile{position:relative;border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(70,40,15,.25);opacity:0;will-change:transform}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .nm{position:absolute;left:16px;bottom:16px;padding:9px 18px 11px;border-radius:999px;background:rgba(255,248,238,.95);color:var(--ink);font-weight:800;font-size:27px;letter-spacing:-.01em}
+/* subtítulos en burbuja crema */
+#cap{position:absolute;left:50px;right:50px;top:1478px;text-align:center;z-index:20}
+#cap .bub{display:inline-block;max-width:960px;padding:18px 34px 21px;border-radius:40px;background:rgba(255,248,238,.95);box-shadow:0 16px 44px rgba(40,20,5,.3);color:var(--ink);font-weight:700;font-size:54px;line-height:1.2;letter-spacing:-.02em}
+#cap .w{display:inline-block;margin:0 .11em;opacity:.3}
+#cap .w.on{opacity:1}
+#cap .em{display:inline-block;margin-left:.18em;font-family:'AppleEmoji';font-weight:400}
+#warm{position:absolute;inset:0;background:rgba(255,170,95,.14);mix-blend-mode:soft-light;pointer-events:none;z-index:15}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 78% 64% at 50% 45%,rgba(20,10,4,0) 58%,rgba(20,10,4,.38));pointer-events:none;z-index:15}
+.hrt{position:absolute;font-family:'AppleEmoji';font-size:74px;opacity:0;will-change:transform;z-index:16}
+/* 7 · cierre */
+#fin .blur{position:absolute;inset:-90px;width:calc(100% + 180px);height:calc(100% + 180px);object-fit:cover;filter:blur(44px) brightness(.5) saturate(1.15)}
+#fin .card{position:absolute;left:60px;right:60px;top:230px;height:600px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#fin .card img{width:100%;height:100%;object-fit:cover}
+#fin .lg{position:absolute;left:50%;top:880px;width:520px;margin-left:-260px;filter:drop-shadow(0 6px 22px rgba(0,0,0,.4))}
+#fin .t2{position:absolute;left:0;right:0;top:1265px;text-align:center;color:#fff;font-weight:600;font-size:52px;letter-spacing:-.02em;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+#fin .t3{position:absolute;left:0;right:0;top:1340px;text-align:center;color:#FFD9A8;font-weight:800;font-size:60px;letter-spacing:-.02em;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+#fin .t3 .em{font-family:'AppleEmoji';font-weight:400}
+#fin .pills{position:absolute;left:0;right:0;top:1452px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pill{display:flex;align-items:center;gap:12px;padding:13px 28px 14px 20px;border-radius:999px;background:rgba(255,248,238,.93);color:var(--ink);font-weight:600;font-size:33px;letter-spacing:-.01em;box-shadow:0 10px 30px rgba(0,0,0,.25);white-space:nowrap;opacity:0}
+.pill .em{font-family:'AppleEmoji';font-weight:400;font-size:34px}
+.pill img{width:46px;height:46px;border-radius:50%}
+</style></head><body>
+<div id="stage">
+  <!-- 1 -->
+  <div class="L" id="table"><div id="tcam"></div><div class="mono" id="tag1">Santa Elena · <b>el comienzo</b></div></div>
+  <!-- 2 + 3 -->
+  <div class="L" id="luz"><img class="full" src="assets/fotos-hist/galeria-luz.jpg"><div id="bloom"></div>
+    <div id="tit"><div class="sh"></div><img class="logo" src="assets/logo-circulo.png"><div class="mono k">Hoy</div>
+      <div class="big"><span class="c">CASA</span> <span class="a">AMIGA<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path id="oval" d="M8,52 C4,18 40,6 62,9 C90,13 99,34 95,58 C91,84 58,95 34,92 C12,89 3,70 9,45 C12,33 22,24 30,21" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:9px"/></svg></span></div>
+      <div class="mono sub">Galería de arte y diseño</div></div></div>
+  <div class="L" id="g2"><img class="full" src="assets/fotos-hist/galeria-2.jpg"></div>
+  <!-- 4 -->
+  <div id="tour"></div>
+  <!-- 5 -->
+  <div class="L" id="marcas"><div class="hd"><div class="mono k">Hecho en la montaña</div><div class="h">MARCAS LOCALES</div></div><div id="grid"></div></div>
+  <!-- 6 -->
+  <div id="gordo"></div>
+  <!-- 7 -->
+  <div class="L" id="fin"><img class="blur" src="assets/fotos-hist/cabana.jpg"><div class="card"><img src="assets/fotos-hist/cabana.jpg"></div>
+    <img class="lg" src="assets/logo-trazo-blanco.png">
+    <div class="t2" id="f2">Arte que se siente en casa</div>
+    <div class="t3" id="f3">Te esperamos <span class="em">🧡</span></div>
+    <div class="pills">
+      <div class="pill" id="fp1"><span class="em">📍</span>Vereda El Placer · Santa Elena</div>
+      <div class="pill" id="fp2"><img src="assets/logo-circulo.png">@galeria.casaamiga</div>
+      <div class="pill" id="fp3"><span class="em">🏡</span>casa-amiga-henna.vercel.app</div>
+    </div></div>
+  <div id="warm"></div><div id="vig"></div>
+  <div id="blk"></div>
+  <div id="hearts"></div>
+  <div id="cap"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const sine = x => -(Math.cos(Math.PI * x) - 1) / 2;
+const lerp = (a, b, x) => a + (b - a) * x;
+const back = (x, c = 1.4) => 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
+const F = 'assets/fotos-hist/';
+let CAPS = [{"w": [["Hace", 0.6, 0.809], ["unos", 0.844, 1.041], ["meses,", 1.111, 1.494]], "e": ""}, {"w": [["aquí", 1.517, 1.715], ["solo", 1.773, 1.947], ["había", 1.97, 2.179], ["tierra,", 2.249, 2.794]], "e": ""}, {"w": [["árboles...", 2.957, 3.537]], "e": "🌲"}, {"w": [["y", 3.723, 3.77], ["una", 3.886, 4.06], ["idea.", 4.083, 4.582]], "e": ""}, {"w": [["Tabla", 4.872, 5.302], ["a", 5.325, 5.348], ["tabla,", 5.453, 5.964]], "e": ""}, {"w": [["la", 6.08, 6.184], ["cabaña", 6.242, 6.591], ["fue", 6.626, 6.753], ["tomando", 6.8, 7.148], ["forma", 7.206, 7.496]], "e": ""}, {"w": [["en", 7.52, 7.566], ["el", 7.612, 7.682], ["bosque", 7.74, 8.042], ["de", 8.1, 8.158], ["Santa", 8.205, 8.46], ["Elena.", 8.495, 8.936]], "e": "🌿"}, {"w": [["Y", 9.157, 9.226], ["un", 9.366, 9.458], ["día...", 9.516, 9.969]], "e": ""}, {"w": [["se", 10.225, 10.329], ["encendieron", 10.352, 11.026], ["las", 11.084, 11.212], ["luces.", 11.316, 11.85]], "e": "✨"}, {"w": [["Hoy", 12.036, 12.338], ["es", 12.407, 12.5], ["Casa", 12.57, 12.837], ["Amiga:", 12.86, 13.348]], "e": ""}, {"w": [["una", 13.51, 13.684], ["galería", 13.742, 14.16], ["de", 14.219, 14.3], ["arte", 14.358, 14.648], ["y", 14.695, 14.718], ["diseño,", 14.787, 15.321]], "e": ""}, {"w": [["hecha", 15.379, 15.658], ["con", 15.716, 15.855], ["cariño.", 15.913, 16.471]], "e": "🧡"}, {"w": [["Aquí", 16.691, 17.016], ["encuentras", 17.063, 17.539], ["retratos,", 17.643, 18.177]], "e": "✏️"}, {"w": [["ilustraciones,", 18.2, 18.955]], "e": "🎨"}, {"w": [["cerámica,", 18.99, 19.536]], "e": "🏺"}, {"w": [["plantas,", 19.57, 20.023]], "e": "🪴"}, {"w": [["ropa", 20.046, 20.267], ["estampada", 20.29, 20.731], ["a", 20.755, 20.778], ["mano...", 20.836, 21.289]], "e": "🤲"}, {"w": [["y", 21.544, 21.614], ["marcas", 21.683, 21.985], ["locales", 22.043, 22.415]], "e": ""}, {"w": [["que", 22.473, 22.543], ["nacen", 22.601, 22.856], ["en", 22.914, 22.96], ["la", 23.007, 23.065], ["montaña.", 23.111, 23.669]], "e": ""}, {"w": [["Y", 23.854, 23.913], ["en", 23.971, 24.029], ["la", 24.087, 24.168], ["puerta,", 24.214, 24.632]], "e": ""}, {"w": [["siempre,", 24.667, 25.166]], "e": ""}, {"w": [["Gordo", 25.201, 25.573], ["te", 25.642, 25.747], ["da", 25.793, 25.851], ["la", 25.898, 25.967], ["bienvenida.", 26.002, 26.722]], "e": "🐾"}, {"w": [["Casa", 26.943, 27.245], ["Amiga.", 27.279, 27.755]], "e": ""}, {"w": [["Arte", 28.011, 28.301], ["que", 28.359, 28.429], ["se", 28.475, 28.557], ["siente", 28.603, 28.905], ["en", 28.94, 28.998], ["casa.", 29.056, 29.474]], "e": ""}, {"w": [["Te", 29.694, 29.81], ["esperamos.", 29.845, 30.646]], "e": ""}];
+// tiempos (s) — la voz empieza en 0,6 s
+const T_LUZ = 9.05, T_TIT = 11.95, T_G2 = 14.35, T_TOUR = 16.55, T_MARCAS = 21.45, T_GORDO = 23.7, T_FIN = 26.85;
+window.DUR = 34.7;
+
+// ---------- 1 · polaroids ----------
+const POL = [
+  { f: 'terreno', o: 'L', x: 540, y: 850, r: -4, t: .25, c: 'aquí no había nada' },
+  { f: 'bambu', o: 'P', x: 590, y: 890, r: 5, t: 2.85, c: 'árboles y una idea', pos: '50% 60%' },
+  { f: 'obra-1', o: 'L', x: 520, y: 830, r: 3, t: 4.75, c: 'tabla a tabla' },
+  { f: 'obra-2', o: 'L', x: 565, y: 880, r: -3, t: 6.25, c: 'tomando forma' },
+  { f: 'obra-3', o: 'P', x: 535, y: 880, r: -2, t: 7.55, c: 'en el bosque' },
+];
+POL.forEach(q => {
+  const w = q.o === 'L' ? 800 : 600, h = q.o === 'L' ? 600 : 800;
+  const d = document.createElement('div'); d.className = 'pol';
+  d.style.width = (w + 52) + 'px'; d.style.left = (q.x - (w + 52) / 2) + 'px'; d.style.top = (q.y - (h + 138) / 2) + 'px';
+  d.innerHTML = `<div class="ph" style="width:${w}px;height:${h}px"><img src="${F}${q.f}.jpg" style="object-position:${q.pos || '50% 50%'}"></div><div class="cv">${q.c}</div>`;
+  $('tcam').appendChild(d); q.el = d; q.img = d.querySelector('img');
+});
+
+// ---------- 4 · recorrido ----------
+const TOUR = [
+  { f: 'retratos', a: T_TOUR, n: 'Nº 01', t: 'Retratos', e: '✏️', org: '50% 45%' },
+  { f: 'ilustraciones', a: 18.1, n: 'Nº 02', t: 'Ilustración', e: '🎨', org: '45% 50%' },
+  { f: 'ceramica', a: 18.88, n: 'Nº 03', t: 'Cerámica', e: '🏺', org: '50% 62%' },
+  { f: 'plantas', a: 19.48, n: 'Nº 04', t: 'Plantas', e: '🪴', org: '50% 55%' },
+  { f: 'tiedye', a: 20.0, n: 'Nº 05', t: 'Ropa estampada<br>a mano', e: '', org: '50% 50%' },
+];
+TOUR.forEach((s, i) => {
+  s.b = i < TOUR.length - 1 ? TOUR[i + 1].a : T_MARCAS;
+  const d = document.createElement('div'); d.className = 'L';
+  d.innerHTML = `<img class="full" src="${F}${s.f}.jpg" style="transform-origin:${s.org}"><div class="lab"><div class="n">${s.n}</div><div class="t">${s.t}${s.e ? `<span class="em">${s.e}</span>` : ''}</div></div>`;
+  $('tour').appendChild(d); s.el = d;
+});
+
+// ---------- 5 · marcas ----------
+const MAR = [['m-alima', 'Alima'], ['m-montana', 'Montaña, Frío & Café'], ['m-hizca', 'Hizca'], ['m-rhipsalis', 'Rhipsalis'], ['m-pargo', 'Pargo Viche'], ['m-sabor', 'SaboryArte']];
+const TILES = MAR.map(([f, n], k) => { const d = document.createElement('div'); d.className = 'tile'; d.innerHTML = `<img src="${F}${f}.jpg"><div class="nm">${n}</div>`; $('grid').appendChild(d); return d; });
+
+// ---------- 6 · Gordo ----------
+const GOR = [{ f: 'gordo-1', a: T_GORDO }, { f: 'gordo-2', a: 24.6 }, { f: 'gordo-3', a: 25.35 }];
+GOR.forEach((s, i) => {
+  const d = document.createElement('div'); d.className = 'L';
+  d.innerHTML = `<img class="full" src="${F}${s.f}.jpg" style="transform-origin:50% 64%">` + (i === 0 ? '' : '');
+  $('gordo').appendChild(d); s.el = d;
+});
+const glab = document.createElement('div'); glab.className = 'lab'; glab.style.opacity = 0; glab.style.zIndex = 5;
+glab.innerHTML = `<div class="n">El anfitrión</div><div class="t">Gordo<span class="em">🐾</span></div>`; $('gordo').appendChild(glab);
+const HR = [];
+for (let k = 0; k < 7; k++) { const h = document.createElement('div'); h.className = 'hrt'; h.textContent = '🧡'; $('hearts').appendChild(h); HR.push({ el: h, st: 25.3 + k * .26, x: [430, 640, 520, 720, 380, 600, 480][k], sw: (k % 2 ? 1 : -1) * (22 + k * 3) }); }
+
+function show(el, a, b, fi = .4, fo = 0, z = 1) {
+  const vis = window._t >= a - fi && window._t < b + fo;
+  el.style.display = vis ? 'block' : 'none'; if (!vis) return false;
+  el.style.zIndex = z; el.style.opacity = sine(p(window._t, a - fi, a)) * (fo ? 1 - sine(p(window._t, b, b + fo)) : 1);
+  return true;
+}
+const cap = $('cap'); let capIdx = -2;
+function buildCap(i) { const c = CAPS[i]; cap.innerHTML = '<span class="bub">' + c.w.map(w => `<span class="w">${w[0]}</span>`).join('') + (c.e ? `<span class="em">${c.e}</span>` : '') + '</span>'; }
+
+async function render(t) {
+  await ready; window._t = t;
+  // 1 · mesa
+  if (show($('table'), 0, T_LUZ + .6, 0, 0, 1)) {
+    $('tcam').style.transform = `scale(${lerp(1, 1.07, sine(p(t, 0, T_LUZ)))})`;
+    { const z = p(t, .2, .9); $('tag1').style.opacity = eo(z) * (1 - p(t, 8.6, 9.0)); $('tag1').style.transform = `translateY(${(1 - eo(z)) * -20}px)`; }
+    POL.forEach((q, i) => {
+      const z = p(t, q.t, q.t + .55); const nxt = POL[i + 1];
+      q.el.style.opacity = z > 0 ? clamp(z * 3) : 0;
+      q.el.style.transform = `translateY(${(1 - eo(z)) * -70}px) rotate(${q.r + (1 - eo(z)) * 9}deg) scale(${lerp(1.22, 1, back(z, 1.1))})`;
+      const under = nxt ? p(t, nxt.t, nxt.t + .6) : 0;
+      q.el.style.filter = `brightness(${1 - under * .1})`;
+      q.img.style.transform = `scale(${lerp(1.0, 1.09, clamp((t - q.t) / 4))})`;
+    });
+  }
+  // fundido a negro antes de las luces
+  $('blk').style.opacity = p(t, 8.75, 9.3) * (1 - p(t, 9.35, 9.75)) ;
+  // 2 · luces + 3 · título
+  if (show($('luz'), 9.35, T_G2, 0, .5, 2)) {
+    // parpadeo de bombillos y encendido
+    let L = .1;
+    if (t > 10.45) L = .1 + .55 * Math.exp(-((t - 10.5) ** 2) / .0018);
+    if (t > 10.62) L = .14 + .7 * Math.exp(-((t - 10.72) ** 2) / .003);
+    if (t > 10.85) L = lerp(.18, 1, eo(p(t, 10.85, 11.5)));
+    const img = $('luz').querySelector('.full');
+    img.style.filter = `brightness(${L}) saturate(${lerp(.4, 1.05, clamp(L))}) hue-rotate(${(1 - L) * -12}deg)`;
+    img.style.transform = `scale(${lerp(1.16, 1.0, sine(p(t, 9.4, T_G2 + .5)))})`;
+    $('bloom').style.opacity = clamp((L - .1) * 1.2) * (1 - .55 * p(t, 11.6, 12.6));
+    // título
+    const z0 = p(t, T_TIT, T_TIT + .5), out = p(t, 14.05, 14.45);
+    $('tit').style.opacity = eo(z0) * (1 - out);
+    $('tit').style.transform = `translateY(${-out * 40}px)`;
+    const lg = $('tit').querySelector('.logo'); const zl = p(t, T_TIT, T_TIT + .55); lg.style.transform = `scale(${lerp(.4, 1, back(zl))})`;
+    const rise = (el, a, d = 40) => { const z = p(t, a, a + .5); el.style.opacity = eo(z); el.style.transform = `translateY(${(1 - eo(z)) * d}px)`; };
+    rise($('tit').querySelector('.k'), T_TIT + .1, 20);
+    rise($('tit').querySelector('.c'), 12.3, 70); rise($('tit').querySelector('.a'), 12.62, 70);
+    rise($('tit').querySelector('.sub'), 13.55, 26);
+    const ov = $('oval'), L2 = 330; ov.style.strokeDasharray = L2; ov.style.strokeDashoffset = L2 * (1 - eo(p(t, 12.95, 13.6)));
+  }
+  if (show($('g2'), T_G2 + .25, T_TOUR, .5, 0, 3)) {
+    const img = $('g2').querySelector('.full'); img.style.transformOrigin = '50% 30%';
+    img.style.transform = `scale(${lerp(1.04, 1.16, sine(p(t, T_G2 - .25, T_TOUR + .3)))})`;
+  }
+  // 4 · recorrido: entra empujando desde la derecha
+  TOUR.forEach((s, i) => {
+    const PUSH = i ? .28 : .45, vis = t >= s.a - (i ? 0 : PUSH) && t < s.b + .3;
+    s.el.style.display = vis ? 'block' : 'none'; if (!vis) return; s.el.style.zIndex = 4 + i;
+    const img = s.el.querySelector('.full'), lab = s.el.querySelector('.lab');
+    if (i === 0) { s.el.style.opacity = sine(p(t, s.a - PUSH, s.a)); s.el.style.transform = ''; }
+    else { s.el.style.opacity = 1; const z = eo(p(t, s.a, s.a + PUSH)); s.el.style.transform = `translateX(${(1 - z) * 1080}px)`; }
+    const nx = TOUR[i + 1]; if (nx) { const z = eo(p(t, nx.a, nx.a + .28)); img.style.transform = `translateX(${-z * 300}px) scale(${lerp(1.02, 1.12, clamp((t - s.a) / 2.2))})`; }
+    else img.style.transform = `scale(${lerp(1.02, 1.12, clamp((t - s.a) / 2.2))})`;
+    const zl = p(t, s.a + .08, s.a + .4); lab.style.opacity = eo(zl); lab.style.transform = `translateX(${(1 - eo(zl)) * -40}px) scale(${lerp(.92, 1, back(zl))})`;
+  });
+  // 5 · marcas
+  if (show($('marcas'), T_MARCAS, T_GORDO, .3, 0, 10)) {
+    const z = p(t, T_MARCAS - .1, T_MARCAS + .4); const hd = $('marcas').querySelector('.hd');
+    hd.style.opacity = eo(z); hd.style.transform = `translateY(${(1 - eo(z)) * -30}px)`;
+    $('grid').style.transform = `scale(${lerp(1, 1.035, p(t, T_MARCAS, T_GORDO + .4))})`;
+    TILES.forEach((d, k) => { const a = T_MARCAS + .1 + k * .17, zz = p(t, a, a + .42);
+      d.style.opacity = clamp(zz * 2.5); d.style.transform = `translateY(${(1 - eo(zz)) * 60}px) scale(${lerp(.8, 1, back(zz))}) rotate(${(1 - eo(zz)) * (k % 2 ? 4 : -4)}deg)`;
+      d.querySelector('img').style.transform = `scale(${lerp(1.08, 1.0, p(t, a, a + 2))})`; });
+  }
+  // 6 · Gordo
+  GOR.forEach((s, i) => {
+    const b = i < GOR.length - 1 ? GOR[i + 1].a : T_FIN;
+    if (!show(s.el, s.a, b, i ? .25 : .45, 0, 11 + i)) return;
+    s.el.querySelector('.full').style.transform = `scale(${lerp(1.0, 1.22, p(t, T_GORDO - .45, T_FIN + .5))})`;
+  });
+  { const z = p(t, T_GORDO + .2, T_GORDO + .55); glab.style.display = t > T_GORDO && t < T_FIN + .4 ? 'block' : 'none'; glab.style.zIndex = 20;
+    glab.style.opacity = eo(z) * (1 - p(t, T_FIN - .2, T_FIN + .2)); glab.style.transform = `translateX(${(1 - eo(z)) * -40}px) scale(${lerp(.92, 1, back(z))})`; }
+  HR.forEach(h => { const k = (t - h.st) / 2.2; if (k <= 0 || k >= 1) { h.el.style.opacity = 0; return; }
+    h.el.style.opacity = Math.min(1, k / .15) * Math.min(1, (1 - k) / .35);
+    h.el.style.left = (h.x + Math.sin(k * Math.PI * 2) * h.sw) + 'px'; h.el.style.top = lerp(1300, 640, eo(k)) + 'px';
+    h.el.style.transform = `scale(${lerp(.55, 1.05, eo(Math.min(1, k * 1.6)))}) rotate(${Math.sin(k * 6) * 8}deg)`; });
+  // 7 · cierre
+  if (show($('fin'), T_FIN, 99, .5, 0, 14)) {
+    const u = t - T_FIN, c = $('fin').querySelector('.card'), z = eo(p(u, 0, .8));
+    c.style.transform = `translateY(${(1 - z) * 80}px) scale(${lerp(.94, 1, z) * lerp(1, 1.05, clamp((u - .8) / 7))})`;
+    $('fin').querySelector('.blur').style.transform = `scale(${lerp(1.0, 1.08, clamp(u / 8))})`;
+    const lg = $('fin').querySelector('.lg'), zl = p(t, 26.95, 27.6); lg.style.opacity = eo(zl); lg.style.transform = `scale(${lerp(.7, 1, back(zl))})`;
+    const rise = (el, a) => { const z = p(t, a, a + .5); el.style.opacity = z; el.style.transform = `translateY(${(1 - eo(z)) * 36}px)`; };
+    rise($('f2'), 28.0); rise($('f3'), 29.65); rise($('fp1'), 30.6); rise($('fp2'), 30.95); rise($('fp3'), 31.3);
+  }
+  // capa cálida suave en todo menos la mesa de polaroids
+  $('warm').style.opacity = p(t, 11, 12); $('vig').style.opacity = p(t, 9.3, 10);
+  // subtítulos
+  let ci = -1; for (let k = 0; k < CAPS.length; k++) if (t >= CAPS[k].w[0][1] - .15) ci = k;
+  if (t >= T_FIN - .1) ci = -1;
+  if (ci !== capIdx) { capIdx = ci; if (ci >= 0) buildCap(ci); else cap.innerHTML = ''; }
+  if (ci >= 0) {
+    const c = CAPS[ci], st = c.w[0][1] - .15, z = p(t, st, st + .3), b = cap.querySelector('.bub');
+    b.style.opacity = eo(z); b.style.transform = `translateY(${(1 - eo(z)) * 22}px) scale(${lerp(.9, 1, back(z))})`;
+    [...cap.querySelectorAll('.w')].forEach((e, k) => e.classList.toggle('on', t >= c.w[k][1] - .04));
+    const em = cap.querySelector('.em'); if (em) { const l = c.w[c.w.length - 1]; const ze = p(t, l[1], l[1] + .4); em.style.opacity = ze > 0 ? 1 : 0; em.style.transform = `scale(${ze > 0 ? lerp(.3, 1, back(ze)) : .3})`; }
+  }
+  await Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => { })));
+}
+window.render = render;
+const ready = Promise.all([
+  document.fonts.load('70px AppleEmoji', '🌲🌿✨🧡✏️🎨🏺🪴🤲🐾📍🏡'), document.fonts.load('700 60px Caveat'),
+]);
+</script></body></html>

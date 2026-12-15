@@ -111,3 +111,16 @@ Pega este documento completo en otra sesión de Claude para que haga videos con 
   - **Casa Amiga:** desde el segundo 0 de la canción, a −6,5 dB.
   - **Gordo:** desde el segundo 213,5, a −9,4 dB, para que el acorde final de la canción caiga justo cuando aparece la tarjeta de cierre (23 s).
   - En los dos: fade in, fade out de 2,5 s, música unos 14–15 dB por debajo de la voz y mezcla final en −14 LUFS.
+
+## 13. Voz oficial y música con Eleven Music (actualización)
+- **Voz oficial de Casa Amiga:** Lina, `voice_id = yfUfwZTRubVrsUZWqzwp`, modelo `eleven_multilingual_v2`, `language_code: "es"`.
+  - `voice_settings`: `stability 0.35`, `similarity_boost 0.8`, `style 0.45`, `use_speaker_boost true`, `speed 1.1`.
+  - Salida `mp3_44100_128`. El guion completo se genera en una sola pasada (no frase por frase).
+- **Mezcla:**
+  - Voz: `highpass=f=70`, luego `acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90`. Sin reducción de eco, sin ecualización extra y sin aislamiento de voz.
+  - Música de fondo a −24 LUFS. Cuando termina la voz, sube 7 dB para que el acorde final suene.
+  - Volumen final −14 LUFS, pico −1,2 dB (`alimiter=limit=0.855`).
+- **Música:** Eleven Music, `POST https://api.elevenlabs.io/v1/music?output_format=mp3_44100_192` con `model_id: "music_v1"` y un `composition_plan`.
+  - El plan tiene estilos globales y secciones con su duración en ms. Cada sección dura lo mismo que una parte del video (antes, luces, recorrido, Gordo, final).
+  - Pide siempre "instrumental" y pon "vocals" en `negative_global_styles`. Al final, pide un acorde sostenido con cola larga para que no se corte.
+  - Archivo de ejemplo: el video "Historia" (`build/ca-historia.html`, música en `build/assets/voz-ca/musica-eleven-historia.mp3`).
