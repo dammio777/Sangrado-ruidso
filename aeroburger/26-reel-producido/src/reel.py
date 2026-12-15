@@ -30,8 +30,8 @@ R = lambda p: os.path.join(AB, p)
 F = lambda n: os.path.join(ROOT, 'fotos', n)   # fotos de Aero Burger (6-dic, Drive), versionadas con el proyecto
 FOTOS = {'patacones': F('patacones.jpg'), 'chuzo': F('chuzo.jpg'), 'torre': F('torre_1.jpg'), 'airbus': R('18-regalo/assets/airbus_sr.png'),
          'torre_1': F('torre_1.jpg'), 'torre_2': F('torre_2.jpg'), 'torre_3': F('torre_3.jpg'),
-         'cta': R('06-nuevo/assets/n_cta.jpg'), 'torre_hd': R('06-nuevo/assets/n_torre_sr.png'),
-         'boeing': F('boeing737.jpg'), 'hercules': F('hercules.jpg')}
+         'torre_hd': R('06-nuevo/assets/n_torre_sr.png'),
+         'cta': F('cta.jpg')}   # Clásica CTA: balance de blancos por luces, sin neblina, escalada con IA
 VOZ = os.environ.get('VOZ', 'yfUfwZTRubVrsUZWqzwp')   # Lina — voz de la primera versión (ElevenLabs multilingual v2); se cambia con la variable VOZ
 
 # ---------------- guion ----------------
@@ -94,12 +94,12 @@ GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Nos subimos este fin
  dict(say="y en Aero Burger despegan nuestras estrellas:", sticker=('🤤', 'estrellas'),
       shots=[('clip', 'noche_letrero_recorrido', 6.7, 'whip'), ('clip', 'luna', 1.34, 'flash', dict(dur=0.8, quieto=True))], punch='estrellas'),
  dict(say="la Clásica CTA…", caps=False, shots=[('card', 'cta', 'Clásica CTA', [], 'whip')]),
- dict(say="la Boeing siete treinta y siete…", caps=False, shots=[('card', 'boeing', 'Boeing 737', [], 'whip')]),
- dict(say="la Hércules…", caps=False, shots=[('card', 'hercules', 'Hércules', [], 'whip')]),
- dict(say="la Torre de Control…", caps=False, shots=[('card', 'torre_hd', 'Torre de Control', [], 'whip')]),
+ dict(say="la Torre de Control personal, bien cargada…", caps=False, shots=[('card', 'torre_hd', 'Torre de Control personal', [('bien cargada', 'cargada')], 'whip')]),
  dict(say="y la Airbus: doble carne, doble cheddar y tocineta.", caps=False, sticker=('🔥', 'tocineta'),
-      shots=[('card', 'airbus', 'Airbus', [('doble carne', 'carne'), ('doble cheddar', 'cheddar'), ('tocineta', 'tocineta')], 'whip')]),
- dict(say="Arma el parche: este fin de semana te esperamos en Santa Elena.", sticker=('📍', 'esperamos'),
+      shots=[('clip', 'mesa_airbus', 3.0, 'whip', dict(dur=1.7, claro=True)),
+             ('card', 'airbus', 'Airbus', [('doble carne', 'carne'), ('doble cheddar', 'cheddar'), ('tocineta', 'tocineta')], 'cut')]),
+ dict(say="Pidan unos patacones para compartir…", shots=[('clip', 'patacones_4k', 0.0, 'whip', dict(claro=True))]),
+ dict(say="y armen el parche: este fin de semana los esperamos en Santa Elena.", sticker=('📍', 'esperamos'),
       shots=[('clip', 'noche_letrero_recorrido', 17.2, 'flash')], end=True),
 ])
 GUION = os.environ.get('GUION', 'noche'); G = GUIONES[GUION]
@@ -381,7 +381,8 @@ def frame(i):
     t = i / FPS
     k = next(k for k, s in enumerate(SHOTS) if s['a'] <= t < s['b'] or k == len(SHOTS) - 1)
     im = Image.fromarray(grade(base_frame(t), i, SHOTS[k]['sh'][0] == 'card' or SHOTS[k]['claro'])).convert('RGBA')
-    hook(im, t); location(im, t); stickers(im, t); captions(im, t)
+    hook(im, t); location(im, t); stickers(im, t)
+    if SHOTS[k]['sh'][0] != 'card': captions(im, t)   # sobre la tarjeta del plato manda la etiqueta, no el subtítulo
     return im.convert('RGB')
 
 # ---------------- audio: voz + efectos + ambiente ----------------
