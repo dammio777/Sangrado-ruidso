@@ -718,7 +718,7 @@ POSES = {
                head=(0, 2, -5), mouth='open', open=0.6, brow=(0.5, 0)),
     'senala': dict(handR=(1.16, -0.16, 1.08), elbowR=(0.0, 0.0, 0.10), palmR=(0, -0.3, -1), fingR=(1, 0, 0.05),
                    head=(22, 0, 4), look=(0.7, 0), mouth='open', open=0.7, twist=6, brow=(0.4, 0)),
-    'muestra': dict(handR=(1.08, -0.26, 0.98), elbowR=(0.06, 0.0, -0.14), palmR=(0, -0.2, 1), fingR=(1, -0.2, 0.25),
+    'muestra': dict(handR=(0.99, -0.30, 1.00), elbowR=(0.08, 0.0, -0.16), palmR=(0, -0.2, 1), fingR=(1, -0.2, 0.25),
                     handL=(-0.50, -0.20, 0.62), elbowL=(-0.26, 0.04, 0.05), palmL=(1, 0.2, 0),
                     head=(-10, 0, -4), mouth='open', open=0.6, brow=(0.5, 0), tilt=3),
     'sorpresa': dict(handL=(-0.98, -0.12, 1.08), handR=(0.98, -0.12, 1.08), elbowL=(-0.05, 0, 0.14), elbowR=(0.05, 0, 0.14),
