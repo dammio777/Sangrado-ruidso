@@ -28,7 +28,9 @@ F_LOC = ImageFont.truetype(FD + 'InterDisplay-SemiBold.otf', 40)
 AMB = (255, 196, 64); WHITE = (255, 255, 255); INK = (17, 17, 17)
 R = lambda p: os.path.join(AB, p)
 FOTOS = {'patacones': R('19-nuevos/raw/patacones_b.jpg'), 'chuzo': R('19-nuevos/raw/chuzo_a.jpg'),
-         'torre': R('19-nuevos/raw/torre_b.jpg'), 'airbus': R('18-regalo/assets/airbus_sr.png')}
+         'torre': R('19-nuevos/raw/torre_b.jpg'), 'airbus': R('18-regalo/assets/airbus_sr.png'),
+         'torre_1': R('19-nuevos/raw/dic06/194939.jpg'), 'torre_2': R('19-nuevos/raw/dic06/194936.jpg'),
+         'torre_3': R('19-nuevos/raw/dic06/194944.jpg')}
 VOZ = os.environ.get('VOZ', 'yfUfwZTRubVrsUZWqzwp')   # Lina — voz de la primera versión (ElevenLabs multilingual v2); se cambia con la variable VOZ
 
 # ---------------- guion ----------------
@@ -71,6 +73,16 @@ GUIONES['dia'] = dict(amb='ambiente_dia.mp3', hook='Plan de domingo\ncerca de Me
       shots=[('clip', 'mesa_airbus', 2.0, 'whip', dict(claro=True))]),
  dict(say="Mándaselo a tu parche y cuadren el domingo.", sticker=('📌', 'Mándaselo'),
       shots=[('clip', 'llegada_letrero', 3.7, 'flash')], end=True),
+])
+GUIONES['torre'] = dict(amb='ambiente_noche.mp3', hook='¿Adivinas qué trae\nla Torre de Control? 🤔', hook_y=150, hook_t=6.0, lines=[
+ dict(say="Este plato se llama Torre de Control… y te tenemos un reto.", caps=False, sticker=('🤔', 'reto'),
+      shots=[('card', 'torre_1', 'Torre de Control', [], 'cut')]),
+ dict(say="¿Qué crees que lleva? Escríbelo en los comentarios.", caps=False, sticker=('💬', 'comentarios'),
+      shots=[('card', 'torre_3', '¿Qué crees que lleva?', [('Escríbelo en los comentarios', 'Escríbelo')], 'whip')]),
+ dict(say="Te contamos si acertaste.", sticker=('👀', 'acertaste'), shots=[('clip', 'noche_terraza', 1.6, 'whip')], punch='acertaste'),
+ dict(say="Y si no aguantas la curiosidad, ven a probarla a Santa Elena.", sticker=('🤤', 'probarla'),
+      shots=[('clip', 'noche_letrero_recorrido', 9.6, 'whip')], loc=True),
+ dict(say="Guárdalo para tu próximo plan.", sticker=('📌', 'Guárdalo'), shots=[('clip', 'noche_letrero_recorrido', 17.2, 'flash')], end=True),
 ])
 GUION = os.environ.get('GUION', 'noche'); G = GUIONES[GUION]
 HOOK, LINES = G['hook'], G['lines']
@@ -313,12 +325,13 @@ def hook_line(text, font):
         else: e = emoji3d.get(x_, int(font.size * 1.05)); Lh.alpha_composite(e, (int(x + 6), int(cy - e.height / 2))); x += font.size * 1.12
     return Lh
 HOOK_L = [hook_line(l, F_HOOK) for l in HOOK.split('\n')]
+HOOK_Y, HOOK_T = G.get('hook_y', 1010), G.get('hook_t', 2.7)
 def hook(im, t):
-    if t > 2.7: return
-    al = min(1, (2.7 - t) / 0.2)
+    if t > HOOK_T: return
+    al = min(1, (HOOK_T - t) / 0.2)
     for k, hl in enumerate(HOOK_L):
         p = spring((t - 0.06 * k) / 0.35)
-        paste_scaled(im, hl, W / 2, 1010 + k * 100, 0.8 + 0.2 * p, (1 - p) * (4 if k else -4), al * min(1, p * 1.6))
+        paste_scaled(im, hl, W / 2, HOOK_Y + k * 100, 0.8 + 0.2 * p, (1 - p) * (4 if k else -4), al * min(1, p * 1.6))
 
 STK = []
 for i, L in enumerate(LINES):
