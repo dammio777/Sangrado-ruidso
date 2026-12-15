@@ -93,7 +93,7 @@ GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Nos subimos este fin
  dict(say="terraza al aire libre y petfriendly…", sticker=('🐶', 'petfriendly'), shots=[('clip', 'noche_terraza', 3.5, 'whip')]),
  dict(say="y en Aero Burger despegan nuestras estrellas:", sticker=('🤤', 'estrellas'),
       shots=[('clip', 'noche_letrero_recorrido', 6.7, 'whip'), ('clip', 'luna', 1.34, 'flash', dict(dur=0.8, quieto=True))], punch='estrellas'),
- dict(say="la Clásica CTA…", caps=False, shots=[('card', 'cta', 'Clásica CTA', [], 'whip')]),
+ dict(say="la Clásica CTA: carne de res y cheddar…", caps=False, shots=[('card', 'cta', 'Clásica CTA', [('carne de res', 'res'), ('cheddar', 'cheddar')], 'whip')]),
  dict(say="la Torre de Control personal, bien cargada…", caps=False, shots=[('card', 'torre_hd', 'Torre de Control personal', [('bien cargada', 'cargada')], 'whip')]),
  dict(say="y la Airbus: doble carne, doble cheddar y tocineta.", caps=False, sticker=('🔥', 'tocineta'),
       shots=[('clip', 'mesa_airbus', 3.0, 'whip', dict(dur=1.7, claro=True)),
