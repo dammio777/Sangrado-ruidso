@@ -31,7 +31,8 @@ F = lambda n: os.path.join(ROOT, 'fotos', n)   # fotos de Aero Burger (6-dic, Dr
 FOTOS = {'patacones': F('patacones.jpg'), 'chuzo': F('chuzo.jpg'), 'torre': F('torre_1.jpg'), 'airbus': R('18-regalo/assets/airbus_sr.png'),
          'torre_1': F('torre_1.jpg'), 'torre_2': F('torre_2.jpg'), 'torre_3': F('torre_3.jpg'),
          'torre_hd': R('06-nuevo/assets/n_torre_sr.png'),
-         'cta': F('cta.jpg')}   # Clásica CTA: balance de blancos por luces, sin neblina, escalada con IA
+         'cta': R('06-nuevo/assets/n_cta.jpg')}
+ORIGINAL = {'cta'}   # fotos que van tal cual, sin realce (pedido del dueño)
 VOZ = os.environ.get('VOZ', 'yfUfwZTRubVrsUZWqzwp')   # Lina — voz de la primera versión (ElevenLabs multilingual v2); se cambia con la variable VOZ
 
 # ---------------- guion ----------------
@@ -202,7 +203,8 @@ def pendiente(key):   # foto que el dueño aún no envía: tarjeta provisional (
     d.text((450, 610), os.path.basename(FOTOS[key]), font=F_CHIP, fill=(220, 220, 220), anchor='mm'); return im
 def card_assets(key):
     if key not in _card:
-        im = pendiente(key) if not os.path.exists(FOTOS[key]) else realce(ImageOps.exif_transpose(Image.open(FOTOS[key])).convert('RGB'))
+        im = pendiente(key) if not os.path.exists(FOTOS[key]) else ImageOps.exif_transpose(Image.open(FOTOS[key])).convert('RGB')
+        if key not in ORIGINAL and os.path.exists(FOTOS[key]): im = realce(im)
         s = max(W / im.width, H / im.height); bg = im.resize((int(im.width * s) + 2, int(im.height * s) + 2), Image.LANCZOS)
         bg = bg.crop(((bg.width - W) // 2, (bg.height - H) // 2, (bg.width - W) // 2 + W, (bg.height - H) // 2 + H))
         bg = Image.blend(bg.filter(ImageFilter.GaussianBlur(45)), Image.new('RGB', (W, H), (12, 8, 6)), 0.40)
