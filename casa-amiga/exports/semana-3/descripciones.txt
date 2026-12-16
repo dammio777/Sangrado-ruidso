@@ -41,6 +41,5 @@ Todas impresas en 3D y esperándote en Casa Amiga, Vereda El Placer, Santa Elena
 ==================================================
 TODAVÍA NO ESTÁN LISTOS
 ==================================================
-- Gordo se presenta con voz (39 s): en render.
-- Gordo, todas las animaciones (28 s): en render, después del anterior.
+- Gordo, todas las animaciones (28 s): en render.
 - La historia de Casa Amiga y el video tierno de Gordo: esperan el video del local remodelado y las fotos nuevas.
