@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<!-- Casa Amiga · «La cabaña escondida» · formato "lugar que casi nadie conoce" (hallazgo del análisis vidIQ).
-     Voz oficial Lina (ElevenLabs multilingual v2) + música Eleven Music. Gordo 3D va de adorno, en segundo plano.
+<!-- Casa Amiga · «La cabaña escondida» · formato "lugar escondido" (hallazgo del análisis vidIQ).
+     Narra Gordo con la voz de Leo (ElevenLabs multilingual v2) + música Eleven Music. Gordo 3D acompaña en la esquina.
      Cuadros de Gordo 3D con transparencia en assets/g3d/animaciones/ (blender/anim.py animaciones).
      Render 4K: DSF=2 LEVEL=5.2 MAXRATE=60M BUFSIZE=120M bash par_render.sh ca-escondida.html salida.mp4 3 60 -->
 <link rel="stylesheet" href="assets/local.css">
@@ -72,22 +72,25 @@ const sine = x => -(Math.cos(Math.PI * x) - 1) / 2;
 const lerp = (a, b, x) => a + (b - a) * x;
 const back = (x, c = 1.4) => 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
 
-// ---------- voz (Lina) · tiempos por palabra, la voz empieza en V0 ----------
+// ---------- voz de Gordo (Leo, ElevenLabs) · tiempos por palabra, la voz empieza en V0 ----------
 const V0 = .35;
-const W = [["Casi",0,.313],["nadie",.383,.708],["conoce",.755,1.045],["esta",1.068,1.231],["cabaña",1.277,1.649],["en",1.672,1.718],["Santa",1.765,1.997],["Elena.",2.032,2.438],
- ["Subes",2.577,2.891],["por",2.949,3.065],["la",3.111,3.181],["montaña,",3.216,3.82],["sigues",3.924,4.249],["el",4.307,4.365],["letrero...",4.4,5.027],
- ["y",5.213,5.271],["al",5.329,5.399],["final",5.445,5.712],["del",5.77,5.886],["camino",5.944,6.281],["aparece",6.316,6.722],["Casa",6.792,7.082],["Amiga:",7.105,7.558],
- ["una",7.744,7.941],["galería",7.999,8.406],["de",8.464,8.557],["arte",8.615,8.87],["y",8.905,8.928],["diseño,",8.986,9.532],
- ["donde",9.636,9.903],["te",9.961,10.043],["recibe",10.112,10.461],["Gordo.",10.519,10.995],
- ["Guarda",11.215,11.587],["este",11.61,11.784],["video",11.831,12.156],["para",12.202,12.365],["tu",12.423,12.527],["próximo",12.585,12.968],["plan.",13.003,13.514]]
+const W = [["Te",0.0,0.151],["llevo",0.174,0.43],["a",0.453,0.488],["una",0.557,0.697],["joya",0.743,0.998],["escondida",1.022,1.474],["en",1.498,1.556],["Santa",1.602,1.869],["Elena.",1.916,2.44],
+ ["Subes",2.601,2.902],["por",2.949,3.065],["la",3.111,3.181],["montaña,",3.227,3.972],
+ ["sigues",4.157,4.494],["el",4.564,4.622],["letrero...",4.668,5.314],
+ ["y",5.874,5.921],["al",5.979,6.06],["final",6.107,6.362],["del",6.408,6.513],["camino,",6.559,7.136],
+ ["lejos",7.345,7.659],["del",7.694,7.81],["ruido,",7.856,8.355],
+ ["aparece",8.506,9.006],["Casa",9.052,9.284],["Amiga:",9.307,9.858],
+ ["una",10.031,10.217],["galería",10.263,10.704],["de",10.762,10.844],["arte",10.913,11.227],["y",11.273,11.296],["diseño.",11.366,11.86],
+ ["¡Y",12.11,12.351],["aquí",12.432,12.63],["te",12.688,12.757],["espero",12.78,13.082],["yo!",13.14,13.492],
+ ["Guarda",13.667,13.957],["este",13.992,14.154],["video",14.201,14.526],["para",14.572,14.758],["tu",14.805,14.897],["próximo",14.944,15.327],["plan.",15.374,16.0]]
   .map(w => [w[0], w[1] + V0, w[2] + V0]);
 const grp = (a, b, e = '') => ({ w: W.slice(a, b), e });
 // la primera frase va como titular grande; el resto, en burbuja
-const CAPS = [grp(8, 12, '🌲'), grp(12, 15), grp(15, 20), grp(20, 23, '🏡'), grp(23, 29, '🎨'), grp(29, 33, '🐾'), grp(33, 36, '🔖'), grp(36, 40)];
+const CAPS = [grp(9, 13, '🌲'), grp(13, 16), grp(16, 21), grp(21, 24, '🌿'), grp(24, 27, '🏡'), grp(27, 33, '🎨'), grp(33, 38, '🐾'), grp(38, 41, '🔖'), grp(41, 45)];
 const tw = i => W[i][1];
 // cortes
-const T_RUTA = tw(8) - .12, T_LETRERO = tw(12) - .1, T_CAMINO = tw(15) - .12, T_CABANA = tw(20) - .05, T_ARTE = tw(23) - .1, T_GORDO = tw(29) - .1, T_FIN = tw(33) - .14;
-window.DUR = 15.6;
+const T_RUTA = tw(9) - .12, T_LETRERO = tw(13) - .1, T_CAMINO = tw(16) - .12, T_CABANA = tw(24) - .05, T_ARTE = tw(27) - .1, T_GORDO = tw(33) - .1, T_FIN = tw(38) - .14;
+window.DUR = 17.2;
 
 // ---------- tomas ----------
 const C4 = 'assets/clips-4k/', NF = { 'ruta-1': 97, 'ruta-2': 97, 'ruta-3': 97, 'ruta-4': 96, 'llegada-dia': 97 };
@@ -96,7 +99,7 @@ const SH = [
   { k: 'clip', f: 'llegada-dia', a: 0, b: T_RUTA, f0: 6, z: [1.10, 1.0], org: '50% 62%', top: 1 },
   { k: 'clip', f: 'ruta-1', a: T_RUTA, b: T_LETRERO, f0: 8, z: [1.06, 1.0], org: '50% 60%' },
   { k: 'clip', f: 'ruta-2', a: T_LETRERO, b: T_CAMINO, f0: 40, z: [1.40, 1.46], org: '47% 59.5%' },
-  { k: 'clip', f: 'ruta-3', a: T_CAMINO, b: T_CABANA, f0: 30, z: [1.06, 1.0], org: '50% 55%' },
+  { k: 'clip', f: 'ruta-3', a: T_CAMINO, b: T_CABANA, f0: 14, z: [1.06, 1.0], org: '50% 55%' },
   { k: 'card', f: 'assets/fotos-hist/cabana.jpg', a: T_CABANA, b: T_ARTE },
   { k: 'foto', f: 'assets/fotos-hist/retratos.jpg', a: T_ARTE, b: T_ARTE + (T_GORDO - T_ARTE) / 3, z: [1.03, 1.12], org: '50% 45%', tag: ['Nº 01', 'Retratos', '✏️'] },
   { k: 'foto', f: 'assets/fotos-hist/ilustraciones.jpg', a: T_ARTE + (T_GORDO - T_ARTE) / 3, b: T_ARTE + (T_GORDO - T_ARTE) * 2 / 3, z: [1.03, 1.12], org: '45% 50%', tag: ['Nº 02', 'Ilustración', '🎨'] },
@@ -116,8 +119,8 @@ SH.forEach((s, i) => {
   $('shots').appendChild(d); s.el = d;
 });
 // titular del gancho: aparece palabra por palabra con la voz
-const HOOK = [['Casi', 0], ['nadie', 1], ['conoce', 2], ['<br>', -1], ['esta', 3], ['<b>cabaña</b>', 4], ['<br>', -1], ['en', 5], ['Santa', 6], ['Elena', 7]];
-$('hh').innerHTML = HOOK.map(([s, i]) => i < 0 ? s : `<span class="w" data-i="${i}">${s}</span>`).join('') + '<span class="w em" data-i="7" style="margin-left:.12em">🌲</span>';
+const HOOK = [['Te', 0], ['llevo', 1], ['a', 2], ['<br>', -1], ['una', 3], ['<b>joya</b>', 4], ['<b>escondida</b>', 5], ['<br>', -1], ['en', 6], ['Santa', 7], ['Elena', 8]];
+$('hh').innerHTML = HOOK.map(([s, i]) => i < 0 ? s : `<span class="w" data-i="${i}">${s}</span>`).join('') + '<span class="w em" data-i="8" style="margin-left:.12em">🌲</span>';
 const HR = [];
 for (let k = 0; k < 6; k++) { const h = document.createElement('div'); h.className = 'hrt'; h.textContent = '🧡'; $('hearts').appendChild(h); HR.push({ el: h, st: T_GORDO + .1 + k * .08, x: [430, 660, 520, 740, 380, 600][k], sw: (k % 2 ? 1 : -1) * (22 + k * 3) }); }
 
@@ -138,7 +141,7 @@ const GT = [
   [T_CABANA + .1, 'feliz', 'once', 170, 1440, .36],
   [T_ARTE, 'piensa', 'pp', 170, 1440, .36],
   [T_ARTE + (T_GORDO - T_ARTE) * 2 / 3, 'guino', 'once', 170, 1440, .36],
-  [T_GORDO, 'timido', 'pp', 170, 1440, .36],
+  [T_GORDO, 'saluda', 'pp', 170, 1440, .36],
   [T_FIN + .15, 'saluda', 'pp', 540, 1466, .52],
 ];
 const gd = $('gd'); let gcur = -1;
@@ -185,7 +188,7 @@ async function render(t) {
       const rise = (q, a, d = 36) => { const z = p(t, a, a + .45); q.style.opacity = eo(z); q.style.transform = `translateY(${(1 - eo(z)) * d}px)`; };
       const lg = el.querySelector('.logo'), zl = p(t, s.a + .05, s.a + .55); lg.style.opacity = clamp(zl * 3); lg.style.transform = `scale(${lerp(.4, 1, back(zl))})`;
       rise(el.querySelector('.t1'), s.a + .2); rise(el.querySelector('.t2'), s.a + .38, 24);
-      const pl = el.querySelectorAll('.pill'); rise(pl[0], s.a + .6); rise(pl[1], tw(36) - .1);
+      const pl = el.querySelectorAll('.pill'); rise(pl[0], s.a + .6); rise(pl[1], tw(41) - .1);
     }
   });
   // gancho
@@ -216,5 +219,5 @@ async function render(t) {
   await Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => { })));
 }
 window.render = render;
-const ready = Promise.all([document.fonts.load('70px AppleEmoji', '🌲🏡🎨🐾🔖📍🧡'), document.fonts.load('800 60px Inter'), document.fonts.load('700 22px "Space Mono"')]);
+const ready = Promise.all([document.fonts.load('70px AppleEmoji', '🌲🌿🏡🎨🐾🔖📍🧡'), document.fonts.load('800 60px Inter'), document.fonts.load('700 22px "Space Mono"')]);
 </script></body></html>
