@@ -34,7 +34,7 @@ FOTOS = {'patacones': F('patacones.jpg'), 'chuzo': F('chuzo.jpg'), 'torre': F('t
          'cta': R('06-nuevo/assets/n_cta.jpg')}
 ORIGINAL = {'cta'}   # fotos que van tal cual, sin realce (pedido del dueño)
 CALIDO = {'torre_hd': 1.5}   # calidez extra por foto (misma luminancia: no se quema)
-VOZ = os.environ.get('VOZ', 'yfUfwZTRubVrsUZWqzwp')   # Lina — voz de la primera versión (ElevenLabs multilingual v2); se cambia con la variable VOZ
+VOZ = os.environ.get('VOZ', 'yfUfwZTRubVrsUZWqzwp')   # Lina (paisa); se cambia con la variable VOZ. Los reels van con multilingual v2; el anuncio, con Eleven v4 (ver VOZ.md)
 
 # ---------------- guion ----------------
 # shots: ('clip', nombre, inicio_s) | ('card', foto, etiqueta, [chips]) ; trans = transición AL ENTRAR a esa toma
@@ -88,20 +88,25 @@ GUIONES['torre'] = dict(amb='ambiente_noche.mp3', hook='¿Adivinas qué trae\nla
  dict(say="Guárdalo para tu próximo plan.", sticker=('📌', 'Guárdalo'), shots=[('clip', 'noche_letrero_recorrido', 17.2, 'flash')], end=True),
 ])
 # anuncio pagado (pauta): comercial, invita a subir a Santa Elena el fin de semana y muestra los platos estrella
-GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Este finde a Santa Elena?\nVamos a Aero Burger ✈️', hook_t=3.0, lines=[
- dict(say="Oye… ¿este finde subimos a Santa Elena?", stickers=[('👀', 'Oye', W / 2 + 290, 640)],
+# Voz: Eleven v4 (el modelo nuevo). say = lo que se ve en subtítulos; tts = lo mismo con la dirección de actuación entre corchetes.
+# Las frases de las tarjetas van dichas como se habla («está…, con…», «que trae…») para que no suene a lista leída.
+GUIONES['anuncio'] = dict(amb='ambiente_noche.mp3', hook='¿Este finde a Santa Elena?\nVamos a Aero Burger ✈️', hook_t=3.0,
+                          v4=dict(stab=0.4, sim=0.75, seed=11, maxp=0.55,
+                                  ctx="Nota de voz entre amigas, con confianza, sonriendo y antojada: —¡Parce, ya tengo el plan perfecto para este fin de semana!"), lines=[
+ dict(say="Oye… ¿este finde subimos a Santa Elena?", tts="[mischievously] Oye… ¿este finde subimos a Santa Elena?", stickers=[('👀', 'Oye', W / 2 + 290, 640)],
       shots=[('clip', 'noche_letrero_recorrido', 0.0, 'cut', dict(dur=1.6)), ('clip', 'noche_letrero_recorrido', 10.0, 'flash')], punch=('Oye', 'Elena')),
- dict(say="Caigamos con el parche a Aero Burger: hamburguesas, lucecitas y aire de montaña…", sticker=('🍔', 'hamburguesas'), stickers=[('✨', 'lucecitas'), ('🌲', 'montaña')],
+ dict(say="Caigamos con el parche a Aero Burger: hamburguesas, lucecitas y aire de montaña…",
+      tts="[warm, friendly tone] Caigamos con el parche a Aero Burger: hamburguesas, lucecitas y aire de montaña…", sticker=('🍔', 'hamburguesas'), stickers=[('✨', 'lucecitas'), ('🌲', 'montaña')],
       shots=[('clip', 'noche_terraza', 0.0, 'whip'), ('clip', 'noche_lampara_luna', 0.5, 'whip')], loc=True, punch='Burger'),
- dict(say="la Clásica CTA: carne de res y cheddar…", caps=False, shots=[('card', 'cta', 'Clásica CTA', [('Carne de res 🥩', 'res'), ('Cheddar 🧀', 'cheddar')], 'whip')]),
- dict(say="la Torre de Control personal: papas, salchicha, carne de res, tocineta, guacamole, pico de gallo y queso…",
-      say_base="la Torre de Control personal: papas, salchichas, salsas de la casa y queso…", caps=False,
+ dict(say="Está la Clásica CTA, con carne de res y cheddar.", caps=False, shots=[('card', 'cta', 'Clásica CTA', [('Carne de res 🥩', 'res'), ('Cheddar 🧀', 'cheddar')], 'whip')]),
+ dict(say="La Torre de Control personal, que trae papas, salchicha, carne de res, tocineta, guacamole, pico de gallo y queso…", caps=False,
       shots=[('card', 'torre_hd', 'Torre de Control personal', [('Papas 🍟', 'papas'), ('Salchicha 🌭', 'salchicha'), ('Carne de res 🥩', 'carne'), ('Tocineta 🥓', 'tocineta'),
                                                                ('Guacamole 🥑', 'guacamole'), ('Pico de gallo 🍅', 'pico'), ('Queso 🧀', 'queso')], 'whip')]),
- dict(say="y la Airbus: doble carne, doble cheddar y tocineta.", caps=False, sticker=('🔥', 'tocineta'),
+ dict(say="¡Y la Airbus! Doble carne, doble cheddar y tocineta.", caps=False, sticker=('🔥', 'tocineta'),
       shots=[('card', 'airbus', 'Airbus', [('Doble carne 🥩', 'carne'), ('Doble cheddar 🧀', 'cheddar'), ('Tocineta 🥓', 'tocineta')], 'whip')]),
- dict(say="Pidan unos patacones para compartir…", shots=[('clip', 'patacones_4k', 0.0, 'whip', dict(claro=True))]),
- dict(say="armen el parche y traigan al perro: este fin de semana los esperamos en Santa Elena.", sticker=('🐶', 'perro'),
+ dict(say="Pidan unos patacones para compartir…", tts="Pidan unos patacones para compartir,", shots=[('clip', 'patacones_4k', 0.0, 'whip', dict(claro=True))]),
+ dict(say="armen el parche y traigan al perro: este fin de semana los esperamos en Santa Elena.",
+      tts="armen el parche y traigan al perro. [warm, inviting tone] Este fin de semana los esperamos en Santa Elena.", sticker=('🐶', 'perro'),
       shots=[('clip', 'noche_letrero_recorrido', 11.2, 'flash', dict(dur=1.5)), ('clip', 'noche_terraza', 2.2, 'whip', dict(dur=1.9)),
              ('clip', 'noche_letrero_recorrido', 0.0, 'flash')], end=True),   # cierra en el letrero: empalma con el inicio
 ])
@@ -121,43 +126,106 @@ def eleven(text):
     if not os.path.exists(mp3): open(mp3, 'wb').write(base64.b64decode(r['audio_base64']))
     return mp3, r['alignment']
 
+def eleven4(text, cfg):
+    """Eleven v4, el modelo más nuevo y expresivo. Solo lleva estabilidad y similitud (no hay velocidad ni estilo): el ritmo
+    y la actuación se dirigen con la puntuación y con etiquetas entre corchetes dentro del texto. ctx no se dice: es el
+    contexto de la escena (previous_text) para que el modelo entienda el tono. La toma se guarda: no se vuelve a generar."""
+    body = dict(text=text, model_id='eleven_v4', language_code='es', voice_settings=dict(stability=cfg['stab'], similarity_boost=cfg['sim']), seed=cfg['seed'])
+    if cfg.get('ctx'): body['previous_text'] = cfg['ctx']
+    key = hashlib.md5(json.dumps([VOZ, body], sort_keys=True, ensure_ascii=False).encode()).hexdigest(); p = f'{CACHE}/v4_{key}.json'
+    if not os.path.exists(p):
+        req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{VOZ}/with-timestamps?output_format=mp3_44100_128',
+                                     data=json.dumps(body).encode(), headers={'xi-api-key': 'proxy', 'Content-Type': 'application/json'})
+        json.dump(json.loads(urllib.request.urlopen(req, timeout=300).read()), open(p, 'w'))
+    r = json.load(open(p)); mp3 = p[:-5] + '.mp3'
+    if not os.path.exists(mp3): open(mp3, 'wb').write(base64.b64decode(r['audio_base64']))
+    return mp3, r['alignment']
+
+SRA = 44100
+def pcm(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', str(SRA), '-'],
+                                                capture_output=True, check=True).stdout, np.float32)
+def apretar(mp3, maxp, ini=0.06):
+    """Montaje de la voz como lo haría un editor: a las pausas más largas que maxp se les quita el silencio que sobra
+    (solo silencio puro; lo hablado y las respiraciones no se tocan). Devuelve el wav y la función que corrige los tiempos."""
+    x = pcm(mp3); h = SRA // 100; n = len(x) // h
+    rms = np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1) + 1e-12); sil = rms < np.percentile(rms, 95) * 10 ** (-42 / 20)
+    cortes = []; i = 0
+    while i < n:
+        if not sil[i]: i += 1; continue
+        k = i
+        while k < n and sil[k]: k += 1
+        d = (k - i) / 100; lim = ini if i == 0 else maxp
+        if d > lim + 0.03 and k < n:                           # la cola final se deja como está
+            c0 = i / 100 + (0 if i == 0 else lim / 2); cortes.append((c0, c0 + d - lim))
+        i = k
+    partes = []; q = 0
+    for a, b in cortes: partes.append(x[q:int(a * SRA)]); q = int(b * SRA)
+    partes.append(x[q:]); wav = mp3[:-4] + f'_m{int(maxp * 100)}.wav'
+    if not os.path.exists(wav):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SRA), '-ac', '1', '-i', '-', wav + '.tmp.wav'], input=np.concatenate(partes).tobytes(), check=True)
+        os.replace(wav + '.tmp.wav', wav)
+    tm = lambda t: t - sum(min(max(t - a, 0.0), b - a) for a, b in cortes)
+    return wav, tm, tm(int(np.argmax(~sil)) / 100)             # wav montado, corrección de tiempos e instante en que arranca la voz
+
 LEAD = 0.12
 FULL = ' '.join(L['say'] for L in LINES)
-FULL_BASE = ' '.join(L.get('say_base', L['say']) for L in LINES)   # say_base: lo que dice la toma de voz ya aprobada
-VOZ_MP3, AL = eleven(FULL_BASE)
-cs, ce = list(AL['character_start_times_seconds']), list(AL['character_end_times_seconds'])
 REGRAB = None
-if FULL_BASE != FULL:
-    # «Regrabar» UNA frase: se genera sola (misma voz y ajustes) y se empalma en la toma aprobada, respetando las pausas.
-    # Todo lo que viene después se corre un número ENTERO de cuadros (D), así el video viejo se reutiliza tal cual.
-    SRA = 44100
-    def pcm(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', str(SRA), '-'],
-                                                    capture_output=True, check=True).stdout, np.float32)
-    ks = [k for k, L in enumerate(LINES) if 'say_base' in L]; assert len(ks) == 1 and 0 < ks[0] < len(LINES) - 1; k = ks[0]
-    pos = 0; bnd = []
+V4 = G.get('v4')   # guion con el motor nuevo (Eleven v4): dict(stab, sim, seed, ctx, voz, maxp)
+if V4:
+    if 'VOZ' not in os.environ and V4.get('voz'): VOZ = V4['voz']
+    TTS = ' '.join(L.get('tts', L['say']) for L in LINES)   # tts: lo que se le manda a la voz (con etiquetas de actuación); say: lo que se ve
+    VOZ_MP3, AL = eleven4(TTS, V4); assert ''.join(AL['characters']) == TTS, 'la voz devolvió otro texto'
+    VOZ_MP3, tm, ARRANQUE = apretar(VOZ_MP3, V4.get('maxp', 0.55))
+    cs = [tm(t) for t in AL['character_start_times_seconds']]; ce = [tm(t) for t in AL['character_end_times_seconds']]
+    pos = 0
     for L in LINES:
-        t = L.get('say_base', L['say']); i0 = FULL_BASE.index(t, pos); bnd.append((i0, i0 + len(t))); pos = i0 + len(t)
-    i0, i1 = bnd[k]
-    cutA = (ce[bnd[k - 1][1] - 1] + cs[i0]) / 2; cutB = (ce[i1 - 1] + cs[bnd[k + 1][0]]) / 2
-    pre, post = cs[i0] - cutA, cutB - ce[i1 - 1]
-    seg_mp3, al = eleven(LINES[k]['say']); seg = pcm(seg_mp3); ss, se = al['character_start_times_seconds'], al['character_end_times_seconds']
-    s0, s1 = int(round((ss[0] - pre) * SRA)), int(round((se[-1] + post) * SRA))
-    part = np.concatenate([np.zeros(max(0, -s0), np.float32), seg[max(0, s0):s1], np.zeros(max(0, s1 - len(seg)), np.float32)])
-    base = pcm(VOZ_MP3); a_s, b_s = int(round(cutA * SRA)), int(round(cutB * SRA))
-    D = math.ceil((len(part) - (b_s - a_s)) / (SRA / FPS))
-    extra = D * (SRA // FPS) - (len(part) - (b_s - a_s))
-    voz = np.concatenate([base[:a_s], part, np.zeros(extra, np.float32), base[b_s:]])
-    sh = D / FPS; off = a_s / SRA - s0 / SRA
-    cs = cs[:i0] + [t + off for t in ss] + [t + sh for t in cs[i1:]]
-    ce = ce[:i0] + [t + off for t in se] + [t + sh for t in ce[i1:]]
-    VOZ_MP3 = f"{CACHE}/empalme_{hashlib.md5((FULL + VOZ).encode()).hexdigest()}.wav"
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SRA), '-ac', '1', '-i', '-', VOZ_MP3], input=voz.tobytes(), check=True)
-    REGRAB = dict(linea=k, D=D, cutA=cutA + LEAD, cutB=cutB + LEAD)
-pos = 0
-for L in LINES:
-    i0 = FULL.index(L['say'], pos); i1 = i0 + len(L['say']); pos = i1
-    L['t0'] = cs[i0] + LEAD; L['t1'] = ce[i1 - 1] + LEAD
-    L['words'] = [(m.group(), cs[i0 + m.start()] + LEAD, ce[i0 + m.end() - 1] + LEAD) for m in re.finditer(r'\S+', L['say'])]
+        txt = L.get('tts', L['say']); fich = []; i = 0
+        while i < len(txt):                                    # palabras habladas: se saltan las etiquetas [..] y los espacios
+            if txt[i] == '[': i = txt.index(']', i) + 1; continue
+            if txt[i].isspace(): i += 1; continue
+            k = i
+            while k < len(txt) and not txt[k].isspace() and txt[k] != '[': k += 1
+            fich.append((pos + i, pos + k)); i = k
+        vis = L['say'].split(); assert len(vis) == len(fich), f"«{L['say']}»: tts y say deben tener las mismas palabras"
+        L['words'] = [(w, cs[a] + LEAD, ce[b - 1] + LEAD) for w, (a, b) in zip(vis, fich)]
+        if L is LINES[0]: w0 = L['words'][0]; L['words'][0] = (w0[0], min(w0[1], ARRANQUE + LEAD + 0.02), w0[2])   # el primer tiempo viene grueso: manda el audio
+        L['t0'], L['t1'] = L['words'][0][1], L['words'][-1][2]; pos += len(txt) + 1
+else:
+    FULL_BASE = ' '.join(L.get('say_base', L['say']) for L in LINES)   # say_base: lo que dice la toma de voz ya aprobada
+    VOZ_MP3, AL = eleven(FULL_BASE)
+    cs, ce = list(AL['character_start_times_seconds']), list(AL['character_end_times_seconds'])
+    REGRAB = None
+    if FULL_BASE != FULL:
+        # «Regrabar» UNA frase: se genera sola (misma voz y ajustes) y se empalma en la toma aprobada, respetando las pausas.
+        # Todo lo que viene después se corre un número ENTERO de cuadros (D), así el video viejo se reutiliza tal cual.
+        SRA = 44100
+        def pcm(p): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', str(SRA), '-'],
+                                                        capture_output=True, check=True).stdout, np.float32)
+        ks = [k for k, L in enumerate(LINES) if 'say_base' in L]; assert len(ks) == 1 and 0 < ks[0] < len(LINES) - 1; k = ks[0]
+        pos = 0; bnd = []
+        for L in LINES:
+            t = L.get('say_base', L['say']); i0 = FULL_BASE.index(t, pos); bnd.append((i0, i0 + len(t))); pos = i0 + len(t)
+        i0, i1 = bnd[k]
+        cutA = (ce[bnd[k - 1][1] - 1] + cs[i0]) / 2; cutB = (ce[i1 - 1] + cs[bnd[k + 1][0]]) / 2
+        pre, post = cs[i0] - cutA, cutB - ce[i1 - 1]
+        seg_mp3, al = eleven(LINES[k]['say']); seg = pcm(seg_mp3); ss, se = al['character_start_times_seconds'], al['character_end_times_seconds']
+        s0, s1 = int(round((ss[0] - pre) * SRA)), int(round((se[-1] + post) * SRA))
+        part = np.concatenate([np.zeros(max(0, -s0), np.float32), seg[max(0, s0):s1], np.zeros(max(0, s1 - len(seg)), np.float32)])
+        base = pcm(VOZ_MP3); a_s, b_s = int(round(cutA * SRA)), int(round(cutB * SRA))
+        D = math.ceil((len(part) - (b_s - a_s)) / (SRA / FPS))
+        extra = D * (SRA // FPS) - (len(part) - (b_s - a_s))
+        voz = np.concatenate([base[:a_s], part, np.zeros(extra, np.float32), base[b_s:]])
+        sh = D / FPS; off = a_s / SRA - s0 / SRA
+        cs = cs[:i0] + [t + off for t in ss] + [t + sh for t in cs[i1:]]
+        ce = ce[:i0] + [t + off for t in se] + [t + sh for t in ce[i1:]]
+        VOZ_MP3 = f"{CACHE}/empalme_{hashlib.md5((FULL + VOZ).encode()).hexdigest()}.wav"
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SRA), '-ac', '1', '-i', '-', VOZ_MP3], input=voz.tobytes(), check=True)
+        REGRAB = dict(linea=k, D=D, cutA=cutA + LEAD, cutB=cutB + LEAD)
+    pos = 0
+    for L in LINES:
+        i0 = FULL.index(L['say'], pos); i1 = i0 + len(L['say']); pos = i1
+        L['t0'] = cs[i0] + LEAD; L['t1'] = ce[i1 - 1] + LEAD
+        L['words'] = [(m.group(), cs[i0 + m.start()] + LEAD, ce[i0 + m.end() - 1] + LEAD) for m in re.finditer(r'\S+', L['say'])]
 def word_t(L, w):   # inicio de la primera palabra que contiene w
     return next(t0 for txt, t0, t1 in L['words'] if w.lower() in txt.lower())
 TAIL = 0.9
