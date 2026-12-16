@@ -30,8 +30,9 @@ def _mat(name):
     return m, nt, nt.nodes.new('ShaderNodeOutputMaterial')
 
 
-def mat_toon(name, lit, shade, lit_b=None, shade_b=None, thr=0.02):
-    """Sombreado plano a dos tonos (luz / sombra). Si hay lit_b, el atributo 'ink' > 0 pinta de negro."""
+def mat_toon(name, lit, shade, lit_b=None, shade_b=None, thr=0.02, lit_g=None, shade_g=None):
+    """Sombreado plano a dos tonos (luz / sombra). Si hay lit_b, el atributo 'ink' > 0 pinta de negro;
+    si hay lit_g, el atributo 'gris' > 0 pinta de gris (el negro manda sobre el gris)."""
     m, nt, out = _mat(name)
     N = nt.nodes.new
     geo = N('ShaderNodeNewGeometry')
@@ -50,6 +51,11 @@ def mat_toon(name, lit, shade, lit_b=None, shade_b=None, thr=0.02):
         return n.outputs[2]
 
     col = mix(gt.outputs[0], rgb(shade), rgb(lit))
+    if lit_g is not None:
+        ag = N('ShaderNodeAttribute'); ag.attribute_name = 'gris'
+        g3 = N('ShaderNodeMath'); g3.operation = 'GREATER_THAN'; g3.inputs[1].default_value = 0.0
+        nt.links.new(ag.outputs['Fac'], g3.inputs[0])
+        col = mix(g3.outputs[0], col, mix(gt.outputs[0], rgb(shade_g), rgb(lit_g)))
     if lit_b is not None:
         at = N('ShaderNodeAttribute'); at.attribute_name = 'ink'
         g2 = N('ShaderNodeMath'); g2.operation = 'GREATER_THAN'; g2.inputs[1].default_value = 0.0
@@ -106,7 +112,7 @@ class Rig:
     pass
 
 
-def _finish(R, name, bm, mat, parent, loc=(0, 0, 0), q=None, outline=TH, ink=None, inkM=None):
+def _finish(R, name, bm, mat, parent, loc=(0, 0, 0), q=None, outline=TH, ink=None, inkM=None, gris=None):
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me); bm.free()
     me.polygons.foreach_set('use_smooth', [True] * len(me.polygons))
@@ -124,6 +130,12 @@ def _finish(R, name, bm, mat, parent, loc=(0, 0, 0), q=None, outline=TH, ink=Non
             M = inkM @ M
         vals = [ink(M @ v.co) if callable(ink) else ink for v in me.vertices]
         me.attributes.new('ink', 'FLOAT', 'POINT').data.foreach_set('value', vals)
+    if gris is not None:
+        M = Matrix.LocRotScale(Vector(loc), ob.rotation_quaternion, None)
+        if inkM is not None:
+            M = inkM @ M
+        vals = [gris(M @ v.co) if callable(gris) else gris for v in me.vertices]
+        me.attributes.new('gris', 'FLOAT', 'POINT').data.foreach_set('value', vals)
     if outline:
         me.materials.append(R.M_OUT)
         md = ob.modifiers.new('tinta', 'SOLIDIFY')
@@ -289,8 +301,24 @@ def ink_head(c):
 
 def ink_body(c):
     ny, nz = c.y / BRY, c.z / BRZ
-    f = ny - (0.20 + 0.07 * math.sin(nz * 9.0 + 0.6))
+    f = ny - (0.29 + 0.07 * math.sin(nz * 9.0 + 0.6))
     return f - 1.4 * smooth(-0.50, -0.95, nz)
+
+
+def gris_head(c):
+    """Franja gris bajo el gorro negro: fina en la frente, ancha en las sienes y detrás de las mejillas."""
+    nx, ny, nz = c.x / HRX, c.y / HRY, c.z / HRZ
+    ax = abs(nx)
+    ancho = 0.085 + 0.30 * smooth(0.50, 0.95, ax) + 0.16 * smooth(-0.25, 0.45, ny)
+    ancho *= 1 + 0.22 * math.sin(ax * 23.0 + 0.8)
+    return ink_head(c) + ancho
+
+
+def gris_body(c):
+    """Flancos grises entre el lomo negro y la panza blanca (borde ondulado, como mechones)."""
+    ny, nz = c.y / BRY, c.z / BRZ
+    f = ny - (-0.20 + 0.085 * math.sin(nz * 11.0 + 2.1) + 0.05 * math.sin(c.x / BRX * 9.0))
+    return f - 1.4 * smooth(-0.42, -0.90, nz)
 
 
 def on_head(x, z, out=0.0):
@@ -309,11 +337,12 @@ def build():
     R.col = sc.collection
     R.parts = {}
     R.M_OUT = mat_outline('tinta')
-    R.M_FUR = mat_toon('pelo', (1, 1, 1), (0.66, 0.67, 0.69), (0.034, 0.034, 0.037), (0.009, 0.009, 0.010))
+    R.M_FUR = mat_toon('pelo', (1, 1, 1), (0.66, 0.67, 0.69), (0.034, 0.034, 0.037), (0.009, 0.009, 0.010),
+                       lit_g=(0.47, 0.47, 0.50), shade_g=(0.27, 0.27, 0.30))
     R.M_BLK = mat_toon('negro', (0.034, 0.034, 0.037), (0.009, 0.009, 0.010))
     R.M_NOSE = mat_toon('nariz', (0.10, 0.10, 0.11), (0.012, 0.012, 0.014), thr=0.55)
     R.M_GRY = mat_toon('gris', (0.52, 0.52, 0.54), (0.33, 0.33, 0.35))
-    R.M_EAR = mat_toon('oreja', (0.60, 0.60, 0.62), (0.40, 0.40, 0.42))
+    R.M_EAR = mat_toon('oreja', (0.86, 0.86, 0.88), (0.58, 0.58, 0.61))
     R.M_INK = mat_flat('trazo', (0.006, 0.006, 0.006))
     R.M_EYE = mat_flat('ojo', (0.008, 0.008, 0.009))
     R.M_WHT = mat_flat('brillo', (1, 1, 1))
@@ -331,7 +360,7 @@ def build():
         if y < 0:
             y -= 0.045 * math.exp(-((c.z + 0.08) / 0.30) ** 2) * (1 - (c.x / BRX) ** 2)
         return Vector((c.x * k, y, c.z))
-    ellipsoid(R, 'cuerpo', (BRX, BRY, BRZ), R.M_FUR, hip, seg=96, ring=48, shape=pear, ink=ink_body)
+    ellipsoid(R, 'cuerpo', (BRX, BRY, BRZ), R.M_FUR, hip, seg=96, ring=48, shape=pear, ink=ink_body, gris=gris_body)
 
     # collar de pelo alrededor del cuello y pechera
     for i in range(14):
@@ -340,7 +369,7 @@ def build():
         big = 1.0 + 0.25 * max(0.0, -d.y)
         base = Vector((d.x * 0.33, d.y * 0.29 - 0.01, 0.36))
         lathe(R, f'collar{i}', p_tuft(0.125 * big), 0.30 * big, R.M_FUR, hip, base,
-              aim((d.x * 0.80, d.y * 0.80, -0.62), 'Y'), flat=0.62, bend=0.10, ink=ink_body)
+              aim((d.x * 0.80, d.y * 0.80, -0.62), 'Y'), flat=0.62, bend=0.10, ink=ink_body, gris=gris_body)
     for i, (x, z, s) in enumerate([(0, 0.20, 1.15), (-0.17, 0.25, 0.95), (0.17, 0.25, 0.95)]):
         lathe(R, f'pechera{i}', p_tuft(0.14 * s), 0.36 * s, R.M_FUR, hip, (x, -0.345, z),
               aim((x * 0.5, -0.42, -1), 'Y'), flat=0.6, ink=-1.0)
@@ -370,21 +399,22 @@ def build():
         R.tail.append(e); R.tail_rest.append(loc.copy())
         last = i == len(radios) - 1
         inkf = -1.0
+        lomo = (lambda c, r=r: c.x - 0.10 * r + 0.16 * r * math.sin(c.z / r * 6.0)) if i < len(radios) - 2 else None
         if last:
             lathe(R, f'cola_m{i}', p_tuft(r * 1.0), 0.50 * K, R.M_FUR, e, (0, 0, -0.10), flat=0.85, bend=-0.10, ink=-1.0)
         else:
-            ellipsoid(R, f'cola_m{i}', (r, r * 0.86, r * 1.12), R.M_FUR, e, (0, 0, r * 0.55), seg=32, ring=16, ink=inkf)
+            ellipsoid(R, f'cola_m{i}', (r, r * 0.86, r * 1.12), R.M_FUR, e, (0, 0, r * 0.55), seg=32, ring=16, ink=inkf, gris=lomo)
         for j, (ox, oy, s) in enumerate([(1.0, 0.0, 1.0), (0.55, 0.75, 0.8), (0.55, -0.75, 0.8), (-0.9, 0.0, 0.7)]):
             if last and j != 0:
                 continue
             dv = Vector((ox * 0.95, oy * 0.8, 0.62))
             lathe(R, f'cola_t{i}_{j}', p_tuft(r * 0.60 * s), r * 1.55 * s, R.M_FUR, e,
                   (ox * r * 0.5, oy * r * 0.42, r * 0.55), aim(dv, 'Y'), flat=0.72, bend=0.08,
-                  ink=-1.0)
+                  ink=-1.0, gris=(1.0 if (j == 0 and lomo is not None) else None))
         par, parM = e, Ms[i]
 
     # --- cabeza
-    ellipsoid(R, 'cabeza', (HRX, HRY, HRZ), R.M_FUR, head, seg=128, ring=64, ink=ink_head)
+    ellipsoid(R, 'cabeza', (HRX, HRY, HRZ), R.M_FUR, head, seg=128, ring=64, ink=ink_head, gris=gris_head)
     for sx in (-1, 1):
         for i, (bx, bz, d, s) in enumerate([(0.555, -0.02, (1, 0.34, -0.10), 1.02), (0.535, -0.165, (0.9, 0.32, -0.52), 1.14),
                                              (0.455, -0.29, (0.60, 0.22, -1.0), 0.98)]):
@@ -461,7 +491,7 @@ def build():
     R.brows = {}
     for sx in (-1, 1):
         p, n = on_head(sx * 0.245, 0.335, 0.012)
-        b = ellipsoid(R, f'ceja{sx}', (0.088, 0.030, 0.043), R.M_WHT, head, p, n.to_track_quat('-Y', 'Z'), seg=24, ring=12, outline=0)
+        b = ellipsoid(R, f'ceja{sx}', (0.104, 0.030, 0.056), R.M_WHT, head, p, n.to_track_quat('-Y', 'Z'), seg=24, ring=12, outline=0)
         R.brows[sx] = dict(ob=b, x=sx * 0.245, z=0.335)
 
     # --- brazos y piernas de manguera, manos y patas con almohadillas
