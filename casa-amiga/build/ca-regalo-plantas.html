@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <!-- Casa Amiga · «El regalo para quien le habla a sus plantas» · desfile corto de materas con personaje (hallazgo del análisis vidIQ).
-     Solo música (Eleven Music, ~113,8 bpm); los cortes van sobre los golpes. Gordo 3D va de adorno, bailando al ritmo.
-     Fotos con upscale IA x2 en assets/semana4/. Cuadros de Gordo 3D en assets/g3d/animaciones/.
+     Gordo narra con la voz de Leo (ElevenLabs) sobre música tranquila (Eleven Music, 75 bpm); cada matera entra en un golpe.
+     Gordo 3D hablando: blender/regalo_plan.py + anim.py regalo --w 1440 --h 2560 -> assets/g3d/regalo/.
+     Fotos con upscale IA x2 en assets/semana4/.
      Render 4K: DSF=2 LEVEL=5.2 MAXRATE=60M BUFSIZE=120M bash par_render.sh ca-regalo-plantas.html salida.mp4 3 60 -->
 <link rel="stylesheet" href="assets/local.css">
 <style>
@@ -33,6 +34,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--azul)}
 .cd .n b{color:var(--azul-hondo)}
 #say{position:absolute;left:318px;top:1394px;max-width:712px;padding:24px 34px 28px;border-radius:38px;border-bottom-left-radius:10px;background:#fff;box-shadow:0 18px 46px rgba(29,42,71,.22);font-weight:800;font-size:58px;line-height:1.1;letter-spacing:-.03em;transform-origin:0% 100%;opacity:0}
 #say .em{margin-left:.14em}
+#say .w{opacity:.42}
+#say .w.on{opacity:1}
 /* Gordo 3D de adorno */
 #gd{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1418px;z-index:35;filter:drop-shadow(0 12px 18px rgba(29,42,71,.28));visibility:hidden;will-change:transform}
 /* cierre */
@@ -70,18 +73,22 @@ const p = (t, a, b) => clamp((t - a) / (b - a));
 const eo = x => 1 - Math.pow(1 - x, 3);
 const lerp = (a, b, x) => a + (b - a) * x;
 const back = (x, c = 1.4) => 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
-// golpes de la música (medidos con librosa): golpe n en B0 + n·P
-const B0 = .0606, P = .7996, B = n => B0 + n * P;   // música tranquila a 75 bpm
-const T_DES = B(4), STEP = 4, T_FIN = B(4 + 5 * STEP);
-window.DUR = 22.8;
+// Gordo habla (voz de Leo) sobre música tranquila a 75 bpm · tiempos de blender/regalo_plan.py
+const B0 = 0.8533, P = 0.7997, B = n => B0 + n * P;
+const C1 = 7, STEP = 4, T_DES = B(C1), T_FIN = B(C1 + 5 * STEP);
+window.DUR = 29.8;
+// frases de Gordo: palabras con su tiempo en el video
+const FR = [[["¿Conoces",0.3,0.869],["a",0.962,0.985],["alguien",1.008,1.264],["que",1.322,1.415],["le",1.473,1.531],["habla",1.565,1.774],["a",1.798,1.972],["sus",2.041,2.216],["plantas?",2.285,3.121]],[["¡Tengo",3.7,4.234],["el",4.257,4.315],["regalo",4.396,4.768],["perfecto!",4.826,5.883]],[["La",6.782,6.932],["Virgen",6.991,7.339],["que",7.397,7.49],["cuida",7.548,7.826],["tus",7.896,8.059],["suculentas.",8.082,9.196]],[["El",10.156,10.342],["gato",10.412,10.702],["que",10.76,10.841],["se",10.888,10.957],["estira",10.981,11.34],["para",11.41,11.596],["florecer.",11.642,12.478]],[["Los",13.177,13.374],["bigotes",13.444,13.897],["más",13.955,14.129],["traviesos",14.164,14.733],["de",14.779,14.837],["la",14.895,14.976],["casa.",15.034,15.731]],[["El",16.354,16.574],["oso",16.69,16.934],["que",16.981,17.062],["abraza",17.097,17.468],["a",17.492,17.515],["tu",17.573,17.689],["cactus.",17.747,18.583]],[["Y",19.844,19.961],["el",20.053,20.135],["dragón",20.193,20.564],["guardián",20.622,21.052],["de",21.11,21.18],["tus",21.226,21.4],["plantitas.",21.458,22.41]],[["¿Cuál",22.622,23.028],["le",23.063,23.133],["regalas?",23.214,24.108]],[["¡Envíale",24.207,24.904],["este",24.927,25.09],["video!",25.148,25.949]],[["Te",27.06,27.223],["espero",27.246,27.583],["en",27.618,27.676],["Casa",27.734,27.977],["Amiga.",28.001,28.767]]];
 const F = 'assets/semana4/';
 const MAT = [
-  ['virgen', 'Tus suculentas, en buenas manos', '🙏', '50% 42%'],
-  ['gato', 'Un estirón y a florecer', '🐱', '50% 55%'],
-  ['hocico', 'La más traviesa de la casa', '😛', '50% 58%'],
-  ['oso', 'Un abrazo de oso para tu cactus', '🐻', '50% 52%'],
-  ['dragon', 'El guardián de tus plantitas', '🐉', '42% 55%'],
+  ['virgen', 2, '🙏', '50% 42%'],      // [foto, frase de Gordo, emoji, encuadre]
+  ['gato', 3, '🐱', '50% 55%'],
+  ['hocico', 4, '😛', '50% 58%'],
+  ['oso', 5, '🐻', '50% 52%'],
+  ['dragon', 6, '🐉', '42% 55%'],
 ];
+// burbujas: «¡Tengo el regalo perfecto!» en el gancho y una frase por matera
+const SAY = [{ f: 1, e: '🎁', a: FR[1][0][1] - .15, b: T_DES - .3 }].concat(MAT.map((m, i) => ({ f: m[1], e: m[2], a: B(C1 + i * STEP) + .15, b: B(C1 + (i + 1) * STEP) })));
 // gancho
 const HK = ['El', 'regalo', 'para', '<br>', 'esa', 'persona', 'que', '<br>', '<u>le</u>', '<u>habla</u>', '<u>a</u>', '<u>sus</u>', '<u>plantas</u>'];
 let wi = 0; $('hk').innerHTML = HK.map(s => s === '<br>' ? s : `<span class="w" data-i="${wi++}">${s}</span>`).join('') + `<span class="w em" data-i="${wi - 1}" style="margin-left:.1em">🪴</span>`;
@@ -92,7 +99,7 @@ const STK = [['oso', -9, -150, 30], ['virgen', 8, 150, 20], ['gato', -2, 0, 0]].
 MAT.forEach((m, i) => {
   const d = document.createElement('div'); d.className = 'cd';
   d.innerHTML = `<img src="${F}${m[0]}.jpg" style="object-position:${m[3]}"><div class="n">${i + 1}<b> / </b>5</div>`;
-  $('cards').appendChild(d); m.el = d; m.a = B(4 + i * STEP); m.b = B(4 + (i + 1) * STEP);
+  $('cards').appendChild(d); m.el = d; m.a = B(C1 + i * STEP); m.b = B(C1 + (i + 1) * STEP);
   const t = document.createElement('div'); t.className = 'th'; t.innerHTML = `<div class="c"><img src="${F}${m[0]}.jpg" style="object-position:${m[3]}"></div><div class="e">${m[2]}</div>`; $('row').appendChild(t); m.th = t;
 });
 $('dots').innerHTML = MAT.map(() => '<i></i>').join('');
@@ -100,18 +107,15 @@ $('dots').innerHTML = MAT.map(() => '<i></i>').join('');
 // ---------- Gordo 3D (adorno) ----------
 const GS = { parado: [0, 2.0], saluda: [4.4, 1.8], feliz: [6.2, 2.0], piensa: [11.4, 1.8], baila: [23.2, 2.4] };
 const gd = $('gd'); let gcur = -1;
-function gFrame(t) {
-  if (t < T_DES) { const L = 1.8 - .30; let u = t % (2 * L); if (u > L) u = 2 * L - u; return Math.round((11.4 + .26 + u) * 60); }          // piensa (ida y vuelta)
-  if (t < T_FIN) { const L = 2.0 - .04; let u = (t - T_DES) % (2 * L); if (u > L) u = 2 * L - u; return Math.round(u * 60); }                   // parado, respirando tranquilo
-  { const L = 1.8 - .30; let u = (t - T_FIN) % (2 * L); if (u > L) u = 2 * L - u; return Math.round((4.4 + .26 + u) * 60); }                      // saluda con calma
-}
+// escena 3D «regalo» (blender/escena_regalo.py): piensa, celebra, presenta cada matera y saluda; la boca sigue a la voz
+function gFrame(t) { return Math.min(Math.round(t * 60), Math.round(window.DUR * 60) - 1); }
 async function gordo(t) {
-  const f = gFrame(t); if (f !== gcur) { gd.src = 'assets/g3d/animaciones/f' + String(f).padStart(5, '0') + '.png'; gcur = f; }
+  const f = gFrame(t); if (f !== gcur) { gd.src = 'assets/g3d/regalo/f' + String(f).padStart(5, '0') + '.png'; gcur = f; }
   await gd.decode().catch(() => { });
   let x = 212, y = 1632, s = .5, k = lerp(.8, 1, back(p(t, -.2, .3), 1.6)), op = 1;
   let rot = 0;
   if (t >= T_DES && t < T_FIN) { x = 182; y = 1620; s = .42; const z = p(t, T_DES, T_DES + .5); k = lerp(.85, 1, back(z, 1.4)); op = clamp(z * 3);
-    rot = Math.sin((t - B0) / (2 * P) * Math.PI) * 3; }                                                                                         // se mece: un vaivén cada dos tiempos
+    rot = Math.sin((t - B0) / (2 * P) * Math.PI) * 2; }                                                                                         // se mece: un vaivén cada dos tiempos
   if (t >= T_FIN) { x = 540; y = 1392; s = .66; const z = p(t, T_FIN + .1, T_FIN + .7); k = lerp(.7, 1, back(z, 1.3)); op = clamp(z * 3); }
   if (t >= T_DES - .3 && t < T_DES) op = 1 - p(t, T_DES - .3, T_DES);
   if (t >= T_FIN - .3 && t < T_FIN) op = 1 - p(t, T_FIN - .3, T_FIN);
@@ -143,22 +147,25 @@ async function render(t) {
     m.el.querySelector('img').style.transform = `scale(${lerp(1.0, 1.06, p(t, m.a - X, m.b + X))})`;
   });
   let ci = -1; MAT.forEach((m, i) => { if (t >= m.a - .02 && t < T_FIN) ci = i; });
-  if (ci !== sayI) { sayI = ci; if (ci >= 0) { const ws = MAT[ci][1].split(' '), last = ws.pop(); say.innerHTML = `${ws.join(' ')} <span style="white-space:nowrap">${last}<span class="em">${MAT[ci][2]}</span></span>`; } else say.innerHTML = ''; }
-  if (ci >= 0) { const m = MAT[ci], z = eo(p(t, m.a + .15, m.a + .7)), out = p(t, m.b - .4, m.b - .05);
-    say.style.opacity = z * (1 - out); say.style.transform = `translateY(${(1 - z) * 24 + out * -10}px) scale(${lerp(.94, 1, z)})`; } else say.style.opacity = 0;
+  let si = -1; SAY.forEach((q, i) => { if (t >= q.a && t < q.b) si = i; });
+  if (si !== sayI) { sayI = si; if (si >= 0) { const q = SAY[si], ws = FR[q.f].map(w => `<span class="w">${w[0].replace(/[.]$/, '')}</span>`), last = ws.pop();
+      say.innerHTML = `${ws.join(' ')} <span style="white-space:nowrap">${last}<span class="em">${q.e}</span></span>`; } else say.innerHTML = ''; }
+  if (si >= 0) { const q = SAY[si], z = eo(p(t, q.a, q.a + .55)), out = p(t, q.b - .4, q.b - .05);
+    say.style.opacity = z * (1 - out); say.style.transform = `translateY(${(1 - z) * 24 + out * -10}px) scale(${lerp(.94, 1, z)})`;
+    [...say.querySelectorAll('.w')].forEach((e, k) => e.classList.toggle('on', t >= FR[q.f][k][1] - .04)); } else say.style.opacity = 0;
   { const on = t >= T_DES - .05 && t < T_FIN; $('dots').style.opacity = on ? 1 : 0; [...$('dots').children].forEach((d, j) => d.className = j < ci ? 'on' : j === ci ? 'now' : ''); }
   // cierre
   const fin = $('fin'); fin.style.display = t >= T_FIN - .05 ? 'block' : 'none';
   if (t >= T_FIN - .05) {
     const rise = (q, a, d = 34) => { const z = eo(p(t, a, a + .6)); q.style.opacity = z; q.style.transform = `translateY(${(1 - z) * d}px) scale(${lerp(.96, 1, z)})`; };
-    rise(fin.querySelector('.q'), T_FIN); rise(fin.querySelector('.s'), T_FIN + .45, 22);
+    rise(fin.querySelector('.q'), T_FIN); rise(fin.querySelector('.s'), FR[8][0][1] - .15, 22);
     MAT.forEach((m, i) => { const a = T_FIN + .3 + i * .16, z = p(t, a, a + .55), bob = Math.sin(((t - B0) / (2 * P) - i * .2) * Math.PI) ** 2;
       m.th.style.opacity = clamp(z * 4); m.th.style.transform = `translateY(${(1 - eo(z)) * 50 - bob * 7}px) scale(${lerp(.7, 1, back(z, 1.2))})`; });
-    const pl = fin.querySelectorAll('.pill'); rise(pl[0], T_FIN + 1.4, 22); rise(pl[1], T_FIN + 1.65, 22);
+    const pl = fin.querySelectorAll('.pill'); rise(pl[0], FR[9][0][1] - .15, 22); rise(pl[1], FR[9][0][1] + .15, 22);
   }
   await gordo(t);
   await Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => { })));
 }
 window.render = render;
-const ready = Promise.all([document.fonts.load('70px AppleEmoji', '🪴🙏🐱😛🐻🐉👀📍'), document.fonts.load('800 60px Inter'), document.fonts.load('700 22px "Space Mono"')]);
+const ready = Promise.all([document.fonts.load('70px AppleEmoji', '🪴🎁🙏🐱😛🐻🐉👀📍'), document.fonts.load('800 60px Inter'), document.fonts.load('700 22px "Space Mono"')]);
 </script></body></html>

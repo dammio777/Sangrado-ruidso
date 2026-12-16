@@ -1,5 +1,5 @@
 # Renderiza los cuadros de una escena de Gordo 3D como PNG con transparencia.
-# Escenas: presentacion · animaciones · voz
+# Escenas: presentacion · animaciones · voz · regalo · cabana
 # Uso: python3 anim.py <escena> <carpeta> [--fps 60] [--de 0] [--a N] [--paso 1] [--mod M --res R] [--w 2160 --h 3840] [--spp 8] [--hilos 1]
 #   --mod M --res R : solo los cuadros con (cuadro % M == R), para repartir el trabajo en varios procesos.
 # Escribe f00000.png ... y meta-<res>.json con la posición en pantalla (en px de 1080x1920) de la cabeza y del piso.
@@ -11,6 +11,8 @@ from mathutils import Vector
 import gordo3d as G
 import escenas as E
 import escena_voz          # agrega la escena «voz» a E.ESCENAS
+import escena_regalo       # agrega la escena «regalo» a E.ESCENAS
+import escena_cabana       # agrega la escena «cabana» a E.ESCENAS
 
 ap = argparse.ArgumentParser()
 ap.add_argument('escena'); ap.add_argument('out')
