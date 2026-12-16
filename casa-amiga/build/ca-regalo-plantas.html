@@ -71,9 +71,9 @@ const eo = x => 1 - Math.pow(1 - x, 3);
 const lerp = (a, b, x) => a + (b - a) * x;
 const back = (x, c = 1.4) => 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
 // golpes de la música (medidos con librosa): golpe n en B0 + n·P
-const B0 = .309, P = .5271, B = n => B0 + n * P;
-const T_DES = B(4), T_FIN = B(19), STEP = 3;
-window.DUR = 13.0;
+const B0 = .0606, P = .7996, B = n => B0 + n * P;   // música tranquila a 75 bpm
+const T_DES = B(4), STEP = 4, T_FIN = B(4 + 5 * STEP);
+window.DUR = 22.8;
 const F = 'assets/semana4/';
 const MAT = [
   ['virgen', 'Tus suculentas, en buenas manos', '🙏', '50% 42%'],
@@ -102,18 +102,20 @@ const GS = { parado: [0, 2.0], saluda: [4.4, 1.8], feliz: [6.2, 2.0], piensa: [1
 const gd = $('gd'); let gcur = -1;
 function gFrame(t) {
   if (t < T_DES) { const L = 1.8 - .30; let u = t % (2 * L); if (u > L) u = 2 * L - u; return Math.round((11.4 + .26 + u) * 60); }          // piensa (ida y vuelta)
-  if (t < T_FIN) { const per = 1 / 1.9, u = ((t - B0) / P) % 1; return Math.round((23.2 + .30 + (((u % 1) + 1) % 1) * per) * 60); }             // baila: un vaivén por golpe
-  return Math.round((6.2 + .24 + Math.min(t - T_FIN, 1.72)) * 60);                                                                              // feliz (dos saltos) y se queda contento
+  if (t < T_FIN) { const L = 2.0 - .04; let u = (t - T_DES) % (2 * L); if (u > L) u = 2 * L - u; return Math.round(u * 60); }                   // parado, respirando tranquilo
+  { const L = 1.8 - .30; let u = (t - T_FIN) % (2 * L); if (u > L) u = 2 * L - u; return Math.round((4.4 + .26 + u) * 60); }                      // saluda con calma
 }
 async function gordo(t) {
   const f = gFrame(t); if (f !== gcur) { gd.src = 'assets/g3d/animaciones/f' + String(f).padStart(5, '0') + '.png'; gcur = f; }
   await gd.decode().catch(() => { });
   let x = 212, y = 1632, s = .5, k = lerp(.8, 1, back(p(t, -.2, .3), 1.6)), op = 1;
-  if (t >= T_DES - .12 && t < T_FIN) { x = 182; y = 1620; s = .42; const z = p(t, T_DES - .12, T_DES + .22); k = lerp(.75, 1, back(z, 2)); op = 1; }
-  if (t >= T_FIN) { x = 540; y = 1392; s = .66; const z = p(t, T_FIN, T_FIN + .34); k = lerp(.4, 1, back(z, 1.5)); op = clamp(z * 4); }
-  if (t >= T_DES - .2 && t < T_DES - .12) op = 1 - p(t, T_DES - .2, T_DES - .12);
-  if (t >= T_FIN - .1 && t < T_FIN) op = 1 - p(t, T_FIN - .1, T_FIN);
-  gd.style.visibility = 'visible'; gd.style.opacity = op; gd.style.transform = `translate(${x - 540}px,${y - 1418}px) scale(${s * k})`;
+  let rot = 0;
+  if (t >= T_DES && t < T_FIN) { x = 182; y = 1620; s = .42; const z = p(t, T_DES, T_DES + .5); k = lerp(.85, 1, back(z, 1.4)); op = clamp(z * 3);
+    rot = Math.sin((t - B0) / (2 * P) * Math.PI) * 3; }                                                                                         // se mece: un vaivén cada dos tiempos
+  if (t >= T_FIN) { x = 540; y = 1392; s = .66; const z = p(t, T_FIN + .1, T_FIN + .7); k = lerp(.7, 1, back(z, 1.3)); op = clamp(z * 3); }
+  if (t >= T_DES - .3 && t < T_DES) op = 1 - p(t, T_DES - .3, T_DES);
+  if (t >= T_FIN - .3 && t < T_FIN) op = 1 - p(t, T_FIN - .3, T_FIN);
+  gd.style.visibility = 'visible'; gd.style.opacity = op; gd.style.transform = `translate(${x - 540}px,${y - 1418}px) rotate(${rot}deg) scale(${s * k})`;
 }
 
 const say = $('say'); let sayI = -1;
@@ -122,37 +124,37 @@ async function render(t) {
   // gancho
   const hk = $('hook'); hk.style.display = t < T_DES + .1 ? 'block' : 'none';
   if (t < T_DES + .1) {
-    const out = p(t, T_DES - .22, T_DES);
-    $('hk').style.opacity = 1 - out; $('hk').style.transform = `translateY(${-out * 40}px)`;
+    const out = eo(p(t, T_DES - .5, T_DES));
+    $('hk').style.opacity = 1 - out; $('hk').style.transform = `translateY(${-out * 30}px)`;
     // el titular se lee completo desde el primer cuadro; las palabras dan un saltito seguidas
-    document.querySelectorAll('#hk .w').forEach(e => { const i = +e.dataset.i, z = p(t, .12 + i * .1, .12 + i * .1 + .3); e.style.transform = `translateY(${-Math.sin(z * Math.PI) * 16}px) scale(${1 + Math.sin(z * Math.PI) * .07})`; });
-    STK.forEach(c => { const z = p(t, -.34 + c.k * .1, .22 + c.k * .1), bob = Math.sin((t - B0) / P * Math.PI) ** 2;
+    document.querySelectorAll('#hk .w').forEach(e => { const i = +e.dataset.i, z = p(t, .15 + i * .17, .15 + i * .17 + .45); e.style.transform = `translateY(${-Math.sin(z * Math.PI) * 10}px) scale(${1 + Math.sin(z * Math.PI) * .045})`; });
+    STK.forEach(c => { const z = p(t, -.34 + c.k * .1, .22 + c.k * .1), bob = Math.sin((t - B0) / (2 * P) * Math.PI) ** 2;
       c.el.style.opacity = clamp(z * 4) * (1 - out);
-      c.el.style.transform = `translate(${c.x * eo(z) - out * 900}px,${c.y + (1 - back(z, 1.3)) * 260 - bob * 10}px) rotate(${c.r * eo(z) - out * 14}deg) scale(${lerp(.7, 1, back(z, 1.3))})`; });
+      c.el.style.transform = `translate(${c.x * eo(z) - out * 420}px,${c.y + (1 - back(z, 1.3)) * 260 - bob * 8 + out * 40}px) rotate(${c.r * eo(z) - out * 6}deg) scale(${lerp(.7, 1, back(z, 1.3)) * lerp(1, .94, out)})`; });
   }
   // desfile
-  const X = .26;
+  const X = .7;
   MAT.forEach((m, i) => {
     const vis = t >= m.a - X / 2 && t < m.b + X / 2; m.el.style.display = vis ? 'block' : 'none'; if (!vis) return;
-    const zi = p(t, m.a - X / 2, m.a + X / 2 + .06), zo = p(t, m.b - X / 2, m.b + X / 2);
+    const zi = eo(p(t, m.a - X / 2, m.a + X / 2)), zo = eo(p(t, m.b - X / 2, m.b + X / 2));
     const dir = i % 2 ? -1 : 1;
-    m.el.style.zIndex = 10 + i;
-    m.el.style.transform = `translateX(${(1 - back(zi, 1.1)) * 1150 - eo(zo) * eo(zo) * 1200}px) rotate(${(1 - eo(zi)) * 10 * dir - zo * 8}deg) scale(${lerp(.9, 1, eo(zi))})`;
-    m.el.querySelector('img').style.transform = `scale(${lerp(1.0, 1.09, p(t, m.a - X, m.b + X))})`;
+    m.el.style.zIndex = 10 + i; m.el.style.opacity = clamp(zi * 1.6) * (1 - zo);
+    m.el.style.transform = `translateX(${(1 - zi) * 360 - zo * 220}px) translateY(${(1 - zi) * 30}px) rotate(${(1 - zi) * 3 * dir}deg) scale(${lerp(.95, 1, zi) - zo * .03})`;
+    m.el.querySelector('img').style.transform = `scale(${lerp(1.0, 1.06, p(t, m.a - X, m.b + X))})`;
   });
   let ci = -1; MAT.forEach((m, i) => { if (t >= m.a - .02 && t < T_FIN) ci = i; });
   if (ci !== sayI) { sayI = ci; if (ci >= 0) { const ws = MAT[ci][1].split(' '), last = ws.pop(); say.innerHTML = `${ws.join(' ')} <span style="white-space:nowrap">${last}<span class="em">${MAT[ci][2]}</span></span>`; } else say.innerHTML = ''; }
-  if (ci >= 0) { const m = MAT[ci], z = p(t, m.a + .02, m.a + .3), out = ci === MAT.length - 1 ? p(t, T_FIN - .16, T_FIN - .02) : p(t, m.b - .1, m.b - .02);
-    say.style.opacity = clamp(z * 4) * (1 - out); say.style.transform = `scale(${lerp(.6, 1, back(z, 1.7))}) rotate(${(1 - eo(z)) * -4}deg)`; } else say.style.opacity = 0;
+  if (ci >= 0) { const m = MAT[ci], z = eo(p(t, m.a + .15, m.a + .7)), out = p(t, m.b - .4, m.b - .05);
+    say.style.opacity = z * (1 - out); say.style.transform = `translateY(${(1 - z) * 24 + out * -10}px) scale(${lerp(.94, 1, z)})`; } else say.style.opacity = 0;
   { const on = t >= T_DES - .05 && t < T_FIN; $('dots').style.opacity = on ? 1 : 0; [...$('dots').children].forEach((d, j) => d.className = j < ci ? 'on' : j === ci ? 'now' : ''); }
   // cierre
   const fin = $('fin'); fin.style.display = t >= T_FIN - .05 ? 'block' : 'none';
   if (t >= T_FIN - .05) {
-    const rise = (q, a, d = 40) => { const z = p(t, a, a + .4); q.style.opacity = eo(z); q.style.transform = `translateY(${(1 - eo(z)) * d}px) scale(${lerp(.92, 1, back(z))})`; };
-    rise(fin.querySelector('.q'), T_FIN); rise(fin.querySelector('.s'), T_FIN + .28, 26);
-    MAT.forEach((m, i) => { const a = T_FIN + .12 + i * .09, z = p(t, a, a + .38), bob = Math.sin(((t - B0) / P - i * .25) * Math.PI) ** 2;
-      m.th.style.opacity = clamp(z * 4); m.th.style.transform = `translateY(${(1 - back(z, 1.5)) * 70 - bob * 9}px) scale(${lerp(.5, 1, back(z, 1.5))})`; });
-    const pl = fin.querySelectorAll('.pill'); rise(pl[0], T_FIN + .75, 26); rise(pl[1], T_FIN + .92, 26);
+    const rise = (q, a, d = 34) => { const z = eo(p(t, a, a + .6)); q.style.opacity = z; q.style.transform = `translateY(${(1 - z) * d}px) scale(${lerp(.96, 1, z)})`; };
+    rise(fin.querySelector('.q'), T_FIN); rise(fin.querySelector('.s'), T_FIN + .45, 22);
+    MAT.forEach((m, i) => { const a = T_FIN + .3 + i * .16, z = p(t, a, a + .55), bob = Math.sin(((t - B0) / (2 * P) - i * .2) * Math.PI) ** 2;
+      m.th.style.opacity = clamp(z * 4); m.th.style.transform = `translateY(${(1 - eo(z)) * 50 - bob * 7}px) scale(${lerp(.7, 1, back(z, 1.2))})`; });
+    const pl = fin.querySelectorAll('.pill'); rise(pl[0], T_FIN + 1.4, 22); rise(pl[1], T_FIN + 1.65, 22);
   }
   await gordo(t);
   await Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => { })));
