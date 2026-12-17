@@ -1,15 +1,14 @@
 # Plan de la escena 3D «cabana» (Gordo narra «La cabaña escondida», ca-escondida.html): tramos de animación y boca.
-# Voz: assets/voz-ca/gordo-escondida-voz.wav (Leo, con 0.35 s de silencio al inicio) · palabras: gordo-escondida-leo-palabras.json
+# Voz: assets/voz-ca/gordo-escondida-voz.wav (Little Dude, con 0.35 s de silencio al inicio) · palabras: gordo-escondida-dude-palabras.json
 # Uso: python3 cabana_plan.py  ->  blender/cabana_plan.json
 import os, json, subprocess
 import numpy as np
 AQUI = os.path.dirname(os.path.abspath(__file__)); VC = os.path.join(AQUI, '..', 'assets', 'voz-ca')
-SR, FPS, V0, DUR = 44100, 60, 0.35, 17.2
+SR, FPS, V0, DUR = 44100, 60, 0.35, 18.0
 y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(VC, 'gordo-escondida-voz.wav'), '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'],
                                  capture_output=True, check=True).stdout, dtype='<i2').astype(np.float32) / 32768
 y = np.concatenate([y, np.zeros(max(0, int(DUR * SR) - len(y)))])   # la voz termina antes que el video
-W = [[w, a + V0, b + V0] for w, a, b in json.load(open(os.path.join(VC, 'gordo-escondida-leo-palabras.json')))]
-W[32][2] = 11.86 + V0                                     # «diseño.» (igual que en la página)
+W = [[w, a + V0, b + V0] for w, a, b in json.load(open(os.path.join(VC, 'gordo-escondida-dude-palabras.json')))]
 tw = lambda i: W[i][1]
 # cortes de la página
 T_RUTA, T_LETRERO, T_CAMINO, T_CABANA = tw(9) - .12, tw(13) - .1, tw(16) - .12, tw(24) - .05

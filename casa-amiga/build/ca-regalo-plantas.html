@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <!-- Casa Amiga · «El regalo para quien le habla a sus plantas» · desfile corto de materas con personaje (hallazgo del análisis vidIQ).
-     Gordo narra con la voz de Leo (ElevenLabs) sobre música tranquila (Eleven Music, 75 bpm); cada matera entra en un golpe.
+     Gordo narra con la voz de Little Dude (ElevenLabs) sobre música tranquila (Eleven Music, 75 bpm); cada matera entra en un golpe.
      Gordo 3D hablando: blender/regalo_plan.py + anim.py regalo --w 1440 --h 2560 -> assets/g3d/regalo/.
      Fotos con upscale IA x2 en assets/semana4/.
      Render 4K: DSF=2 LEVEL=5.2 MAXRATE=60M BUFSIZE=120M bash par_render.sh ca-regalo-plantas.html salida.mp4 3 60 -->
@@ -73,12 +73,12 @@ const p = (t, a, b) => clamp((t - a) / (b - a));
 const eo = x => 1 - Math.pow(1 - x, 3);
 const lerp = (a, b, x) => a + (b - a) * x;
 const back = (x, c = 1.4) => 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
-// Gordo habla (voz de Leo) sobre música tranquila a 75 bpm · tiempos de blender/regalo_plan.py
+// Gordo habla (voz de Little Dude) sobre música tranquila a 75 bpm · tiempos de blender/regalo_plan.py
 const B0 = 0.8533, P = 0.7997, B = n => B0 + n * P;
 const C1 = 7, STEP = 4, T_DES = B(C1), T_FIN = B(C1 + 5 * STEP);
-window.DUR = 29.8;
+window.DUR = 29.45;
 // frases de Gordo: palabras con su tiempo en el video
-const FR = [[["¿Conoces",0.3,0.869],["a",0.962,0.985],["alguien",1.008,1.264],["que",1.322,1.415],["le",1.473,1.531],["habla",1.565,1.774],["a",1.798,1.972],["sus",2.041,2.216],["plantas?",2.285,3.121]],[["¡Tengo",3.7,4.234],["el",4.257,4.315],["regalo",4.396,4.768],["perfecto!",4.826,5.883]],[["La",6.782,6.932],["Virgen",6.991,7.339],["que",7.397,7.49],["cuida",7.548,7.826],["tus",7.896,8.059],["suculentas.",8.082,9.196]],[["El",10.156,10.342],["gato",10.412,10.702],["que",10.76,10.841],["se",10.888,10.957],["estira",10.981,11.34],["para",11.41,11.596],["florecer.",11.642,12.478]],[["Los",13.177,13.374],["bigotes",13.444,13.897],["más",13.955,14.129],["traviesos",14.164,14.733],["de",14.779,14.837],["la",14.895,14.976],["casa.",15.034,15.731]],[["El",16.354,16.574],["oso",16.69,16.934],["que",16.981,17.062],["abraza",17.097,17.468],["a",17.492,17.515],["tu",17.573,17.689],["cactus.",17.747,18.583]],[["Y",19.844,19.961],["el",20.053,20.135],["dragón",20.193,20.564],["guardián",20.622,21.052],["de",21.11,21.18],["tus",21.226,21.4],["plantitas.",21.458,22.41]],[["¿Cuál",22.622,23.028],["le",23.063,23.133],["regalas?",23.214,24.108]],[["¡Envíale",24.207,24.904],["este",24.927,25.09],["video!",25.148,25.949]],[["Te",27.06,27.223],["espero",27.246,27.583],["en",27.618,27.676],["Casa",27.734,27.977],["Amiga.",28.001,28.767]]];
+const FR = [[["¿Conoces",0.255,0.87],["a",0.986,1.01],["alguien",1.033,1.404],["que",1.462,1.555],["le",1.613,1.695],["habla",1.776,2.113],["a",2.159,2.182],["sus",2.252,2.461],["plantas?",2.531,3.332]],[["¡Tengo",3.424,3.888],["el",3.934,3.992],["regalo",4.062,4.55],["perfecto!",4.608,5.653]],[["La",6.75,6.901],["Virgen",6.959,7.366],["que",7.424,7.528],["cuida",7.598,8.027],["tus",8.085,8.283],["suculentas.",8.306,9.432]],[["El",9.907,10.116],["gato",10.174,10.453],["que",10.499,10.604],["se",10.662,10.755],["estira",10.778,11.161],["para",11.219,11.428],["florecer.",11.475,12.276]],[["Los",13.134,13.343],["bigotes",13.401,13.877],["más",13.958,14.179],["traviesos",14.225,14.829],["de",14.864,14.91],["la",14.968,15.038],["casa.",15.084,15.746]],[["El",16.292,16.478],["oso",16.57,16.768],["que",16.814,16.907],["abraza",16.965,17.406],["a",17.476,17.499],["tu",17.569,17.685],["cactus.",17.755,18.521]],[["Y",19.498,19.614],["el",19.695,19.777],["dragón",19.823,20.171],["guardián",20.229,20.659],["de",20.705,20.763],["tus",20.821,20.984],["plantitas.",21.042,21.936]],[["¿Cuál",22.666,23.096],["le",23.119,23.212],["regalas?",23.328,24.176]],[["¡Envíale",24.206,25.019],["este",25.077,25.321],["video!",25.414,26.017]],[["Te",26.447,26.598],["espero",26.645,27.051],["en",27.086,27.144],["Casa",27.202,27.504],["Amiga.",27.527,28.351]]];
 const F = 'assets/semana4/';
 const MAT = [
   ['virgen', 2, '🙏', '50% 42%'],      // [foto, frase de Gordo, emoji, encuadre]

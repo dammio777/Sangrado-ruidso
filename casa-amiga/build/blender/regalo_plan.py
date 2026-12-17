@@ -1,6 +1,6 @@
 # Arma la voz de Gordo para «El regalo para quien le habla a sus plantas» y el plan de tiempos (frases, boca)
 # que usan la escena 3D «regalo» (escena_regalo.py) y la página ca-regalo-plantas.html.
-# La voz (Leo, ElevenLabs) se generó en UNA sola pasada; aquí solo se acomodan los silencios entre frases
+# La voz (Little Dude, ElevenLabs) se generó en UNA sola pasada; aquí solo se acomodan los silencios entre frases
 # para que cada matera entre en un golpe de la música (75 bpm). No se toca el sonido de la voz.
 # Uso: python3 regalo_plan.py   ->  blender/regalo_plan.json  ·  assets/voz-ca/gordo-regalo-voz.wav
 import os, re, json, subprocess
@@ -13,9 +13,9 @@ B = lambda n: B0 + n * P
 C1, STEP = 7, 4                            # la 1.ª matera entra en el golpe 7; cada matera dura 4 golpes
 F = B(C1 + 5 * STEP)                       # cierre
 
-x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(VC, 'gordo-regalo-leo.mp3'), '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'],
+x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(VC, 'gordo-regalo-dude.mp3'), '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'],
                                  capture_output=True, check=True).stdout, dtype='<i2').astype(np.float32) / 32768
-al = json.load(open(os.path.join(VC, 'gordo-regalo-leo.json')))['alignment']
+al = json.load(open(os.path.join(VC, 'gordo-regalo-dude.json')))['alignment']
 ch = ''.join(al['characters']); st = al['character_start_times_seconds']; en = al['character_end_times_seconds']
 fr = [(m.group(0), m.start(), m.end() - 1) for m in re.finditer(r'[¿¡]?[A-ZÁÉÍÓÚ][^.!?]*[.!?]', ch)]
 
