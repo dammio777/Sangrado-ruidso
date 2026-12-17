@@ -474,6 +474,40 @@ def build():
     R.mouth['tongue'] = [lg, lgl]
     # boca en "o"
     R.mouth['o'] = [ellipsoid(R, 'boca_o', (0.052, 0.03, 0.062), R.M_EYE, head, on_muz(0, -0.095, -0.012), seg=24, ring=12, outline=0)]
+    # hocico de arriba: se levanta un poco cuando la mandíbula baja (si no, solo se mueve la parte de abajo y se ve raro)
+    UP = MC + Vector((0, 0.17, 0.02))
+    up = R.up = empty(R, 'hocico_sup', head, UP)
+    techo = ellipsoid(R, 'boca_techo', (0.165, 0.20, 0.050), R.M_EYE, head, MC + Vector((0, -0.01, -0.118)), seg=32, ring=16, outline=0)
+    R.mouth['open'].append(techo)
+    for n in ['hocico', 'nariz', 'nariz_b', 'boca_c', 'boca_s-1', 'boca_s1', 'boca_techo'] + [f'peca{sx}{j}' for sx in (-1, 1) for j in range(3)]:
+        o = R.parts[n]; o.parent = up; o.location = o.location - UP
+    # boca abierta pegada a la superficie del hocico, justo debajo de la sonrisa: así la abertura empieza en los labios
+    # (antes quedaba una franja de pelo entre la sonrisa y la boca). Crece con una forma clave según 'open'.
+    def calca(name, mat, rx, z_top, rz0, rz1, out, outline):
+        NA, NR = 40, 6
+        def pts(rz):
+            P = [(0.0, z_top - rz)]
+            for i in range(1, NR + 1):
+                r = i / NR
+                for k in range(NA):
+                    th = 2 * math.pi * k / NA
+                    P.append((rx * r * math.cos(th), z_top - rz + rz * r * math.sin(th)))
+            return [on_muz(x, z, out) - UP for x, z in P]
+        bm = bmesh.new(); V = [bm.verts.new(p) for p in pts(rz0)]
+        for k in range(NA):
+            bm.faces.new((V[0], V[1 + k], V[1 + (k + 1) % NA]))
+        for i in range(NR - 1):
+            for k in range(NA):
+                a0, a1 = 1 + i * NA + k, 1 + i * NA + (k + 1) % NA
+                bm.faces.new((V[a0], V[a1], V[a1 + NA], V[a0 + NA]))
+        ob = _finish(R, name, bm, mat, up, (0, 0, 0), outline=outline)
+        ob.shape_key_add(name='base'); kk = ob.shape_key_add(name='abre')
+        for d, p in zip(kk.data, pts(rz1)):
+            d.co = p
+        return ob
+    bd = calca('boca_dec', R.M_EYE, 0.118, -0.074, 0.006, 0.088, 0.004, 0.009)
+    ld = calca('lengua_dec', mat_flat('lengua_plana', (0.30, 0.30, 0.32)), 0.070, -0.118, 0.002, 0.044, 0.007, 0)
+    R.mouth['open'] += [bd, ld]; R.boca_dec = [bd, ld]
 
     # ojos de botón con brillo, párpado feliz y cejas blancas
     R.eyes = {}
@@ -689,7 +723,12 @@ def apply(R, p):
             vis = False
         for o in obs:
             o.hide_render = not vis
-    R.jaw.rotation_euler = (rad(4 + 24 * P['open']), 0, 0)
+    R.jaw.rotation_euler = (rad(4 + 21 * P['open']), 0, 0)
+    R.up.rotation_euler = (rad(-8 * P['open']), 0, 0)
+    R.boca_dec[0].data.shape_keys.key_blocks['abre'].value = min(1.0, 0.15 + P['open'])
+    R.boca_dec[1].data.shape_keys.key_blocks['abre'].value = max(0.0, min(1.0, (P['open'] - 0.35) / 0.6))
+    R.boca_dec[1].hide_render = R.boca_dec[1].hide_render or P['open'] < 0.4
+    R.up.location.z = R.MC.z + 0.02 + 0.010 * P['open']
 
     # cola
     wag, curl = P['tail']
