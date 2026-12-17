@@ -91,13 +91,32 @@ def _final(tt, d, t):
     return p
 
 
+def _saludo(tt, d, t):
+    """«Me encanta que me saluden»: saluda contento con la mano y mueve la cola."""
+    p = alive(G.pose('saluda'), t, wave='R')
+    p['eyes'] = 'happy'; p['brow'] = (0.6, 0)
+    add(p, 'tail', (18 * math.sin(t * 13), 0))
+    return p
+
+
+def _pancita(tt, d, t):
+    """«Y amo que me rasquen la pancita»: se soba la barriga feliz, con la lengua afuera y meneándose."""
+    p = alive(G.pose('lengua'), t)
+    s = math.sin(tt * 7)
+    p['handL'] = (-0.30, -0.50, 0.72 + 0.04 * s); p['handR'] = (0.30, -0.50, 0.72 - 0.04 * s)
+    p['twist'] = p.get('twist', 0) + 7 * math.sin(tt * 3.5)
+    add(p, 'head', (0, 0, 7 * math.sin(tt * 3.5)))
+    add(p, 'tail', (20 * math.sin(t * 14), 0))
+    return p
+
+
 def _de(fn, nec=0.0):
     """nec: segundos que necesita la animación completa; si la voz deja el tramo más corto, se acelera para que alcance."""
     return lambda tt, d, t: fn(tt * max(1.0, nec / d), clamp(tt / d, 0, 1))
 
 
 FN = dict(entra=_entra, saluda=_saluda, yo=_yo, vuelta=_vuelta, muestra=_muestra, senala=_senala,
-          feliz=_de(E._feliz, 1.80), sorpresa=_de(E._sorpresa), piensa=_de(E._piensa), timido=_de(E._timido), triste=_de(E._triste),
+          feliz=_de(E._feliz, 1.80), sorpresa=_de(E._sorpresa), saludo=_saludo, timido=_de(E._timido), pancita=_pancita,
           anima=_anima, aullido=_de(E._aullido), baila=_de(E._baila), sentado=_de(E._sentado), dormido=_de(E._dormido),
           guino=_guino, final=_final)
 

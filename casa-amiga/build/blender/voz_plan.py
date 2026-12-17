@@ -20,13 +20,13 @@ AJUSTES = {'También bailo': 0.75,           # aúlla
 # guion: lo que sale en los globos. La toma debe decir estas mismas palabras, en este orden (los signos no importan)
 FRASES = ['¡Hola!', 'Yo soy Gordo, el anfitrión de Casa Amiga.', 'Soy un malamute de Alaska.', '¡Mírame bien!',
           'Aquí te muestro arte, diseño y marcas locales.', 'Me pongo feliz cuando llegas.', 'Me sorprendo con cada pieza nueva.',
-          'A veces me quedo pensando...', 'A veces me da pena.', 'Y me pongo triste cuando te vas.', 'Pero se me pasa cantando.',
+          'Me encanta que me saluden.', '¡Y que me consientan!', 'Y amo que me rasquen la pancita.', '¡Y de tanta felicidad, canto!',
           'También bailo.', 'Me siento a esperarte.', 'Y hago mi siesta.', '¿Vienes a conocerme?',
           'Te espero en Casa Amiga, en Santa Elena.']
 CLAVES = ['el anfitrión', 'arte', 'diseño', 'marcas', 'siesta', 'en Santa Elena']
 VUELTA = 1.70           # lo que dura la vuelta completa si la voz no da para más
 # lo mínimo que debe durar cada tramo para que su animación se entienda
-MINIMO = dict(saluda=1.0, yo=1.6, vuelta=1.4, muestra=0.6, senala=0.8, feliz=1.3, sorpresa=0.9, piensa=0.9, timido=0.9, triste=0.9,
+MINIMO = dict(saluda=1.0, yo=1.6, vuelta=1.4, muestra=0.6, senala=0.8, feliz=1.3, sorpresa=0.9, saludo=0.9, timido=0.9, pancita=0.9,
               anima=0.45, aullido=0.9, baila=1.2, sentado=1.0, dormido=0.9, guino=0.9)
 
 mp3, jal, out = sys.argv[1:4]
@@ -114,9 +114,9 @@ t_muestra = min(max(tw('muestro') - 0.10, t_vuelta + VUELTA), claves['arte'] - 0
 tramos = [('entra', 0.0), ('saluda', fr('¡Hola')['t0'] - 0.12), ('yo', claves['el anfitrión'] - 0.05),
           ('vuelta', t_vuelta), ('muestra', t_muestra), ('senala', claves['diseño'] + 0.15),
           ('feliz', fr('Me pongo feliz')['t0'] - 0.12), ('sorpresa', fr('Me sorprendo')['t0'] - 0.10),
-          ('piensa', fr('A veces me quedo')['t0'] - 0.08), ('timido', fr('A veces me da')['t0'] - 0.08),
-          ('triste', fr('Y me pongo triste')['t0'] - 0.08), ('anima', fr('Pero se me pasa')['t0'] - 0.10),
-          ('aullido', max(tw('cantando') - 0.05, fr('Pero se me pasa')['t1'] - 0.40)),   # levanta la cabeza terminando de decir «cantando» y aúlla en el silencio
+          ('saludo', fr('Me encanta que')['t0'] - 0.08), ('timido', fr('¡Y que me')['t0'] - 0.08),
+          ('pancita', fr('Y amo que')['t0'] - 0.08), ('anima', fr('¡Y de tanta')['t0'] - 0.10),
+          ('aullido', max(tw('canto') - 0.05, fr('¡Y de tanta')['t1'] - 0.40)),   # levanta la cabeza diciendo «canto» y aúlla en el silencio
           ('baila', fr('También bailo')['t0'] - 0.15),      # baila mientras lo dice y sigue en el silencio
           ('sentado', fr('Me siento')['t0'] - 0.12),
           ('dormido', claves['siesta'] + 0.10),             # se queda dormido diciendo «siesta»
@@ -128,7 +128,7 @@ for s in tramos:
         'el tramo «%s» queda de %.2f s y necesita %.2f: la voz va muy rápido ahí' % (s['n'], s['t1'] - s['t0'], MINIMO.get(s['n'], 0.3))
 tr = {s['n']: s for s in tramos}
 # los tres momentos de «show» necesitan su ratico sin voz
-for nombre, frase, falta in (('aullido', 'Pero se me pasa', 0.50), ('baila', 'También bailo', 0.45), ('dormido', 'Y hago', 0.50)):
+for nombre, frase, falta in (('aullido', '¡Y de tanta', 0.50), ('baila', 'También bailo', 0.45), ('dormido', 'Y hago', 0.50)):
     libre = tr[nombre]['t1'] - fr(frase)['t1']
     assert libre >= falta, 'a «%s» le quedan %.2f s sin voz y necesita %.2f: revisar AJUSTES' % (nombre, libre, falta)
 for a, b in pausas[:]:

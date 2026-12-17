@@ -28,7 +28,7 @@ svg{position:absolute;inset:0}
 <script src="assets/gordo-anim.js"></script>
 <script src="assets/gordo3d-voz-data.js"></script>
 <script>
-const Q = new URLSearchParams(location.search), DIR = Q.get('dir') || 'assets/g3d/voz-1080/';
+const Q = new URLSearchParams(location.search), DIR = Q.get('dir') || 'assets/g3d/voz-santy/';
 document.write('<script src="' + DIR + 'meta.js"><\/script>');
 </script>
 <script>
@@ -47,10 +47,10 @@ const GLOBOS = [
   g('Aquí te muestro', ['Aquí te muestro arte,', 'diseño y marcas locales'], 452, 86),
   g('Me pongo feliz', ['Me pongo feliz', 'cuando llegas'], 366),          // más arriba: aquí brinca
   g('Me sorprendo', ['Me sorprendo con', 'cada pieza nueva'], 440),
-  g('A veces me quedo', ['A veces me', 'quedo pensando...']),
-  g('A veces me da', ['A veces', 'me da pena']),
-  g('Y me pongo triste', ['Y me pongo triste', 'cuando te vas'], 352, 92, 190),   // deja espacio para la nubecita
-  [fr('Pero se me pasa').t0 - .06, fr('Pero se me pasa').t1 - .08, ['Pero se me pasa', 'cantando'], 452, 92, 0],   // se va rápido: enseguida aúlla
+  g('Me encanta que', ['Me encanta', 'que me saluden']),
+  g('¡Y que me', ['¡Y que me', 'consientan!']),
+  g('Y amo que', ['Y amo que me rasquen', 'la pancita'], 452, 86),
+  [fr('¡Y de tanta').t0 - .06, fr('¡Y de tanta').t1 - .08, ['¡Y de tanta', 'felicidad, canto!'], 452, 92, 0],   // se va rápido: enseguida aúlla
   g('También bailo', ['También bailo'], 452, 100),
   g('Me siento', ['Me siento', 'a esperarte'], 520),
   [fr('Y hago').t0 - .06, fr('Y hago').t1 - .08, ['Y hago mi siesta'], 520, 96, 0],   // se va rápido: enseguida duerme
@@ -72,23 +72,18 @@ const NOTA = [
 const nota = (i, x, y, k, rot) => k <= 0 ? '' : `<g transform="translate(${r1(x)},${r1(y)}) rotate(${r1(rot)}) scale(${r1(k * 100) / 100})">${NOTA[i]}</g>`;
 const NUBE = `<path d="M-72,22 Q-114,22 -108,-14 Q-102,-50 -64,-46 Q-46,-88 0,-74 Q42,-92 64,-52 Q108,-54 106,-14 Q106,22 68,22Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
 // el aullido y las Z salen cuando Gordo termina de decir la frase (el tramo empieza antes: actúa mientras habla)
-const T_AU = Math.max(.3, fr('Pero se me pasa').t1 + .02 - tr('aullido').t0), T_Z = Math.max(.25, fr('Y hago').t1 - tr('dormido').t0);
+const T_AU = Math.max(.3, fr('¡Y de tanta').t1 + .02 - tr('aullido').t0), T_Z = Math.max(.25, fr('Y hago').t1 - tr('dormido').t0);
 const life = (tt, a, b, i = .25, o = .2) => tt < a ? 0 : tt > b ? A.clamp(1 - (tt - b) / o, 0, 1) : A.back((tt - a) / i);
 const FX = {   // (tiempo dentro del tramo, duración, cabezaX, cabezaY)
   entra: (tt, d) => { let h = ''; for (let i = 1; i < 7; i++) { const t0 = .12 + (i + .5) / 6.5 * (d - .12), u = (tt - t0) / .5; if (u > 0 && u < 1) { const p = M[Math.round(t0 * FPS)]; if (p) h += A.puff(p[2] - 104 - u * 44, p[3] - 26 - u * 26, 15 + u * 16, 1 - u); } } return h; },
   feliz: (tt) => [[-390, -160, 1.1, .1], [395, -180, 1.25, .22], [-432, 100, .9, .4], [432, 70, 1, .52], [-440, -330, .8, .7], [445, -350, .9, .82], [-300, 300, .7, 1.0], [310, 290, .75, 1.12]]
     .map(([x, y, s, a], i) => A.spark(540 + x, 800 + y, s * life(tt, a, a + .55, .22, .3), A.clamp(1.2 - (tt - a - .55) / .3, 0, 1), (tt - a) * 60 + i * 20)).join(''),
   sorpresa: (tt, d, hx, hy) => txt(hx + 338, hy - 168, '!', 170, 14, 1, life(tt, .08, d - .3, .2), 'Anton', 400) + txt(hx + 424, hy - 140, '!', 108, 24, 1, life(tt, .2, d - .34, .2), 'Anton', 400),
-  piensa: (tt, d, hx, hy) => {
-    const c = (x, y, r, a) => { const k = life(tt, a, d - .25, .2); return k <= 0 ? '' : `<circle cx="${r1(hx + x)}" cy="${r1(hy + y)}" r="${r1(r * k)}" fill="#fff" stroke="${INK}" stroke-width="7"/>`; };
-    return c(232, -118, 11, .15) + c(272, -160, 17, .28) + txt(hx + 352, hy - 172 + Math.sin(tt * 4) * 6, '?', 176, 10 + Math.sin(tt * 3) * 4, 1, life(tt, .42, d - .25, .25), 'Anton', 400);
-  },
-  triste: (tt, d, hx, hy) => {
-    const k = life(tt, .25, d - .3, .3); if (k <= 0) return '';
-    let s = '';
-    for (let i = 0; i < 5; i++) { const u = ((tt * 1.6 + i * .37) % 1), x = -62 + i * 31; s += `<path d="M${x},${r1(34 + u * 70)} l-7,22" stroke="${INK}" stroke-width="6" stroke-linecap="round" opacity="${r1(Math.sin(u * Math.PI))}"/>`; }
-    return `<g transform="translate(${r1(hx - 30 + Math.sin(tt * 2.2) * 8)},${r1(hy - 352)}) scale(${r1(k * 80) / 100})">${s}${NUBE}</g>`;
-  },
+  saludo: (tt, d, hx, hy) => A.spark(hx + 300, hy - 150, 1.1 * life(tt, .15, d - .25, .22, .25), 1, tt * 80) + A.spark(hx - 290, hy - 120, .8 * life(tt, .3, d - .25, .22, .25), 1, -tt * 80),
+  timido: (tt, d, hx, hy) => [[-250, -40, .2], [260, -90, .35], [-190, -230, .5], [210, -260, .65]]
+    .map(([x, y, a], i) => { const u = A.clamp((tt - a) / 1.1, 0, 1); return u <= 0 || u >= 1 ? '' : A.heart(hx + x + Math.sin(u * 6 + i) * 12, hy + y - u * 120, 34 * A.clamp(u * 5, 0, 1), 1 - Math.max(0, (u - .7) / .3), (i % 2 ? 1 : -1) * 10); }).join(''),
+  pancita: (tt, d, hx, hy) => [[-300, 260, .15], [300, 230, .3], [-330, 40, .55], [320, 10, .7], [-250, -180, .95], [260, -200, 1.1]]
+    .map(([x, y, a], i) => { const u = A.clamp((tt - a) / 1.1, 0, 1); return u <= 0 || u >= 1 ? '' : A.heart(hx + x + Math.sin(u * 6 + i) * 12, hy + y - u * 120, 30 * A.clamp(u * 5, 0, 1), 1 - Math.max(0, (u - .7) / .3), (i % 2 ? 1 : -1) * 10); }).join(''),
   aullido: (tt, d, hx, hy) => { const k = life(tt, T_AU, d - .14, .3, .12); return txt(hx + 262 + (tt - T_AU) * 22, hy - 366 - (tt - T_AU) * 40 + Math.sin(tt * 26) * 2.5, '¡Auuuu!', 114, -13, 1, k * (1 + .06 * Math.sin(tt * 9))); },
   baila: (tt, d) => [[178, 640, 0, .05], [902, 612, 1, .2], [128, 1010, 1, .35], [952, 1000, 0, .5]]
     .map(([x, y, n, a], i) => nota(n, x, y - Math.abs(Math.sin(Math.PI * 1.9 * tt + i)) * 34, life(tt, a, d - .2, .22, .18), Math.sin(2 * Math.PI * 1.9 * tt + i * 1.3) * 11)).join(''),
