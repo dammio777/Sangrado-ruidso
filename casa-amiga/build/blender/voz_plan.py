@@ -16,7 +16,7 @@ MAX_PAUSA = 0.55        # ningún silencio natural queda más largo que esto
 # los tres momentos de «show»: silencio (s) que queda ANTES de la frase (máximo 0.9)
 AJUSTES = {'También bailo': 0.75,           # aúlla
            'Me siento a esperarte': 0.75,   # sigue bailando
-           '¿Vienes a conocerme?': 0.80}    # duerme
+           '¿Vienes a conocerme?': 0.85}    # duerme
 # guion: lo que sale en los globos. La toma debe decir estas mismas palabras, en este orden (los signos no importan)
 FRASES = ['¡Hola!', 'Yo soy Gordo, el anfitrión de Casa Amiga.', 'Soy un malamute de Alaska.', '¡Mírame bien!',
           'Aquí te muestro arte, diseño y marcas locales.', 'Me pongo feliz cuando llegas.', 'Me sorprendo con cada pieza nueva.',
