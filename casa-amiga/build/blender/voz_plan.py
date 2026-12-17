@@ -1,132 +1,154 @@
 # Arma la pista de voz de «Gordo se presenta» y el plan de tiempos que usan la animación 3D y la página.
 # Uso: python3 voz_plan.py <voz.mp3> <voz.json (alineación de ElevenLabs)> <salida.wav>
-# La voz se genera en UNA sola pasada; aquí solo se acomodan los silencios entre frases para que Gordo
-# tenga tiempo de actuar (dar la vuelta, aullar, bailar, dormir). No se toca el sonido de la voz.
+# La voz va ENTERA y seguida, tal como salió de ElevenLabs (voz_natural.py): no se parte en frases ni se le
+# meten silencios. Es Gordo el que sigue a la voz: actúa MIENTRAS habla. Solo se estiran un pelito tres
+# silencios (aullido, baile, siesta) y se recortan los que pasen de MAX_PAUSA.
+# Todo se ubica por PALABRAS (no por signos ni por segundos): sirve con cualquier toma que diga lo mismo.
 # Deja: blender/voz_gordo.json y assets/gordo3d-voz-data.js (lo mismo, para la página).
-import sys, os, re, json, subprocess
+import sys, os, json
 import numpy as np
+from voz_natural import cargar, buscar, tiempo, norm, palabras_de, boca_habla, guardar_wav, SR, FPS, HOP, WIN
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-SR, FPS = 44100, 60
 ENTRADA = 1.62          # Gordo entra caminando antes de hablar
-COLA = 2.15             # cierre con el logo
-PAUSA = 0.32            # silencio normal entre frases
-# silencio (s) ANTES de la frase que empieza así
-PAUSAS = {'Yo soy': 0.24, '¡Mírame': 0.12,
-          'Aquí te muestro': 1.35,     # da la vuelta completa
-          'Me pongo feliz': 0.30, 'Me sorprendo': 0.34,
-          'A veces me quedo': 0.34, 'A veces me da': 0.38, 'Y me pongo triste': 0.38, 'Pero se me pasa': 0.50,
-          'También bailo': 1.85,       # aúlla
-          'Me siento': 1.05,           # baila
-          'Y hago': 0.42,
-          '¿Vienes': 1.90,             # duerme
-          'Te espero': 0.42}
+COLA = 2.15             # cierre con el logo (desde que termina la voz)
+MAX_PAUSA = 0.55        # ningún silencio natural queda más largo que esto
+# los tres momentos de «show»: silencio (s) que queda ANTES de la frase (máximo 0.9)
+AJUSTES = {'También bailo': 0.75,           # aúlla
+           'Me siento a esperarte': 0.75,   # sigue bailando
+           '¿Vienes a conocerme?': 0.80}    # duerme
+# guion: lo que sale en los globos. La toma debe decir estas mismas palabras, en este orden (los signos no importan)
+FRASES = ['¡Hola!', 'Yo soy Gordo, el anfitrión de Casa Amiga.', 'Soy un malamute de Alaska.', '¡Mírame bien!',
+          'Aquí te muestro arte, diseño y marcas locales.', 'Me pongo feliz cuando llegas.', 'Me sorprendo con cada pieza nueva.',
+          'A veces me quedo pensando...', 'A veces me da pena.', 'Y me pongo triste cuando te vas.', 'Pero se me pasa cantando.',
+          'También bailo.', 'Me siento a esperarte.', 'Y hago mi siesta.', '¿Vienes a conocerme?',
+          'Te espero en Casa Amiga, en Santa Elena.']
 CLAVES = ['el anfitrión', 'arte', 'diseño', 'marcas', 'siesta', 'en Santa Elena']
+VUELTA = 1.70           # lo que dura la vuelta completa si la voz no da para más
+# lo mínimo que debe durar cada tramo para que su animación se entienda
+MINIMO = dict(saluda=1.0, yo=1.6, vuelta=1.4, muestra=0.6, senala=0.8, feliz=1.3, sorpresa=0.9, piensa=0.9, timido=0.9, triste=0.9,
+              anima=0.45, aullido=0.9, baila=1.2, sentado=1.0, dormido=0.9, guino=0.9)
 
 mp3, jal, out = sys.argv[1:4]
-al = json.load(open(jal))['alignment']
-ch, st, en = al['characters'], al['character_start_times_seconds'], al['character_end_times_seconds']
-text = ''.join(ch)
-x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', mp3, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
-                                 capture_output=True, check=True).stdout, dtype=np.float32).astype(np.float64)
+assert all(0 < s <= 0.9 for s in AJUSTES.values()) and len(AJUSTES) <= 3, 'solo se pueden estirar tres silencios, y máximo a 0.9 s'
 
-frases = []
-for m in re.finditer(r'[^.!?]+[.!?]+', text):
-    s, e = m.start(), m.end()
-    while text[s] == ' ':
-        s += 1
-    frases.append(dict(texto=text[s:e], c0=s, c1=e - 1))
+# ---- cada frase del guion, ubicada por sus palabras (se revisa antes de tocar el audio, para avisar claro si la toma dice otra cosa)
+_al = json.load(open(jal))
+P = palabras_de(_al.get('alignment', _al))
+frases, i = [], 0
+for texto in FRASES:
+    n = len([p for p in texto.split() if norm(p)])
+    try:
+        j = buscar(P, texto, i)
+    except KeyError:
+        j = -1
+    assert j == i, 'la voz no dice el guion: se esperaba «%s» y viene «%s»' % (texto, ' '.join(p[0] for p in P[i:i + n]))
+    frases.append(dict(texto=texto, i=i, n=n))
+    i += n
+assert i == len(P), 'a la voz le sobran palabras al final: ' + ' '.join(p[0] for p in P[i:])
 
-# dónde suena de verdad cada frase (por volumen), para poder acomodar los silencios sin cortar la voz
-HOP = int(0.005 * SR)
-W = int(0.02 * SR)
-env = np.array([np.sqrt(np.mean(x[i:i + W] ** 2)) for i in range(0, len(x) - W, HOP)])
-UMBRAL = max(0.008, 0.05 * np.percentile(env, 95))
+v = cargar(mp3, jal, entrada=ENTRADA, cola=COLA - 0.15, max_pausa=MAX_PAUSA, ajustes=AJUSTES)   # cargar ya deja 0.15 s tras la voz
+P, pausas = v['palabras'], v['pausas']                          # las mismas palabras, ya con los tiempos de la pista final
+dur = float(np.ceil(v['dur'] * 20 - 1e-6) / 20)                 # se redondea hacia arriba con silencio al final
+y = np.concatenate([v['y'], np.zeros(max(0, int(round(dur * SR)) - len(v['y'])))])
+
+# dónde suena de verdad cada frase (por volumen): la alineación de ElevenLabs a veces se corre hacia el silencio
+env = np.array([np.sqrt(np.mean(y[k:k + WIN] ** 2)) for k in range(0, len(y) - WIN, HOP)])
+voz = env > v['umbral']
+ix = lambda t: int(min(len(voz) - 1, max(0, round((t - WIN / SR / 2) * SR / HOP))))
 
 
-def suena(a, b):
-    """Primer y último instante (s) con voz entre a y b."""
-    i0, i1 = max(0, int(a * SR / HOP)), min(len(env), int(b * SR / HOP))
-    on = np.nonzero(env[i0:i1] > UMBRAL)[0]
-    return (i0 + on[0]) * HOP / SR, (i0 + on[-1]) * HOP / SR + W / SR
+def empieza(t0, t1):
+    """Primer instante con voz de una palabra que según la alineación va de t0 a t1."""
+    k = ix(t0)
+    if voz[k]:                                   # ya suena: se devuelve un pelito, hasta donde empezó (si empezó ahí cerca)
+        j = k
+        while j > 0 and voz[j - 1] and (k - j) * HOP / SR < 0.08:
+            j -= 1
+        return j * HOP / SR if (j == 0 or not voz[j - 1]) else t0
+    on = np.nonzero(voz[k:ix(t1) + 1])[0]
+    return (k + on[0]) * HOP / SR if len(on) else t0
+
+
+def termina(t0, t1):
+    """Último instante con voz de una palabra que según la alineación va de t0 a t1."""
+    k = ix(t1)
+    if voz[k]:                                   # todavía suena: se sigue un pelito, hasta donde calle
+        j = k
+        while j + 1 < len(voz) and voz[j + 1] and (j - k) * HOP / SR < 0.15:
+            j += 1
+        return j * HOP / SR + WIN / SR if (j + 1 == len(voz) or not voz[j + 1]) else t1
+    on = np.nonzero(voz[ix(t0):k + 1])[0]
+    return (ix(t0) + on[-1]) * HOP / SR + WIN / SR if len(on) else t1
 
 
 for k, f in enumerate(frases):
-    a = (en[frases[k - 1]['c1']] + st[f['c0']]) / 2 if k else 0.0
-    b = (en[f['c1']] + st[frases[k + 1]['c0']]) / 2 if k + 1 < len(frases) else len(x) / SR
-    if k and st[f['c0']] - en[frases[k - 1]['c1']] < 0.2:        # frases pegadas: se corta en el punto más callado
-        lo, hi = int((en[frases[k - 1]['c1']] - 0.08) * SR / HOP), int((st[f['c0']] + 0.08) * SR / HOP)
-        a = (lo + int(np.argmin(env[lo:hi]))) * HOP / SR + W / SR / 2
-        frases[k - 1]['lim1'] = a
-    f['lim0'], f['lim1'] = a, b
-for f in frases:
-    f['v0'], f['v1'] = suena(f['lim0'], f['lim1'])
-    f['a'] = max(f['lim0'], f['v0'] - 0.05)                      # trozo de audio que se usa
-    f['b'] = min(f['lim1'], f['v1'] + 0.10)
-
-t = ENTRADA
-for k, f in enumerate(frases):
-    if k:
-        t = frases[k - 1]['t1'] + next((p for ini, p in PAUSAS.items() if f['texto'].startswith(ini)), PAUSA)
-    f['t0'] = round(t, 3)
-    f['t1'] = round(t + f['v1'] - f['v0'], 3)
-    f['p'] = f['t0'] - (f['v0'] - f['a'])                         # dónde va el trozo en la línea de tiempo
-dur = np.ceil((frases[-1]['t1'] + COLA) * 20) / 20
-
-claves = {}
-for c in CLAVES:
-    i = text.find(c)
-    assert i >= 0, c
-    f = next(f for f in frases if f['c0'] <= i <= f['c1'])
-    claves[c] = round(float(f['p'] + st[i] - f['a']), 3)
-
-y = np.zeros(int(dur * SR))
-fade = int(0.008 * SR)
-for f in frases:
-    p = x[int(f['a'] * SR):int(f['b'] * SR)].copy()
-    p[:fade] *= np.linspace(0, 1, fade); p[-fade:] *= np.linspace(1, 0, fade)
-    i = int(f['p'] * SR)
-    y[i:i + len(p)] += p[:len(y) - i]
-pcm = (np.clip(y, -1, 1) * 32767).astype('<i2').tobytes()
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', out], input=pcm, check=True)
-
-# boca: qué tan abierta en cada cuadro (0..1), según el volumen de la voz
-n = int(round(dur * FPS))
-w = int(SR / FPS)
-rms = np.array([np.sqrt(np.mean(y[max(0, int((f + .5) / FPS * SR) - w // 2):int((f + .5) / FPS * SR) + w // 2] ** 2) + 1e-12) for f in range(n)])
-ref = np.percentile(rms[rms > UMBRAL], 96)
-raw = np.clip((np.clip(rms / ref, 0, 1) ** 0.8 - 0.10) / 0.90, 0, 1)     # con contraste: se cierra entre sílabas
-boca = np.zeros(n)
-for f in range(1, n):
-    k = 0.70 if raw[f] > boca[f - 1] else 0.50             # abre rápido, cierra un poco más suave
-    boca[f] = boca[f - 1] + (raw[f] - boca[f - 1]) * k
-habla = np.zeros(n, dtype=int)
-for f in frases:
-    habla[int((f['t0'] - 0.03) * FPS):int((f['t1'] + 0.06) * FPS) + 1] = 1
-boca *= habla
+    a, b = P[f['i']], P[f['i'] + f['n'] - 1]
+    f['t0'] = round(max(empieza(a[1], a[2]), frases[k - 1]['t1'] if k else 0.0), 3)
+    f['t1'] = round(max(termina(b[1], b[2]), f['t0'] + 0.05), 3)
 
 
 def fr(ini):
     return next(f for f in frases if f['texto'].startswith(ini))
 
 
-# tramos de animación: cada uno empieza un pelito antes de su frase y dura hasta el siguiente
+def tw(frase, fin=False):
+    """Segundo en que empieza (o termina) una palabra o grupo de palabras."""
+    return tiempo(P, frase, fin=fin)
+
+
+claves = {c: round(tw(c), 3) for c in CLAVES}
+
+# ---- boca: qué tan abierta en cada cuadro (0..1) según el volumen; habla: 1 mientras dice una frase (como siempre)
+# entre frase y frase la boca es la de la animación (aullido, sueño...); en las comas de una frase se queda cerrada
+boca, _ = boca_habla(y, dur, P)
+habla = [0] * len(boca)
+for f in frases:
+    for q in range(max(0, int((f['t0'] - 0.03) * FPS)), min(len(habla), int((f['t1'] + 0.06) * FPS) + 1)):
+        habla[q] = 1
+boca = [b * h for b, h in zip(boca, habla)]
+
+# ---- tramos de animación: cada uno empieza con (o un pelito antes de) las palabras que lo nombran y dura hasta el siguiente
+t_vuelta = fr('¡Mírame')['t0'] - 0.05            # da la vuelta mientras dice «¡Mírame bien!» y en el silencio que sigue
+t_muestra = min(max(tw('muestro') - 0.10, t_vuelta + VUELTA), claves['arte'] - 0.08)
 tramos = [('entra', 0.0), ('saluda', fr('¡Hola')['t0'] - 0.12), ('yo', claves['el anfitrión'] - 0.05),
-          ('vuelta', fr('¡Mírame')['t0'] - 0.05), ('muestra', fr('Aquí te muestro')['t0'] - 0.12), ('senala', claves['diseño'] + 0.15),
+          ('vuelta', t_vuelta), ('muestra', t_muestra), ('senala', claves['diseño'] + 0.15),
           ('feliz', fr('Me pongo feliz')['t0'] - 0.12), ('sorpresa', fr('Me sorprendo')['t0'] - 0.10),
           ('piensa', fr('A veces me quedo')['t0'] - 0.08), ('timido', fr('A veces me da')['t0'] - 0.08),
           ('triste', fr('Y me pongo triste')['t0'] - 0.08), ('anima', fr('Pero se me pasa')['t0'] - 0.10),
-          ('aullido', fr('Pero se me pasa')['t1'] - 0.12), ('baila', fr('También bailo')['t0'] - 0.15),
-          ('sentado', fr('Me siento')['t0'] - 0.12), ('dormido', fr('Y hago')['t1'] - 0.22),
-          ('guino', fr('¿Vienes')['t0'] - 0.30), ('final', fr('Te espero')['t0'] - 0.12)]
-tramos = [dict(n=n, t0=round(t0, 3), t1=round(t1, 3)) for (n, t0), (_, t1) in zip(tramos, tramos[1:] + [('fin', float(dur))])]
+          ('aullido', max(tw('cantando') - 0.05, fr('Pero se me pasa')['t1'] - 0.40)),   # levanta la cabeza terminando de decir «cantando» y aúlla en el silencio
+          ('baila', fr('También bailo')['t0'] - 0.15),      # baila mientras lo dice y sigue en el silencio
+          ('sentado', fr('Me siento')['t0'] - 0.12),
+          ('dormido', claves['siesta'] + 0.10),             # se queda dormido diciendo «siesta»
+          ('guino', fr('¿Vienes')['t0'] - 0.20),            # despierta de un brinco y pregunta
+          ('final', fr('Te espero')['t0'] - 0.12)]
+tramos = [dict(n=n, t0=round(t0, 3), t1=round(t1, 3)) for (n, t0), (_, t1) in zip(tramos, tramos[1:] + [('fin', dur)])]
+for s in tramos:
+    assert s['t1'] - s['t0'] >= MINIMO.get(s['n'], 0.3), \
+        'el tramo «%s» queda de %.2f s y necesita %.2f: la voz va muy rápido ahí' % (s['n'], s['t1'] - s['t0'], MINIMO.get(s['n'], 0.3))
+tr = {s['n']: s for s in tramos}
+# los tres momentos de «show» necesitan su ratico sin voz
+for nombre, frase, falta in (('aullido', 'Pero se me pasa', 0.50), ('baila', 'También bailo', 0.45), ('dormido', 'Y hago', 0.50)):
+    libre = tr[nombre]['t1'] - fr(frase)['t1']
+    assert libre >= falta, 'a «%s» le quedan %.2f s sin voz y necesita %.2f: revisar AJUSTES' % (nombre, libre, falta)
+for a, b in pausas[:]:
+    assert b - a <= 0.9 + 1e-3, 'quedó un silencio de %.2f s en %.2f' % (b - a, a)
 
-plan = dict(dur=float(dur), fps=FPS, frases=[dict(texto=f['texto'], t0=f['t0'], t1=f['t1']) for f in frases], claves=claves, tramos=tramos,
-            boca=[round(float(v), 3) for v in boca], habla=[int(v) for v in habla])
+# parpadeos (solo se ven con los ojos abiertos), amarrados a palabras
+parpadeos = [round(t, 3) for t in (tw('Casa Amiga') - 0.03, tw('malamute') + 0.20, claves['arte'] - 0.15, claves['marcas'] + 0.05,
+                                   tw('Te espero', fin=True) + 0.05)]
+
+guardar_wav(y, out)
+plan = dict(dur=dur, fps=FPS, frases=[dict(texto=f['texto'], t0=f['t0'], t1=f['t1']) for f in frases], claves=claves, tramos=tramos,
+            parpadeos=parpadeos, boca=boca, habla=habla)
 json.dump(plan, open(os.path.join(AQUI, 'voz_gordo.json'), 'w'), ensure_ascii=False)
 open(os.path.join(AQUI, '..', 'assets', 'gordo3d-voz-data.js'), 'w').write('window.VOZ=' + json.dumps(plan, ensure_ascii=False, separators=(',', ':')) + ';\n')
-print('duración', dur, 's ·', n, 'cuadros · umbral %.4f' % UMBRAL)
-for f in frases:
-    print(' %6.2f - %6.2f  voz %.2f-%.2f (alineación %.2f-%.2f)  %s' % (f['t0'], f['t1'], f['v0'], f['v1'], st[f['c0']], en[f['c1']], f['texto']))
+
+print('duración %.2f s · %d cuadros · umbral %.4f' % (dur, len(boca), v['umbral']))
+for k, f in enumerate(frases):
+    print(' %6.2f - %6.2f  %s%s' % (f['t0'], f['t1'], f['texto'], '   (silencio antes: %.2f)' % (f['t0'] - frases[k - 1]['t1']) if k else ''))
+print('silencios (>= 0.12 s):', ' '.join('%.2f@%.2f' % (b - a, a) for a, b in pausas),
+      '· total %.1f s de %.1f s de voz' % (sum(b - a for a, b in pausas), frases[-1]['t1'] - frases[0]['t0']))
 print(claves)
-print(' '.join('%s %.2f' % (t['n'], t['t0']) for t in tramos))
+print(' '.join('%s %.2f(%.2f)' % (t['n'], t['t0'], t['t1'] - t['t0']) for t in tramos))
+print('parpadeos', parpadeos)

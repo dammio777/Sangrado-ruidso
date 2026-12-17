@@ -1,6 +1,7 @@
 # Renderiza los cuadros de una escena de Gordo 3D como PNG con transparencia.
 # Escenas: presentacion · animaciones · voz · regalo · cabana
-# Uso: python3 anim.py <escena> <carpeta> [--fps 60] [--de 0] [--a N] [--paso 1] [--mod M --res R] [--w 2160 --h 3840] [--spp 8] [--hilos 1]
+# Uso: python3 anim.py <escena> <carpeta> [--fps 60] [--de 0] [--a N] [--paso 1] [--mod M --res R] [--w 2160 --h 3840] [--spp 8] [--hilos 1] [--fmt png|webp] [--calidad 100]
+#   --fmt webp : guarda WebP con transparencia (ocupa mucho menos disco que PNG; --calidad 100 = sin pérdida).
 #   --mod M --res R : solo los cuadros con (cuadro % M == R), para repartir el trabajo en varios procesos.
 # Escribe f00000.png ... y meta-<res>.json con la posición en pantalla (en px de 1080x1920) de la cabeza y del piso.
 import sys, os, json, time, argparse
@@ -20,12 +21,16 @@ ap.add_argument('--fps', type=float, default=60); ap.add_argument('--de', type=i
 ap.add_argument('--paso', type=int, default=1); ap.add_argument('--mod', type=int, default=1); ap.add_argument('--res', type=int, default=0)
 ap.add_argument('--w', type=int, default=2160); ap.add_argument('--h', type=int, default=3840)
 ap.add_argument('--spp', type=int, default=8); ap.add_argument('--hilos', type=int, default=1)
+ap.add_argument('--fmt', default='png', choices=['png', 'webp']); ap.add_argument('--calidad', type=int, default=100)
 a = ap.parse_args()
 
 esc = E.ESCENAS[a.escena]()
 R = G.build()
 G.setup_render(R, a.w, a.h, a.spp, threads=a.hilos)
 R.scene.render.image_settings.compression = 15
+if a.fmt == 'webp':
+    R.scene.render.image_settings.file_format = 'WEBP'; R.scene.render.image_settings.color_mode = 'RGBA'
+    R.scene.render.image_settings.quality = a.calidad
 pos, tgt, lens = esc.CAM
 G.look_at(R, pos, tgt, lens)
 os.makedirs(a.out, exist_ok=True)
@@ -38,7 +43,7 @@ t0 = time.time(); k = 0
 for f in range(a.de, fin, a.paso):
     if f % a.mod != a.res:
         continue
-    path = os.path.join(a.out, f'f{f:05d}.png')
+    path = os.path.join(a.out, f'f{f:05d}.{a.fmt}')
     G.apply(R, esc.pose(f / a.fps))
     bpy.context.view_layer.update()
     xs, ys = [], []

@@ -28,7 +28,7 @@ svg{position:absolute;inset:0}
 <script src="assets/gordo-anim.js"></script>
 <script src="assets/gordo3d-voz-data.js"></script>
 <script>
-const Q = new URLSearchParams(location.search), DIR = Q.get('dir') || 'assets/g3d/voz/';
+const Q = new URLSearchParams(location.search), DIR = Q.get('dir') || 'assets/g3d/voz-nat/';
 document.write('<script src="' + DIR + 'meta.js"><\/script>');
 </script>
 <script>
@@ -50,10 +50,10 @@ const GLOBOS = [
   g('A veces me quedo', ['A veces me', 'quedo pensando...']),
   g('A veces me da', ['A veces', 'me da pena']),
   g('Y me pongo triste', ['Y me pongo triste', 'cuando te vas'], 352, 92, 190),   // deja espacio para la nubecita
-  [fr('Pero se me pasa').t0 - .06, fr('Pero se me pasa').t1 + .06, ['Pero se me pasa', 'cantando'], 452, 92, 0],   // se va rápido: enseguida aúlla
+  [fr('Pero se me pasa').t0 - .06, fr('Pero se me pasa').t1 - .08, ['Pero se me pasa', 'cantando'], 452, 92, 0],   // se va rápido: enseguida aúlla
   g('También bailo', ['También bailo'], 452, 100),
   g('Me siento', ['Me siento', 'a esperarte'], 520),
-  g('Y hago', ['Y hago mi siesta'], 520, 96),
+  [fr('Y hago').t0 - .06, fr('Y hago').t1 - .08, ['Y hago mi siesta'], 520, 96, 0],   // se va rápido: enseguida duerme
   g('¿Vienes', ['¿Vienes a', 'conocerme?']),
   g('Te espero', ['Te espero en Casa Amiga,', 'en Santa Elena'], 440, 84),
 ];
@@ -71,6 +71,8 @@ const NOTA = [
 ];
 const nota = (i, x, y, k, rot) => k <= 0 ? '' : `<g transform="translate(${r1(x)},${r1(y)}) rotate(${r1(rot)}) scale(${r1(k * 100) / 100})">${NOTA[i]}</g>`;
 const NUBE = `<path d="M-72,22 Q-114,22 -108,-14 Q-102,-50 -64,-46 Q-46,-88 0,-74 Q42,-92 64,-52 Q108,-54 106,-14 Q106,22 68,22Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+// el aullido y las Z salen cuando Gordo termina de decir la frase (el tramo empieza antes: actúa mientras habla)
+const T_AU = Math.max(.3, fr('Pero se me pasa').t1 + .02 - tr('aullido').t0), T_Z = Math.max(.25, fr('Y hago').t1 - tr('dormido').t0);
 const life = (tt, a, b, i = .25, o = .2) => tt < a ? 0 : tt > b ? A.clamp(1 - (tt - b) / o, 0, 1) : A.back((tt - a) / i);
 const FX = {   // (tiempo dentro del tramo, duración, cabezaX, cabezaY)
   entra: (tt, d) => { let h = ''; for (let i = 1; i < 7; i++) { const t0 = .12 + (i + .5) / 6.5 * (d - .12), u = (tt - t0) / .5; if (u > 0 && u < 1) { const p = M[Math.round(t0 * FPS)]; if (p) h += A.puff(p[2] - 104 - u * 44, p[3] - 26 - u * 26, 15 + u * 16, 1 - u); } } return h; },
@@ -87,10 +89,10 @@ const FX = {   // (tiempo dentro del tramo, duración, cabezaX, cabezaY)
     for (let i = 0; i < 5; i++) { const u = ((tt * 1.6 + i * .37) % 1), x = -62 + i * 31; s += `<path d="M${x},${r1(34 + u * 70)} l-7,22" stroke="${INK}" stroke-width="6" stroke-linecap="round" opacity="${r1(Math.sin(u * Math.PI))}"/>`; }
     return `<g transform="translate(${r1(hx - 30 + Math.sin(tt * 2.2) * 8)},${r1(hy - 352)}) scale(${r1(k * 80) / 100})">${s}${NUBE}</g>`;
   },
-  aullido: (tt, d, hx, hy) => { const k = life(tt, .62, d - .22, .3); return txt(hx + 262 + (tt - .62) * 22, hy - 366 - (tt - .62) * 40 + Math.sin(tt * 26) * 2.5, '¡Auuuu!', 114, -13, 1, k * (1 + .06 * Math.sin(tt * 9))); },
+  aullido: (tt, d, hx, hy) => { const k = life(tt, T_AU, d - .14, .3, .12); return txt(hx + 262 + (tt - T_AU) * 22, hy - 366 - (tt - T_AU) * 40 + Math.sin(tt * 26) * 2.5, '¡Auuuu!', 114, -13, 1, k * (1 + .06 * Math.sin(tt * 9))); },
   baila: (tt, d) => [[178, 640, 0, .05], [902, 612, 1, .2], [128, 1010, 1, .35], [952, 1000, 0, .5]]
     .map(([x, y, n, a], i) => nota(n, x, y - Math.abs(Math.sin(Math.PI * 1.9 * tt + i)) * 34, life(tt, a, d - .2, .22, .18), Math.sin(2 * Math.PI * 1.9 * tt + i * 1.3) * 11)).join(''),
-  dormido: (tt, d, hx, hy) => { let s = ''; for (let i = 0; i < 3; i++) { const u = (((tt - .55) / 1.3 + i / 3) % 1 + 1) % 1; s += txt(hx + 170 + u * 150 + Math.sin(u * 7) * 14, hy - 210 - u * 270, 'Z', 54 + u * 86, -8 + u * 16, Math.sin(u * Math.PI) * A.clamp((tt - .55) / .3, 0, 1) * A.clamp((d - .1 - tt) / .2, 0, 1)); } return s; },
+  dormido: (tt, d, hx, hy) => { let s = ''; for (let i = 0; i < 3; i++) { const u = (((tt - T_Z) / 1.3 + i / 3) % 1 + 1) % 1; s += txt(hx + 170 + u * 150 + Math.sin(u * 7) * 14, hy - 210 - u * 270, 'Z', 54 + u * 86, -8 + u * 16, Math.sin(u * Math.PI) * A.clamp((tt - T_Z) / .2, 0, 1) * A.clamp((d - .06 - tt) / .15, 0, 1)); } return s; },
   guino: (tt, d, hx, hy) => { const a = fr('¿Vienes').t1 - .3 - tr('guino').t0; return A.spark(hx + 232, hy - 118, 1.15 * life(tt, a + .05, a + .6, .2, .25), 1, (tt - a) * 90) + A.spark(hx + 300, hy - 30, .6 * life(tt, a + .17, a + .55, .2, .25), 1, -(tt - a) * 90); },
 };
 
@@ -98,7 +100,7 @@ let cur = -1;
 async function frame(t) {
   const f = Math.min(M.length - 1, Math.round(t * FPS)), m = M[f];
   if (!m || !m[4]) { img.style.visibility = 'hidden'; return m || [540, 955, 540, GY, 0]; }
-  if (cur !== f) { img.src = DIR + 'f' + String(f).padStart(5, '0') + '.png'; cur = f; }
+  if (cur !== f) { img.src = DIR + 'f' + String(f).padStart(5, '0') + '.' + (G3D.ext || 'png'); cur = f; }
   await img.decode(); img.style.visibility = 'visible';
   return m;
 }

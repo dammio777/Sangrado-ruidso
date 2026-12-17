@@ -1,5 +1,5 @@
 # Escena «regalo»: Gordo habla en «El regalo para quien le habla a sus plantas» (ca-regalo-plantas.html).
-# Tiempos y boca salen de regalo_plan.json (regalo_plan.py). Misma cámara que el muestrario de animaciones,
+# Tiempos y boca salen de regalo_plan.json (regalo_plan.py): todo sigue a la voz, que va entera y seguida. Misma cámara que el muestrario de animaciones,
 # así la página lo ubica igual que los demás cuadros (pies en 540,1418 de 1080x1920).
 import os, json, math
 import gordo3d as G
@@ -8,8 +8,8 @@ from escenas import clamp, ease, add, alive, jump
 
 PLAN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'regalo_plan.json')))
 FR = PLAN['frases']
-CARDS = [PLAN['B0'] + (PLAN['C1'] + k * PLAN['STEP']) * PLAN['P'] for k in range(5)]
-FIN = PLAN['fin']
+CARDS = PLAN['materas']                             # cuándo entra cada matera: un momentico antes de que Gordo la nombre
+FIN = PLAN['fin']                                   # entra el cierre, justo antes de «¿Cuál le regalas?»
 
 
 def _piensa(tt, d, t):                              # «¿Conoces a alguien que le habla a sus plantas?»
@@ -51,7 +51,7 @@ class Regalo:
     CAM = E.Animaciones.CAM
     FADE = 0.30
     TR = [dict(n='piensa', t0=0.0), dict(n='feliz', t0=FR[1]['t0'] - 0.15), dict(n='muestra', t0=CARDS[0] - 0.10), dict(n='saluda', t0=FIN - 0.05)]
-    PARPADEA = (2.4, 8.3, 11.6, 14.9, 18.2, 21.0, 26.4, 28.9)
+    PARPADEA = (2.4, 8.3, 11.6, 14.9, 18.2, 21.0, 26.4, 28.9, 32.1, 35.4)
 
     def pose(self, t):
         T = self.TR

@@ -1,11 +1,17 @@
 # Escena «Gordo se presenta» (con voz). Los tiempos salen de voz_gordo.json, que arma voz_plan.py a partir de la voz:
 # cada frase tiene su animación y la boca se abre según el volumen de la voz en cada cuadro.
+# La voz va seguida (sin silencios metidos): Gordo actúa mientras habla y cada tramo dura lo que dure la voz.
 import os, json, math
 import gordo3d as G
 import escenas as E
 from escenas import clamp, ease, back, add, alive, jump
 
 PLAN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voz_gordo.json')))
+
+
+def _fr(ini):
+    """La frase del plan que empieza así."""
+    return next(f for f in PLAN['frases'] if f['texto'].startswith(ini))
 
 
 def _entra(tt, d, t):
@@ -30,7 +36,7 @@ def _saluda(tt, d, t):
 
 def _yo(tt, d, t):
     p = alive(G.pose('yo'), t)
-    k = ease(clamp((t - PLAN['frases'][2]['t0'] + 0.1) / 0.3, 0, 1))      # «Soy un malamute de Alaska»: saca pecho
+    k = ease(clamp((t - _fr('Soy un malamute')['t0'] + 0.1) / 0.3, 0, 1))      # «Soy un malamute de Alaska»: saca pecho
     p['lean'] += -5 * k; p['squash'] += -0.025 * k
     add(p, 'head', (0, -4 * k, 9 * k)); p['brow'] = (0.5 + 0.4 * k, 0)
     add(p, 'tail', (12 * math.sin(t * 11) * k, 0))
@@ -65,7 +71,7 @@ def _anima(tt, d, t):
 
 
 def _guino(tt, d, t):
-    f = PLAN['frases'][-2]                           # «¿Vienes a conocerme?»
+    f = _fr('¿Vienes')                               # «¿Vienes a conocerme?»
     p = alive(G.pose('guino'), t)
     if not (f['t1'] - 0.30 < t < f['t1'] + 0.45):
         p['eyeR'] = None
@@ -77,7 +83,7 @@ def _guino(tt, d, t):
 
 
 def _final(tt, d, t):
-    f = PLAN['frases'][-1]
+    f = _fr('Te espero')
     k = back(clamp((t - f['t1'] - 0.12) / 0.34, 0, 1))
     p = G.mix(alive(G.pose('saluda'), t, wave='R'), alive(G.pose('amor'), t), k)
     add(p, 'tail', (16 * math.sin(t * 11), 0))
@@ -85,12 +91,13 @@ def _final(tt, d, t):
     return p
 
 
-def _de(fn):
-    return lambda tt, d, t: fn(tt, clamp(tt / d, 0, 1))
+def _de(fn, nec=0.0):
+    """nec: segundos que necesita la animación completa; si la voz deja el tramo más corto, se acelera para que alcance."""
+    return lambda tt, d, t: fn(tt * max(1.0, nec / d), clamp(tt / d, 0, 1))
 
 
 FN = dict(entra=_entra, saluda=_saluda, yo=_yo, vuelta=_vuelta, muestra=_muestra, senala=_senala,
-          feliz=_de(E._feliz), sorpresa=_de(E._sorpresa), piensa=_de(E._piensa), timido=_de(E._timido), triste=_de(E._triste),
+          feliz=_de(E._feliz, 1.80), sorpresa=_de(E._sorpresa), piensa=_de(E._piensa), timido=_de(E._timido), triste=_de(E._triste),
           anima=_anima, aullido=_de(E._aullido), baila=_de(E._baila), sentado=_de(E._sentado), dormido=_de(E._dormido),
           guino=_guino, final=_final)
 
@@ -99,7 +106,7 @@ class Voz:
     DUR = PLAN['dur']
     CAM = E.Presentacion.CAM
     FADE = 0.24
-    PARPADEA = (4.35, 6.4, 10.3, 11.75, 23.3, 34.7, 37.6)
+    PARPADEA = PLAN['parpadeos']                     # amarrados a palabras de la voz (voz_plan.py)
 
     def pose(self, t):
         T = PLAN['tramos']

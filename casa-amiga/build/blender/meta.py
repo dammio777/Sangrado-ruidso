@@ -12,8 +12,8 @@ n = max(meta) + 1
 rows = []
 for i in range(n):
     m = meta.get(i)
-    p = os.path.join(d, f'f{i:05d}.png')
-    ok = 1 if os.path.exists(p) and os.path.getsize(p) > 1000 else 0
+    ok = 1 if any(os.path.exists(p) and os.path.getsize(p) > 1000 for p in (os.path.join(d, f'f{i:05d}.png'), os.path.join(d, f'f{i:05d}.webp'))) else 0
     rows.append(m['cabeza'] + m['piso'] + [ok] if m else None)
-open(os.path.join(d, 'meta.js'), 'w').write('window.G3D=' + json.dumps(dict(fps=fps, m=rows), separators=(',', ':')) + ';\n')
+ext = 'webp' if glob.glob(os.path.join(d, 'f*.webp')) else 'png'
+open(os.path.join(d, 'meta.js'), 'w').write('window.G3D=' + json.dumps(dict(fps=fps, ext=ext, m=rows), separators=(',', ':')) + ';\n')
 print(n, 'cuadros,', sum(1 for r in rows if r and r[4]), 'con imagen,', sum(1 for r in rows if r is None), 'sin datos')
