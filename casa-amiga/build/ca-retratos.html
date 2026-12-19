@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · «Retratos a mano por encargo». 1080x1920, 60 fps, ~30 s, jazz cozy (Eleven Music, 70 bpm).
+     Base: video del boceto del gato bajo la lámpara (cuadros en assets/retratos/v/, 30 fps) + la foto del boceto (assets/retratos/gato.jpg),
+     la pared de retratos de la galería (pared.jpg), pastor alemán (pastor.jpg) y boceto de pug (pug.jpg), todos con tono cálido.
+     Render: DSF=1 bash par_render.sh ca-retratos.html salida-muda.mp4 5 60 -->
+<link rel="stylesheet" href="assets/local.css">
+<style>
+@font-face{font-family:'AppleEmoji';src:url('assets/fonts/apple-emoji-semana4.ttf')}
+@font-face{font-family:'Cormorant';font-weight:500;font-style:italic;src:url('assets/CormorantGaramond-500i.woff2')}
+@font-face{font-family:'Cormorant';font-weight:600;font-style:italic;src:url('assets/CormorantGaramond-600i.woff2')}
+@font-face{font-family:'Cormorant';font-weight:600;font-style:normal;src:url('assets/CormorantGaramond-600.woff2')}
+@font-face{font-family:'Caveat';font-weight:700;src:url('assets/Caveat-700.woff2')}
+:root{--crema:#FBE8CB;--ambar:#F2B266;--miel:#E79A4C;--cafe:#2B190E}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cafe)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--cafe);font-family:'Cormorant',serif;color:var(--crema);-webkit-font-smoothing:antialiased}
+.capa{position:absolute;inset:0;overflow:hidden;opacity:0;will-change:opacity,transform}
+.full{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;display:block}
+.vid{position:absolute;inset:0}
+.vid img{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+.fondo{position:absolute;inset:-60px;width:1200px;height:2040px;object-fit:cover;filter:blur(38px) brightness(.55) saturate(1.15)}
+.carta{position:absolute;background:#f4ead8;padding:22px;border-radius:10px;box-shadow:0 40px 90px rgba(20,8,0,.55),0 6px 18px rgba(20,8,0,.35);will-change:transform;overflow:hidden}
+.carta .in{width:100%;height:100%;overflow:hidden;border-radius:3px}
+.carta img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+/* luz cálida y grano */
+#luz{position:absolute;inset:0;pointer-events:none;z-index:50;background:radial-gradient(ellipse 85% 60% at 50% 42%,rgba(255,170,80,0) 55%,rgba(40,16,0,.55) 100%)}
+#grano{position:absolute;inset:0;z-index:51;background:url('assets/grain.png');opacity:.10;mix-blend-mode:overlay;pointer-events:none}
+.sombra-ab{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,rgba(43,25,14,0) 0%,rgba(43,25,14,.55) 45%,rgba(30,15,6,.86) 100%)}
+.sombra-ar{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(0deg,rgba(43,25,14,0) 0%,rgba(30,15,6,.62) 100%)}
+/* letras: todas cálidas */
+#top{position:absolute;left:0;right:0;top:150px;text-align:center;z-index:60;font-family:'Space Mono';font-weight:700;font-size:24px;letter-spacing:.34em;padding-left:.34em;color:var(--ambar);text-transform:uppercase;text-shadow:0 2px 14px rgba(30,12,0,.6)}
+#top b{color:var(--crema);font-weight:700}
+.t{position:absolute;left:0;right:0;text-align:center;z-index:60;text-shadow:0 4px 30px rgba(25,10,0,.65),0 1px 3px rgba(25,10,0,.45)}
+.t .w{display:inline-block;will-change:transform,opacity}
+.gr{font-family:'Cormorant';font-style:italic;font-weight:600;color:var(--crema);letter-spacing:-.01em;line-height:.95}
+.ma{font-family:'Caveat';font-weight:700;color:var(--ambar);line-height:1}
+.li{display:block;width:0;height:3px;margin:22px auto 0;border-radius:2px;background:linear-gradient(90deg,rgba(242,178,102,0),var(--ambar),rgba(242,178,102,0))}
+.pill{display:inline-flex;align-items:center;gap:14px;padding:14px 32px 15px 18px;border-radius:999px;background:rgba(251,232,203,.12);border:2px solid rgba(242,178,102,.55);color:var(--crema);font-family:'Cormorant';font-style:normal;font-weight:600;font-size:44px;letter-spacing:.005em;backdrop-filter:blur(6px);white-space:nowrap}
+.pill img{width:54px;height:54px;border-radius:50%}
+.pill .em{font-family:'AppleEmoji';font-size:44px;width:54px;text-align:center}
+</style></head><body>
+<div id="stage">
+  <!-- 1 · video: el boceto del gato -->
+  <div class="capa" id="c1"><div class="vid" id="v1"><img><img></div><div class="sombra-ar"></div><div class="sombra-ab"></div></div>
+  <!-- 2 · la foto del boceto, en primer plano -->
+  <div class="capa" id="c2"><img class="fondo" src="assets/retratos/gato.jpg"><div class="carta" id="k2" style="left:90px;top:520px;width:900px;height:900px"><div class="in"><img src="assets/retratos/gato.jpg"></div></div></div>
+  <!-- 3 · video: sigue el trazo -->
+  <div class="capa" id="c3"><div class="vid" id="v3"><img><img></div><div class="sombra-ar"></div><div class="sombra-ab"></div></div>
+  <!-- 4 · la pared de retratos de la galería -->
+  <div class="capa" id="c4"><img id="pared" src="assets/retratos/pared.jpg" style="position:absolute;left:0;top:0;width:2400px;height:3200px;transform-origin:0 0;will-change:transform"><div style="position:absolute;inset:0;background:rgba(255,160,70,.16);mix-blend-mode:multiply"></div><div class="sombra-ar"></div><div class="sombra-ab" style="height:700px"></div></div>
+  <!-- 5 · pastor alemán y pug -->
+  <div class="capa" id="c5"><img class="fondo" src="assets/retratos/pastor.jpg" style="filter:blur(38px) brightness(.5) sepia(.55) saturate(1.3)">
+    <div class="carta" id="k5a" style="left:70px;top:430px;width:600px;height:800px"><div class="in"><img src="assets/retratos/pug.jpg" style="transform-origin:143% 57.5%;transform:scale(1.4)"></div></div>
+    <div class="carta" id="k5b" style="left:410px;top:640px;width:600px;height:800px"><div class="in"><img src="assets/retratos/pastor.jpg" style="object-position:50% 45%"></div></div></div>
+  <!-- 6 · cierre sobre el final del video -->
+  <div class="capa" id="c6"><div class="vid" id="v6"><img><img></div><div style="position:absolute;inset:0;background:rgba(36,18,6,.58)"></div></div>
+
+  <div id="top">Casa Amiga <b>·</b> Galería</div>
+  <div class="t" id="x1" style="top:1380px"><div class="gr" style="font-size:168px"><span class="w">Retratos</span></div><i class="li"></i></div>
+  <div class="t" id="x2" style="top:250px"><div class="ma" style="font-size:96px"><span class="w">Dibujado</span> <span class="w">a</span> <span class="w">lápiz,</span></div><div class="gr" style="font-size:112px;margin-top:6px"><span class="w">trazo</span> <span class="w">a</span> <span class="w">trazo</span></div></div>
+  <div class="t" id="x3" style="top:1420px"><div class="gr" style="font-size:120px"><span class="w">Tu</span> <span class="w">mascota,</span></div><div class="ma" style="font-size:100px;margin-top:4px"><span class="w">en</span> <span class="w">papel</span></div></div>
+  <div class="t" id="x4" style="top:1490px"><div class="ma" style="font-size:92px"><span class="w">Así</span> <span class="w">viven</span> <span class="w">en</span> <span class="w">la</span> <span class="w">galería</span></div></div>
+  <div class="t" id="x5" style="top:1530px;left:60px;right:60px"><div class="gr" style="font-size:82px;line-height:1.02"><span class="w">Tu</span> <span class="w">mascota,</span> <span class="w">convertida</span><br><span class="w">en</span> <span class="w">obra</span> <span class="w">de</span> <span class="w">arte</span></div></div>
+  <div class="t" id="x6" style="top:560px"><div class="ma" style="font-size:88px"><span class="w">Encarga</span> <span class="w">el</span> <span class="w">retrato</span></div><div class="gr" style="font-size:132px;margin-top:4px"><span class="w">de</span> <span class="w">tu</span> <span class="w">mascota</span></div><i class="li" style="margin-top:40px"></i>
+    <div style="margin-top:120px;display:flex;flex-direction:column;align-items:center;gap:24px">
+      <div class="pill w"><img src="assets/logo-circulo.png">@galeria.casaamiga</div>
+      <div class="pill w"><span class="em">📍</span>Vereda El Placer, Santa Elena</div></div></div>
+  <div id="luz"></div><div id="grano"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const es = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;   // suave al entrar y salir
+const lerp = (a, b, x) => a + (b - a) * x;
+// música: jazz cozy a 70 bpm, un tiempo = 0.857 s, primer golpe 0.07 s. Los cambios caen en golpes.
+const B0 = 0.07, P = 0.857, g = n => +(B0 + n * P).toFixed(3);
+const T = [0, g(8), g(13), g(18), g(26), g(30), 30.5];          // 0 · 6.93 · 11.21 · 15.50 · 22.35 · 25.78 · fin
+window.DUR = 30.5;
+const X = .9;                                                    // fundido entre escenas (lento y tranquilo)
+// video del boceto: 308 cuadros a 30 fps (10.27 s). Va un poco más lento y mezclando cuadros vecinos para que fluya.
+const NV = 308;
+function vid(el, s) {
+  const f = clamp(s * 30, 0, NV - 1.001), a = Math.floor(f), k = f - a, im = el.children;
+  const src = i => 'assets/retratos/v/f' + String(i + 1).padStart(4, '0') + '.jpg';
+  if (im[0].dataset.i != a) { im[0].src = src(a); im[0].dataset.i = a; }
+  if (im[1].dataset.i != a + 1) { im[1].src = src(a + 1); im[1].dataset.i = a + 1; }
+  im[1].style.opacity = k;
+}
+function capa(id, i, extra = 0) {
+  const a = T[i], b = T[i + 1], zi = i === 0 ? 1 : es(p(t_, a - X / 2, a + X / 2)), zo = i === 5 ? 0 : es(p(t_, b - X / 2, b + X / 2));
+  const el = $(id), on = t_ >= a - X / 2 && t_ < b + X / 2; el.style.display = on ? 'block' : 'none';
+  el.style.opacity = Math.min(zi, 1 - zo); el.style.zIndex = 10 + i;
+  return on;
+}
+// texto: cada palabra sube despacio y se aclara; al final se va con un fundido
+function texto(id, a, b, paso = .16) {
+  const el = $(id), on = t_ >= a - .1 && t_ < b + .1; el.style.display = on ? 'block' : 'none'; if (!on) return;
+  const out = es(p(t_, b - .7, b));
+  el.style.opacity = 1 - out; el.style.transform = `translateY(${-out * 18}px)`;
+  el.querySelectorAll('.w').forEach((w, j) => { const z = eo(p(t_, a + j * paso, a + j * paso + .9));
+    w.style.opacity = z; w.style.transform = `translateY(${(1 - z) * 34}px)`; w.style.filter = `blur(${(1 - z) * 6}px)`; });
+  el.querySelectorAll('.li').forEach(l => l.style.width = 360 * eo(p(t_, a + .8, a + 1.8)) + 'px');
+}
+let t_ = 0;
+async function render(t) {
+  await ready; t_ = t;
+  // 1 · el video del boceto, lento (0.8x), con un acercamiento suavecito
+  if (capa('c1', 0)) { vid($('v1'), t * .8); $('v1').style.transform = `scale(${lerp(1.0, 1.06, p(t, 0, T[1] + X))})`; $('v1').style.transformOrigin = '55% 40%'; }
+  // 2 · la foto del boceto en primer plano: entra girando apenas y se acerca al ojo
+  if (capa('c2', 1)) { const z = es(p(t, T[1] - X / 2, T[1] + .9)), q = p(t, T[1] - X / 2, T[2] + X / 2);
+    $('k2').style.transform = `translateY(${(1 - z) * 70}px) rotate(${lerp(-3.5, -1, z) + q * 1.4}deg) scale(${lerp(.92, 1, z)})`;
+    const im = $('k2').querySelector('img'); im.style.transformOrigin = '40% 42%'; im.style.transform = `scale(${lerp(1.0, 1.16, es(q))})`;
+    $('c2').querySelector('.fondo').style.transform = `scale(${lerp(1.05, 1.12, q)})`; }
+  // 3 · sigue el trazo en el video
+  if (capa('c3', 2)) { const s = 4.6 + (t - T[2] + X / 2) * .78; vid($('v3'), s); $('v3').style.transformOrigin = '45% 45%';
+    $('v3').style.transform = `scale(${lerp(1.10, 1.02, es(p(t, T[2] - X / 2, T[3] + X / 2)))})`; }
+  // 4 · la pared: la cámara pasea despacio de cuadro en cuadro (coordenadas de la foto de 2400x3200)
+  if (capa('c4', 3)) {
+    const K = [[1200, 1650, .62], [1040, 2350, .78], [1730, 1840, .78], [1600, 1110, .70]];   // vista general, bulldog francés, pastor, chihuahua
+    const q = p(t, T[3] - X / 2, T[4] + X / 2) * (K.length - 1), i = Math.min(K.length - 2, Math.floor(q)), z = es(q - i);
+    const cx = lerp(K[i][0], K[i + 1][0], z), cy = lerp(K[i][1], K[i + 1][1], z), s = Math.max(.62, lerp(K[i][2], K[i + 1][2], z));
+    const tx = clamp(540 - cx * s, 1080 - 2400 * s, 0), ty = clamp(980 - cy * s, 1920 - 3200 * s, 0);   // la foto siempre cubre la pantalla
+    $('pared').style.transform = `translate(${tx}px,${ty}px) scale(${s})`; }
+  // 5 · pastor alemán y pug, como dos hojas sobre la mesa
+  if (capa('c5', 4)) { const z1 = es(p(t, T[4] - X / 2, T[4] + .8)), z2 = es(p(t, T[4] - .1, T[4] + 1.2)), q = p(t, T[4], T[5] + X / 2);
+    $('k5a').style.transform = `translate(${(1 - z1) * -140}px,${(1 - z1) * 40 - q * 16}px) rotate(${lerp(-12, -6, z1)}deg)`;
+    $('k5b').style.transform = `translate(${(1 - z2) * 160}px,${(1 - z2) * 60 + q * 14}px) rotate(${lerp(10, 4, z2)}deg)`;
+    $('k5a').style.opacity = clamp(z1 * 2); $('k5b').style.opacity = clamp(z2 * 2);
+    $('c5').querySelector('.fondo').style.transform = `scale(${lerp(1.05, 1.1, q)})`; }
+  // 6 · cierre sobre el final del video, oscurecido y cálido
+  if (capa('c6', 5)) { const s = 7.6 + (t - T[5] + X / 2) * .55; vid($('v6'), s); $('v6').style.filter = 'blur(10px) saturate(1.1)'; $('v6').style.transform = 'scale(1.08)'; }
+  // letras
+  texto('x1', .35, T[1] - .1, .2);
+  texto('x2', T[1] + .35, T[2] - .1);
+  texto('x3', T[2] + .35, T[3] - .1, .2);
+  texto('x4', T[3] + .5, T[4] - .1);
+  texto('x5', T[4] + .45, T[5] - .1, .14);
+  texto('x6', T[5] + .35, window.DUR + 1, .16);
+  { const z = eo(p(t, .1, 1.1)), f = 1; $('top').style.opacity = z * f; $('x6').style.opacity = f * (t >= T[5] ? 1 : 0); }
+  await Promise.all([...document.images].filter(i => i.src && !i.complete).map(i => i.decode().catch(() => { })));
+  await Promise.all([...document.querySelectorAll('.vid img')].map(i => i.src ? i.decode().catch(() => { }) : 0));
+}
+window.render = render;
+const ready = Promise.all([document.fonts.load('italic 600 80px Cormorant'), document.fonts.load('600 40px Cormorant'), document.fonts.load('700 80px Caveat'), document.fonts.load('700 22px "Space Mono"'), document.fonts.load('40px AppleEmoji', '📍')]);
+</script></body></html>

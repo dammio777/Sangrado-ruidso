@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · «Él es Gordo» (versión tierna) · voz de Sarah (ElevenLabs v3) + jazz suave bajito.
+     Clips y fotos con upscale IA (FSRCNN x2) a 1440x2560 en assets/clips-2k y assets/fotos-2k.
+     Render final 4K: DSF=2 LEVEL=5.2 MAXRATE=60M BUFSIZE=120M bash par_render.sh ca-gordo-tierno.html salida.mp4 4 60 -->
+<link rel="stylesheet" href="assets/local.css">
+<style>
+@font-face{font-family:'AppleEmoji';src:url('assets/fonts/apple-emoji-sub.ttf')}
+:root{--ink:#4A2A14;--cream:#FFF8EE}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1d130c}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#1d130c;font-family:Inter,'AppleEmoji',sans-serif;-webkit-font-smoothing:antialiased}
+#shots{position:absolute;inset:0;isolation:isolate;z-index:0}
+.shot{position:absolute;inset:0;opacity:0;overflow:hidden}
+.shot img.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.shot .blur{position:absolute;inset:-80px;width:calc(100% + 160px);height:calc(100% + 160px);object-fit:cover;filter:blur(46px) brightness(.62) saturate(1.15)}
+.shot .card{position:absolute;left:70px;right:70px;top:300px;height:580px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.shot .card img{width:100%;height:100%;object-fit:cover}
+/* tono cálido y viñeta suave */
+#warm{position:absolute;inset:0;background:rgba(255,170,95,.16);mix-blend-mode:soft-light;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 62% at 50% 45%,rgba(20,10,4,0) 55%,rgba(20,10,4,.42));pointer-events:none}
+#shadeT{position:absolute;left:0;right:0;top:0;height:340px;background:linear-gradient(rgba(20,10,4,.3),rgba(20,10,4,0));pointer-events:none}
+/* subtítulos en burbuja crema */
+#cap{position:absolute;left:50px;right:50px;top:1330px;text-align:center}
+#cap .bub{display:inline-block;max-width:960px;padding:20px 36px 23px;border-radius:42px;background:rgba(255,248,238,.95);box-shadow:0 16px 44px rgba(40,20,5,.3);color:var(--ink);font-weight:700;font-size:58px;line-height:1.2;letter-spacing:-.02em}
+#cap .w{display:inline-block;margin:0 .11em;opacity:.3}
+#cap .w.on{opacity:1}
+#cap .em{display:inline-block;margin-left:.18em;font-family:'AppleEmoji';font-weight:400}
+/* pastillas */
+.pill{position:absolute;display:flex;align-items:center;gap:14px;padding:16px 30px 16px 22px;border-radius:999px;background:rgba(255,248,238,.92);color:var(--ink);font-weight:600;font-size:36px;letter-spacing:-.01em;box-shadow:0 10px 30px rgba(0,0,0,.2);white-space:nowrap}
+.pill .em{font-family:'AppleEmoji';font-weight:400;font-size:38px}
+#loc{left:50%;top:190px;transform:translateX(-50%);opacity:0}
+#brand{left:44px;top:150px;padding:10px 26px 10px 10px;font-size:28px;opacity:0}
+#brand img{width:64px;height:64px;border-radius:50%}
+/* corazones */
+.hrt{position:absolute;font-family:'AppleEmoji';font-size:74px;opacity:0;will-change:transform}
+/* final */
+#fin{position:absolute;inset:0;opacity:0}
+#fin .logo{position:absolute;left:50%;top:950px;width:170px;height:170px;margin-left:-85px;border-radius:50%;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+#fin .t1{position:absolute;left:0;right:0;top:1150px;text-align:center;color:#fff;font-weight:800;font-size:112px;letter-spacing:-.035em;text-shadow:0 4px 24px rgba(0,0,0,.4)}
+#fin .t2{position:absolute;left:0;right:0;top:1292px;text-align:center;color:#fff;font-weight:600;font-size:50px;letter-spacing:-.02em;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+#fin .t3{position:absolute;left:0;right:0;top:1380px;text-align:center;color:#FFD9A8;font-weight:800;font-size:58px;letter-spacing:-.02em;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+#fin .t3 .em{font-family:'AppleEmoji';font-weight:400}
+#fin .pills{position:absolute;left:0;right:0;top:1520px;display:flex;flex-direction:column;align-items:center;gap:22px}
+#fin .pills .pill{position:relative}
+</style></head><body>
+<div id="stage">
+  <div id="shots"></div>
+  <div id="warm"></div><div id="vig"></div><div id="shadeT"></div>
+  <div id="hearts"></div>
+  <div class="pill" id="loc"><span class="em">📍</span>Santa Elena · Medellín</div>
+  <div class="pill" id="brand"><img src="assets/logo-circulo.png">@galeria.casaamiga</div>
+  <div id="cap"></div>
+  <div id="fin">
+    <img class="logo" src="assets/logo-circulo.png">
+    <div class="t1" id="f1">Casa Amiga</div>
+    <div class="t2" id="f2">Arte que se siente en casa</div>
+    <div class="t3" id="f3">Te esperamos <span class="em">🧡</span></div>
+    <div class="pills">
+      <div class="pill" id="fp1"><span class="em">📍</span>Vereda El Placer, Santa Elena</div>
+      <div class="pill" id="fp2"><span class="em">💬</span>Escríbenos por DM</div>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const sine = x => -(Math.cos(Math.PI * x) - 1) / 2;
+const lerp = (a, b, x) => a + (b - a) * x;
+const back = x => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const VO = 0.5;
+const CAPS = [{"w": [["Él", 0.5, 0.66], ["es", 0.687, 0.74], ["Gordo.", 0.82, 1.58]], "e": "🐾"}, {"w": [["Parece", 1.652, 2.02], ["un", 2.073, 2.18], ["oso", 2.22, 2.42], ["gigante...", 2.46, 3.54]], "e": "🐻"}, {"w": [["pero", 3.572, 3.7], ["tiene", 3.74, 3.94], ["el", 3.993, 4.1], ["corazón", 4.153, 4.58]], "e": ""}, {"w": [["más", 4.64, 4.82], ["tierno", 4.873, 5.3], ["de", 5.327, 5.38], ["Santa", 5.433, 5.7], ["Elena.", 5.767, 6.18]], "e": "🥹"}, {"w": [["Cuando", 6.306, 7.06], ["llegas", 7.108, 7.38], ["a", 7.42, 7.46], ["Casa", 7.524, 7.78], ["Amiga,", 7.833, 8.42]], "e": ""}, {"w": [["casi", 8.468, 8.66], ["siempre", 8.7, 8.98], ["está", 9.028, 9.22], ["ahí,", 9.247, 9.62]], "e": ""}, {"w": [["en", 9.647, 9.7], ["la", 9.753, 9.86], ["puerta,", 9.913, 10.42], ["esperándote.", 10.487, 11.3]], "e": "🏡"}, {"w": [["Te", 11.54, 12.02], ["mira", 12.06, 12.26], ["con", 12.3, 12.42], ["esos", 12.468, 12.66], ["ojitos,", 12.7, 13.54]], "e": "🥺"}, {"w": [["como", 13.572, 13.7], ["diciendo:", 13.764, 14.5], ["bienvenido,", 14.58, 15.62]], "e": ""}, {"w": [["estás", 15.66, 15.94], ["en", 15.993, 16.1], ["casa.", 16.164, 16.5]], "e": "🧡"}, {"w": [["Le", 16.82, 17.46], ["encanta", 17.52, 17.86], ["que", 17.9, 18.02], ["lo", 18.047, 18.1], ["consientan...", 18.148, 19.22]], "e": "🫶"}, {"w": [["y", 19.26, 19.3], ["una", 19.36, 19.54], ["caricia", 19.58, 19.94], ["suya", 20.02, 20.26]], "e": ""}, {"w": [["te", 20.34, 20.5], ["arregla", 20.527, 20.9], ["el", 20.927, 20.98], ["día.", 21.06, 21.46]], "e": "✨"}, {"w": [["Ven", 21.64, 22.18], ["a", 22.32, 22.46], ["conocerlo.", 22.495, 22.9]], "e": "🐾"}];
+const CL = 'assets/clips-4k/', FT = 'assets/fotos-4k/';
+const N = { 'ruta-4': 96, 'gordo-perro': 120, 'gordo-caricia': 141 };
+// [tipo, fuente, inicio, fin, opciones]  z = [zoom inicial, zoom final], org = punto hacia donde se acerca
+// Versión limpia (dic. 2026): sin fotos de la puerta (estante de Rhipsalis / Arcoíris Negro) ni muebles viejos de metal negro.
+const SH = [
+  ['foto', 'gordo-udu', 0, 3.6, { z: [1.12, 1.25], org: '55% 100%' }],
+  ['card', 'cabana-atardecer', 3.6, 6.3],
+  ['clip', 'ruta-4', 6.3, 8.45, { off: 6 }],
+  ['foto', 'gordo-noche', 8.45, 11.4, { z: [1.55, 1.62], org: '35% 100%' }],
+  ['foto', 'gordo-udu', 11.4, 14.45, { z: [1.3, 1.6], org: '50% 45%' }],
+  ['clip', 'gordo-perro', 14.45, 16.75, { off: 22, rate: .7 }],
+  ['clip', 'gordo-caricia', 16.75, 21.4, { off: 16, rate: .6 }],
+  ['card', 'cabana-atardecer', 21.4, 99],
+];
+const XF = .5; // fundidos lentos y suaves
+const FIN = 23.0, END = 24.19 + VO + 3.0;
+window.DUR = END;
+const holder = $('shots');
+SH.forEach((s, i) => {
+  const d = document.createElement('div'); d.className = 'shot';
+  if (s[0] === 'clip') d.innerHTML = `<img class="v">`;
+  if (s[0] === 'foto') d.innerHTML = `<img class="v" src="${FT}${s[1]}.jpg">`;
+  if (s[0] === 'card') d.innerHTML = `<img class="blur" src="${FT}${s[1]}.jpg"><div class="card"><img src="${FT}${s[1]}.jpg"></div>`;
+  holder.appendChild(d); s.el = d;
+});
+const src = (n, f) => `${CL}${n}/${String(clamp(f, 1, N[n])).padStart(4, '0')}.jpg`;
+// corazones que suben mientras lo consienten
+const HR = [];
+for (let k = 0; k < 8; k++) { const h = document.createElement('div'); h.className = 'hrt'; h.textContent = '🧡'; $('hearts').appendChild(h); HR.push({ el: h, st: 17.4 + k * .48, x: [430, 640, 520, 720, 380, 600, 480, 680][k], sw: (k % 2 ? 1 : -1) * (24 + k * 3) }); }
+const cap = $('cap'); let capIdx = -2;
+function buildCap(i) {
+  const c = CAPS[i]; cap.innerHTML = '<span class="bub">' + c.w.map(w => `<span class="w">${w[0]}</span>`).join('') + (c.e ? `<span class="em">${c.e}</span>` : '') + '</span>';
+}
+async function render(t) {
+  await emojiReady;
+  SH.forEach((s, i) => {
+    const [kind, name, a, b, o = {}] = s; const el = s.el;
+    const vis = t >= a - (i ? XF : 0) && t < b + XF;
+    if (!vis) { el.style.opacity = 0; el.style.display = 'none'; return; }
+    el.style.display = 'block'; el.style.zIndex = i;
+    el.style.opacity = i ? sine(p(t, a - XF, a)) : 1;
+    const u = t - (a - (i ? XF : 0)), len = b - a + XF;
+    if (kind === 'clip') {
+      const img = el.querySelector('img.v'); const f = Math.floor(u * 30 * (o.rate || 1)) + 1 + (o.off || 0);
+      const sn = src(name, f); if (img.getAttribute('src') !== sn) img.setAttribute('src', sn);
+      img.style.transform = `scale(${lerp(1.06, 1.0, sine(clamp(u / len)))})`;
+    } else if (kind === 'foto') {
+      const img = el.querySelector('img.v'); img.style.transformOrigin = o.org || '50% 50%';
+      img.style.transform = `scale(${lerp(o.z[0], o.z[1], sine(clamp(u / len)))})`;
+    } else {
+      const c = el.querySelector('.card'), z = eo(p(u, .1, .9));
+      c.style.transform = `translateY(${(1 - z) * 80}px) scale(${lerp(.94, 1, z) * lerp(1, 1.04, clamp((u - .9) / 5))})`;
+      el.querySelector('.blur').style.transform = `scale(${lerp(1.0, 1.06, clamp(u / 6))})`;
+    }
+  });
+  { const v = p(t, .6, 1.2) * (1 - p(t, 3.6, 4.1)); $('loc').style.opacity = v; $('loc').style.transform = `translateX(-50%) translateY(${(1 - eo(p(t, .6, 1.2))) * -26}px)`; }
+  { const v = p(t, 4.4, 5.1) * (1 - p(t, FIN - .5, FIN)); $('brand').style.opacity = v; $('brand').style.transform = `translateY(${(1 - eo(p(t, 4.4, 5.1))) * -20}px)`; }
+  HR.forEach(h => { const k = (t - h.st) / 2.4; if (k <= 0 || k >= 1) { h.el.style.opacity = 0; return; }
+    h.el.style.opacity = Math.min(1, k / .15) * Math.min(1, (1 - k) / .35);
+    h.el.style.left = (h.x + Math.sin(k * Math.PI * 2) * h.sw) + 'px'; h.el.style.top = lerp(1230, 620, eo(k)) + 'px';
+    h.el.style.transform = `scale(${lerp(.55, 1.08, eo(Math.min(1, k * 1.6)))}) rotate(${Math.sin(k * 6) * 8}deg)`; });
+  let ci = -1; for (let k = 0; k < CAPS.length; k++) if (t >= CAPS[k].w[0][1] - .15) ci = k;
+  if (t >= FIN - .15) ci = -1;
+  if (ci !== capIdx) { capIdx = ci; if (ci >= 0) buildCap(ci); else cap.innerHTML = ''; }
+  if (ci >= 0) {
+    const c = CAPS[ci], st = c.w[0][1] - .15, z = p(t, st, st + .32), b = cap.querySelector('.bub');
+    b.style.opacity = eo(z); b.style.transform = `translateY(${(1 - eo(z)) * 22}px) scale(${lerp(.9, 1, back(z))})`;
+    [...cap.querySelectorAll('.w')].forEach((e, k) => e.classList.toggle('on', t >= c.w[k][1] - .04));
+    const em = cap.querySelector('.em'); if (em) { const l = c.w[c.w.length - 1]; const ze = p(t, l[1], l[1] + .4); em.style.opacity = ze > 0 ? 1 : 0; em.style.transform = `scale(${ze > 0 ? lerp(.3, 1, back(ze)) : .3})`; }
+  }
+  { $('fin').style.opacity = p(t, FIN - .1, FIN + .3);
+    const lg = document.querySelector('#fin .logo'), z = p(t, FIN, FIN + .6); lg.style.transform = `scale(${lerp(.5, 1, back(z))})`; lg.style.opacity = z > 0 ? 1 : 0;
+    const rise = (el, a) => { const z = p(t, a, a + .5); el.style.opacity = z; el.style.transform = `translateY(${(1 - eo(z)) * 36}px)`; };
+    rise($('f1'), FIN + .1); rise($('f2'), FIN + .5); rise($('f3'), 22.53 + VO + .2); rise($('fp1'), 24.6 + VO); rise($('fp2'), 25.0 + VO); }
+  await Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => { })));
+}
+window.render = render;
+const emojiReady = document.fonts.load('70px AppleEmoji', '🐾🐻🥹🏡🥺🧡🫶✨📍💬');
+</script></body></html>

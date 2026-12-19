@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · VIDEO 2 «El verdadero jefe» (Gordo) · voz en off (Sarah, ElevenLabs v3).
+     Clips del Drive escalados a 1080p (assets/clips-hd), subtítulos palabra por palabra estilo iOS (Inter ≈ San Francisco),
+     emojis de Apple (assets/fonts/apple-emoji-sub.ttf, subconjunto de samuelngs/apple-emoji-ttf). -->
+<link rel="stylesheet" href="assets/local.css">
+<style>
+@font-face{font-family:'AppleEmoji';src:url('assets/fonts/apple-emoji-sub.ttf')}
+:root{--ca:#F29021;--ink:#3A1A0C}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#1a120c}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#1a120c;font-family:Inter,'AppleEmoji',sans-serif;-webkit-font-smoothing:antialiased}
+#shots{position:absolute;inset:0;isolation:isolate;z-index:0}
+.shot{position:absolute;inset:0;opacity:0;overflow:hidden}
+.shot img.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.shot .blur{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(40px) brightness(.85) saturate(1.1)}
+.shot .card{position:absolute;left:60px;right:60px;top:420px;height:720px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.shot .card img{width:100%;height:100%;object-fit:cover}
+#shade{position:absolute;left:0;right:0;bottom:0;height:1000px;background:linear-gradient(rgba(20,10,4,0),rgba(20,10,4,.42) 45%,rgba(20,10,4,.62));pointer-events:none}
+#shadeT{position:absolute;left:0;right:0;top:0;height:360px;background:linear-gradient(rgba(20,10,4,.35),rgba(20,10,4,0));pointer-events:none}
+/* subtítulos estilo iOS */
+#cap{position:absolute;left:70px;right:70px;top:1280px;text-align:center;color:#fff;font-weight:800;font-size:70px;line-height:1.12;letter-spacing:-.02em;text-shadow:0 3px 18px rgba(0,0,0,.5),0 1px 4px rgba(0,0,0,.55)}
+#cap .w{display:inline-block;margin:0 .12em;opacity:.55;transition:none}
+#cap .w.on{opacity:1}
+#cap .em{display:inline-block;margin-left:.15em;font-family:'AppleEmoji';font-weight:400;text-shadow:none}
+/* pastillas */
+.pill{position:absolute;display:flex;align-items:center;gap:14px;padding:16px 30px 16px 22px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--ink);font-weight:600;font-size:36px;letter-spacing:-.01em;box-shadow:0 10px 30px rgba(0,0,0,.18);white-space:nowrap}
+.pill .em{font-family:'AppleEmoji';font-weight:400;font-size:38px}
+#loc{left:50%;top:190px;transform:translateX(-50%);opacity:0}
+#brand{left:44px;top:150px;padding:10px 26px 10px 10px;font-size:28px;opacity:0}
+#brand img{width:64px;height:64px;border-radius:50%}
+/* final */
+#fin{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 80% 55% at 50% 52%,rgba(20,10,4,.42),rgba(20,10,4,.12))}
+#fin .logo{position:absolute;left:50%;top:560px;width:300px;height:300px;margin-left:-150px;border-radius:50%;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#fin .t1{position:absolute;left:0;right:0;top:910px;text-align:center;color:#fff;font-weight:800;font-size:120px;letter-spacing:-.035em;text-shadow:0 4px 24px rgba(0,0,0,.4)}
+#fin .t2{position:absolute;left:0;right:0;top:1060px;text-align:center;color:#fff;font-weight:600;font-size:54px;letter-spacing:-.02em;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+#fin .t3{position:absolute;left:0;right:0;top:1150px;text-align:center;color:#FFD9A8;font-weight:800;font-size:60px;letter-spacing:-.02em;text-shadow:0 3px 16px rgba(0,0,0,.45)}
+#fin .t3 .em{font-family:'AppleEmoji';font-weight:400}
+#fin .pl{position:relative;display:inline-flex}
+#fin .pills{position:absolute;left:0;right:0;top:1330px;display:flex;flex-direction:column;align-items:center;gap:22px}
+#fin .pills .pill{position:relative}
+</style></head><body>
+<div id="stage">
+  <div id="shots"></div>
+  <div id="shadeT"></div><div id="shade"></div>
+  <div class="pill" id="loc"><span class="em">📍</span>Santa Elena · Medellín</div>
+  <div class="pill" id="brand"><img src="assets/logo-circulo.png">@galeria.casaamiga</div>
+  <div id="cap"></div>
+  <div id="fin">
+    <img class="logo" src="assets/logo-circulo.png">
+    <div class="t1" id="f1">Casa Amiga</div>
+    <div class="t2" id="f2">Arte que se siente en casa</div>
+    <div class="t3" id="f3">Te esperamos <span class="em">🧡</span></div>
+    <div class="pills">
+      <div class="pill" id="fp1"><span class="em">📍</span>Vereda El Placer, Santa Elena</div>
+      <div class="pill" id="fp2"><span class="em">💬</span>Escríbenos por DM</div>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp = (a, b, x) => a + (b - a) * x;
+const back = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const VO = 0.35;
+const CAPS = [{"w": [["Te", 0.35, 0.43], ["presento", 0.49, 0.99], ["al", 1.017, 1.07], ["verdadero", 1.102, 1.55], ["jefe", 1.59, 1.87]], "e": ""}, {"w": [["de", 1.897, 1.95], ["Casa", 2.014, 2.27], ["Amiga.", 2.323, 2.99]], "e": "👑"}, {"w": [["Se", 3.07, 3.23], ["llama", 3.283, 3.55], ["Gordo...", 3.59, 4.35]], "e": "🐾"}, {"w": [["y", 4.39, 4.43], ["sí,", 4.51, 4.99], ["es", 5.043, 5.15], ["enorme.", 5.219, 5.71]], "e": "🥹"}, {"w": [["Su", 5.897, 6.27], ["trabajo", 6.32, 6.67], ["es", 6.723, 6.83], ["muy", 6.89, 7.07], ["serio:", 7.13, 7.87]], "e": "🫡"}, {"w": [["recibir", 7.94, 8.43], ["a", 8.47, 8.51], ["todos", 8.59, 8.99], ["los", 9.03, 9.15], ["que", 9.19, 9.31], ["llegan.", 9.358, 9.79]], "e": "🏡"}, {"w": [["Revisar", 10.003, 10.67], ["que", 10.71, 10.83], ["todo", 10.894, 11.15], ["esté", 11.21, 11.47]], "e": ""}, {"w": [["en", 11.497, 11.55], ["orden", 11.603, 11.87], ["en", 11.897, 11.95], ["la", 12.003, 12.11], ["galería.", 12.15, 12.99]], "e": "🧐"}, {"w": [["Y", 13.11, 13.23], ["dejarse", 13.27, 13.63], ["consentir", 13.68, 14.19]], "e": ""}, {"w": [["por", 14.23, 14.35], ["cada", 14.414, 14.67], ["visitante.", 14.723, 15.55]], "e": "🫶"}, {"w": [["Eso", 15.71, 16.03], ["sí,", 16.11, 16.67], ["cuando", 16.693, 16.83], ["se", 16.91, 17.07], ["cansa,", 17.118, 17.71]], "e": ""}, {"w": [["se", 17.763, 17.87], ["echa", 17.95, 18.19], ["donde", 18.243, 18.51], ["quiera.", 18.537, 18.99]], "e": "😴"}, {"w": [["Si", 19.177, 19.55], ["vienes", 19.577, 19.87], ["a", 19.95, 20.03], ["Santa", 20.057, 20.19], ["Elena,", 20.257, 20.91]], "e": "🌲"}, {"w": [["ya", 20.963, 21.07], ["sabes", 21.11, 21.39], ["quién", 21.41, 21.55], ["te", 21.577, 21.63], ["va", 21.683, 21.79], ["a", 21.83, 21.87]], "e": ""}, {"w": [["dar", 21.91, 22.03], ["la", 22.083, 22.19], ["bienvenida.", 22.222, 22.91]], "e": "🧡"}];
+const N = { 'ruta-1': 97, 'ruta-3': 97, v1: 98, interior: 270, v3: 80, 'barro-figura': 132, v2: 110, 'barro-vasija': 139, 'gordo-visitas': 120, 'gordo-caricia': 141, 'gordo-perro': 120, 'llegada-dia': 97, 'ruta-2': 97, 'ruta-4': 96 };
+// tomas: [tipo, fuente, inicio, fin, opciones]
+const SH = [
+  ['foto', 'assets/fotos-hd/gordo-sonrie.jpg', 0, 3.0, { z: [1.3, 1.06], org: '50% 62%', punch: 1 }],
+  ['foto', 'assets/fotos-hd/gordo-udu.jpg', 3.0, 5.75, { z: [1.2, 1.02], org: '55% 55%' }],
+  ['foto', 'assets/fotos-hd/gordo-puerta-serio.jpg', 5.75, 7.9, { z: [1.05, 1.28], org: '50% 52%' }],
+  ['clip', 'ruta-4', 7.9, 9.95, { off: 10 }],
+  ['foto', 'assets/fotos-hd/interior-gordo.jpg', 9.95, 13.0, { z: [1.14, 1.0], org: '55% 100%' }],
+  ['clip', 'gordo-perro', 13.0, 15.6, { off: 30 }],
+  ['foto', 'assets/fotos-hd/gordo-noche.jpg', 15.6, 19.1, { z: [1.03, 1.2], org: '62% 52%' }],
+  ['clip', 'ruta-1', 19.1, 20.95],
+  ['foto', 'assets/fotos-hd/gordo-puerta.jpg', 20.95, 23.0, { z: [1.3, 1.04], org: '50% 92%' }],
+  ['clip', 'llegada-dia', 23.0, 99, { rate: .5 }],
+];
+const XF = .28; // fundido entre tomas
+const FIN = 23.0, END = 25.04 + VO + 2.6;
+window.DUR = END;
+const holder = $('shots');
+SH.forEach((s, i) => {
+  const d = document.createElement('div'); d.className = 'shot'; d.id = 'S' + i;
+  if (s[0] === 'clip') d.innerHTML = `<img class="v">`;
+  if (s[0] === 'foto') d.innerHTML = `<img class="v" src="${s[1]}" style="object-position:${(s[4] || {}).pos || '50% 50%'}">`;
+  if (s[0] === 'card') d.innerHTML = `<img class="blur" src="${s[1]}"><div class="card"><img src="${s[1]}"></div>`;
+  holder.appendChild(d); s.el = d;
+});
+const src = (n, f) => `assets/clips-hd/${n}/${String(clamp(f, 1, N[n])).padStart(4, '0')}.jpg`;
+// subtítulos
+const cap = $('cap'); let capIdx = -2;
+function buildCap(i) {
+  const c = CAPS[i]; cap.innerHTML = c.w.map(w => `<span class="w">${w[0]}</span>`).join('') + (c.e ? `<span class="em">${c.e}</span>` : '');
+}
+async function render(t) {
+  await emojiReady;
+  // tomas
+  SH.forEach((s, i) => {
+    const [kind, name, a, b, o = {}] = s; const el = s.el;
+    const vis = t >= a - (i ? XF : 0) && t < b + XF;
+    if (!vis) { el.style.opacity = 0; el.style.display = 'none'; return; }
+    el.style.display = 'block';
+    el.style.opacity = i ? eio(p(t, a - XF, a)) : 1;
+    el.style.zIndex = i;
+    const u = t - (a - (i ? XF : 0)), len = b - a + XF;
+    if (kind === 'clip') {
+      const img = el.querySelector('img.v'); const f = Math.floor(u * 30 * (o.rate || 1)) + 1 + (o.off || 0);
+      const sname = src(name, f); if (img.getAttribute('src') !== sname) img.setAttribute('src', sname);
+      img.style.transform = `scale(${lerp(1.07, 1.0, eio(clamp(u / Math.max(len, 3))))})`;
+    } else if (kind === 'foto') {
+      { const img = el.querySelector('img.v'); const k = eio(clamp(u / len)), dir = i % 2 ? 1 : -1;
+        if (o.z) { const kk = o.punch ? 0.55 * eo(clamp(u / .7)) + 0.45 * clamp(u / len) : k; img.style.transformOrigin = o.org || '50% 50%'; img.style.transform = `scale(${lerp(o.z[0], o.z[1], kk)})`; }
+        else { const sc = i % 2 ? lerp(1.03, 1.12, k) : lerp(1.12, 1.03, k); img.style.transform = `scale(${sc}) translateX(${dir * lerp(-14, 14, k)}px)`; } }
+    } else {
+      const c = el.querySelector('.card'), z = eo(p(u, 0, .45));
+      c.style.transform = `translateY(${(1 - z) * 120}px) scale(${lerp(.92, 1, z) * lerp(1, 1.03, clamp(u / len))})`;
+    }
+  });
+  // ubicación y marca
+  { const v = p(t, .5, 1.0) * (1 - p(t, 3.7, 4.1)); $('loc').style.opacity = v; $('loc').style.transform = `translateX(-50%) translateY(${(1 - eo(p(t, .5, 1.0))) * -30}px) scale(${lerp(.9, 1, back(p(t, .5, 1.0)))})`; }
+  { const v = p(t, 4.3, 4.9) * (1 - p(t, FIN - .4, FIN)); $('brand').style.opacity = v; $('brand').style.transform = `translateY(${(1 - eo(p(t, 4.3, 4.9))) * -24}px)`; }
+  // subtítulos
+  let ci = -1; for (let k = 0; k < CAPS.length; k++) { const w = CAPS[k].w; if (t >= w[0][1] - .12) ci = k; }
+  if (t >= FIN - .1) ci = -1;
+  if (ci !== capIdx) { capIdx = ci; if (ci >= 0) buildCap(ci); else cap.innerHTML = ''; }
+  if (ci >= 0) {
+    const c = CAPS[ci]; const st = c.w[0][1] - .12; const z = p(t, st, st + .22);
+    cap.style.opacity = eo(z); cap.style.transform = `translateY(${(1 - eo(z)) * 26}px) scale(${lerp(.94, 1, eo(z))})`;
+    [...cap.querySelectorAll('.w')].forEach((e, k) => e.classList.toggle('on', t >= c.w[k][1] - .04));
+    const em = cap.querySelector('.em'); if (em) { const ze = p(t, c.w[c.w.length - 1][1], c.w[c.w.length - 1][1] + .35); em.style.opacity = ze > 0 ? 1 : 0; em.style.transform = `scale(${ze > 0 ? lerp(.3, 1, back(ze)) : .3})`; }
+  }
+  // final
+  { const v = p(t, FIN - .1, FIN + .4); $('fin').style.opacity = v;
+    const lg = document.querySelector('#fin .logo'), z = p(t, FIN, FIN + .6); lg.style.transform = `scale(${lerp(.5, 1, back(z))})`; lg.style.opacity = z > 0 ? 1 : 0;
+    const rise = (el, a) => { const z = p(t, a, a + .45); el.style.opacity = z; el.style.transform = `translateY(${(1 - eo(z)) * 40}px)`; };
+    rise($('f1'), FIN + .05); rise($('f2'), FIN + .55); rise($('f3'), 24.05 + VO - .05);
+    rise($('fp1'), 24.9 + VO); rise($('fp2'), 25.3 + VO); }
+  await Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => { })));
+}
+window.render = render;
+const emojiReady = document.fonts.load('70px AppleEmoji', '🏡🌲📍🐾🥹🧡💬👑🫡🫶😴🧐');
+</script></body></html>

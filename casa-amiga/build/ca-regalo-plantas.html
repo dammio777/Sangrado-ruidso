@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · «El regalo para quien le habla a sus plantas» · desfile corto de materas con personaje (hallazgo del análisis vidIQ).
+     Gordo narra con la voz de Little Dude (ElevenLabs) sobre música tranquila (Eleven Music, 75 bpm). La voz va entera y seguida:
+     el video la sigue (cada matera entra con su frase). Tiempos: blender/regalo_plan.py -> assets/voz-ca/gordo-regalo-data.js.
+     Gordo 3D hablando: blender/regalo_plan.py + anim.py regalo --w 1440 --h 2560 -> assets/g3d/regalo/.
+     Fotos con upscale IA x2 en assets/semana4/.
+     Render 4K: DSF=2 LEVEL=5.2 MAXRATE=60M BUFSIZE=120M bash par_render.sh ca-regalo-plantas.html salida.mp4 3 60 -->
+<link rel="stylesheet" href="assets/local.css">
+<style>
+@font-face{font-family:'AppleEmoji';src:url('assets/fonts/apple-emoji-semana4.ttf')}
+:root{--azul:#CBD9F3;--azul-claro:#DFE8F8;--azul-hondo:#6F8BC6;--tinta:#1D2A47;--gris:#566689}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--azul)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Inter,'AppleEmoji',sans-serif;-webkit-font-smoothing:antialiased;color:var(--tinta);
+  background:linear-gradient(180deg,#E9F0FB 0%,var(--azul-claro) 30%,var(--azul) 72%,#BFD0EF 100%)}
+.em{font-family:'AppleEmoji';font-weight:400}
+.mono{font-family:'Space Mono',monospace;font-weight:700;text-transform:uppercase}
+#top{position:absolute;left:0;right:0;top:152px;text-align:center;font-size:23px;letter-spacing:.3em;color:var(--gris);padding-left:.3em}
+#top b{color:var(--azul-hondo)}
+#dots{position:absolute;left:0;right:0;top:204px;display:flex;justify-content:center;gap:12px;opacity:0}
+#dots i{display:block;width:12px;height:12px;border-radius:6px;background:rgba(29,42,71,.18)}
+#dots i.on{background:var(--tinta)}#dots i.now{background:var(--azul-hondo);width:44px}
+/* gancho */
+#hook{position:absolute;inset:0}
+#hk{position:absolute;left:50px;right:50px;top:262px;text-align:center;font-weight:800;font-size:80px;line-height:1.07;letter-spacing:-.035em}
+#hk .w{display:inline-block;margin:0 .09em}
+#hk u{text-decoration:none;color:var(--azul-hondo)}
+.stk{position:absolute;width:600px;height:664px;left:240px;top:800px;border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(29,42,71,.28),0 0 0 12px #fff;will-change:transform}
+.stk img{width:100%;height:100%;object-fit:cover;display:block}
+/* desfile */
+.cd{position:absolute;left:70px;top:286px;width:940px;height:1040px;border-radius:52px;overflow:hidden;background:#fff;box-shadow:0 34px 80px rgba(29,42,71,.30),0 0 0 14px #fff;display:none;will-change:transform}
+.cd img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+.cd .n{position:absolute;right:28px;top:28px;padding:9px 20px 10px;border-radius:999px;background:rgba(255,255,255,.94);font-family:'Space Mono';font-weight:700;font-size:26px;letter-spacing:.12em;color:var(--tinta)}
+.cd .n b{color:var(--azul-hondo)}
+#say{position:absolute;left:366px;top:1394px;max-width:670px;padding:24px 34px 28px;border-radius:38px;border-bottom-left-radius:10px;background:#fff;box-shadow:0 18px 46px rgba(29,42,71,.22);font-weight:800;font-size:58px;line-height:1.1;letter-spacing:-.03em;transform-origin:0% 100%;opacity:0}
+#say .em{margin-left:.14em}
+#say .w{opacity:.42}
+#say .w.on{opacity:1}
+/* Gordo 3D de adorno */
+#gd{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 1418px;z-index:35;filter:drop-shadow(0 12px 18px rgba(29,42,71,.28));visibility:hidden;will-change:transform}
+/* cierre */
+#fin{position:absolute;inset:0;display:none}
+#fin .q{position:absolute;left:0;right:0;top:262px;text-align:center;font-weight:800;font-size:110px;letter-spacing:-.04em;line-height:1}
+#fin .q u{text-decoration:none;color:var(--azul-hondo)}
+#fin .s{position:absolute;left:0;right:0;top:400px;text-align:center;font-weight:700;font-size:56px;letter-spacing:-.025em;color:var(--tinta)}
+#row{position:absolute;left:0;right:0;top:560px;display:flex;justify-content:center;gap:22px}
+.th{width:172px;text-align:center;opacity:0;will-change:transform}
+.th .c{width:172px;height:172px;border-radius:50%;overflow:hidden;box-shadow:0 14px 34px rgba(29,42,71,.26),0 0 0 8px #fff}
+.th .c img{width:100%;height:100%;object-fit:cover;display:block}
+.th .e{margin-top:20px;font-family:'AppleEmoji';font-size:64px;line-height:1}
+#fin .pills{position:absolute;left:0;right:0;top:1452px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.pill{display:flex;align-items:center;gap:12px;padding:13px 30px 14px 20px;border-radius:999px;background:#fff;color:var(--tinta);font-weight:600;font-size:34px;letter-spacing:-.01em;box-shadow:0 10px 30px rgba(29,42,71,.18);white-space:nowrap;opacity:0}
+.pill img{width:48px;height:48px;border-radius:50%}
+</style></head><body>
+<div id="stage">
+  <div id="top" class="mono">Casa Amiga <b>·</b> Materas impresas en 3D</div>
+  <div id="dots"></div>
+  <div id="hook"><div id="hk"></div><div id="stack"></div></div>
+  <div id="cards"></div>
+  <div id="say"></div>
+  <div id="fin">
+    <div class="q">¿Cuál le <u>regalas</u>?</div>
+    <div class="s">Envíale este video <span class="em">👀</span></div>
+    <div id="row"></div>
+    <div class="pills"><div class="pill"><span class="em">📍</span>Vereda El Placer, Santa Elena</div><div class="pill"><img src="assets/logo-circulo.png">@galeria.casaamiga</div></div>
+  </div>
+  <img id="gd" alt="">
+</div>
+<script src="assets/voz-ca/gordo-regalo-data.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const lerp = (a, b, x) => a + (b - a) * x;
+const back = (x, c = 1.4) => 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
+// Gordo habla (voz de Little Dude), toma entera y seguida: todos los tiempos salen de la voz (blender/regalo_plan.py -> window.REGALO)
+const PL = window.REGALO;
+const B0 = 0.8533, P = 0.7997;                       // golpes de la música (75 bpm): solo para el vaivén de adorno
+const CAM = PL.materas.concat([PL.fin]);             // entra cada matera (un momentico antes de que Gordo la nombre) y, al final, el cierre
+const T_DES = CAM[0], T_FIN = PL.fin;
+window.DUR = PL.dur;
+// frases de Gordo: palabras con su tiempo en el video
+const FR = PL.frases.map(f => f.palabras);
+const F = 'assets/semana4/';
+const MAT = [
+  ['virgen', 2, '🙏', '50% 42%'],      // [foto, frase de Gordo, emoji, encuadre]
+  ['gato', 3, '🐱', '50% 55%'],
+  ['hocico', 4, '😛', '50% 58%'],
+  ['oso', 5, '🐻', '50% 52%'],
+  ['dragon', 6, '🐉', '42% 55%'],
+];
+// burbujas: «¡Tengo el regalo perfecto!» en el gancho y una frase por matera
+const SAY = [{ f: 1, e: '🎁', a: FR[1][0][1] - .15, b: T_DES }].concat(MAT.map((m, i) => ({ f: m[1], e: m[2], a: CAM[i] + .15, b: CAM[i + 1] })));
+SAY.forEach(q => { q.s = clamp(PL.frases[q.f].calla, q.b - .4, q.b - .2); });   // la burbuja se empieza a ir cuando Gordo acaba de decir la frase
+// gancho
+const HK = ['El', 'regalo', 'para', '<br>', 'esa', 'persona', 'que', '<br>', '<u>le</u>', '<u>habla</u>', '<u>a</u>', '<u>sus</u>', '<u>plantas</u>'];
+let wi = 0; $('hk').innerHTML = HK.map(s => s === '<br>' ? s : `<span class="w" data-i="${wi++}">${s}</span>`).join('') + `<span class="w em" data-i="${wi - 1}" style="margin-left:.1em">🪴</span>`;
+const STK = [['oso', -9, -150, 30], ['virgen', 8, 150, 20], ['gato', -2, 0, 0]].map(([f, r, x, y], k) => {
+  const d = document.createElement('div'); d.className = 'stk'; d.innerHTML = `<img src="${F}${f}.jpg" style="object-position:${MAT.find(m => m[0] === f)[3]}">`; $('stack').appendChild(d); return { el: d, r, x, y, k };
+});
+// tarjetas del desfile
+MAT.forEach((m, i) => {
+  const d = document.createElement('div'); d.className = 'cd';
+  d.innerHTML = `<img src="${F}${m[0]}.jpg" style="object-position:${m[3]}"><div class="n">${i + 1}<b> / </b>5</div>`;
+  $('cards').appendChild(d); m.el = d; m.a = CAM[i]; m.b = CAM[i + 1];
+  const t = document.createElement('div'); t.className = 'th'; t.innerHTML = `<div class="c"><img src="${F}${m[0]}.jpg" style="object-position:${m[3]}"></div><div class="e">${m[2]}</div>`; $('row').appendChild(t); m.th = t;
+});
+$('dots').innerHTML = MAT.map(() => '<i></i>').join('');
+
+// ---------- Gordo 3D (adorno) ----------
+const GS = { parado: [0, 2.0], saluda: [4.4, 1.8], feliz: [6.2, 2.0], piensa: [11.4, 1.8], baila: [23.2, 2.4] };
+const gd = $('gd'); let gcur = -1;
+// escena 3D «regalo» (blender/escena_regalo.py): piensa, celebra, presenta cada matera y saluda; la boca sigue a la voz
+function gFrame(t) { return Math.min(Math.round(t * 60), Math.round(window.DUR * 60) - 1); }
+async function gordo(t) {
+  const f = gFrame(t); if (f !== gcur) { gd.src = 'assets/g3d/regalo-nat/f' + String(f).padStart(5, '0') + '.webp'; gcur = f; }
+  await gd.decode().catch(() => { });
+  let x = 212, y = 1632, s = .5, k = lerp(.8, 1, back(p(t, -.2, .3), 1.6)), op = 1;
+  let rot = 0;
+  if (t >= T_DES && t < T_FIN) { x = 182; y = 1620; s = .42; const z = p(t, T_DES, T_DES + .5); k = lerp(.85, 1, back(z, 1.4)); op = clamp(z * 3);
+    rot = Math.sin((t - B0) / (2 * P) * Math.PI) * 2; }                                                                                         // se mece: un vaivén cada dos tiempos
+  if (t >= T_FIN) { x = 540; y = 1392; s = .66; const z = p(t, T_FIN + .1, T_FIN + .7); k = lerp(.7, 1, back(z, 1.3)); op = clamp(z * 3); }
+  if (t >= T_DES - .3 && t < T_DES) op = 1 - p(t, T_DES - .3, T_DES);
+  if (t >= T_FIN - .3 && t < T_FIN) op = 1 - p(t, T_FIN - .3, T_FIN);
+  gd.style.visibility = 'visible'; gd.style.opacity = op; gd.style.transform = `translate(${x - 540}px,${y - 1418}px) rotate(${rot}deg) scale(${s * k})`;
+}
+
+const say = $('say'); let sayI = -1;
+async function render(t) {
+  await ready;
+  // gancho
+  const hk = $('hook'); hk.style.display = t < T_DES + .1 ? 'block' : 'none';
+  if (t < T_DES + .1) {
+    const out = eo(p(t, T_DES - .5, T_DES));
+    $('hk').style.opacity = 1 - out; $('hk').style.transform = `translateY(${-out * 30}px)`;
+    // el titular se lee completo desde el primer cuadro; las palabras dan un saltito seguidas
+    document.querySelectorAll('#hk .w').forEach(e => { const i = +e.dataset.i, z = p(t, .15 + i * .17, .15 + i * .17 + .45); e.style.transform = `translateY(${-Math.sin(z * Math.PI) * 10}px) scale(${1 + Math.sin(z * Math.PI) * .045})`; });
+    STK.forEach(c => { const z = p(t, -.34 + c.k * .1, .22 + c.k * .1), bob = Math.sin((t - B0) / (2 * P) * Math.PI) ** 2;
+      c.el.style.opacity = clamp(z * 4) * (1 - out);
+      c.el.style.transform = `translate(${c.x * eo(z) - out * 420}px,${c.y + (1 - back(z, 1.3)) * 260 - bob * 8 + out * 40}px) rotate(${c.r * eo(z) - out * 6}deg) scale(${lerp(.7, 1, back(z, 1.3)) * lerp(1, .94, out)})`; });
+  }
+  // desfile
+  const X = .5;
+  MAT.forEach((m, i) => {
+    const vis = t >= m.a - X / 2 && t < m.b + X / 2; m.el.style.display = vis ? 'block' : 'none'; if (!vis) return;
+    const zi = eo(p(t, m.a - X / 2, m.a + X / 2)), zo = eo(p(t, m.b - X / 2, m.b + X / 2));
+    const dir = i % 2 ? -1 : 1;
+    m.el.style.zIndex = 10 + i; m.el.style.opacity = clamp(zi * 1.6) * (1 - zo);
+    m.el.style.transform = `translateX(${(1 - zi) * 360 - zo * 220}px) translateY(${(1 - zi) * 30}px) rotate(${(1 - zi) * 3 * dir}deg) scale(${lerp(.95, 1, zi) - zo * .03})`;
+    m.el.querySelector('img').style.transform = `scale(${lerp(1.0, 1.06, p(t, m.a - X, m.b + X))})`;
+  });
+  let ci = -1; MAT.forEach((m, i) => { if (t >= m.a - .02 && t < T_FIN) ci = i; });
+  let si = -1; SAY.forEach((q, i) => { if (t >= q.a && t < q.b) si = i; });
+  if (si !== sayI) { sayI = si; if (si >= 0) { const q = SAY[si], ws = FR[q.f].map(w => `<span class="w">${w[0].replace(/[.]$/, '')}</span>`), last = ws.pop();
+      say.innerHTML = `${ws.join(' ')} <span style="white-space:nowrap">${last}<span class="em">${q.e}</span></span>`; } else say.innerHTML = ''; }
+  if (si >= 0) { const q = SAY[si], z = eo(p(t, q.a, q.a + .55)), out = p(t, q.s, q.b - .05);
+    say.style.opacity = z * (1 - out); say.style.transform = `translateY(${(1 - z) * 24 + out * -10}px) scale(${lerp(.94, 1, z)})`;
+    [...say.querySelectorAll('.w')].forEach((e, k) => e.classList.toggle('on', t >= FR[q.f][k][1] - .04)); } else say.style.opacity = 0;
+  { const on = t >= T_DES - .05 && t < T_FIN; $('dots').style.opacity = on ? 1 : 0; [...$('dots').children].forEach((d, j) => d.className = j < ci ? 'on' : j === ci ? 'now' : ''); }
+  // cierre
+  const fin = $('fin'); fin.style.display = t >= T_FIN - .05 ? 'block' : 'none';
+  if (t >= T_FIN - .05) {
+    const rise = (q, a, d = 34) => { const z = eo(p(t, a, a + .6)); q.style.opacity = z; q.style.transform = `translateY(${(1 - z) * d}px) scale(${lerp(.96, 1, z)})`; };
+    rise(fin.querySelector('.q'), T_FIN); rise(fin.querySelector('.s'), FR[8][0][1] - .15, 22);
+    MAT.forEach((m, i) => { const a = T_FIN + .3 + i * .16, z = p(t, a, a + .55), bob = Math.sin(((t - B0) / (2 * P) - i * .2) * Math.PI) ** 2;
+      m.th.style.opacity = clamp(z * 4); m.th.style.transform = `translateY(${(1 - eo(z)) * 50 - bob * 7}px) scale(${lerp(.7, 1, back(z, 1.2))})`; });
+    const pl = fin.querySelectorAll('.pill'); rise(pl[0], FR[9][0][1] - .15, 22); rise(pl[1], FR[9][0][1] + .15, 22);
+  }
+  await gordo(t);
+  await Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => { })));
+}
+window.render = render;
+const ready = Promise.all([document.fonts.load('70px AppleEmoji', '🪴🎁🙏🐱😛🐻🐉👀📍'), document.fonts.load('800 60px Inter'), document.fonts.load('700 22px "Space Mono"')]);
+</script></body></html>

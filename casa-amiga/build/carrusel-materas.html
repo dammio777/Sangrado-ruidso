@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · carrusel Instagram «Materas e impresiones 3D» · 8 láminas 1080x1350 (4:5).
+     Exportar: node tools/carrusel.js  → exports/carrusel-materas/01..08.jpg -->
+<link rel="stylesheet" href="assets/local.css">
+<style>
+@font-face{font-family:'AppleEmoji';src:url('assets/fonts/apple-emoji-sub.ttf')}
+@font-face{font-family:'Caveat';font-weight:700;src:url('assets/Caveat-700.woff2') format('woff2')}
+:root{--ink:#4A1F0E;--cream:#FFF3E0;--paper:#F6E7CF;--orange:#F29021;--orange-t:#C4570E;--brick:#7A2E17;--sage:#96A86D}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--cream)}
+.s{position:absolute;inset:0;width:1080px;height:1350px;overflow:hidden;display:none;font-family:Inter,'AppleEmoji',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 80% at 50% 0%,#FFF8EC 0%,var(--cream) 55%,#F8E4C6 100%)}
+.s.on{display:block}
+.grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:multiply;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .18  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.mono{font-family:'Space Mono',monospace;font-weight:700;text-transform:uppercase;letter-spacing:.26em}
+
+/* portada */
+#s1 .ph{position:absolute;inset:0;background:url('assets/carrusel/portada-limpia.jpg') center top/cover;filter:saturate(1.06) brightness(1.04)}
+#s1 .fade{position:absolute;left:0;right:0;bottom:0;height:760px;background:linear-gradient(180deg,rgba(255,243,224,0) 0%,rgba(255,243,224,.78) 34%,var(--cream) 62%)}
+#s1 .tag{position:absolute;left:0;right:0;top:812px;text-align:center;color:var(--orange-t);font-size:24px}
+#s1 h1{position:absolute;left:0;right:0;top:850px;text-align:center;font-family:Anton;font-weight:400;font-size:150px;line-height:1;letter-spacing:.01em;color:var(--brick)}
+#s1 h2{position:absolute;left:0;right:0;top:1012px;text-align:center;font-family:Anton;font-weight:400;font-size:92px;line-height:1;color:var(--ink)}
+#s1 h2 .o{position:relative;color:var(--orange-t);padding:0 14px}
+#s1 h2 .o svg{position:absolute;left:-14px;top:-16px;width:calc(100% + 28px);height:calc(100% + 32px);overflow:visible}
+#s1 .cv{position:absolute;left:0;right:0;top:1128px;text-align:center;font-family:Caveat;font-weight:700;font-size:52px;color:var(--brick)}
+#s1 .logo{position:absolute;left:56px;top:56px;width:104px;height:104px;border-radius:50%;box-shadow:0 8px 24px rgba(74,31,14,.28)}
+#s1 .swipe{position:absolute;right:56px;bottom:52px;font-size:21px;color:var(--brick);display:flex;align-items:center;gap:10px}
+#s1 .swipe b{font-family:Inter;font-weight:800;font-size:30px;letter-spacing:0}
+#s1 .handle{position:absolute;left:56px;bottom:52px;font-size:21px;color:var(--brick)}
+
+/* láminas */
+.card{position:absolute;left:70px;top:70px;width:940px;height:1000px;border-radius:30px;overflow:hidden;background:#e9d8bd;
+  box-shadow:0 2px 0 rgba(255,255,255,.7) inset,0 26px 60px -18px rgba(74,31,14,.38),0 6px 16px rgba(74,31,14,.12)}
+.card .im{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;filter:saturate(1.05) brightness(1.03) contrast(1.02)}
+.card::after{content:'';position:absolute;inset:0;border-radius:30px;box-shadow:inset 0 0 0 1px rgba(74,31,14,.10)}
+.num{position:absolute;left:84px;top:1112px;color:var(--orange-t);font-size:23px}
+.cap{position:absolute;left:80px;top:1140px;font-family:Caveat;font-weight:700;font-size:76px;line-height:1.05;color:var(--brick)}
+.foot{position:absolute;left:84px;right:84px;bottom:52px;display:flex;justify-content:space-between;align-items:center;font-size:19px;color:var(--brick);opacity:.85}
+.foot .h{display:flex;align-items:center;gap:12px}
+.foot img{width:40px;height:40px;border-radius:50%}
+.dots{display:flex;gap:9px}.dots i{width:10px;height:10px;border-radius:50%;background:rgba(122,46,23,.22)}.dots i.a{background:var(--orange);width:28px;border-radius:6px}
+.leaf{position:absolute;right:84px;top:1118px;font-size:64px;line-height:1}
+/* cierre */
+.cta{position:absolute;left:84px;right:84px;top:1110px}
+.cta .a{font-family:Caveat;font-weight:700;font-size:68px;color:var(--brick);line-height:1}
+.cta .b{margin-top:16px;font-size:25px;color:var(--ink);display:flex;gap:14px;flex-wrap:wrap}
+.cta .b span{background:rgba(255,255,255,.65);border:1px solid rgba(122,46,23,.18);border-radius:40px;padding:10px 20px}
+</style></head><body>
+
+<section class="s" id="s1">
+  <div class="ph"></div><div class="fade"></div><div class="grain"></div>
+  <img class="logo" src="assets/logo-circulo.png">
+  <div class="mono tag">Casa Amiga · Santa Elena</div>
+  <h1>MATERAS</h1>
+  <h2>&amp; IMPRESIONES <span class="o">3D<svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M8 34 C 4 10, 60 2, 90 16 C 104 24, 96 50, 56 56 C 22 60, 2 48, 10 26" fill="none" stroke="#F29021" stroke-width="3.2" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:6px"/></svg></span></h2>
+  <div class="cv">una casa para cada planta 🪴</div>
+  <div class="mono handle">@galeria.casaamiga</div>
+  <div class="mono swipe">Desliza <b>→</b></div>
+</section>
+
+<script>
+const L = [
+  // [archivo, pie, emoji, background-position, background-size]
+  ['bonsai', 'Bonsái con compañía', '🌿', '50% 70%', 'auto 112%'],
+  ['buda',   'Buda en calma', '🪴', '50% 62%', 'cover'],
+  ['corse',  'Corsé con suculenta', '🌱', '50% 35%', 'cover'],
+  ['bulldog','Bulldog francés', '🌵', '70% 60%', 'cover'],
+  ['dragones-limpia', 'Dragones con suculenta', '🐉', '50% 60%', 'cover'],
+  ['trio',   'Trío de suculentas', '🤍', '42% 70%', 'auto 205%'],
+  ['luna',   'Luna con principito', '🌙', '45% 50%', 'auto 100%'],
+];
+const html = [];
+L.forEach(([f, cap, em, pos, size], i) => {
+  const n = i + 2, last = n === 8;
+  const dots = Array.from({length: 8}, (_, k) => `<i class="${k === i + 1 ? 'a' : ''}"></i>`).join('');
+  html.push(`<section class="s" id="s${n}"><div class="grain"></div>
+    <div class="card"><div class="im" style="background-image:url('assets/carrusel/${f}.jpg');background-position:${pos};background-size:${size}"></div></div>
+    ${last ? `<div class="cta"><div class="a">Te esperamos en Casa Amiga 🧡</div>
+      <div class="b"><span>📍 Vereda El Placer · Santa Elena</span><span>@galeria.casaamiga</span></div></div>`
+    : `<div class="mono num">Nº 0${n - 1}</div><div class="cap">${cap}</div><div class="leaf">${em}</div>`}
+    <div class="foot"><div class="h mono"><img src="assets/logo-circulo.png">Casa Amiga</div><div class="dots">${dots}</div></div>
+  </section>`);
+});
+document.body.insertAdjacentHTML('beforeend', html.join(''));
+window.show = n => { document.querySelectorAll('.s').forEach(s => s.classList.toggle('on', s.id === 's' + n)); };
+show(+(new URLSearchParams(location.search).get('s') || 1));
+</script>
+</body></html>

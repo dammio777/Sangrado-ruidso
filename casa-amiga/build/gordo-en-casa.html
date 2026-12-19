@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · «Gordo dibujado» dentro de fotos reales de Casa Amiga (prueba de la idea).
+     Render 4K: DSF=2 LEVEL=5.2 MAXRATE=60M BUFSIZE=120M bash par_render.sh gordo-en-casa.html salida.mp4 4 60 -->
+<link rel="stylesheet" href="assets/local.css">
+<style>
+@font-face{font-family:'Caveat';font-weight:700;src:url('assets/Caveat-700.woff2') format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#111}
+.bg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;opacity:0;will-change:transform}
+#b1{background-image:url('assets/carrusel/portada-limpia.jpg');background-position:22% 0%;filter:saturate(1.06) brightness(1.05)}
+#b2{background-image:url('assets/carrusel/buda.jpg');background-position:70% 50%;filter:saturate(1.05) brightness(1.04)}
+#b3{background-image:url('assets/fotos-4k/cabana-atardecer.jpg');background-position:62% 50%;filter:brightness(1.08)}
+svg{position:absolute;inset:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#pill{position:absolute;left:48px;top:86px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.92);border-radius:60px;padding:10px 26px 10px 10px;font-family:Inter;font-weight:800;font-size:27px;color:#161616;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#pill img{width:52px;height:52px;border-radius:50%}
+#end{position:absolute;left:0;right:0;top:300px;text-align:center;opacity:0}
+#end .a{display:inline-block;background:#fff;border:8px solid #161616;border-radius:40px;padding:18px 44px;font-family:Anton;font-size:74px;color:#161616;letter-spacing:.01em;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+#end .b{margin-top:22px}
+#end .b span{display:inline-block;background:rgba(255,255,255,.94);border-radius:40px;padding:12px 28px;font-family:Inter;font-weight:800;font-size:30px;color:#161616}
+</style></head><body>
+<div id="stage">
+  <div class="bg" id="b1"></div><div class="bg" id="b2"></div><div class="bg" id="b3"></div>
+  <svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="pill"><img src="assets/logo-circulo.png">@galeria.casaamiga</div>
+  <div id="end"><div class="a">TE ESPERAMOS</div><div class="b"><span>📍 Vereda El Placer · Santa Elena</span></div></div>
+  <div id="flash"></div>
+</div>
+<script src="assets/gordo-toon.js"></script>
+<script src="assets/gordo-anim.js"></script>
+<script>
+window.DUR = 15;
+const T2 = 4.7, T3 = 9.1;
+const P = GORDO_POSES;
+const ARRIBA = { handR: [228, -452], bendR: -.16, look: [5, -10], head: { rot: -7, dx: 4 }, mouth: 'open', brow: 8, tail: 12 };
+const ALLA = { handR: [300, -330], bendR: -.12, look: [9, -5], head: { rot: 5, dx: 6 }, mouth: 'open', brow: 6, tail: 10 };
+const K1 = [[0, 'sorpresa'], [1.5, ARRIBA]];
+const K2 = [[T2 + 1.5, 'quieto'], [T2 + 1.75, 'amor']];
+const K3 = [[T3 + 1.5, 'quieto'], [T3 + 1.8, ALLA], [T3 + 3.9, 'saluda']];
+const shadow = (x, y, s) => `<ellipse cx="${x}" cy="${y + 6}" rx="${170 * s}" ry="${24 * s}" fill="#000" opacity=".3"/>`;
+
+window.render = t => {
+  const A = GordoAnim, $ = id => document.getElementById(id);
+  const shot = t < T2 ? 1 : t < T3 ? 2 : 3, t0 = shot === 1 ? 0 : shot === 2 ? T2 : T3, t1 = shot === 1 ? T2 : shot === 2 ? T3 : DUR;
+  for (let i = 1; i <= 3; i++) { const el = $('b' + i); el.style.opacity = i === shot ? 1 : 0; if (i === shot) el.style.transform = `scale(${1.02 + .05 * (t - t0) / (t1 - t0)})`; }
+  $('flash').style.opacity = Math.max(A.clamp(1 - (t - T2) / .22, 0, 1) * (t >= T2 ? 1 : 0), A.clamp(1 - (t - T3) / .22, 0, 1) * (t >= T3 ? 1 : 0), A.clamp(1 - t / .25, 0, 1)) * .9;
+  let h = '';
+  if (shot === 1) {
+    // se asoma desde abajo, se sorprende y señala la lámpara de hongo
+    const rise = 1 - A.back(A.clamp((t - .25) / .55, 0, 1));
+    const x = 350, y = 1835 + rise * 900, s = 1.12;
+    const pose = A.alive(A.keyed(K1, t, .34), t, { blinkAt: [3.3] });
+    h += shadow(x, 1835, s * (1 - rise)) + gordoSVG({ ...pose, x, y, s, shadow: 0, seed: A.seed(t) });
+    for (const [sx, sy, sc, d] of [[250, 250, 1.1, 0], [700, 330, .8, .35], [640, 120, .9, .7], [240, 520, .7, 1.05]]) { const u = ((t - 1.5 - d) % 1.4) / 1.4; if (t > 1.5 + d) h += A.spark(sx, sy, sc * (.5 + .5 * Math.sin(u * Math.PI)), Math.sin(u * Math.PI), u * 40); }
+    h += A.bubble(660, 1090, ['¡Lámpara de hongo', 'impresa en 3D!'], A.pop(t, 1.75, T2 - .3), A.seed(t) + 5, 78, -150);
+  } else if (shot === 2) {
+    // entra caminando y se enamora de la matera
+    const lt = t - T2, u = A.clamp((lt - .15) / 1.35, 0, 1), x = -240 + 560 * u, s = 1.02, y = 1850;
+    let pose = lt < 1.5 ? A.walk(u * 2.2 * Math.PI * 2, 1) : A.keyed(K2, t, .32);
+    pose = A.alive(pose, t, {});
+    h += shadow(x, y, s) + gordoSVG({ ...pose, x, y, s, shadow: 0, seed: A.seed(t) });
+    for (let i = 0; i < 6; i++) { const a = T2 + 1.9 + i * .32, k = (t - a) / 1.4; if (k > 0 && k < 1) h += A.heart(x + (i % 2 ? 150 : -120) + Math.sin(k * 5 + i) * 16, y - 520 - k * 300 - (i * 41) % 90, (30 + (i * 7) % 14) * A.clamp(k * 5, 0, 1), 1 - Math.max(0, (k - .7) / .3), i % 2 ? 10 : -10); }
+    h += A.bubble(420, 1000, ['¡Y materas para', 'tus suculentas!'], A.pop(t, T2 + 1.9, T3 - .3), A.seed(t) + 5, 80, -60);
+  } else {
+    // la cabaña: «ese de allá soy yo» y despedida
+    const lt = t - T3, u = A.clamp((lt - .15) / 1.35, 0, 1), x = -240 + 520 * u, s = 1.0, y = 1850;
+    let pose = lt < 1.5 ? A.walk(u * 2.2 * Math.PI * 2, 1) : A.keyed(K3, t, .32);
+    pose = A.alive(pose, t, { wave: lt > 3.9 ? 'R' : 0, blinkAt: [T3 + 3.2] });
+    h += shadow(x, y, s) + gordoSVG({ ...pose, x, y, s, shadow: 0, seed: A.seed(t) });
+    h += A.bubble(480, 1050, ['¡Ese de allá', 'soy yo!'], A.pop(t, T3 + 1.9, T3 + 3.75), A.seed(t) + 5, 84, -120);
+    const k = A.back(A.clamp((lt - 4.0) / .4, 0, 1)), e = $('end');
+    e.style.opacity = A.clamp((lt - 4.0) / .2, 0, 1); e.style.transform = `scale(${.6 + .4 * k})`;
+  }
+  if (shot !== 3) $('end').style.opacity = 0;
+  $('s').innerHTML = h;
+};
+render(0);
+</script>
+</body></html>
