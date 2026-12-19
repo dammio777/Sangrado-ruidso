@@ -301,3 +301,95 @@ class Voz:
 
 
 ESCENAS = {'voz': Voz}
+
+
+# ------------------------------------------------------------------ «Animaciones»: catálogo corto de lo que sabe hacer Gordo
+# Sistema de 4 pasos: abre con lo más llamativo (baila), tramos cortos (ritmo) y cierra saludando (llamada a comentar).
+def _a_baila(tt, u):
+    return _baila(tt, 1.6, tt)
+
+
+def _a_camina(tt, u):
+    p = G.full(G.walk(tt * 1.6, 1.0))
+    p['x'] = 0.0; p['yaw'] = -62.0
+    add(p, 'head', (-30, 0, 0)); p['look'] = (-0.5, 0)
+    return alive(p, tt, breath=0.3)
+
+
+def _a_saluda(tt, u):
+    k = back(clamp(tt / 0.40, 0, 1))
+    return onda(alive(G.mix(SEN, G.pose('saluda', eyes='happy'), k), tt), tt, amp=clamp(k, 0, 1))
+
+
+def _a_feliz(tt, u):
+    return _feliz(tt, 1.5, tt)
+
+
+def _a_sorpresa(tt, u):
+    return _sorpresa(tt, 1.3, tt)
+
+
+def _a_guino(tt, u):
+    p = alive(SEN, tt, cola=1.8)
+    if 0.35 < tt < 1.05:
+        p['eyeR'] = 'wink'; add(p, 'head', (0, 0, 8)); p['mouth'] = 'open'; p['open'] = 0.6
+    return p
+
+
+def _a_timido(tt, u):
+    return _timido(tt, 1.4, tt)
+
+
+def _a_aulla(tt, u):
+    return _aullido(tt, 1.5, tt)
+
+
+def _a_pancita(tt, u):
+    return _pancita(tt, 1.5, tt)
+
+
+def _a_sentado(tt, u):
+    return _sentado(tt, 1.3, tt)
+
+
+def _a_dormido(tt, u):
+    return _dormido(tt, 1.6, tt)
+
+
+def _a_vuelta(tt, u):
+    return _vuelta(tt, 1.8, tt)
+
+
+def _a_final(tt, u):
+    p = onda(alive(G.pose('saluda', eyes='happy'), tt, cola=2.0), tt)
+    return frena(p, clamp(tt / 0.35, 0, 1), 0.06)
+
+
+class Animaciones:
+    CAM = Voz.CAM
+    SEG = [('Baila', 1.6, _a_baila), ('Camina', 1.6, _a_camina), ('Saluda', 1.4, _a_saluda), ('Brinca', 1.5, _a_feliz),
+           ('Sorpresa', 1.3, _a_sorpresa), ('Guiño', 1.3, _a_guino), ('Tímido', 1.4, _a_timido), ('Aúlla', 1.5, _a_aulla),
+           ('Pancita', 1.5, _a_pancita), ('Sentado', 1.3, _a_sentado), ('Dormido', 1.6, _a_dormido),
+           ('Vuelta completa', 1.8, _a_vuelta), ('', 2.4, _a_final)]
+    FADE = 0.20
+    DUR = round(sum(s[1] for s in SEG), 3)
+
+    def pose(self, t):
+        a = 0.0
+        for i, (name, d, fn) in enumerate(self.SEG):
+            if t < a + d or i == len(self.SEG) - 1:
+                break
+            a += d
+        tt = t - a
+        p = G.full(fn(tt, clamp(tt / d, 0, 1)))
+        if i > 0 and tt < self.FADE:
+            pn, pd, pf = self.SEG[i - 1]
+            prev = G.full(pf(pd + tt, 1.0))
+            prev['yaw'] = (prev['yaw'] + 180) % 360 - 180
+            p = G.mix(prev, p, ease(tt / self.FADE))
+        if p['eyes'] == 'open' and p['eyeL'] is None and p['eyeR'] is None and (t % 2.7) < 0.12:
+            p['eyes'] = 'blink'
+        return p
+
+
+ESCENAS['animaciones'] = Animaciones
