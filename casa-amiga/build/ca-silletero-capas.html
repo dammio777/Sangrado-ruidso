@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · «El Silletero» · edición especial. Capas de texto con fondo transparente (una por ?capa=N).
+     Se fotografían a 2160x3840 con blender/../silletero_capas.js y se montan sobre el video 4K con ffmpeg (ver silletero.sh). -->
+<link rel="stylesheet" href="assets/local.css">
+<style>
+@font-face{font-family:'Cormorant';font-weight:600;font-style:italic;src:url('assets/CormorantGaramond-600i.woff2')}
+@font-face{font-family:'Cormorant';font-weight:600;font-style:normal;src:url('assets/CormorantGaramond-600.woff2')}
+@font-face{font-family:'Caveat';font-weight:700;src:url('assets/Caveat-700.woff2')}
+:root{--crema:#FBE8CB;--ambar:#F2B266;--cafe:#2B190E}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Cormorant',serif;color:var(--crema);-webkit-font-smoothing:antialiased}
+.capa{position:absolute;inset:0;display:none}
+.on{display:block}
+.luz{position:absolute;inset:0;background:radial-gradient(ellipse 90% 62% at 50% 46%,rgba(255,170,80,0) 58%,rgba(40,16,0,.50) 100%)}
+.sombra-ab{position:absolute;left:0;right:0;bottom:0;height:820px;background:linear-gradient(180deg,rgba(43,25,14,0) 0%,rgba(43,25,14,.5) 45%,rgba(30,15,6,.84) 100%)}
+.sombra-ar{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(0deg,rgba(43,25,14,0) 0%,rgba(30,15,6,.66) 100%)}
+.kick{position:absolute;left:0;right:0;text-align:center;font-family:'Space Mono';font-weight:700;font-size:24px;letter-spacing:.34em;padding-left:.34em;color:var(--ambar);text-transform:uppercase;text-shadow:0 2px 14px rgba(30,12,0,.6)}
+.kick b{color:var(--crema)}
+.t{position:absolute;left:0;right:0;text-align:center;text-shadow:0 4px 30px rgba(25,10,0,.7),0 1px 3px rgba(25,10,0,.5)}
+.gr{font-family:'Cormorant';font-style:italic;font-weight:600;color:var(--crema);letter-spacing:-.01em;line-height:.95}
+.ma{font-family:'Caveat';font-weight:700;color:var(--ambar);line-height:1}
+.li{display:block;width:420px;height:3px;margin:22px auto 0;border-radius:2px;background:linear-gradient(90deg,rgba(242,178,102,0),var(--ambar),rgba(242,178,102,0))}
+.velo{position:absolute;inset:0;background:rgba(36,18,6,.56)}
+#fin img{width:150px;height:150px;border-radius:50%;display:block;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#fin .a{font-family:Anton;font-size:64px;letter-spacing:.02em;color:var(--crema);margin-top:22px}
+#fin .b{font-family:'Space Mono';font-weight:700;font-size:25px;letter-spacing:.2em;color:var(--ambar);margin-top:6px;text-transform:uppercase}
+</style></head><body>
+<div id="stage">
+  <!-- 0 · luz cálida en las esquinas (todo el video) -->
+  <div class="capa" id="c0"><div class="luz"></div></div>
+  <!-- 1 · gancho: visible desde el cuadro 0 -->
+  <div class="capa" id="c1"><div class="sombra-ar"></div>
+    <div class="kick" style="top:120px">Casa Amiga · <b>Edición especial</b></div>
+    <div class="t" style="top:178px"><div class="gr" style="font-size:150px">El Silletero</div><i class="li"></i>
+      <div class="ma" style="font-size:78px;margin-top:14px">llegó a nuestra galería</div></div></div>
+  <!-- 2 · la pieza -->
+  <div class="capa" id="c2"><div class="sombra-ab"></div>
+    <div class="t" style="top:1530px"><div class="ma" style="font-size:80px">una maceta</div><div class="gr" style="font-size:118px;margin-top:4px">de edición especial</div></div></div>
+  <!-- 3 · el homenaje -->
+  <div class="capa" id="c3"><div class="sombra-ab"></div>
+    <div class="t" style="top:1530px"><div class="gr" style="font-size:104px">Un homenaje a los</div><div class="ma" style="font-size:92px;margin-top:8px">silleteros de Santa Elena</div></div></div>
+  <!-- 4 · cierre -->
+  <div class="capa" id="c4"><div class="velo"></div>
+    <div class="t" style="top:520px"><div class="gr" style="font-size:118px">Comenta</div>
+      <div class="ma" style="font-size:176px;margin-top:-4px;letter-spacing:.02em">SILLETERO</div>
+      <div class="gr" style="font-size:86px;margin-top:12px;line-height:1.05">y te enviamos<br>la información</div><i class="li" style="margin-top:40px"></i></div>
+    <div class="t" id="fin" style="top:1330px"><img src="assets/logo-circulo.png"><div class="a">CASA AMIGA</div><div class="b">@galeria.casaamiga</div></div></div>
+</div>
+<script>
+const n = new URLSearchParams(location.search).get('capa') || '1';
+document.getElementById('c' + n).classList.add('on');
+</script>
+</body></html>
