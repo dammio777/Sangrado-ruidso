@@ -209,6 +209,15 @@ Esto lo puedes encontrar en Casa Amiga.   (o "Marca original de Casa Amiga.")
 - [ ] 1080×1920, 60 fps, verificado completo.
 - [ ] Videos numerados en orden, enviados por el chat, con descripciones listas para copiar (máximo 5 hashtags).
 - [ ] Dije cuánto iba a tardar y avisé al terminar.
+- [ ] Sistema de 4 pasos de retención (pedido el 19 dic para **todos** los videos, ver abajo).
+
+### Sistema de 4 pasos de retención (19 dic 2026)
+La dueña pidió aplicarlo a todos los videos (referencia: video de @bigshortmedia sobre la curva de retención). Cada video se revisa contra estos 4 pasos antes de entregar:
+1. **Gancho (hook):** desde el cuadro 0 hay algo que se lee y se mueve; nada de pantalla vacía ni fundidos lentos al inicio. Si la gente se va en los primeros 2 segundos, el gancho no sirve.
+2. **Valor:** lo que se dice o se muestra engancha y es concreto (qué es, por qué importa, dónde está).
+3. **Ritmo:** sin relleno; cambio visual cada 1 a 2 segundos; quitar tomas repetidas o esperas.
+4. **Cierre:** una llamada a la acción clara antes del final (comentar una palabra o emoji, guardar, enviar, escribir al DM), y el video termina poco después; si la gente se va antes del final, el cierre no funciona.
+Los textos nuevos de gancho y cierre los confirma la dueña antes de usarlos (regla de no cambiar nada que no se pida).
 
 ---
 
