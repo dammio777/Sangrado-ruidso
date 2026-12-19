@@ -124,19 +124,19 @@ GUIONES['diciembre'] = dict(amb='ambiente_noche.mp3', hook='Abierto TODO diciemb
       shots=[('clip','noche_letrero_recorrido',17.2,'flash')], punch='diciembre', end=True),
 ])
 GUIONES['navidad'] = dict(amb='ambiente_noche.mp3', hook='El 24 y 25 cerramos\nVen antes 👀', hook_t=2.0, v4=V4DIC, lines=[
- dict(say="El 24 y el 25 la pista está cerrada.", tts="[mischievously] Ojo: el 24 y el 25 la pista está cerrada.", sticker=('👀','24'),
+ dict(say="Ojo: el 24 y el 25 la pista está cerrada.", tts="[mischievously] Ojo: el 24 y el 25 la pista está cerrada.", sticker=('👀','24'),
       shots=[('clip','noche_letrero_recorrido',10.0,'cut')], punch='cerrada'),
- dict(say="Si quieres tu Airbus antes de Navidad…", caps=False, sticker=('🍔','Airbus'), shots=[('card','airbus','Airbus',AIRBUS_CHIPS,'whip')]),
- dict(say="sube hasta el 23 a Santa Elena.", sticker=('🌲','Elena'), shots=[('clip','noche_terraza',2.2,'whip')], loc=True, punch='23'),
+ dict(say="Si quieres tu Airbus, doble carne, doble cheddar y tocineta…", caps=False, sticker=('🍔','Airbus'), shots=[('card','airbus','Airbus',AIRBUS_CHIPS,'whip')]),
+ dict(say="sube antes de Navidad, hasta el 23.", tts="sube antes de Navidad, hasta el 23.", sticker=('🎄','Navidad'), shots=[('clip','noche_terraza',2.2,'whip')], loc=True, punch='23'),
  dict(say="Y desde el 26 volvemos a volar.", sticker=('✈️','volar'), shots=[('clip','noche_lampara_luna',0.3,'whip')]),
  dict(say="Comenta «pista» y te mandamos la ubicación.", tts="[warm, inviting tone] Comenta «pista» y te mandamos la ubicación.", sticker=('💬','Comenta'),
       shots=[('clip','noche_letrero_recorrido',17.2,'flash')], punch='pista', end=True),
 ])
 GUIONES['ultimo'] = dict(amb='ambiente_noche.mp3', hook='Último vuelo del año ✈️', hook_t=2.0, v4=V4DIC, lines=[
- dict(say="Atención: último vuelo del año.", tts="[playfully, like an airport announcement] Atención, pasajeros: último vuelo del año.",
+ dict(say="Atención, pasajeros: último vuelo del año.", tts="[playfully, like an airport announcement] Atención, pasajeros: último vuelo del año.",
       sticker=('🛫','vuelo'), shots=[('clip','noche_letrero_recorrido',4.2,'cut')], punch='último'),
  dict(say="El 31 y el 1 de enero estamos cerrados.", shots=[('clip','noche_letrero_recorrido',10.0,'whip')], punch='cerrados'),
- dict(say="Despidan el año antes con una Clásica CTA…", caps=False,
+ dict(say="Despidan el año con una Clásica CTA, de res y cheddar…", caps=False,
       shots=[('card','cta','Clásica CTA',[('Carne de res 🥩','res'),('Cheddar 🧀','cheddar')],'whip')]),
  dict(say="y patacones para compartir.", shots=[('clip','patacones_4k',0.0,'whip',dict(claro=True))]),
  dict(say="Comenta «vuelo» y te mandamos la ubicación.", tts="[warm, inviting tone] Comenta «vuelo» y te mandamos la ubicación.", sticker=('💬','Comenta'),
