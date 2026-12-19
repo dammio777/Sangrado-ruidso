@@ -87,15 +87,15 @@ const FX = {
   },
   'Aúlla': (tt, hx, hy) => { const k = life(tt, .3, 1.3, .25); return txt(hx + 262 + (tt - .45) * 22, hy - 366 - (tt - .45) * 40 + Math.sin(tt * 26) * 2.5, '¡Auuuu!', 114, -13, 1, k * (1 + .06 * Math.sin(tt * 9))); },
   Dormido: (tt, hx, hy) => { let g = ''; for (let i = 0; i < 3; i++) { const u = ((tt / 1.2 + i / 3) % 1); g += txt(hx + 170 + u * 150 + Math.sin(u * 7) * 14, hy - 150 - u * 270, 'Z', 54 + u * 86, -8 + u * 16, Math.sin(u * Math.PI) * A.clamp(tt / .3, 0, 1) * A.clamp((1.6 - tt) / .2, 0, 1)); } return g; },
-  Baila: (tt) => [[178, 640, 0, .05], [902, 610, 1, .2], [128, 1010, 1, .35], [952, 1000, 0, .5]]
-    .map(([x, y, n, a], i) => nota(n, x, y - Math.abs(Math.sin(Math.PI * 1.9 * tt + i)) * 34, life(tt, a, 1.45, .22, .15), Math.sin(2 * Math.PI * 1.9 * tt + i * 1.3) * 11)).join(''),
+  Baila: (tt) => [[178, 640, 0, .3], [902, 610, 1, .36], [128, 1010, 1, .42], [952, 1000, 0, .48]]
+    .map(([x, y, n, a], i) => nota(n, x, y - Math.abs(Math.sin(Math.PI * 1.9 * tt + i)) * 34, life(tt, a, 1.85, .22, .15), Math.sin(2 * Math.PI * 1.9 * tt + i * 1.3) * 11)).join(''),
 };
 
 window.render = async t => {
   const m = await frame(t);
   let i = 0, a = 0;
   while (i < SEG.length - 1 && t >= a + SEG[i][1]) a += SEG[i++][1];
-  const tt = t - a, name = SEG[i][0];
+  const tt = t - a + (i === 0 ? .4 : 0), name = SEG[i][0];   // el primer tramo arranca ya visible (gancho desde el cuadro 0)
   const fin = i === NUM, k = A.back(tt / .28), nm = $('name');
   $('num').textContent = fin ? '' : String(i + 1).padStart(2, '0') + ' / ' + NUM;
   nm.textContent = name;
