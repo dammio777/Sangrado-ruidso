@@ -149,6 +149,8 @@ def capa():
     h = hashlib.md5(png).digest()
     if h != cache['h']:
         im = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_UNCHANGED)
+        if im.ndim == 2: im = cv2.cvtColor(im, cv2.COLOR_GRAY2BGRA)
+        elif im.shape[2] == 3: im = cv2.cvtColor(im, cv2.COLOR_BGR2BGRA)   # cuadro opaco (fundido a negro)
         if im.shape[1] != OW: im = cv2.resize(im, (OW, OH), interpolation=cv2.INTER_AREA)
         a = im[..., 3:4].astype(np.float32) / 255
         cache.update(h=h, ca=im[..., :3].astype(np.float32) * a, ia=1 - a, vacia=bool(a.max() == 0))
