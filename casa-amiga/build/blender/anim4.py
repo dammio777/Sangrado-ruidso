@@ -10,8 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
-import gordo4 as G
-import escena_voz4 as E    # Gordo en cuatro patas
+import importlib
 
 ap = argparse.ArgumentParser()
 ap.add_argument('escena'); ap.add_argument('out')
@@ -20,7 +19,12 @@ ap.add_argument('--paso', type=int, default=1); ap.add_argument('--mod', type=in
 ap.add_argument('--w', type=int, default=2160); ap.add_argument('--h', type=int, default=3840)
 ap.add_argument('--spp', type=int, default=8); ap.add_argument('--hilos', type=int, default=1)
 ap.add_argument('--fmt', default='png', choices=['png', 'webp']); ap.add_argument('--calidad', type=int, default=100)
+ap.add_argument('--modelo', default='gordo4')      # gordo4 = original en 4 patas · gordo5 = upgrade
+ap.add_argument('--lente', type=float, default=0)  # 0 = la de la escena; mayor = Gordo más grande en pantalla
 a = ap.parse_args()
+G = importlib.import_module(a.modelo)
+sys.modules['gordo4'] = G                          # la escena importa gordo4: que use el modelo elegido
+import escena_voz4 as E    # Gordo en cuatro patas
 
 esc = E.ESCENAS[a.escena]()
 R = G.build()
@@ -30,6 +34,8 @@ if a.fmt == 'webp':
     R.scene.render.image_settings.file_format = 'WEBP'; R.scene.render.image_settings.color_mode = 'RGBA'
     R.scene.render.image_settings.quality = a.calidad
 pos, tgt, lens = esc.CAM
+if a.lente:
+    lens = a.lente
 G.look_at(R, pos, tgt, lens)
 os.makedirs(a.out, exist_ok=True)
 n = int(round(esc.DUR * a.fps))
