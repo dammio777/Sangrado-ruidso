@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · semana 21-27 dic · plantilla natural (tomas reales + voz Lina + subtítulos karaoke iOS).
+     NO editar los ca-s5-*.html: se generan con  python3 tools/build_s5.py  a partir de este archivo.
+     Render: bash par_render.sh ca-s5-gordo.html salida-muda.mp4 4 60 -->
+<link rel="stylesheet" href="assets/local.css">
+<style>
+@font-face{font-family:'AppleEmoji';src:url('assets/fonts/apple-emoji-semana4.ttf')}
+@font-face{font-family:'AppleEmoji2';src:url('assets/fonts/apple-emoji-sub.ttf')}
+:root{--ink:#4A1F0E}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#2a1a10}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#2a1a10;font-family:Inter,'AppleEmoji','AppleEmoji2',sans-serif;-webkit-font-smoothing:antialiased}
+.em,.pill .em{font-family:'AppleEmoji','AppleEmoji2';font-weight:400}
+#shots{position:absolute;inset:0;isolation:isolate;z-index:0}
+.shot{position:absolute;inset:0;opacity:0;overflow:hidden;display:none}
+.shot img.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.shot .blur{position:absolute;inset:-80px;width:calc(100% + 160px);height:calc(100% + 160px);object-fit:cover;filter:blur(42px) brightness(.92) saturate(1.1)}
+.shot .card{position:absolute;left:60px;right:60px;top:430px;height:720px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(40,18,6,.35)}
+.shot .card img{width:100%;height:100%;object-fit:cover}
+.shot .card.wide{top:620px;height:540px}
+/* luz cálida: velo naranja muy leve, sombras café y viñeta suave */
+#warm{position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(242,144,33,.07);mix-blend-mode:soft-light}
+#vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 95% 70% at 50% 45%,rgba(74,31,14,0) 60%,rgba(74,31,14,.32) 100%)}
+#shade{position:absolute;left:0;right:0;bottom:0;height:900px;z-index:2;background:linear-gradient(rgba(40,18,6,0),rgba(40,18,6,.38) 45%,rgba(40,18,6,.55));pointer-events:none}
+#shadeT{position:absolute;left:0;right:0;top:0;height:340px;z-index:2;background:linear-gradient(rgba(40,18,6,.28),rgba(40,18,6,0));pointer-events:none}
+/* subtítulos estilo iOS (karaoke) */
+#cap{position:absolute;left:70px;right:70px;top:1290px;z-index:5;text-align:center;color:#fff;font-weight:800;font-size:70px;line-height:1.12;letter-spacing:-.02em;text-shadow:0 3px 18px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.35)}
+#cap .w{display:inline-block;margin:0 .12em;opacity:.5}
+#cap.hook .w{opacity:.82}
+#cap .w.on{opacity:1}
+#cap .em{display:inline-block;margin-left:.15em;text-shadow:none}
+/* píldoras blancas */
+.pill{position:absolute;z-index:6;display:flex;align-items:center;gap:14px;padding:16px 30px 16px 22px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-weight:600;font-size:36px;letter-spacing:-.01em;box-shadow:0 10px 30px rgba(40,18,6,.18);white-space:nowrap}
+.pill .em{font-size:38px}
+#loc{left:50%;top:190px;transform:translateX(-50%);opacity:0}
+#brand{left:44px;top:150px;padding:10px 26px 10px 10px;font-size:28px;opacity:0}
+#brand img{width:64px;height:64px;border-radius:50%}
+/* cierre */
+#fin{position:absolute;inset:0;z-index:7;opacity:0;background:radial-gradient(ellipse 85% 60% at 50% 50%,rgba(40,18,6,.36),rgba(40,18,6,.16))}
+#fin .logo{position:absolute;left:50%;top:430px;width:300px;height:300px;margin-left:-150px;border-radius:50%;box-shadow:0 24px 60px rgba(30,12,4,.35)}
+#fin .t{position:absolute;left:0;right:0;text-align:center;color:#fff;text-shadow:0 4px 24px rgba(30,12,4,.45)}
+#f1{top:780px;font-weight:800;font-size:120px;letter-spacing:-.035em}
+#f2{top:930px;font-weight:600;font-size:54px;letter-spacing:-.02em}
+#f3{top:1020px;font-weight:800;font-size:60px;letter-spacing:-.02em;color:#FFD9A8!important}
+#fin .pills{position:absolute;left:0;right:0;top:1170px;display:flex;flex-direction:column;align-items:center;gap:22px}
+#fin .pills .pill{position:relative}
+#fp0{background:#FFD9A8!important}
+#web{top:1560px;font-weight:600;font-size:34px;letter-spacing:-.01em;opacity:.95}
+</style></head><body>
+<div id="stage">
+  <div id="shots"></div>
+  <div id="warm"></div><div id="vig"></div>
+  <div id="shadeT"></div><div id="shade"></div>
+  <div class="pill" id="loc"><span class="em">📍</span>Santa Elena · Medellín</div>
+  <div class="pill" id="brand"><img src="assets/logo-circulo.png">@galeria.casaamiga</div>
+  <div id="cap"></div>
+  <div id="fin">
+    <img class="logo" src="assets/logo-circulo.png">
+    <div class="t" id="f1">Casa Amiga</div>
+    <div class="t" id="f2">Arte que se siente en casa</div>
+    <div class="t" id="f3">Te esperamos <span class="em">🧡</span></div>
+    <div class="pills">
+      <div class="pill" id="fp0"></div>
+      <div class="pill" id="fp1"><span class="em">📍</span>Vereda El Placer, Santa Elena</div>
+      <div class="pill" id="fp2"><span class="em">💬</span>Escríbenos por DM</div>
+    </div>
+    <div class="t" id="web">casa-amiga-henna.vercel.app</div>
+  </div>
+</div>
+<script>
+const DATA = {"FIN": 15.5, "CAPS": [{"w": [["Una", 0.3, 0.567], ["joya", 0.613, 0.892], ["escondida", 0.915, 1.473], ["en", 1.496, 1.554], ["Santa", 1.6, 1.879], ["Elena.", 1.925, 2.343]], "e": "🌿"}, {"w": [["Sigue", 2.506, 2.773], ["la", 2.831, 2.901], ["carretera,", 2.947, 3.551]], "e": ""}, {"w": [["busca", 3.69, 4.015], ["este", 4.05, 4.224], ["letrero", 4.282, 4.723]], "e": ""}, {"w": [["y", 4.909, 4.967], ["entra", 5.048, 5.292], ["por", 5.327, 5.455], ["el", 5.49, 5.548], ["caminito.", 5.606, 6.233]], "e": ""}, {"w": [["Al", 6.395, 6.535], ["final", 6.593, 6.941], ["te", 7.011, 7.103], ["espera", 7.127, 7.452]], "e": ""}, {"w": [["Casa", 7.533, 7.812], ["Amiga:", 7.835, 8.311]], "e": "🏡"}, {"w": [["una", 8.497, 8.717], ["galería", 8.775, 9.17], ["de", 9.228, 9.309], ["arte", 9.356, 9.634], ["y", 9.658, 9.681], ["diseño", 9.739, 10.134]], "e": "🎨"}, {"w": [["en", 10.157, 10.203], ["una", 10.261, 10.401], ["cabaña", 10.447, 10.83], ["de", 10.865, 10.923], ["madera,", 10.97, 11.364]], "e": ""}, {"w": [["con", 11.399, 11.562], ["artistas", 11.62, 12.096], ["locales.", 12.154, 12.676]], "e": ""}, {"w": [["Guarda", 12.862, 13.222], ["este", 13.257, 13.419], ["video", 13.466, 13.791]], "e": "🔖"}, {"w": [["para", 13.837, 14.023], ["tu", 14.081, 14.174], ["próximo", 14.232, 14.662], ["plan.", 14.708, 15.254]], "e": "✨"}], "SH": [["clip", "c-llegada", 0, 2.3, {"off": 3.6}], ["clip", "c-ruta-1", 2.3, 3.65], ["clip", "c-letrero", 3.65, 4.9, {"off": 1.2, "fx": "brightness(1.2) contrast(1.04)"}], ["clip", "c-camino", 4.9, 6.4, {"off": 1.0}], ["clip", "c-llegada", 6.4, 8.4], ["cardclip", "c-gatos", 8.4, 9.3, {"tall": 1}], ["card", "libro", 9.3, 10.15], ["card", "calendario", 10.15, 11.35], ["foto", "retratos", 11.35, 12.8, {"fx": "brightness(1.25) saturate(1.05)"}], ["clip", "c-ruta-2", 12.8, 14.2, {"off": 1.0}], ["foto", "cafe", 14.2, 99, {"z0": 1.1, "z1": 1.0}]], "N": {"c-camino": 196, "c-gatos": 84, "c-letrero": 196, "c-llegada": 223, "c-ruta-1": 121, "c-ruta-2": 121}, "CTA": "🔖 Guárdalo para tu próximo plan"};
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp = (a, b, x) => a + (b - a) * x;
+const back = x => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const XF = .28;                                   // fundido corto entre tomas
+const { FIN, CAPS, SH, N, CTA } = DATA;
+window.DUR = FIN + 4.6;
+$('fp0').innerHTML = CTA;
+const holder = $('shots');
+SH.forEach((s, i) => {
+  const [kind, name, a, b, o = {}] = s;
+  const d = document.createElement('div'); d.className = 'shot';
+  if (kind === 'clip') d.innerHTML = `<img class="v" style="transform-origin:${o.orig || '50% 50%'}">`;
+  if (kind === 'foto') d.innerHTML = `<img class="v" src="assets/s5/fotos/${name}.jpg" style="transform-origin:${o.orig || '50% 50%'}">`;
+  if (kind === 'cardclip') d.innerHTML = `<img class="blur"><div class="card${o.tall ? '' : ' wide'}"><img class="v2"></div>`;
+  if (kind === 'card') d.innerHTML = `<img class="blur" src="assets/s5/fotos/${name}.jpg"><div class="card"><img src="assets/s5/fotos/${name}.jpg" style="object-position:${o.pos || '50% 50%'}"></div>`;
+  holder.appendChild(d); s.el = d;
+});
+const src = (n, f) => `assets/s5/clips/${n}/${String(clamp(f, 1, N[n])).padStart(4, '0')}.jpg`;
+const cap = $('cap'); let capIdx = -2;
+function buildCap(i) { const c = CAPS[i]; cap.innerHTML = c.w.map(w => `<span class="w">${w[0]}</span>`).join('') + (c.e ? `<span class="em">${c.e}</span>` : ''); }
+async function render(t) {
+  await fontsReady;
+  SH.forEach((s, i) => {
+    const [kind, name, a, b, o = {}] = s; const el = s.el;
+    const vis = t >= a - (i ? XF : 0) && t < b + XF;
+    if (!vis) { el.style.display = 'none'; return; }
+    el.style.display = 'block'; el.style.opacity = i ? eio(p(t, a - XF, a)) : 1; el.style.zIndex = i;
+    const u = t - (a - (i ? XF : 0)), len = b - a + XF, k = eio(clamp(u / len));
+    if (kind === 'clip') {
+      const img = el.querySelector('img.v'), f = Math.floor((u + (o.off || 0)) * 30 * (o.rate || 1)) + 1, sn = src(name, f);
+      if (img.getAttribute('src') !== sn) img.setAttribute('src', sn);
+      img.style.transform = `scale(${lerp(o.z0 || 1.07, 1.0, k)})`;                       // zoom lento 1.07 → 1.0
+      if (o.dim) img.style.filter = `blur(${o.dim}px)`;
+      if (o.fx) img.style.filter = o.fx;                                                   // p. ej. aclarar un clip nublado
+    } else if (kind === 'foto') {
+      const dir = i % 2 ? 1 : -1, sc = lerp(o.z0 || 1.12, o.z1 || 1.02, k);                // Ken Burns 1.12 → 1.02
+      el.querySelector('img.v').style.transform = `scale(${sc}) translateX(${dir * lerp(-10, 10, k)}px)`;
+      if (o.fx) el.querySelector('img.v').style.filter = o.fx;
+    } else if (kind === 'cardclip') {
+      const f = Math.floor((u + (o.off || 0)) * 30 * (o.rate || 1)) + 1, sn = src(name, f);
+      el.querySelectorAll('img').forEach(im => { if (im.getAttribute('src') !== sn) im.setAttribute('src', sn); });
+      const c = el.querySelector('.card'), z = eo(p(u, 0, .5));
+      c.style.transform = `translateY(${(1 - z) * 110}px) scale(${lerp(.93, 1, z) * lerp(1, 1.035, k)})`;
+      el.querySelector('.blur').style.transform = `scale(${lerp(1.04, 1.1, k)})`;
+    } else {
+      const c = el.querySelector('.card'), z = eo(p(u, 0, .5));
+      c.style.transform = `translateY(${(1 - z) * 110}px) scale(${lerp(.93, 1, z) * lerp(1, 1.035, k)})`;
+      el.querySelector('.blur').style.transform = `scale(${lerp(1.04, 1.1, k)})`;
+    }
+  });
+  // píldoras
+  { const v = p(t, .45, .95) * (1 - p(t, 3.4, 3.8)); $('loc').style.opacity = v; $('loc').style.transform = `translateX(-50%) translateY(${(1 - eo(p(t, .45, .95))) * -26}px) scale(${lerp(.9, 1, back(p(t, .45, .95)))})`; }
+  { const v = p(t, 4.0, 4.6) * (1 - p(t, FIN - .4, FIN)); $('brand').style.opacity = v; $('brand').style.transform = `translateY(${(1 - eo(p(t, 4.0, 4.6))) * -22}px)`; }
+  // subtítulos: el primer bloque se lee desde el cuadro 0 (gancho)
+  let ci = 0; for (let k = 0; k < CAPS.length; k++) if (t >= CAPS[k].w[0][1] - .12) ci = k;
+  if (t >= FIN - .15) ci = -1;
+  if (ci !== capIdx) { capIdx = ci; if (ci >= 0) buildCap(ci); else cap.innerHTML = ''; }
+  if (ci >= 0) {
+    cap.classList.toggle('hook', ci === 0);
+    const c = CAPS[ci], st = ci === 0 ? -1 : c.w[0][1] - .12, z = p(t, st, st + .22);
+    cap.style.opacity = eo(z); cap.style.transform = `translateY(${(1 - eo(z)) * 26}px) scale(${lerp(.94, 1, eo(z))})`;
+    [...cap.querySelectorAll('.w')].forEach((e, k) => e.classList.toggle('on', t >= c.w[k][1] - .04));
+    const em = cap.querySelector('.em'); if (em) { const lw = c.w[c.w.length - 1][1], ze = p(t, lw, lw + .35); em.style.opacity = ze > 0 ? 1 : 0; em.style.transform = `scale(${ze > 0 ? lerp(.3, 1, back(ze)) : .3})`; }
+  }
+  // cierre: logo con rebote suave y textos escalonados
+  { $('fin').style.opacity = p(t, FIN - .15, FIN + .35); $('shots').style.filter = `blur(${eio(p(t, FIN - .1, FIN + .8)) * 9}px)`;
+    const lg = document.querySelector('#fin .logo'), z = p(t, FIN, FIN + .7); lg.style.transform = `scale(${lerp(.55, 1, back(z))})`; lg.style.opacity = z > 0 ? 1 : 0;
+    const rise = (el, a) => { const z = p(t, a, a + .5); el.style.opacity = z; el.style.transform = `translateY(${(1 - eo(z)) * 40}px)`; };
+    rise($('f1'), FIN + .2); rise($('f2'), FIN + .55); rise($('f3'), FIN + .9);
+    rise($('fp0'), FIN + 1.3); rise($('fp1'), FIN + 1.55); rise($('fp2'), FIN + 1.8); rise($('web'), FIN + 2.1); }
+  await Promise.all([...document.images].filter(i => i.getAttribute('src') && !i.complete).map(i => i.decode().catch(() => { })));
+}
+window.render = render;
+const fontsReady = Promise.all([document.fonts.load('800 70px Inter'), document.fonts.load('600 36px Inter'), document.fonts.load('70px AppleEmoji', '🐾🌿🪴🎁🔖✨🏡🎨💬📍🧡🌲'), document.fonts.load('70px AppleEmoji2', '☕🐶🥹')]);
+</script></body></html>
