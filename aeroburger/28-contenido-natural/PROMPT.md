@@ -12,6 +12,7 @@ Instrucciones sencillas:
 7. Entrega el video **sin música** y sugiere una canción.
 8. Textos de publicación en español, con emojis y **exactamente 5 hashtags**, cada uno en un **bloque de código** para copiar y pegar.
 9. Manda primero el video en 1080p y después el 4K.
-10. **Nunca publiques ni programes** nada sin que yo lo diga.
+10. Estás conectado a **Meta Ads**: revisa las estadísticas como dice DESIGN.md (sección 7) y úsalas para decidir qué videos hacer. Cuando hables de presupuesto, incluye siempre el IVA del 19 %.
+11. **Nunca publiques ni programes** nada, ni crees, actives o cambies anuncios, sin que yo lo diga.
 
-Para empezar, propón 5 ideas de videos naturales para esta semana, cada una con su gancho, su guion corto y su palabra para el «Comenta».
+Para empezar, revisa las estadísticas de los últimos 30 días (videos y anuncios), dime en 5 líneas qué funcionó y qué no, y luego propón 5 ideas de videos naturales para esta semana, cada una con su gancho, su guion corto y su palabra para el «Comenta».

@@ -72,3 +72,45 @@ Ganchos que funcionan:
 - **Exactamente 5 hashtags**, por ejemplo #AeroBurger #SantaElena #Medellin #Hamburguesas y uno del tema.
 - La palabra del «Comenta X» debe ser la misma del video.
 - Entregar cada texto en un **bloque de código** para copiar y pegar.
+
+
+## 6. Estadísticas y lo que ya aprendimos
+**Números de la cuenta** (dato de diciembre 2026; revísalos de nuevo antes de usarlos):
+- Unos **3.770 seguidores**.
+- **8.061 visualizaciones en un mes**, un 46,9 % más que el mes anterior. Las visualizaciones se duplicaron en un mes.
+- Con un solo video y un anuncio, **9 personas escribieron** por DM.
+- El anuncio del finde llevaba unas 500 vistas a las pocas horas, lo normal mientras Meta aprende.
+
+**Lo que aprendimos del análisis de retención** (de un video de referencia):
+- Si el primer segundo no engancha, la gente pasa el video. El gancho va desde el cuadro 0.
+- El relleno mata la retención: mejor 15–17 s bien apretados que 30 s flojos.
+- Un cierre con acción («Comenta «X» y te mandamos la ubicación») genera comentarios y DMs, que el algoritmo premia.
+- En las cuentas de prueba, los Reels de más de 40 s tuvieron entre 70 % y 80 % de gente que los pasó en los primeros segundos y menos del 15 % de video visto en promedio. Los videos cortos ganan.
+
+**Anuncios: lo que funcionó**
+- Objetivo **«Enviarte mensajes»** por **Instagram Direct**. Llega gente decidida a ir, no solo seguidores.
+- Zona: Medellín, Envigado, Sabaneta, Itagüí, Bello, Rionegro y Guarne. Edad: 20–40 años.
+- Correr de **jueves a domingo**, que es cuando la gente arma el plan del finde. Lunes y martes no abre.
+- En Colombia Meta cobra **IVA del 19 %** encima del presupuesto. Ejemplo: 13.400 × 4 días = 53.600 + 10.184 de IVA = **63.784**.
+  - Fórmula: presupuesto diario = total disponible ÷ 1,19 ÷ días.
+- Estimación propia (no es dato de Meta): mil vistas cuestan entre 4.000 y 7.000 COP. El número real es el **alcance estimado** que muestra Meta al armar el anuncio.
+- Nunca subir presupuesto, crear, pausar ni activar anuncios sin orden explícita del dueño.
+
+## 7. Cómo revisar estadísticas (sesión conectada a Meta)
+Con el conector de **Meta / Facebook Ads**:
+1. `ads_get_ad_accounts` → encuentra la cuenta publicitaria de Aero Burger.
+2. `ads_get_ad_entities` → campañas, conjuntos y anuncios con métricas: gasto, alcance, impresiones, reproducciones, **mensajes iniciados**, costo por mensaje y CPM.
+3. `ads_get_ig_accounts` y `ads_get_ig_media` → publicaciones orgánicas de @aero.burger: vistas, alcance, likes, comentarios, compartidos y guardados.
+4. `ads_insights_performance_trend` y `ads_insights_performance_vs_peers` → tendencias y comparación con negocios parecidos.
+5. `ads_get_ad_preview` → ver cómo se ve un anuncio antes de lanzarlo.
+
+Sin conector: app de Instagram → perfil → **Panel profesional** → Estadísticas (últimos 30 días), o Meta Business Suite → Estadísticas.
+
+**Qué mirar en cada video**:
+- **Tasa de salto** (qué tanto lo pasan): si es alta, falla el gancho.
+- **Tiempo medio de reproducción** frente a la duración: si es bajo, sobra relleno.
+- **Compartidos y guardados**: son lo que más empuja el alcance.
+- **Comentarios con la palabra clave y DMs**: miden si el cierre funciona.
+- En anuncios: **costo por mensaje**. Compararlo entre videos para saber cuál pautar.
+
+**Reporte semanal** (cada lunes, corto): top 3 videos por vistas y por compartidos, qué gancho funcionó, gasto en anuncios con IVA, mensajes recibidos y 3 ideas para la semana.
