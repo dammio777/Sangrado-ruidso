@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · estilo ORGÁNICO (referencia de la dueña, 20 dic): tomas reales con cortes secos, frase grande en
+     Bebas Neue color crema que aparece línea por línea, frase corta entre paréntesis arriba, sin voz,
+     cierre con el ícono de Instagram + @galeria.casaamiga.
+     NO editar los ca-org-*.html: se generan con  python3 tools/build_org.py  a partir de este archivo.
+     Render: bash par_render.sh ca-org-<nombre>.html salida-muda.mp4 4 60 -->
+<link rel="stylesheet" href="assets/local.css">
+<style>
+@font-face{font-family:'Bebas';src:url('assets/fonts/BebasNeue-Regular.ttf')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#2a1a10}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#2a1a10;font-family:'Bebas',sans-serif;-webkit-font-smoothing:antialiased}
+#shots{position:absolute;inset:0;isolation:isolate;z-index:0}
+.shot{position:absolute;inset:0;opacity:0;overflow:hidden;display:none}
+.shot img.v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+/* luz natural: velo cálido muy leve, viñeta suave y grano fino de película */
+#warm{position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(242,170,80,.06);mix-blend-mode:soft-light}
+#vig{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 100% 75% at 50% 45%,rgba(30,16,6,0) 62%,rgba(30,16,6,.26) 100%)}
+#grain{position:absolute;inset:-60px;z-index:2;pointer-events:none;background:url('assets/grain.png');opacity:.07;mix-blend-mode:overlay}
+/* velo suave detrás del texto, solo en fotos claras (DIM) */
+#tint{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse 95% 42% at 50% 36%,rgba(30,16,6,.46),rgba(30,16,6,.18) 60%,rgba(30,16,6,0) 85%)}
+/* frase grande (crema, condensada, mayúsculas) */
+#big{position:absolute;left:60px;right:60px;top:560px;z-index:5;text-align:center;color:#F4F0C6;font-size:150px;line-height:.9;letter-spacing:.004em;text-transform:uppercase;text-shadow:0 2px 22px rgba(30,16,6,.28)}
+#big .l{display:block;opacity:0;will-change:transform,filter,opacity}
+/* frase entre paréntesis */
+#paren{position:absolute;left:50px;right:50px;top:440px;z-index:5;text-align:center;color:#fff;font-size:66px;line-height:1;letter-spacing:.01em;opacity:0;text-shadow:0 2px 16px rgba(30,16,6,.35)}
+/* firma pequeña arriba a la derecha */
+#sig{position:absolute;right:66px;top:250px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:10px;opacity:0}
+#sig svg{width:54px;height:54px}
+#sig span{color:#fff;font-size:36px;letter-spacing:.03em;text-shadow:0 2px 12px rgba(30,16,6,.35)}
+/* cierre */
+#fin{position:absolute;inset:0;z-index:7;opacity:0;background:rgba(28,16,8,.46)}
+#ig{position:absolute;left:50%;top:760px;width:190px;height:190px;margin-left:-95px}
+#ig .g{opacity:0}
+#fh{position:absolute;left:0;right:0;top:990px;text-align:center;color:#fff;font-size:76px;letter-spacing:.03em}
+#fw{position:absolute;left:0;right:0;top:1090px;text-align:center;color:#F4F0C6;font-size:44px;letter-spacing:.05em;opacity:.9}
+</style></head><body>
+<div id="stage">
+  <div id="shots"></div>
+  <div id="warm"></div><div id="vig"></div><div id="grain"></div><div id="tint"></div>
+  <div id="sig"><svg viewBox="0 0 100 100"><rect x="8" y="8" width="84" height="84" rx="24" fill="none" stroke="#fff" stroke-width="8"/><circle cx="50" cy="50" r="19" fill="none" stroke="#fff" stroke-width="8"/><circle cx="74" cy="26" r="5.5" fill="#fff"/></svg><span>@GALERIA.CASAAMIGA</span></div>
+  <div id="paren"></div>
+  <div id="big"></div>
+  <div id="fin">
+    <svg id="ig" viewBox="0 0 100 100">
+      <defs><radialGradient id="gr" cx="28%" cy="108%" r="140%"><stop offset="0" stop-color="#FFD776"/><stop offset=".12" stop-color="#F3A554"/><stop offset=".32" stop-color="#F13F79"/><stop offset=".6" stop-color="#C32AA3"/><stop offset=".9" stop-color="#5B51D8"/></radialGradient></defs>
+      <g class="w"><rect x="8" y="8" width="84" height="84" rx="24" fill="none" stroke="#fff" stroke-width="7"/><circle cx="50" cy="50" r="19" fill="none" stroke="#fff" stroke-width="7"/><circle cx="74" cy="26" r="5" fill="#fff"/></g>
+      <g class="g"><rect x="8" y="8" width="84" height="84" rx="24" fill="none" stroke="url(#gr)" stroke-width="7"/><circle cx="50" cy="50" r="19" fill="none" stroke="url(#gr)" stroke-width="7"/><circle cx="74" cy="26" r="5" fill="url(#gr)"/></g>
+    </svg>
+    <div id="fh">@GALERIA.CASAAMIGA</div>
+    <div id="fw">CASA-AMIGA-HENNA.VERCEL.APP</div>
+  </div>
+</div>
+<script>
+const DATA = {"FIN": 9.57, "LINES": [["Tu mascota", 0], ["convertida en", 0.5], ["obra de arte", 1.0]], "OUT": 4.4, "PAREN": ["(comenta RETRATO y te contamos cómo)", 4.45], "SH": [["foto", "retrato-pastor", 0, 1.6], ["foto", "retratos-pared", 1.6, 3.0], ["foto", "retrato-bulldog", 3.0, 4.4], ["foto", "retrato-husky", 4.4, 5.8], ["foto", "retratos", 5.8, 7.2, {"fx": "brightness(1.18)"}], ["foto", "retratos-2", 7.2, 8.4, {"fx": "brightness(1.18)"}], ["clip", "c-letrero", 8.4, 9.57, {"off": 1.3, "fx": "brightness(1.2) contrast(1.04)", "z0": 1.42, "z1": 1.34, "orig": "58% 42%"}], ["foto", "retratos-pared", 9.57, 99]], "N": {"c-letrero": 196}, "SIZE": null, "TAIL": 3.2, "DIM": 1};
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const lerp = (a, b, x) => a + (b - a) * x;
+const back = x => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const XF = .1;                                    // casi corte seco, como en la referencia
+const { FIN, LINES, OUT, PAREN, SH, N, SIZE, TAIL, DIM } = DATA;
+window.DUR = FIN + (TAIL || 3.4);
+if (SIZE) $('big').style.fontSize = SIZE + 'px';
+$('big').innerHTML = LINES.map(l => `<span class="l">${l[0]}</span>`).join('');
+$('paren').textContent = PAREN[0];
+const holder = $('shots');
+SH.forEach(s => {
+  const [kind, name, a, b, o = {}] = s;
+  const d = document.createElement('div'); d.className = 'shot';
+  d.innerHTML = kind === 'clip' ? `<img class="v" style="transform-origin:${o.orig || '50% 50%'}">` : `<img class="v" src="assets/s5/fotos/${name}.jpg" style="transform-origin:${o.orig || '50% 50%'}">`;
+  holder.appendChild(d); s.el = d;
+});
+const src = (n, f) => `assets/s5/clips/${n}/${String(clamp(f, 1, N[n])).padStart(4, '0')}.jpg`;
+async function render(t) {
+  await fontsReady;
+  SH.forEach((s, i) => {
+    const [kind, name, a, b, o = {}] = s; const el = s.el;
+    const vis = t >= a - (i ? XF : 0) && t < b + XF;
+    if (!vis) { el.style.display = 'none'; return; }
+    el.style.display = 'block'; el.style.opacity = i ? p(t, a - XF, a) : 1; el.style.zIndex = i;
+    const u = t - a, k = clamp(u / (b - a));
+    const img = el.querySelector('img.v');
+    if (kind === 'clip') {
+      const sn = src(name, Math.floor((Math.max(0, u) + (o.off || 0)) * 30) + 1);
+      if (img.getAttribute('src') !== sn) img.setAttribute('src', sn);
+      img.style.transform = `scale(${lerp(o.z0 || 1.04, o.z1 || 1.0, k)})`;
+    } else {
+      img.style.transform = `scale(${lerp(o.z0 || 1.08, o.z1 || 1.0, k)})`;            // acercamiento lento, sin paneo
+    }
+    if (o.fx) img.style.filter = o.fx;
+  });
+  // grano: se mueve cada cuadro
+  { const f = Math.floor(t * 24); $('grain').style.transform = `translate(${(f * 37) % 60 - 30}px,${(f * 53) % 60 - 30}px)`; }
+  // frase grande: cada línea entra con fundido y desenfoque; la primera ya se lee en el cuadro 0
+  [...$('big').children].forEach((e, i) => {
+    const a = LINES[i][1], z = i === 0 ? 1 : eo(p(t, a, a + .38)), out = p(t, OUT, OUT + .3);
+    e.style.opacity = z * (1 - out);
+    e.style.filter = `blur(${(1 - z) * 14 + out * 10}px)`;
+    e.style.transform = `translateY(${(1 - z) * 22}px)`;
+  });
+  // velo detrás del texto
+  $('tint').style.opacity = (DIM || 0) * Math.max(1 - p(t, OUT, OUT + .3), .7 * eo(p(t, PAREN[1], PAREN[1] + .4))) * (1 - p(t, FIN - .2, FIN + .2));
+  // paréntesis
+  { const z = eo(p(t, PAREN[1], PAREN[1] + .4)) * (1 - p(t, FIN - .2, FIN + .2)); $('paren').style.opacity = z; $('paren').style.filter = `blur(${(1 - z) * 8}px)`; }
+  // firma: aparece rápido y se queda hasta el cierre
+  $('sig').style.opacity = .92 * p(t, .25, .6) * (1 - p(t, FIN - .2, FIN + .2));
+  // cierre: velo, ícono de Instagram blanco → degradado → blanco, cuenta y web
+  { $('fin').style.opacity = p(t, FIN - .1, FIN + .45); $('shots').style.filter = `blur(${eio(p(t, FIN, FIN + .7)) * 6}px)`;
+    const ig = $('ig'), z = p(t, FIN + .1, FIN + .6); ig.style.transform = `scale(${lerp(.6, 1, back(z))})`; ig.style.opacity = z > 0 ? 1 : 0;
+    ig.querySelector('.g').style.opacity = eio(p(t, FIN + .9, FIN + 1.3)) * (1 - eio(p(t, FIN + 2.4, FIN + 2.8)));
+    const rise = (el, a, top) => { const z = p(t, a, a + .45); el.style.opacity = z * (top || 1); el.style.transform = `translateY(${(1 - eo(z)) * 30}px)`; };
+    rise($('fh'), FIN + .45); rise($('fw'), FIN + .75, .9); }
+  await Promise.all([...document.images].filter(i => i.getAttribute('src') && !i.complete).map(i => i.decode().catch(() => { })));
+}
+window.render = render;
+const fontsReady = document.fonts.load('150px Bebas', 'ÁÉÍÓÚÑ¿?()');
+</script></body></html>
