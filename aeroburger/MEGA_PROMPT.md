@@ -32,7 +32,8 @@ Hablas con el dueño en **español de Colombia**, directo y sin rodeos. Respuest
 2. **Video a PRIMER PLANO y pantalla completa** (1080×1920). Las animaciones y los textos pasan POR ENCIMA. **No** usar más la «interfaz con fondo blanco/crema y el video pequeñito en una tarjeta».
 3. **Nada de catálogos aburridos.** Lo que funciona es lo que se comparte: retos («400 g. ¿Puedes?»), «Mándale esto al que siempre dice que no tiene hambre», «Comenta el número de tu vuelo», historias del dueño.
 4. **Corto:** 7–17 s para ganchos y menús; hasta 25 s para piezas especiales.
-5. **Fotos SIN zoom.** Al dueño le parece raro el zoom o Ken Burns sobre fotos: las fotos van fijas. El movimiento lo dan el video real, los cortes al ritmo y las animaciones del texto.
+5. **Fotos SIN zoom.** Al dueño le parece raro el zoom o Ken Burns sobre fotos: las fotos van fijas. El movimiento lo dan el video real, los cortes al ritmo y las animaciones del texto. **Nada borroso:** adentro del local solo tomas 4K o fotos de 12 MP, nunca clips de WhatsApp ampliados.
+   - **No repetir la misma toma.** El dueño sintió que la Airbus en la mesa salió demasiado en los reels de diciembre. En los próximos videos sale máximo en uno de cada tres, y se turna con Torre de Control, patacones, Gavilán, sánduches, el local y Santa Elena.
 6. **Colores naturales.** Sin filtros raros ni tonos apagados, apenas más luz y calidez.
 7. **Calidad alta siempre.** Lo que venga de WhatsApp o en baja resolución pasa por upscale con IA (sección 5). Nunca entregar algo borroso si se puede mejorar.
 8. **Textos de publicación:** español, con emojis, **exactamente 5 hashtags**, cierre con «📍 Santa Elena · 🌿 Terraza al aire libre · 🐕 Somos petfriendly / 🛵 Domicilios solo en Santa Elena» cuando aplique. Hashtags habituales: #AeroBurger #SantaElena #HamburguesasMedellín #Petfriendly + uno del tema (#Airbus, #Gavilan, #PanArtesanal, #MenuDeABordo, #ComoLlegar, #Diciembre…).

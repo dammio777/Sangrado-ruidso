@@ -1,13 +1,13 @@
 """Video F · «Solo íbamos a dar una vuelta»: clips de día estabilizados, letra Bebas Neue amarillo pálido y cortes al golpe de la canción.
-   Clips: OUT/v_1..4.mp4 (estabilizar.sh). La canción se pone aparte: no va en el repositorio."""
+   Clips: OUT/v_1 y v_2 (estabilizar.sh), v_7 y v_8 (nitido.py: adentro, sin vibración). Todo lo de adentro sale de 4K o 12 MP. La canción se pone aparte: no va en el repositorio."""
 from base import *
 OUT=os.environ.get('OUT',AQUI+'/../salida'); BB=AQUI+'/../fuentes/BebasNeue.ttf'; CL=AB+'/25-biblioteca-hd/clips/'; AM=(238,240,178); DUR=12.96; N=int(DUR*FPS)
-T1,T2,T3,T4,T5,T6,T7=.995,3.24,4.74,6.23,7.72,8.46,9.20; T8,TF=10.68,2.49   # golpes de la canción desde 1:12,598; TF: cambia la frase; T8: cierre
-ruta=Clip(OUT+'/v_1.mp4',.05); letrero=Clip(OUT+'/v_2.mp4',.36); mural=Clip(OUT+'/v_3.mp4',.0); entrada=Clip(OUT+'/v_4.mp4',.0); luna=Clip(OUT+'/v_6.mp4',.0)
+T1,T2,T3,T4,TM,T5,T6,T7=.995,3.24,4.74,6.23,6.97,7.72,8.46,9.20; T8,TF=10.68,2.49   # golpes de la canción desde 1:12,598; TF: cambia la frase; T8: cierre
+ruta=Clip(OUT+'/v_1.mp4',.05); letrero=Clip(OUT+'/v_2.mp4',.36); mural=Clip(OUT+'/v_7.mp4',.0); entrada=Clip(OUT+'/v_8.mp4',.0)
 def foto(p,x=.5):
     """foto fija a pantalla completa, sin movimiento"""
     im=cv2.imread(AB+p)[...,::-1]; h,w=im.shape[:2]; a=int(h*9/16); x0=int(max(0,min(w-a,w*x-a/2))); return cv2.resize(im[:,x0:x0+a],(int(W*S),int(H*S)),interpolation=cv2.INTER_AREA)
-torre=foto('/32-afiches-emojis/fotos/v_torre.jpg'); patacones=foto('/32-afiches-emojis/fotos/v_patacones.jpg'); burger=foto('/18-regalo/assets/airbus_sr.png',.43)
+mesas=foto('/29-santa-elena/fotos/mesas.jpg'); helice=foto('/29-santa-elena/fotos/helice.jpg'); torre=foto('/32-afiches-emojis/fotos/v_torre.jpg'); patacones=foto('/32-afiches-emojis/fotos/v_patacones.jpg'); burger=foto('/18-regalo/assets/airbus_sr.png',.43)
 LIN=['SOLO ÍBAMOS','A DAR UNA VUELTA','POR SANTA ELENA']
 def letras(c,t,x,y,sz,t0,ahora,paso=.022,dur=.34,tr=-.035,col=AM,grueso=.012,al='c',sombra=.30,a=1.,fin=None):
     """letra por letra, de izquierda a derecha, como el video de referencia; trazo leve para dar peso"""
@@ -42,7 +42,8 @@ def cuadro(i):
     elif t<T2: im=verde(letrero(t-T1),1.30,1.12,1.15,.05,.60)
     elif t<T3: im=verde(mural(t-T2),1.16,1.08,1.28,.10,.45)
     elif t<T4: im=verde(entrada(t-T3),1.16,1.08,1.20,.12)
-    elif t<T5: im=color(luna(t-T4),1.12,1.08,1.02,.04)
+    elif t<TM: im=verde(mesas,1.22,1.08,1.18,.12)
+    elif t<T5: im=color(helice,1.12,1.06,.86,.06)
     elif t<T6: im=color(torre,1.04,1.03,1.04,.02)
     elif t<T7: im=color(patacones,1.04,1.03,1.04,.02)
     else: im=color(burger,1.02,1.04,1.04,.0)
