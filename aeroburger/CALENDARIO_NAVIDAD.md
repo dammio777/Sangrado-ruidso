@@ -2,7 +2,7 @@
 
 Un reel diario a las **11:00 a. m. (America/Bogota)**, siempre antes de las 12, incluidos lunes y martes. **El 24, el 31 y el 1 no se publica nada.** Reemplaza el calendario anterior.
 
-Estado al 22 dic: **sin programar**. Falta reconectar Metricool (marca Aero Burger, blogId 8183956, ver `MEGA_PROMPT.md` §8). Al conectarlo, revisar primero con `getScheduledPosts` si hay algo viejo programado: el conector no borra, eso se hace en la web de Metricool. En vidIQ solo está conectada otra cuenta, que no es la del restaurante: no usarla.
+Estado al 22 dic: **los 11 reels del 23 dic al 5 ene están programados en Metricool** (cuenta nueva, marca Aero Burger, blogId **9157996**, publicación automática, tipo Reel, con descripción). Plan gratis: 20 publicaciones al mes. La cuenta anterior (blogId 8183956) ya no abre desde el conector: si quedó algo viejo programado ahí, se borra en la web de Metricool. En vidIQ solo está conectada otra cuenta, que no es la del restaurante: no usarla.
 
 | Día | Reel | Archivo |
 |---|---|---|
@@ -21,7 +21,7 @@ Estado al 22 dic: **sin programar**. Falta reconectar Metricool (marca Aero Burg
 
 Los archivos son 1080×1920 y están en `IG/`: Instagram no recibe 4K por programación. El del 22 dic se sube a mano.
 
-«Una vuelta» va con «Be Like a Woman» (Chris Rainbow) desde el 1:12,6, la misma parte de la referencia, con los cortes al golpe. Ese archivo **no se sube al repositorio** por derechos: al programarlo se le pasa a Metricool con un enlace temporal. Riesgo: Instagram puede silenciarlo. Tomas nuevas desde el 22 de diciembre: el letrero sale al segundo 1.
+«Una vuelta» va con «Be Like a Woman» (Chris Rainbow) desde el 1:12,6, la misma parte de la referencia, con los cortes al golpe. Ese archivo **no se sube al repositorio** por derechos: Metricool ya guardó su copia. Riesgo: Instagram puede silenciarlo. Tomas nuevas desde el 22 de diciembre: el letrero sale al segundo 1.
 
 Los afiches de platos no van en reels: se publican a mano en historias (`32-afiches-emojis/out/historia_1` a `historia_9`, con emojis de Apple e ingredientes).
 

@@ -102,7 +102,7 @@ El repositorio de trabajo tiene una carpeta por proyecto: `aeroburger/01-…` a 
 
 ## 8. Metricool (programación de Instagram)
 
-- **Marca:** Aero Burger · **blogId 8183956** · zona horaria **America/Bogota**. Solo Instagram.
+- **Marca:** Aero Burger · **blogId 9157996** (cuenta nueva desde el 22 dic 2026; la anterior era 8183956) · zona horaria **America/Bogota**. Solo Instagram.
 - **Herramientas del conector:**
   - `createScheduledPost` para crear.
   - `updateScheduledPost` para editar: exige el contenido completo, cambia el id y conserva el uuid.
