@@ -8,8 +8,8 @@ except FileNotFoundError: pass
 def camara():
     """claves de cámara: t, objetivo, distancia, rumbo, cabeceo"""
     import papel as P; from scipy.interpolate import PchipInterpolator as I
-    AR=P.xy(-75.5030,6.2806); FI=tuple(P.RUTA[P.NF]); AE=tuple(P.RUTA[-1]); C=((AR[0]+AE[0])/2+250,(AR[1]+AE[1])/2+500)
-    K=[(0.0,C,8600,14,-52),(1.9,C,8000,8,-50),(3.6,AR,2500,-14,-38),(7.4,AR,2150,14,-37),(8.9,FI,2300,28,-40),(10.7,FI,2100,46,-39),(12.3,AE,2050,28,-38),(17.0,AE,1800,6,-37),(18.6,C,9300,-4,-60),(20.2,C,9100,-4,-60)]
+    AR=P.xy(-75.5030,6.2806); FI=tuple(P.RUTA[P.NF]); AE=tuple(P.RUTA[-1]); C=((AR[0]+AE[0])/2+250,(AR[1]+AE[1])/2+500); C2=((AR[0]+AE[0])/2+80,(AR[1]+AE[1])/2+620)
+    K=[(0.0,C,8600,14,-52),(1.9,C,8000,8,-50),(3.6,AR,2500,-14,-38),(7.4,AR,2150,14,-37),(8.9,FI,2300,28,-40),(10.7,FI,2100,46,-39),(12.3,AE,2050,28,-38),(17.0,AE,1800,6,-37),(18.6,C2,11900,-3,-61),(20.2,C2,11600,-3,-61)]
     T=[k[0] for k in K]; f=[I(T,[v(k) for k in K]) for v in (lambda k:k[1][0],lambda k:k[1][1],lambda k:math.log(k[2]),lambda k:math.radians(k[3]),lambda k:math.radians(k[4]))]
     zt=I(T,[P.alt(*k[1]) for k in K]); sr=I([0,3.6,4.2,7.3,8.9,10.6,12.2,20.2],[0,0,.001,.06*P.RL[P.NF],P.RL[P.NF],P.RL[P.NF]+1,P.RL[-1],P.RL[-1]])
     def cam(t):

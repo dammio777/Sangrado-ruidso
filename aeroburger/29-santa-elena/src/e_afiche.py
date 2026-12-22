@@ -160,10 +160,10 @@ def flores(c,t,p,e,C,mix):
     degradado(c,1560,1920,0,.30+.25*e)
 def textos(c,t,e):
     texto(c,'Santa Elena',540,322,'Bold',172,tr=-.04,sombra=.22,halo=40)
-    for tx,a,b in (('De mañana, neblina.',-9,4.1),('De tarde, montaña.',4.5,8.1),('De noche, Aero Burger.',8.6,13.7)):
+    for tx,a,b in (('De mañana, neblina.',-9,4.1),('De tarde, montaña.',4.5,8.1),('De noche, Aero Burger.',8.6,10.75)):
         if a<=t<b+.3: palabras(c,tx,540,412,a,t,'Medium',56,.10,.6,sombra=.3,fin=b)
     if t>14.1: palabras(c,'De mañana, neblina.',540,412,14.15,t,'Medium',56,.10,.6,sombra=.3)
-    if 10.2<=t<13.9: palabras(c,'Comenta «luna»',540,1716,10.3,t,'SemiBold',72,.08,sombra=.6,fin=13.5); palabras(c,'y te mandamos la ubicación',540,1776,10.6,t,'Medium',40,.05,sombra=.6,fin=13.5)
+    if 10.9<=t<13.9: palabras(c,'Comenta «luna»',540,424,11.0,t,'SemiBold',84,.08,sombra=.45,fin=13.5,tr=-.03); palabras(c,'y te mandamos la ubicación',540,490,11.25,t,'Medium',44,.05,sombra=.45,fin=13.5)
 if __name__=='__main__':
     if sys.argv[1:2]==['hoja']: hoja('e_afiche','cuadro',[float(x) for x in sys.argv[3:]],sys.argv[2],5,432)
     else: rinde('e_afiche','cuadro',N,OUT+'/e_mudo.mp4')

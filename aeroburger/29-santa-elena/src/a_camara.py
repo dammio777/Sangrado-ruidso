@@ -12,7 +12,10 @@ K=[(-.5,-75.6015,6.2035,2290,-75.5835,6.2380,-.36, .00),
 T=[k[0] for k in K]; P=np.array([xy(k[1],k[2])+(k[3],)+xy(k[4],k[5])+(k[6],k[7]) for k in K]); CS=CubicSpline(T,P)
 def cam(t):
     x,y,z,lx,ly,p,r=CS(t); return x,y,z,math.atan2(lx-x,-(ly-y)),p,r
-def cuadro(i,W=1080,HT=1920,ss=1.0): t=i/FPS; return render(*cam(t),vf=60,W=W,HT=HT,ss=ss,cl=(2290,2600,.66),wind=t*26)
+def nubes(t):
+    """poca nube sobre la ciudad (el cruce dura medio segundo); más nube al llegar a la montaña"""
+    u=min(max((t-3.0)/2.4,0),1); return 1.25+(.66-1.25)*u*u*(3-2*u)
+def cuadro(i,W=1080,HT=1920,ss=1.0): t=i/FPS; return render(*cam(t),vf=60,W=W,HT=HT,ss=ss,cl=(2290,2600,nubes(t)),wind=t*26)
 def proyecta(t,p,W=1080,HT=1920,vf=60):
     x,y,z,yaw,pi,ro=cam(t); f=HT/2/math.tan(math.radians(vf)/2); dx,dy,dz=p[0]-x,p[1]-y,p[2]-z; fw=dx*math.sin(yaw)-dy*math.cos(yaw); rt=dx*math.cos(yaw)+dy*math.sin(yaw)
     cp,sp=math.cos(pi),math.sin(pi); q=fw*cp+dz*sp; b=-fw*sp+dz*cp

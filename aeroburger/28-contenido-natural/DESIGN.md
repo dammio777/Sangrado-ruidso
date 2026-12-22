@@ -114,3 +114,51 @@ Sin conector: app de Instagram → perfil → **Panel profesional** → Estadís
 - En anuncios: **costo por mensaje**. Compararlo entre videos para saber cuál pautar.
 
 **Reporte semanal** (cada lunes, corto): top 3 videos por vistas y por compartidos, qué gancho funcionó, gasto en anuncios con IVA, mensajes recibidos y 3 ideas para la semana.
+
+## 8. Línea «Santa Elena»: contenido orgánico, estético y turístico
+**La idea**: primero vendemos el plan (la montaña, el frío, la tarde sin afán) y Aero Burger aparece como el lugar donde termina. Se comparte más un video del destino que un anuncio de comida.
+
+**Reglas de estilo**
+- Una sola idea visual por video, llevada hasta el final. Si se puede explicar en una frase, sirve.
+- Letra blanca, Inter Display, pocas palabras y grandes. Máximo dos líneas en pantalla.
+- El texto vive **dentro** de la escena: detrás de un árbol, pegado a un objeto, dibujado en el mapa.
+- Color natural. Se corrige la luz, no se inventa.
+- Clips a **velocidad real**. Los movimientos de cámara fuertes solo van en gráficos, nunca en la comida.
+- Los datos que se dibujan son reales: relieve, vías, edificios, alturas y horas de grabación.
+- **Zona segura**: nada importante por debajo de y = 1580 ni por encima de y = 200 (en 1080 × 1920).
+
+**Datos turísticos que se pueden usar**
+- Santa Elena queda en la montaña, al oriente de Medellín. Es la cuna de los **silleteros**, y su cultura es Patrimonio Cultural Inmaterial de la Nación.
+- **Parque Arví**: senderos entre bosque; se llega en metrocable (líneas K y L).
+- Buses desde la **Placita de Flórez**.
+- Altura según el relieve: Medellín unos 1.480 m, Aero Burger unos 2.590 m.
+- No decir temperaturas, ni precios u horarios de otros sitios: cambian.
+
+**Ideas que faltan por grabar** (con celular, vertical, 5–10 s cada una, quieto y sin zoom)
+- Neblina entrando a la terraza, atardecer, lluvia en el techo.
+- Flores y una finca silletera (con permiso).
+- Un perro echado en la terraza. Gente llegando, primera mordida, risas en la mesa (con permiso).
+- El camino subiendo desde Medellín, visto desde el carro (que grabe el copiloto).
+- Un avión de verdad pasando por encima.
+
+## 9. Catálogo de animaciones
+Código en `aeroburger/29-santa-elena/src/`. Todo se puede volver a sacar en 4K con `ESC=2`.
+
+| Animación | Para qué sirve | Archivo |
+|---|---|---|
+| **Vuelo 3D real** (ventana de avión, ciudad, nubes, altímetro) | Ganchos de viaje: «Próximo destino: …» | `a_vuelo.py`, `a_camara.py`, `geo/vuelo.py` |
+| **Palabra dentro del paisaje** (detrás de árboles, cables y letrero) | Videos calmados con material real | `b_afan.py` |
+| **Etiquetas pegadas a objetos** (siguen la cámara) | Mostrar detalles del lugar o los ingredientes de un plato | `c_escondido.py`, `sigue.py` |
+| **Trazo de luz** que dibuja la forma de un objeto | Revelar algo escondido (la repisa que es un avión) | `c_escondido.py` |
+| **Luces sobre un mural** | Darle vida a una pared pintada | `c_escondido.py` |
+| **Mapa de papel** con ruta que se pinta | Planes, rutas, «cómo llegar» | `d_mapa.py`, `geo/papel.py` |
+| **Afiche vivo** (día, tarde y noche en bucle perfecto) | Publicación bonita para guardar; también sirve de portada | `e_afiche.py` |
+| **Palabra por palabra** (sube y enfoca con la voz) | Subtítulos de cualquier video | `base.py`, función `palabras` |
+
+**Cuándo usar cuál**
+- ¿Quieres alcance? Vuelo 3D o trazo de luz: sorprenden en el primer segundo.
+- ¿Quieres guardados? Mapa de papel o afiche vivo.
+- ¿Quieres que se sienta el lugar? Palabra dentro del paisaje, con sonido natural.
+- No repetir la misma animación dos veces en la misma semana.
+
+**Créditos de los mapas** (ponerlos en el texto cuando salga el vuelo o el mapa): «Mapa: datos Copernicus Sentinel, OpenStreetMap y Overture».
