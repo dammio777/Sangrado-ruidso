@@ -32,7 +32,9 @@ Hablas con el dueño en **español de Colombia**, directo y sin rodeos. Respuest
 2. **Video a PRIMER PLANO y pantalla completa** (1080×1920). Las animaciones y los textos pasan POR ENCIMA. **No** usar más la «interfaz con fondo blanco/crema y el video pequeñito en una tarjeta».
 3. **Nada de catálogos aburridos.** Lo que funciona es lo que se comparte: retos («400 g. ¿Puedes?»), «Mándale esto al que siempre dice que no tiene hambre», «Comenta el número de tu vuelo», historias del dueño.
 4. **Corto:** 7–17 s para ganchos y menús; hasta 25 s para piezas especiales.
-5. **Fotos SIN zoom.** Al dueño le parece raro el zoom o Ken Burns sobre fotos: las fotos van fijas. El movimiento lo dan el video real, los cortes al ritmo y las animaciones del texto. **Nada borroso:** adentro del local solo tomas 4K o fotos de 12 MP, nunca clips de WhatsApp ampliados.
+5. **Sin zoom raro.** Nada de zoom ni Ken Burns sobre fotos, y sobre todo nada de platos encuadrados muy de cerca (la queja fue por la Torre de Control): deja aire alrededor. Eso NO significa cambiar las tomas con movimiento por fotos fijas: el video real se queda. **Nada borroso:** adentro del local solo tomas 4K o fotos de 12 MP, nunca clips de WhatsApp ampliados.
+   - **Fotos nítidas y apetitosas, nunca «chamuscadas».** Parte siempre de la foto original, abre las sombras y no subas contraste ni enfoque a la fuerza (`33-dinamicas/src/revelar.py`). Revisa cada foto al 100 % antes de entregar; si se ve borrosa, cámbiala.
+   - **Variedad.** Usa las fotos que casi no han salido antes de repetir las de siempre.
    - **No repetir la misma toma.** El dueño sintió que la Airbus en la mesa salió demasiado en los reels de diciembre. En los próximos videos sale máximo en uno de cada tres, y se turna con Torre de Control, patacones, Gavilán, sánduches, el local y Santa Elena.
 6. **Colores naturales.** Sin filtros raros ni tonos apagados, apenas más luz y calidez.
 7. **Calidad alta siempre.** Lo que venga de WhatsApp o en baja resolución pasa por upscale con IA (sección 5). Nunca entregar algo borroso si se puede mejorar.
@@ -43,6 +45,7 @@ Hablas con el dueño en **español de Colombia**, directo y sin rodeos. Respuest
     - **Del dueño:** las canciones que él pasa por Drive («Sin documentos» de Los Rodríguez, «Oye mi amor» de Maná, «Mil horas», «Para no verte más» de La Mosca). Para los ganchos y menús rápidos se prefiere música movida, como «Sin documentos» a 128 BPM.
     - Los cortes van **en el compás**.
     - Avisa siempre que Instagram puede silenciar canciones con derechos y deja lista una versión con música original.
+11. **Posts creativos («dinámicas»).** Le gustan mucho: chiste corto que la gente manda a un amigo, un objeto real como formato (lista, pase de abordar, sticker de fruta) y el producto como remate. Ejemplos: `12-estoy-a-esto`, `18-regalo`, `23-cabeza-viernes`, `33-dinamicas`. Nunca deben parecer una promoción si el dueño no la aprobó.
 
 ## 4. Cómo trabajar con el dueño
 

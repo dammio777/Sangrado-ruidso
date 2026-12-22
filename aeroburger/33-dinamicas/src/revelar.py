@@ -5,9 +5,9 @@ S=sys.argv[1]; R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../
 U=glob.glob('/root/.claude/uploads/*/0467ec2f-image.jpg')[0]; G=os.path.dirname(glob.glob('/root/.claude/projects/*/*/tool-results/mcp-Google_Drive-blob-1797968187306-jyax8e.jpg')[0])+'/mcp-Google_Drive-blob-'
 C=R+'06-nuevo/src_media/IMG_collage.jpg'
 # nombre: (archivo, x,y,w,h, ancho final, escala IA, sombras, saturación, recorte de fondo)
-F={'mano':(U,0,860,1080,868,2000,1,.10,1.04,1),'torre':(C,0,230,540,672,1500,1,.12,1.05,1),'avion':(C,542,222,538,672,1500,1,.22,1.06,0),'tenedor':(C,543,1100,537,671,1500,1,.55,1.04,0),
-'patacones':(G+'1797968187306-jyax8e.jpg',230,480,2540,3175,1600,0,.42,.96,0),'chuzo':(G+'1797966904842-0tvp3e.jpg',120,60,2140,2675,1600,0,.30,1.0,0),'airbus':(R+'18-regalo/assets/clean.png',0,380,1080,1043,2160,1,.62,1.02,1),
-'bebidas':(R+'06-nuevo/src_media/IMG_bebidas.jpg',480,760,1750,2190,1200,0,.34,1.0,0),'mesa':(R+'19-nuevos/raw/dic06/194936.jpg',0,120,3000,3750,2160,0,.10,.86,0),
+F={'mano':(U,0,860,1080,868,2000,1,.10,1.04,1),'torre':(C,0,230,540,672,1500,1,.12,1.05,1),'avion':(C,542,222,538,672,1500,1,.22,1.06,0),
+'patacones':(G+'1797968187306-jyax8e.jpg',230,480,2540,3175,1600,0,.68,.95,0),'chuzo':(G+'1797966904842-0tvp3e.jpg',120,60,2140,2675,1600,0,.30,1.0,0),'airbus':(R+'18-regalo/assets/clean.png',0,380,1080,1043,2160,1,.62,1.02,1),
+'bebidas':(R+'06-nuevo/src_media/IMG_bebidas.jpg',480,760,1750,2190,1600,0,.40,1.04,0),'mesa':(R+'19-nuevos/raw/dic06/194936.jpg',0,120,3000,3750,2160,0,.10,.86,0),
 'sanduche':(R+'06-nuevo/src_media/IMG_sanduche.jpg',0,400,1080,1350,1600,1,.25,1.0,0)}
 core=ov.Core()
 def ia(im):
@@ -56,6 +56,6 @@ if 'final' in os.environ.get('PASO',''):
     # carne: menos morado y un punto más de luz en lo oscuro
     l=cv2.cvtColor(n.astype(np.float32)/255,cv2.COLOR_BGR2LAB); o=np.clip((62-l[...,0])/40,0,1); l[...,0]+=o*5; l[...,1]-=o*2.5; l[...,2]+=o*4; n=(np.clip(cv2.cvtColor(l,cv2.COLOR_LAB2BGR),0,1)*255).astype(np.uint8)
     q=np.argwhere(al>20); (y0,x0),(y1,x1)=q.min(0),q.max(0); print('recorte',x0,y0,x1,y1); png('airbus_fruta',n[y0:y1,x0:x1],al[y0:y1,x0:x1])
-    t=lee('tenedor'); l=cv2.cvtColor(t.astype(np.float32)/255,cv2.COLOR_BGR2LAB); o=np.clip((58-l[...,0])/35,0,1)*np.clip((l[...,1]-8)/14,0,1); l[...,0]+=o*9; l[...,1]+=o*5; l[...,2]+=o*7; cv2.imwrite(TMP+'tenedor.png',(np.clip(cv2.cvtColor(l,cv2.COLOR_LAB2BGR),0,1)*255).astype(np.uint8))  # tocineta roja, no negra
-    for k in ('avion','tenedor','patacones','chuzo','sanduche','bebidas'): cv2.imwrite(A+k+'.jpg',lee(k),[1,93])
+    t=lee('bebidas'); l=cv2.cvtColor(t.astype(np.float32)/255,cv2.COLOR_BGR2LAB); m=cv2.GaussianBlur(np.clip((14-l[...,2])/16,0,1),(0,0),4); osc=np.clip((62-l[...,0])/25,0,1); l[...,2]=l[...,2]*(1-m)+m*(12+16*osc); l[...,1]=l[...,1]*(1-m)+m*(3+7*osc); L=l[...,0]/100; l[...,0]=100*np.clip(L+.62*L*L*(1-L)+.10*L*(1-L),0,1); l[...,0]+=m*(1-osc)*5; cv2.imwrite(TMP+'bebidas.png',(np.clip(cv2.cvtColor(l,cv2.COLOR_LAB2BGR),0,1)*255).astype(np.uint8))  # sin el morado de la luz de neón
+    for k in ('avion','patacones','chuzo','sanduche','bebidas'): cv2.imwrite(A+k+'.jpg',lee(k),[1,93])
     cv2.imwrite(A+'mesa.jpg',lee('mesa'),[1,86])

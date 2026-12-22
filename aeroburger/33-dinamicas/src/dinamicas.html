@@ -70,9 +70,9 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;color:var(--ti
 <!-- 2b -->
 <div class="s" id="b2" style="background:var(--crema)">
  <div class="abs" style="left:0;right:0;top:84px;text-align:center;font:80px/1 Bevan;letter-spacing:-1px">Partes de la fruta</div>
- <div class="abs" style="left:250px;top:958px;width:580px;height:46px;border-radius:50%;background:rgba(90,40,0,.32);filter:blur(18px)"></div>
- <img class="abs" src="../assets/hoja.png" style="left:448px;top:404px;width:296px">
- <img class="abs" id="fr2" src="../assets/airbus_fruta.png" style="left:216px;top:474px;width:670px">
+ <div class="abs" style="left:286px;top:958px;width:580px;height:46px;border-radius:50%;background:rgba(90,40,0,.32);filter:blur(18px)"></div>
+ <img class="abs" src="../assets/hoja.png" style="left:484px;top:404px;width:296px">
+ <img class="abs" id="fr2" src="../assets/airbus_fruta.png" style="left:252px;top:474px;width:670px">
  <svg class="abs" style="left:0;top:0" width="1080" height="1350" fill="none" stroke="#1E1813" stroke-width="3" id="lin"></svg>
  <div id="labs"></div>
  <img class="logo" src="../assets/logo_boceto.svg" style="left:455px;bottom:52px;width:170px">
@@ -80,14 +80,14 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;color:var(--ti
 
 <!-- 3 · cada propósito es una foto impresa pegada en la mesa del local -->
 <div class="s" id="c1"><img class="foto" src="../assets/mesa.jpg">
- <div class="pol" style="left:-70px;top:850px;width:470px;height:560px;transform:rotate(-13deg)"><img src="../assets/bebidas.jpg" style="height:430px;object-position:50% 30%"></div>
+ <div class="pol" style="left:-70px;top:850px;width:470px;height:560px;transform:rotate(-13deg)"><img src="../assets/avion.jpg" style="height:430px;object-position:0% 70%"></div>
  <div class="pol" style="left:690px;top:-60px;width:480px;height:570px;transform:rotate(12deg)"><img src="../assets/sanduche.jpg" style="height:440px;object-position:60% 40%"></div>
  <div class="hoja ray" style="left:110px;top:140px;width:830px;height:1080px;transform:rotate(-2deg)">
   <div class="abs mano" style="left:146px;top:70px;font-size:124px;white-space:nowrap">Propósitos 2027</div><div id="lista1"></div>
   <div class="abs mano" style="left:146px;bottom:48px;font-size:74px;color:var(--rojo);white-space:nowrap">esta vez sí los cumplo</div></div>
  <div class="cinta" style="left:430px;top:112px;transform:rotate(-4deg)"></div></div>
 <div class="s foto3" id="c2" data-f="avion.jpg" data-o="50% 100%" data-t="Viajar más" data-n="Con papas al lado." data-r="-1.8"></div>
-<div class="s foto3" id="c3" data-f="tenedor.jpg" data-o="50% 0%" data-t="Hacer pesas" data-n="Levanto el tenedor." data-r="1.6"></div>
+<div class="s foto3" id="c3" data-f="bebidas.jpg" data-o="50% 40%" data-t="Tomar líquido" data-n="La malteada cuenta." data-r="1.6"></div>
 <div class="s foto3" id="c4" data-f="torre.jpg" data-o="50% 80%" data-t="Comer más verde" data-n="El guacamole es verde." data-r="-1.4"></div>
 <div class="s foto3" id="c5" data-f="chuzo.jpg" data-o="50% 6%" data-t="Comer ensalada" data-n="El chuzo trae. Cuenta." data-r="1.8"></div>
 <div class="s foto3" id="c6" data-f="patacones.jpg" data-o="50% 48%" data-t="Compartir más" data-n="Te doy un patacón." data-r="-1.6"></div>
@@ -102,12 +102,12 @@ body{width:1080px;height:1350px;overflow:hidden;position:relative;color:var(--ti
 const q=new URLSearchParams(location.search).get('s'); document.getElementById(q).classList.add('on');
 let t='';for(let c=0;c<64;c++)for(let r=0;r<2;r++)if((c+r)%2==0)t+=`<rect x="${c*12}" y="${r*12}" width="12" height="12" fill="#1E1813"/>`;document.getElementById('tira').innerHTML=t;
 const caja=`<path d="M4 8 L66 4 L70 66 L7 70 Z" fill="none" stroke="#1E1813" stroke-width="5" stroke-linejoin="round"/>`, chulo=`<path d="M12 36 C20 44 26 54 32 64 C44 34 62 6 92 -18" fill="none" stroke="#C8321F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
-const L=['Viajar más','Hacer pesas','Comer más verde','Comer ensalada','Compartir más'];
+const L=['Viajar más','Tomar líquido','Comer más verde','Comer ensalada','Compartir más'];
 for(const [id,ok] of [['lista1',0],['lista2',1]])document.getElementById(id).innerHTML=L.map((x,i)=>`<div class="li" style="top:${240+i*129}px;font-size:96px"><svg width="74" height="74">${caja}${ok?chulo:''}</svg>${x}</div>`).join('');
 document.querySelectorAll('.foto3').forEach(e=>{const d=e.dataset;e.innerHTML=`<img class="foto" src="../assets/mesa.jpg"><div class="pol" style="left:105px;top:70px;width:870px;height:1200px;transform:rotate(${d.r}deg)"><img src="../assets/${d.f}" style="height:900px;object-position:${d.o}"><div class="li" style="left:158px;top:956px;font-size:110px"><svg width="74" height="74" style="top:12px;left:-114px">${caja}${chulo}</svg>${d.t}</div><div class="abs mano" style="left:160px;top:1086px;font-size:80px;color:#1F6B3F;white-space:nowrap">${d.n}</div></div><div class="cinta" style="left:445px;top:44px;transform:rotate(${-d.r*2}deg)"></div>`});
 // partes de la fruta: [texto, nota, x, y, inicio de la línea, punto en la foto]
-const P=[['Semillas','ajonjolí',44,322,[262,352],[440,566]],['Piel','el pan',44,478,[164,512],[352,618]],['Jugo','doble cheddar',44,634,[170,664],[436,668]],
-['Cáscara','el papel',800,392,[868,486],[800,632]],['Pulpa','doble carne',110,1068,[210,1056],[392,738]],['Hojas','lechuga',450,1068,[520,1056],[530,912]],['Fibra','tocineta',790,1068,[850,1056],[694,800]]];
+const P=[['Semillas','ajonjolí',44,322,[262,352],[476,566]],['Piel','el pan',44,478,[164,512],[388,618]],['Jugo','doble cheddar',44,626,[170,656],[463,700]],
+['Cáscara','el papel',820,380,[892,474],[836,632]],['Pulpa','doble carne',110,1068,[210,1056],[424,752]],['Hojas','lechuga',450,1068,[520,1056],[566,912]],['Fibra','tocineta',790,1068,[850,1056],[730,800]]];
 document.getElementById('labs').innerHTML=P.map(p=>`<div class="lab" style="left:${p[2]}px;top:${p[3]}px">${p[0]}<small>${p[1]}</small></div>`).join('');
 const ln=(p,c,w)=>`<path d="M${p[4]} L${p[5]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
 document.getElementById('lin').innerHTML=P.map(p=>ln(p,'#F6EEDF',9)+ln(p,'#1E1813',3.5)+`<circle cx="${p[5][0]}" cy="${p[5][1]}" r="9" fill="#C8321F" stroke="#F6EEDF" stroke-width="4"/>`).join('');
