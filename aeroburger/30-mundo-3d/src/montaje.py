@@ -11,7 +11,7 @@ def mundo(i):
 def mesa(t):
     u=C0+t-TA; im=color(plato(min(u,5.60)),1.03,1.12,1.06,.02); i=int(round((t-8.5)*FPS)); f=f'{AVI}/{i:04d}.png'
     if i>=0 and os.path.exists(f):
-        a=cv2.imread(f,-1).astype(np.float32); k=min(max(int(round(min(u,5.60)*30))-SEG['desde'],0),len(SEG['dx'])-1); e=im.shape[1]/a.shape[1]; a=cv2.warpAffine(a,np.float32([[e,0,SEG['dx'][k]*S],[0,e,SEG['dy'][k]*S]]),(im.shape[1],im.shape[0]),flags=cv2.INTER_CUBIC); al=np.clip(a[...,3:]/255,0,1); im=(im*(1-al)+np.clip(a[...,2::-1],0,255)*al).clip(0,255).astype(np.uint8)
+        a=cv2.imread(f,-1).astype(np.float32); a[...,:3]*=a[...,3:]/255; k=min(max(int(round(min(u,5.60)*30))-SEG['desde'],0),len(SEG['dx'])-1); e=im.shape[0]/a.shape[0]; a=cv2.warpAffine(a,np.float32([[e,0,SEG['dx'][k]*S+(im.shape[1]-a.shape[1]*e)/2],[0,e,SEG['dy'][k]*S]]),(im.shape[1],im.shape[0]),flags=cv2.INTER_CUBIC); al=np.clip(a[...,3:]/255,0,1); im=(im*(1-al)+np.clip(a[...,2::-1],0,255)).clip(0,255).astype(np.uint8)
     return im
 def emoji(c,t,t0,fin,cod,x,y,w):
     k=spring(t0,t,1.9,7.5)*(1-ss(fin,fin+.22,t))
