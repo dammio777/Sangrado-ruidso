@@ -1,0 +1,16 @@
+"""Recorta la hamburguesa con todo su papel desde la foto real (tomada desde arriba, ~40°), quita migas, sube sombras y calienta el tono. Uso: python hamburguesa.py"""
+import os,cv2,numpy as np
+A=os.path.dirname(os.path.abspath(__file__))+'/..'; x=cv2.imread(A+'/../06-nuevo/assets/n_airbus_sr.png').astype('f4')/255; h,w=x.shape[:2]
+v=cv2.imread(A+'/../23-cabeza-viernes/assets/airbus_doble.png',-1); vh,vw=v.shape[:2]                 # recorte viejo: sirve para el lado izquierdo y arriba
+p=v[500:900,400:1000,:3]; g=(x*255).astype('u1'); _,_,_,(px,py)=cv2.minMaxLoc(cv2.matchTemplate(g,p,cv2.TM_CCOEFF_NORMED)); ox,oy=px-400,py-500; print('desfase',ox,oy)
+va=np.zeros((h,w),'f4'); y0,x0=max(oy,0),max(ox,0); y1,x1=min(oy+vh,h),min(ox+vw,w); va[y0:y1,x0:x1]=v[y0-oy:y1-oy,x0-ox:x1-ox,3]/255.; va[1000:]=0; va[:,1290:]=0; va[620:,1200:]=0
+P=[(1180,418),(1250,427),(1299,438),(1348,454),(1397,472),(1446,498),(1476,522),(1501,555),(1546,601),(1585,641),(1598,664),(1611,700),(1617,750),(1618,800),(1613,850),(1605,900),(1601,944),(1618,962),(1609,985),(1622,1010),(1612,1040),(1621,1075),(1607,1110),(1612,1148),(1599,1176),(1590,1194),(1578,1196),(1576,1178),(1560,1152),(1532,1132),(1515,1150),(1503,1162),(1499,1200),(1494,1250),(1489,1300),(1482,1360),(1474,1405),(1467,1427),(1456,1430),(1440,1424),(1434,1428),(1428,1452),(1414,1476),(1394,1500),(1370,1519),(1350,1527),(1300,1534),(1250,1540),(1200,1537),(1150,1529),(1110,1517),(1060,1504),(1010,1503),(960,1500),(900,1502),(830,1508),(790,1513),(765,1512),(750,1502),(715,1503),(700,1508),(680,1506),(655,1511),(635,1508),(612,1498),(600,1484),(575,1469),(550,1454),(520,1434),(500,1420),(480,1399),(463,1388),(440,1379),(420,1367),(421,1360),(441,1352),(432,1335),(416,1318),(404,1306),(392,1299),(376,1293),(350,1290),(320,1291),(312,1301),(295,1301),(285,1309),(272,1307),(262,1311),(258,1302),(240,1297),(216,1289),(212,1309),(200,1319),(190,1329),(177,1325),(182,1300),(179,1292),(165,1293),(145,1287),(132,1277),(105,1283),(92,1277),(85,1262),(85,1245),(93,1228),(107,1210),(126,1178),(151,1148),(166,1110),(173,1050),(179,975),(320,960),(700,700),(1100,600)]
+m=np.zeros((h,w),'u1'); cv2.fillPoly(m,[np.array(P)*16],255,cv2.LINE_AA,4); a=np.maximum(va,m/255.)
+a=np.clip((cv2.GaussianBlur(a.astype('f4'),(0,0),2.6)-.46)/.40,0,1); k,lab,st,_=cv2.connectedComponentsWithStats((a>.3).astype('u1')); a*=cv2.dilate((lab==1+np.argmax(st[1:,4])).astype('f4'),np.ones((5,5)))
+q=np.zeros((h,w),'u1')
+for cx,cy,r in ((1467,1236,24),(1296,1463,9),(958,1508,9)): cv2.circle(q,(cx,cy),r,255,-1)          # migas quemadas sobre el papel
+cv2.fillPoly(q,[np.array([(396,1302),(418,1266),(450,1250),(457,1275),(450,1310),(424,1314)])],255)   # punta quemada
+b=cv2.inpaint(g,q,5,cv2.INPAINT_TELEA).astype('f4')/255
+L=b.max(2,keepdims=True); S=(L-b.min(2,keepdims=True))/np.maximum(L,1e-3); papel=cv2.GaussianBlur((np.clip((L-.50)/.2,0,1)*np.clip((.30-S)/.15,0,1))[...,0],(0,0),2)[...,None]
+c=b**(.74+.10*papel); n=c.mean(2,keepdims=True); c=n+(c-n)*(1.18-.18*papel); c=c*(np.array([.92,1.0,1.05])*(1-papel)+np.array([.97,1.0,1.02])*papel); c=np.clip(c+.4*(c-cv2.GaussianBlur(c,(0,0),1.8)),0,1)
+o=np.dstack([c*255,a*255]).clip(0,255).astype('u1'); ys,xs=np.where(a>.02); o=o[ys.min()-4:ys.max()+5,max(xs.min()-4,0):xs.max()+5]; cv2.imwrite(A+'/assets/hamburguesa.png',o); print(o.shape)
