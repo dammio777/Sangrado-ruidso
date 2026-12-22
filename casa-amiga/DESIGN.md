@@ -304,3 +304,12 @@ La dueña siente que los videos con animaciones se volvieron repetitivos. La dir
 **Afiche ilustrado en loop** (`build/estudio/ilustrado/`): Santa Elena de mañana a noche (neblina, tarde naranja, noche con luces de Medellín) con la cabaña dibujada, Gordo durmiendo en el deck y flores silleteras al frente. El sonido es de ambiente sintetizado (pajaritos y grillos). Se renderiza con `python3 hacer.py santa-elena.html salida.mp4`.
 
 **Mundo 3D** (`build/blender/mundo.py`): diorama en miniatura de la cabaña a la hora dorada, hecho en Blender. Se renderiza con `MOTOR=EEVEE`, que necesita las librerías de Mesa/EGL, o con Cycles, que es más lento.
+
+## 16. Línea «Santa Elena ilustrada y en maqueta 3D» (pedido del 22 de diciembre de 2026)
+Es la línea creativa que reemplaza a los videos orgánicos anteriores, que no gustaron. La inspiración es el afiche animado de Aero Burger hecho por la misma cuenta. Nunca se muestra la marca Aero Burger.
+- **La casita siempre es la real:** pared de tablas de madera rojiza, techo de lámina inclinado que sube hacia la derecha, vigas a la vista, puerta casi al centro, dos vitrinas alargadas con repisa, letrero tallado colgado de cadenas, guirnalda de bombillos, matera gris cuadrada a la izquierda y negra grande a la derecha, guaduas, y Gordo echado en la tarima.
+- **Letrero tallado:** `build/assets/letrero-tallado.png`, armado con el logo original (`logo-trazo-cafe.png`). No se redibuja la letra.
+- **Afiche animado (2D):** `build/estudio/afiche/` (`dibujo.py`, `pinta.js`, `afiche.py`). Conserva paisaje, flores, avión, luna, tiempos y sonido del video de referencia; cambia la casa, el letrero redondo y el nombre («De noche, Casa Amiga.»), y suma a Gordo.
+- **Maqueta 3D:** `build/blender/maqueta.py` (el mundo), `maqueta_video.py` (la animación, 44 pulsos de «Be Like a Woman») y `maqueta_montaje.py` (nitidez a 1080, texto y canción). Aspecto de fieltro, plastilina y madera; el día completo de la mañana a la noche; queda en bucle.
+- **Texto:** Inter 800, crema o amarillo con canto terracota, en minúscula, una frase corta por toma, palabra por palabra al ritmo.
+- **Canción:** «Be Like a Woman» desde el segundo 85,5. No usar el tramo del 72,6, que es el del video del restaurante vecino.
