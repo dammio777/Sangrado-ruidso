@@ -4,7 +4,8 @@ import cv2, numpy as np, os, sys, math, subprocess, re
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFont
 D, CAN, INI, SAL = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4]; PRU = [int(x) for x in sys.argv[5].split(',')] if len(sys.argv) > 5 else None
-W, H, FPS, N, PULSO = 1080, 1920, 24, 392, .37121; UP = D + '_up'; OUT = D + '_out'; S = os.environ.get('TOMAS', '/tmp/claude-0/s/793906176791/scratchpad')
+W, H, FPS, N, PULSO, REP = 1080, 1920, 24, 392, .37121, 1;                                      # REP = cuántos cuadros de video dura cada cuadro 3D
+UP = D + '_up'; OUT = D + '_out'; S = os.environ.get('TOMAS', '/tmp/claude-0/s/793906176791/scratchpad')
 # texto: entra, sale (en pulsos), tamaño, altura del primer renglón, renglones
 TEX = [(.8, 7.5, 60, 772, ['amanece entre nubes']), (8.3, 15.7, 92, 318, ['de día es pura flor']), (16.3, 21.7, 92, 322, ['en Casa Amiga', 'hay arte']), (22.4, 27.7, 84, 240, ['Gordo cuida la puerta']), (28.5, 33.4, 82, 312, ['y de noche se enciende']), (37.6, 42.0, 56, 758, ['Guárdalo para', 'tu próxima subida'])]
 FR, CA, SO = (255, 244, 196), (176, 70, 38), (40, 18, 10)                                    # frente crema, canto terracota, sombra
@@ -25,7 +26,7 @@ def prepara():
             for im, w in ps: o.append((im, x + w / 2, y + j * px * 1.12, k, w)); x += w + es; k += 1
         CAP.append((a, b, px, o))
 def cuadro(n):
-    im = cv2.imread(f'{UP}/{n:04d}.png').astype(np.float32); b = n / FPS / PULSO
+    im = cv2.imread(f'{UP}/{n // REP:04d}.png').astype(np.float32); b = n / FPS / PULSO
     for a, z, px, o in CAP:
         if not a - .1 <= b <= z + .1: continue
         for t, cx, y, k, w in o:
@@ -47,12 +48,13 @@ def sube(lista):
         for y in range(0, TAM[1], bh):
             for x in range(0, TAM[0], bw): r = net(p[y:y + bh + 2 * B, x:x + bw + 2 * B].transpose(2, 0, 1)[::-1][None].copy())[0][0][::-1].transpose(1, 2, 0); q[y * 4:(y + bh) * 4, x * 4:(x + bw) * 4] = r[B * 4:-B * 4, B * 4:-B * 4]
         q = cv2.resize(q, (W, H), interpolation=cv2.INTER_AREA) * .6 + cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4).astype(np.float32) / 255 * .4; cv2.imwrite(o + '.t.png', (q.clip(0, 1) * 255 + .5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1]); os.replace(o + '.t.png', o)
-if __name__ == '__main__':
+def principal():
     [os.makedirs(x, exist_ok=True) for x in (UP, OUT)]; prepara()
-    if PRU: sube(PRU); cv2.imwrite(SAL, np.hstack([cuadro(n) for n in PRU])); sys.exit()
-    sube(range(N)); cv2.setNumThreads(1)
+    if PRU: sube([n // REP for n in PRU]); cv2.imwrite(SAL, np.hstack([cuadro(n) for n in PRU])); return
+    sube(range(N // REP)); cv2.setNumThreads(1)
     with Pool(4) as p: p.map(corre, range(N), 8)
     dur = N / FPS; af = f'atrim={INI}:{INI + dur},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={dur - .25}:d=0.25'
     r = subprocess.run(['ffmpeg', '-hide_banner', '-i', CAN, '-vn', '-af', af + ',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; v = {k: re.search(f'"{k}" : "([^"]+)"', r).group(1) for k in ('input_i', 'input_tp', 'input_lra', 'input_thresh', 'target_offset')}
     af += f",loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={v['input_i']}:measured_TP={v['input_tp']}:measured_LRA={v['input_lra']}:measured_thresh={v['input_thresh']}:offset={v['target_offset']}:linear=true"
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{OUT}/%04d.png', '-i', CAN, '-filter_complex', f'[1:a]{af}[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-ar', '48000', '-b:a', '256k', '-t', f'{dur:.3f}', '-movflags', '+faststart', SAL], check=True)
+if __name__ == '__main__': principal()

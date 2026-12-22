@@ -1,10 +1,10 @@
 # «Santa Elena de mañana a noche» para Casa Amiga: el mismo video de referencia, cambiando la casa, el letrero, el nombre y sumando a Gordo.
-# Uso: python3 afiche.py <carpeta de trabajo> <salida.mp4> [cuadros de prueba separados por coma]
+# Uso: python3 afiche.py <carpeta de trabajo> <salida.mp4> [cuadros de prueba separados por coma | desde:hasta para rehacer solo un tramo]
 #   carpeta: f/ (cuadros originales 720x1280) · g/ (los mismos a 1080x1920, nítidos) · d/ (PNG de dibujo.py + pinta.js) · orig.mp4 (para el sonido)
 import cv2, numpy as np, sys, os, subprocess, math
 from multiprocessing import Pool
 from PIL import Image, ImageDraw, ImageFont
-T, SAL = sys.argv[1], sys.argv[2]; PRU = [int(x) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 else None
+T, SAL = sys.argv[1], sys.argv[2]; TRA = [int(x) for x in sys.argv[3].split(':')] if len(sys.argv) > 3 and ':' in sys.argv[3] else [1, 451]; PRU = [int(x) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 and ':' not in sys.argv[3] else None
 W, H, E, NF = 1080, 1920, 1.5, 450; B = os.path.dirname(os.path.abspath(__file__)); AS = B + '/../../assets/'
 F = lambda n: cv2.imread(f'{T}/f/{n:04d}.png').astype(np.float32); G = lambda n: cv2.imread(f'{T}/g/{n:04d}.png').astype(np.float32)
 def lee(n, w=W, h=H):
@@ -49,10 +49,10 @@ def palabras(txt):
 PAL, ANCHO = palabras('De noche, Casa Amiga.'); ESC = PX / 200; asc = 30 + FU.getmetrics()[0]
 sm = lambda x: (lambda q: 1 - (1 - q) ** 3)(min(1, max(0, x)))
 def texto(im, n):
-    if not 253 <= n <= 336: return im
-    x0, x1, y0, y1 = [int(v * E) for v in (160, 562, 242, 306 if n < 284 else 291)]; u = np.linspace(0, 1, x1 - x0)[None, :, None]; v = np.linspace(0, 1, y1 - y0)[:, None, None]; bl = cv2.GaussianBlur(im[y0 - 30:y1 + 30, x0 - 30:x1 + 30], (0, 0), 3)[24:-24, 24:-24]
+    if not 253 <= n <= 331: return im
+    x0, x1, y0, y1 = [int(v * E) for v in (160, 562, 233, 306 if n < 284 else 291)]; u = np.linspace(0, 1, x1 - x0)[None, :, None]; v = np.linspace(0, 1, y1 - y0)[:, None, None]; bl = cv2.GaussianBlur(im[y0 - 30:y1 + 30, x0 - 30:x1 + 30], (0, 0), 3)[24:-24, 24:-24]
     iz, de, ar, ab = bl[6:-6, :1], bl[6:-6, -1:], bl[:1, 6:-6], bl[-1:, 6:-6]; fill = iz * (1 - u) + de * u if n < 290 else (iz * (1 - u) + de * u) * .5 + (ar * (1 - v) + ab * v) * .5; m = np.zeros((y1 - y0, x1 - x0), np.float32); m[6:-6, 6:-6] = 1; m = cv2.GaussianBlur(m, (0, 0), 3)[..., None]; im = im.copy(); im[y0:y1, x0:x1] = im[y0:y1, x0:x1] * (1 - m) + fill * m
-    out = min(1, max(0, (n - 325) / 9)); capa = np.zeros((H, W), np.float32)
+    out = min(1, max(0, (n - 325) / 6.5)); capa = np.zeros((H, W), np.float32)
     for i, (a, x) in enumerate(PAL):
         e = sm((n - (258 + 4.2 * i)) / 10); al = e * (1 - out)
         if al < .01: continue
@@ -73,5 +73,5 @@ def corre(n): cv2.imwrite(f'{T}/o/{n:04d}.png', cuadro(n), [cv2.IMWRITE_PNG_COMP
 if __name__ == '__main__':
     cv2.setNumThreads(1); os.makedirs(f'{T}/o', exist_ok=True); print('PX', PX, 'ANCHO', ANCHO / E)
     if PRU: cv2.imwrite(SAL, np.hstack([cuadro(n) for n in PRU])); sys.exit()
-    with Pool(3) as p: [None for _ in p.imap_unordered(corre, range(1, NF + 1), 8)]
+    with Pool(3) as p: [None for _ in p.imap_unordered(corre, range(*TRA), 4)]
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '30', '-i', f'{T}/o/%04d.png', '-i', f'{T}/orig.mp4', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-t', '15', '-movflags', '+faststart', SAL], check=True)
