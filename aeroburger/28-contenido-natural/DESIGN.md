@@ -153,6 +153,7 @@ Código en `aeroburger/29-santa-elena/src/`. Todo se puede volver a sacar en 4K 
 | **Luces sobre un mural** | Darle vida a una pared pintada | `c_escondido.py` |
 | **Mapa de papel** con ruta que se pinta | Planes, rutas, «cómo llegar» | `d_mapa.py`, `geo/papel.py` |
 | **Afiche vivo** (día, tarde y noche en bucle perfecto) | Publicación bonita para guardar; también sirve de portada | `e_afiche.py` |
+| **Santa Elena en miniatura** (mundo 3D sobre la mesa real, con el plato servido encima) | El video grande del mes: sorprende y muestra el local, el pueblo y la comida a la vez | `aeroburger/30-mundo-3d/` |
 | **Palabra por palabra** (sube y enfoca con la voz) | Subtítulos de cualquier video | `base.py`, función `palabras` |
 
 **Cuándo usar cuál**
