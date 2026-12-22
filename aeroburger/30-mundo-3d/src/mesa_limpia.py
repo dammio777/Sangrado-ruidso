@@ -1,0 +1,6 @@
+"""Quita el tazón de la foto cenital: clona tablas vecinas siguiendo la veta. TMP3/mesa.jpg -> TMP3/mesa.jpg"""
+import cv2,numpy as np,os; T=os.environ['TMP3']; AB=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../..'); m=cv2.imread(AB+'/26-reel-producido/fotos/torre_1.jpg'); H,W=m.shape[:2]; cx,cy,r=1525,1695,800
+# desplazamiento perpendicular a la veta: una tabla y media hacia abajo cae en madera limpia
+ang=np.radians(-15.5); al=np.array([np.cos(ang),np.sin(ang)]); pe=np.array([-al[1],al[0]]); d=pe*1830+al*180; M=np.float32([[1,0,-d[0]],[0,1,-d[1]]]); q=cv2.warpAffine(m,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101)
+yy,xx=np.mgrid[:H,:W]; ma=np.clip((r-np.hypot(xx-cx,yy-cy))/90,0,1)[...,None].astype(np.float32); b=lambda a:cv2.GaussianBlur(cv2.resize(a.astype(np.float32),(W//8,H//8),interpolation=cv2.INTER_AREA),(0,0),45)
+u=lambda a:cv2.resize(a,(W,H)); o=(np.hypot(xx-cx,yy-cy)>r*1.02).astype(np.float32); w=u(b(o))[...,None]+1e-3; lo=u(b(m*o[...,None]))/w; lq=u(b(q)); q2=q.astype(np.float32)*(lo/np.maximum(lq,8)); cv2.imwrite(T+'/mesa.jpg',(m*(1-ma)+q2*ma).clip(0,255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,95]); cv2.imwrite(T+'/mesa_v.jpg',cv2.resize((m*(1-ma)+q2*ma).clip(0,255).astype(np.uint8),(480,640)))
