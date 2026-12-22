@@ -225,3 +225,63 @@ Usa máximo 5 hashtags, elegidos según la tendencia del momento. Entrega el tex
 **Reglas**
 - **Solo leer, sin preguntar.** Crear, prender, pausar o cambiar anuncios, presupuestos o públicos **requiere aprobación previa** de la persona, y cuesta dinero real.
 - Las estadísticas **orgánicas** (sin pauta) de Instagram se pueden ver con vidIQ (`vidiq_instagram_my_account_analytics` y `vidiq_instagram_my_post_analytics`). Esas herramientas **gastan créditos**: pide permiso antes de usarlas.
+
+## 13. Contenido turístico de Santa Elena (orgánico y estético)
+La dueña quiere contenido **más orgánico, más estético y que promocione Santa Elena como plan turístico**, con Casa Amiga como el destino.
+
+**Datos verificados de Santa Elena (Alcaldía de Medellín)** — usa solo estos, o verifica antes:
+- Es un **corregimiento de Medellín, al oriente** de la ciudad. Su cabecera está a **17 km del centro** de Medellín.
+- Conocido por **sus paisajes, sus silleteros, sus flores y el turismo**.
+- Es el centro de la **cultura silletera**, declarada **Patrimonio Cultural e Inmaterial de la Nación**.
+- Clima **fresco** de montaña. Se llega en bus (busetas de Trasancoop desde la carrera Córdoba, en el centro) o en carro.
+- Fuentes: medellin.gov.co/es/corregimientos/gerencia/santa-elena y la nota "Cinco razones para abrazar y proteger el corregimiento de Santa Elena".
+- **No generes con IA paisajes de Santa Elena**: sería mostrar un lugar real que no es. Usa solo tomas reales.
+
+**Formatos que funcionan (los 5 de la semana del 28 de diciembre)**
+| Formato | Idea | Cierre |
+|---|---|---|
+| Plan guardable | "Un plan de montaña sin salir de Medellín": tarjeta tipo Mapas con la ruta animada, letrero, sendero, piezas, Gordo | "Guarda este plan 🔖 y envíaselo a quien te va a acompañar" |
+| Contemplativo | "Así cae la tarde en Santa Elena": atardecer, cabaña iluminada, frases cortas en Cormorant itálica, sin cortes bruscos | "Te esperamos 🧡" |
+| Lista | "3 razones para subir a Santa Elena": número grande, barra de progreso, una razón cada 5 s | "Comenta 1, 2 o 3 👇" |
+| Personaje | "Gordo te escribió": notificación de iPhone + chat tipo iMessage con Gordo (masculino, feliz) | "Comenta 🐾 si vienes a conocerme" |
+| POV + vitrina | "POV: encontraste una cabaña llena de arte en Santa Elena": cortes al ritmo con fichas de galería | "¿Cuál te llevarías? 👇" |
+
+**Tomas reales disponibles (Drive, 6 de diciembre, 4K vertical)**
+- `160126`: vía de día (0–30 s), letrero Casa Amiga + biblioteca libre (34–38 s), sendero de bambú hasta la cabaña (40–58 s).
+- `164121`: vía con montañas al fondo (0–20 s). Desde el 32 s es otro cliente: no usar.
+- `174218` y `174303`: atardecer en la vía y llegada a la cabaña iluminada (`174303` del 32 al 56 s es lo mejor).
+- `175323`: Gordo en luz dorada (recortar para que no salgan piernas).
+- Los videos de hamburguesas/ensaladas son de otro cliente: **no son de Casa Amiga**.
+- Fotos de paisaje sin personas: `material/zip-montaje/montaje-03`, `-06`, `-08`, `-17`. Las demás de ese zip tienen caras.
+
+**Material que falta para que el contenido turístico crezca** (pedírselo a la dueña):
+- Tomas de día soleado: la vista desde la vereda, niebla en la mañana, flores y jardines, la cabaña por fuera con sol.
+- Silleteros o flores de la zona (solo si se pueden mostrar sin caras o con permiso).
+- Un recorrido lento dentro de la galería con los muebles nuevos (sin estantes negros).
+- Gordo caminando por el sendero, de día.
+
+## 14. Estudio de edición (motor nuevo: `build/estudio/`)
+Todo es código que se puede repetir. Cada video es un **guion** (`guiones/vN.py`) + una **capa de textos** (`vN-*.html`).
+- `estudio.py`: monta el video cuadro a cuadro a 60 fps. Uso: `python3 estudio.py guiones/v1.py salida.mp4 [borrador]`.
+- `capas.js`: fotografía la capa HTML (fondo transparente) en cada cuadro con Playwright.
+- `kit.css` y `kit.js`: el kit de diseño y animación compartido. `vista.js`: hoja rápida de la capa en varios tiempos.
+- `emoji.ttf`: subconjunto de Apple Color Emoji (macOS 26). Para añadir emojis, recórtalo de nuevo con `pyftsubset`.
+
+**Preparar tomas:** estabilizar (`vidstabdetect` + `vidstabtransform`, smoothing 40), escalar a 1440×2560 con lanczos y nitidez suave (`unsharp 5:5:0.35`).
+
+**Efectos de imagen** (en `estudio.py`):
+- **Rampa de velocidad** (`ramp([(dur, vel), ...])`) con **mezcla de cuadros** (`mb=True`): desenfoque de movimiento real al acelerar.
+- **Barrido** (whip) lateral o vertical con desenfoque direccional; **golpe de zoom** (punch); **destello cálido** (flash).
+- **Fundido** cuando dos planos se cruzan en el tiempo. **Desenfoque animado** del fondo (`bl`) bajo tarjetas y cierres.
+- **Tarjeta** (`modo='tarjeta'`): foto horizontal en tarjeta redondeada con sombra sobre la misma foto desenfocada.
+- **Color**: gradación cálida general + gradación por plano. Para el atardecer: `e=1.28, gam=.88, lift=.10, w=.35` (aclara sin perder la luz de los bombillos).
+- **Luz**: manchas de luz cálida (light leaks) en modo pantalla, brillo en altas luces (bloom), viñeta suave y grano fino.
+
+**Animaciones de texto** (en `kit.js`, estilo Apple):
+- `sube` (sube, frena y se enfoca), `brota` (resorte con rebote leve), `karaoke` (palabras que se iluminan), `palabras` (divide respetando emojis).
+- Componentes en `kit.css`: subtítulos iOS, píldoras blancas, **tarjeta tipo Mapas** con ruta que se dibuja y pin que cae, **notificación de iPhone**, **chat tipo iMessage** con "escribiendo…", **ficha de galería**, número grande de lista con barra de progreso, cierre con velo cálido.
+- El 🐾 de Apple es gris oscuro: sobre video usa la clase `paw` (contorno blanco tipo sticker).
+
+**Sonido:** efectos sintetizados suaves (whoosh, golpe grave, campana, pop de burbuja, toque, ding de notificación) siempre por debajo de la música. Mezcla final a −14 LUFS.
+
+**Estado de ElevenLabs (22 de diciembre de 2026):** quedan menos de 100 caracteres del plan; se renueva el **14 de enero de 2027**. Mientras tanto se reutiliza la música de Eleven ya generada (`build/assets/voz-ca/musica-eleven-*.mp3`), una pista distinta por video.

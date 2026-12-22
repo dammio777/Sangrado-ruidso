@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Video 3 · «3 razones para subir a Santa Elena» (lista). Tiempos = guiones/v3.py -->
+<link rel="stylesheet" href="kit.css">
+<style>
+.item{left:80px;right:80px}
+.item .num{display:inline-block;vertical-align:bottom;font-size:210px}
+.item .tt{font-family:'Inter','AppleEmoji';font-weight:800;font-size:92px;letter-spacing:-.035em;line-height:1;color:#fff;margin-top:14px}
+.item .dd{font-family:'Inter','AppleEmoji';font-weight:600;font-size:38px;color:#FFE9CF;margin-top:16px;letter-spacing:-.01em}
+.bar{left:80px;right:80px;height:8px;border-radius:8px;background:rgba(255,255,255,.28);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#F29021;border-radius:8px}
+.chip{position:absolute;top:150px;left:80px;font-family:'Space Mono';font-weight:700;font-size:26px;letter-spacing:.2em;color:#FFD9A8}
+</style></head><body>
+<div id="st">
+  <div class="ab sar" id="sar"></div>
+  <div class="ab sab" id="sab"></div>
+  <!-- gancho -->
+  <div id="g" class="ab cen" style="top:190px">
+    <div class="kick">Plan de fin de semana</div>
+    <div class="tit sh" style="font-size:100px;margin-top:22px"><span id="g3" style="display:inline-block;color:#FFD9A8">3</span> razones para<br>subir a Santa Elena <span class="e">🏔️</span></div>
+  </div>
+  <div id="pl" class="ab cen" style="top:640px"><span class="pill"><span class="e">🌸</span>Tierra de silleteros, al oriente de Medellín</span></div>
+  <!-- barra de progreso de la lista -->
+  <div id="bar" class="ab bar" style="top:118px"><i id="bi"></i></div>
+  <div id="chip" class="chip">RAZÓN <span id="cn">1</span>/3</div>
+  <!-- items -->
+  <div id="i1" class="ab item" style="top:1250px"><div class="num">1</div><div class="tt">Aire de montaña <span class="e">🌿</span></div><div class="dd">Bosque, bambú y cielo abierto · a 17 km del centro</div></div>
+  <div id="i2" class="ab item" style="top:1250px"><div class="num">2</div><div class="tt">Arte y diseño local <span class="e">🎨</span></div><div class="dd">Retratos, ilustraciones, café y cosmética natural</div></div>
+  <div id="i3" class="ab item" style="top:1250px"><div class="num">3</div><div class="tt">Gordo te recibe <span class="e paw">🐾</span></div><div class="dd">El anfitrión más peludo de Santa Elena</div></div>
+  <!-- cierre -->
+  <div id="velo" class="ab velo"></div>
+  <div id="fin" class="ab cen" style="top:440px">
+    <img id="logo" src="../assets/logo-circulo.png">
+    <div id="f1" class="tit sh" style="font-size:80px;margin-top:44px">¿Cuál te convence más?</div>
+    <div id="f2" class="sh" style="font-family:Inter;font-weight:800;font-size:54px;margin-top:18px;color:#FFD9A8">Comenta 1, 2 o 3 <span class="e">👇</span></div>
+    <div id="f3" style="margin-top:64px"><span class="pill"><span class="e">📍</span>Casa Amiga · Vereda El Placer, Santa Elena</span></div>
+    <div id="f4" style="margin-top:22px"><span class="pill"><img src="../assets/logo-circulo.png"><b>@galeria.casaamiga</b></span></div>
+  </div>
+</div>
+<script src="kit.js"></script>
+<script>
+const R = [[5.0, 10.4], [10.4, 15.9], [15.9, 20.6]];
+function item(id, t, a, b) {
+  const el = $(id), n = el.querySelector('.num'), tt = el.querySelector('.tt'), dd = el.querySelector('.dd');
+  css(el, { opacity: (1 - easeIn(pr(t, b - .3, b))).toFixed(3) });
+  const x = pr(t, a, a + .7), s = .3 + .7 * resorte(x);
+  css(n, { opacity: cl(x * 4).toFixed(3), transform: `scale(${s.toFixed(4)}) rotate(${((1 - resorte(x)) * -12).toFixed(2)}deg)`, transformOrigin: '20% 80%' });
+  sube(tt, t, a + .2, 99, 50, .55); sube(dd, t, a + .45, 99, 30, .5);
+}
+function setT(t) {
+  const g = vis(t, -1, 4.9, .01, .35);
+  css('g', { opacity: g.toFixed(3), transform: `translateY(${(-50 * easeIn(pr(t, 4.55, 4.9))).toFixed(1)}px)` });
+  const k = resorte(pr(t, 0, .7), 1.2); css('g3', { transform: `scale(${(1 + .25 * (1 - k)).toFixed(3)})` });
+  css('sar', { opacity: Math.max(g, vis(t, 5, 20.6)).toFixed(3) });
+  brota('pl', t, 2.6, 4.9, .6, .3, .7);
+  css('sab', { opacity: vis(t, 4.9, 20.7, .3, .3).toFixed(3) });
+  const on = t >= 5.0 && t < 20.6, ib = R.findIndex(([a, b]) => t >= a && t < b);
+  css('bar', { opacity: (on ? Math.min(easeOut(pr(t, 5, 5.4)), 1 - easeIn(pr(t, 20.3, 20.6))) : 0).toFixed(3) });
+  css('chip', { opacity: (on ? Math.min(easeOut(pr(t, 5, 5.4)), 1 - easeIn(pr(t, 20.3, 20.6))) : 0).toFixed(3) });
+  $('bi').style.width = (100 * cl((t - 5) / (20.6 - 5))).toFixed(2) + '%';
+  $('cn').textContent = Math.max(1, ib + 1);
+  item('i1', t, ...R[0]); item('i2', t, ...R[1]); item('i3', t, ...R[2]);
+  ['i1', 'i2', 'i3'].forEach((id, i) => { if (t < R[i][0]) css(id, { opacity: 0 }); });
+  css('velo', { opacity: easeOut(pr(t, 20.5, 21.2)).toFixed(3) });
+  brota('logo', t, 20.75, 99, .7, .2, .4);
+  sube('f1', t, 21.05, 99, 40, .55); sube('f2', t, 21.3, 99, 30, .55);
+  sube('f3', t, 21.7, 99, 30, .5); sube('f4', t, 21.9, 99, 30, .5);
+}
+setT(0);
+</script></body></html>
