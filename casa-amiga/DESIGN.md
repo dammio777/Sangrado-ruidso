@@ -314,5 +314,6 @@ Es la línea creativa que reemplaza a los videos orgánicos anteriores, que no g
 - **Texto:** Inter 800, crema o amarillo con canto terracota, en minúscula, una frase corta por toma, palabra por palabra al ritmo.
 - **Canción:** «Be Like a Woman» desde el segundo 85,5. No usar el tramo del 72,6, que es el del video del restaurante vecino.
 - **«Hoy maneja Gordo» (2D):** `build/estudio/subida/` (`subida.html`, `render.js`, `montar.py`). Una sola toma: Gordo maneja un carrito naranja con silleta de flores de Medellín a la cabaña. Canción desde el segundo 147,73.
-- **«Gordo se metió al tinto» (3D):** `build/blender/cafe.py` y `cafe_montaje.py`. Pocillo esmaltado con el logo y la cabaña adentro, a 12 cuadros por segundo, como animación cuadro a cuadro.
+- **«Gordo se metió al tinto» (3D):** `build/blender/cafe.py` y `cafe_montaje.py`. Pocillo esmaltado con el logo y la cabaña adentro, a 24 cuadros por segundo reales.
+- **Fluidez:** mínimo 24 imágenes distintas por segundo en todos los videos. El efecto cuadro a cuadro a 12 se probó y se siente trabado en el celular: no usarlo.
 - **No repetir tramos de canción** entre videos: 85,5 (maqueta) y 147,7 (subida) ya están usados.

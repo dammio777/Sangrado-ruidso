@@ -1,12 +1,12 @@
-# «Gordo se metió al tinto»: la cabaña y Gordo en miniatura dentro de un pocillo de café. Aspecto hecho a mano, a 12 cuadros por segundo (como cuadro a cuadro).
-# Uso: python3.11 cafe.py <carpeta> <ancho> <alto> <muestras> <cuadros: ini:fin:paso[,…]>   (180 cuadros = 15 s)
+# «Gordo se metió al tinto»: la cabaña y Gordo en miniatura dentro de un pocillo de café. Aspecto hecho a mano, a 24 cuadros por segundo reales (a 12 se sentía trabado).
+# Uso: python3.11 cafe.py <carpeta> <ancho> <alto> <muestras> <cuadros: ini:fin:paso[,…]>   (360 cuadros = 15 s)
 # 0-3.4 Gordo flota en una dona · 3.4-6.8 la isla con la cabaña sale del café · 6.8-10 vuelta alrededor · 10-15 se aleja: pocillo completo en la mesa al atardecer
 import sys, os, math, time, numpy as np, bpy
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import maqueta as Q
 from maqueta import sm, rebote, lin, TAU, rad, M, Junta, obj, malla, mat, caja, torno, esf, petalo
 Q.HORAS['dorada'] = (['#ffe2b4', '#fde6cc', '#e6e6de', '#b5d6de', '#86bcd4'], '#ffdba6', 4.3, 27, -44, '#e2e2e6', .86, '#f3e2cc', 26, 85, 170, .55, 0, 0)
-FPS, N = 12, 180; RI, RE, CAFE, MESA = 10.0, 10.5, -.55, -14.0; IS = Vector((0, 2.6, 0)); DONA = Vector((-.1, -5.9, CAFE))
+FPS = int(os.environ.get('FPS', 24)); N = 15 * FPS; RI, RE, CAFE, MESA = 10.0, 10.5, -.55, -14.0; IS = Vector((0, 2.6, 0)); DONA = Vector((-.1, -5.9, CAFE))
 mz = lambda a, b, u: tuple(np.array(a, float) * (1 - u) + np.array(b, float) * u); ent = lambda b, a, c: min(1.0, max(0.0, (b - a) / (c - a)))
 def vacio(n, loc=(0, 0, 0), padre=None): return obj(n, None, loc, padre=padre)
 def armar():
