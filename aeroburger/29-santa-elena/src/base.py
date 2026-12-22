@@ -31,9 +31,26 @@ def palabras(c,t,x,y,t0,ahora,w='SemiBold',sz=60,paso=.07,dur=.55,al='c',tr=-.01
     """aparece palabra por palabra: sube, enfoca"""
     esp=ancho(' x',w,sz,tr)-ancho('x',w,sz,tr); ws=t.split(' '); an=[ancho(q,w,sz,tr) for q in ws]; tot=sum(an)+esp*(len(ws)-1); xx=x-(tot/2 if al=='c' else tot if al=='r' else 0)
     ex=1-ss(fin,fin+.3,ahora) if fin else 1
+    ts=paso if isinstance(paso,list) else [t0+i*paso for i in range(len(ws))]
     for i,(q,n) in enumerate(zip(ws,an)):
-        k=eo(t0+i*paso,t0+i*paso+dur,ahora); texto(c,q,xx,y+(1-k)*sz*sub-(1-ex)*sz*.25,w,sz,col,a*min(1,k*1.4)*ex,'l',tr,(1-k)*9+(1-ex)*8,sombra,halo); xx+=n+esp
+        k=eo(ts[i],ts[i]+dur,ahora); texto(c,q,xx,y+(1-k)*sz*sub-(1-ex)*sz*.25,w,sz,col,a*min(1,k*1.4)*ex,'l',tr,(1-k)*9+(1-ex)*8,sombra,halo); xx+=n+esp
     return tot
+_voces=None
+def dialogo(c,t,cual,y=1500,sz=58,alto=72,quien=False):
+    """subtítulos sincronizados con la voz real (datos/voces.json): cada palabra entra cuando suena"""
+    global _voces
+    if _voces is None: _voces=json.load(open(AQUI+'/../datos/voces.json'))
+    for q,lineas,fin in _voces[cual]:
+        ini=lineas[0][0][0]-.06
+        if not ini<=t<fin+.05: continue
+        y0=y if quien else y-alto*.46*(len(lineas)-1)
+        if quien: texto(c,q,540,y0-74,'Medium',30,a=.72*eo(ini,ini+.3,t)*(1-ss(fin-.2,fin,t)),sombra=.6,halo=14,tr=.01)
+        for k,l in enumerate(lineas):
+            ws=[]; ts=[]
+            for a,b,fr in l:
+                p=fr.split(' '); L=[len(x)+1 for x in p]; tot=sum(L); r=0
+                for x,n in zip(p,L): ws.append(x); ts.append(a-.05+(b-a)*r/tot); r+=n
+            palabras(c,' '.join(ws),540,y0+k*alto,0,t,'SemiBold',sz,ts,.34,sombra=.6,fin=fin-.22,halo=22)
 def cruda(lineas,c,x,y,sz,alto=1.08,**k):
     for i,l in enumerate(lineas): palabras(c,l,x,y+i*sz*alto,k.get('t0',0)+i*k.get('dl',.12),k['ahora'],k.get('w','SemiBold'),sz,al=k.get('al','c'),fin=k.get('fin'),sombra=k.get('sombra',.35),a=k.get('a',1.),tr=k.get('tr',-.015))
 @functools.lru_cache(64)

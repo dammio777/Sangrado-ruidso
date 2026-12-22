@@ -2,9 +2,6 @@
 from base import *
 OUT=os.environ.get('OUT',AQUI+'/../salida'); CL=AB+'/25-biblioteca-hd/clips/'; DUR=18.9; N=int(DUR*FPS)
 PIN=json.load(open(AQUI+'/../datos/a_pines.json')); fondo=Clip(OUT+'/a_fondo.mp4'); sale=Clip(CL+'llegada_letrero.mp4',3.95); terr=Clip(CL+'noche_terraza.mp4',.9); mesa=Clip(CL+'mesa_airbus.mp4',.75); letr=Clip(CL+'noche_letrero_recorrido.mp4',.2)
-DIAL=[('Piloto',0.0,3.6,['Torre, aquí vuelo Aero Burger.','Salimos de Medellín.']),('Torre',3.6,7.6,['Copiado, capitán. Suba mil metros…','rumbo a Santa Elena.']),('Piloto',7.6,10.56,['Uy… ya se siente','el aire de montaña.']),('Torre',10.56,14.88,['Terraza lista, luces prendidas.','Autorizado para aterrizar.']),('Torre',14.88,18.85,['¿Y tú, subes?',''])]
-try: DIAL=[tuple(x) for x in json.load(open(AQUI+'/../datos/a_dialogo.json'))]
-except FileNotFoundError: pass
 def rr(cx,cy,w,h,r): return skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(cx-w/2,cy-h/2,w,h),r,r)
 def ventanilla(c,t):
     """cabina en penumbra; la persiana sube y la cámara sale por la ventana"""
@@ -31,12 +28,6 @@ def pin(c,n,sub,i,a,alto=190,sz=46):
     L=alto*eo(0,1,a); al=min(1,a*1.6); p=skia.Paint(Color=skia.Color4f(1,1,1,.95*al),StrokeWidth=2.6,Style=skia.Paint.kStroke_Style,AntiAlias=True)
     sh=skia.Paint(Color=skia.Color4f(0,0,0,.35*al),StrokeWidth=7,Style=skia.Paint.kStroke_Style,AntiAlias=True,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,6)); c.drawLine(x,y,x,y-L,sh); c.drawLine(x,y,x,y-L,p); c.drawCircle(x,y,7,skia.Paint(Color=skia.Color4f(1,1,1,al),AntiAlias=True)); c.drawCircle(x,y,17,skia.Paint(Color=skia.Color4f(1,1,1,.5*al),Style=skia.Paint.kStroke_Style,StrokeWidth=2.4,AntiAlias=True))
     b=min(1,max(0,a*2-.7)); an=ancho(n,'SemiBold',sz); xx=clamp(x,an/2+50,W-50-an/2); texto(c,n,xx,y-L-(52 if sub else 20),'SemiBold',sz,a=b,sombra=.55,halo=18); sub and texto(c,sub,xx,y-L-14,'Medium',30,a=b*.9,sombra=.55,halo=14,tr=0)
-def dialogo(c,t):
-    for q,a,b,ls in DIAL:
-        if a-.02<=t<b:
-            y=1492; texto(c,q,540,y-74,'Medium',30,a=.72*eo(a,a+.3,t)*(1-ss(b-.25,b-.02,t)),sombra=.6,halo=14,tr=.01); n=0; tot=sum(len(l.split()) for l in ls); pp=(b-a-.55)/max(tot,1)*.86
-            for k,l in enumerate(ls):
-                if l: palabras(c,l,540,y+k*66,a+.05+n*pp,t,'SemiBold',52,pp,.42,sombra=.6,fin=b-.27,halo=22); n+=len(l.split())
 def nube(c,k):
     if k>0: c.drawRect(skia.Rect.MakeWH(W,H),skia.Paint(Color=skia.Color4f(.94,.95,.96,k)))
 C1,C2,C3,C4=11.05,12.35,13.35,16.75
@@ -61,7 +52,7 @@ def cuadro(i):
         q,s,c=lienzo(im); nube(c,1-ss(C1,C1+.5,t)); degradado(c,1050,1920,0,.62)
         if t>=15.75:
             f=C4 if t<C4 else None; y=1360; palabras(c,'Comenta',540,y,16.0,t,'Medium',54,.05,sombra=.5); palabras(c,'«subo»',540,y+122,16.12,t,'SemiBold',138,.05,sombra=.4,tr=-.035); palabras(c,'y te mandamos la ubicación',540,y+192,16.5,t,'Medium',42,.06,sombra=.5)
-    if t<15.75: dialogo(c,t)
+    if t<15.75: dialogo(c,t,'a',1492,52,66,True)
     return grano(q[...,:3],i,3.6)
 if __name__=='__main__':
     if len(sys.argv)>1 and sys.argv[1]=='hoja': hoja('a_vuelo','cuadro',[float(x) for x in sys.argv[3:]],sys.argv[2],6)

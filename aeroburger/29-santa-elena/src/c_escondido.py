@@ -2,17 +2,9 @@
 from base import *
 from sigue import PL
 OUT=os.environ.get('OUT',AQUI+'/../salida'); SG=json.load(open(AQUI+'/../datos/seguimiento.json')); BC=AB+'/25-biblioteca-hd/clips/'; DUR=17.9; N=int(DUR*FPS)
-DIAL=[('',0.0,2.83,['Parce… ¿ese es','un overol de piloto?']),('',2.83,4.82,['Y el casco, ahí al lado.']),('',4.82,6.0,['¿Y esa luna?']),('',6.0,9.76,['Espera que veas la pared:','una hélice, instrumentos de vuelo…']),('',9.76,12.28,['¿Y esto sí es una','hamburguesería?']),('',12.28,14.88,['En plena montaña,','en Santa Elena.'])]
-try: DIAL=[tuple(x) for x in json.load(open(AQUI+'/../datos/c_dialogo.json'))]
-except FileNotFoundError: pass
 lamp=Clip(PL['c1'][0],0); luna=Clip(BC+'luna.mp4',0); mural=Clip(PL['c5'][0],PL['c5'][1]); mesa=Clip(BC+'mesa_airbus.mp4',.75); sale=Clip(BC+'llegada_letrero.mp4',3.95); sala=Clip(BC+'noche_letrero_recorrido.mp4',9.0)
 T1,T2,T3,T4,T5,T6=4.82,6.0,9.76,11.1,13.5,14.88
 def ap(M,x,y): v=np.array(M)@[x,y,1]; return v[0]/v[2],v[1]/v[2]
-def dialogo(c,t):
-    for q,a,b,ls in DIAL:
-        if a-.02<=t<b:
-            y=1500-33*(len(ls)-1); n=0; tot=sum(len(l.split()) for l in ls); pp=(b-a-.45)/tot*.85
-            for k,l in enumerate(ls): palabras(c,l,540,y+k*72,a+.03+n*pp,t,'SemiBold',58,pp,.4,sombra=.6,fin=b-.24,halo=22); n+=len(l.split())
 def etiqueta(c,x,y,dx,dy,tx,k,sal=0.,sz=46):
     """punto + línea fina + pastilla blanca, pegada al objeto"""
     a=k*(1-sal)
@@ -49,19 +41,19 @@ def cuadro(i):
     else: im=color(sala(t-T6),1.12,1.10,.98,-.05)
     q,s,c=lienzo(im); degradado(c,1100,1920,0,.66); degradado(c,0,560,.42 if t<T1 or t>=T2 else .15,0)
     if t<T1:
-        M=SG['c1'][min(i,len(SG['c1'])-1)]; x,y=ap(M,905,470); etiqueta(c,x,y,-10,-0+330,'Overol de piloto',eo(.45,1.0,t,3),ss(2.3,2.6,t)) if x>-50 else 0
+        M=SG['c1'][min(i,len(SG['c1'])-1)]; x,y=ap(M,905,470); etiqueta(c,x,y,-10,-0+330,'Overol de piloto',eo(1.0,1.5,t,3),ss(2.42,2.68,t)) if x>-50 else 0
         # el casco se ve entre 2.0 y 3.5 s: posición en el cuadro de 3.0 s = (390,960)
         A=np.array(SG['c1'][min(i,len(SG['c1'])-1)])@np.linalg.inv(np.array(SG['c1'][90])); x,y=ap(A,390,930); etiqueta(c,x,y,40,-250,'Casco',eo(2.55,2.95,t,3),ss(3.45,3.7,t)) if -60<x<1140 else 0
         palabras(c,'Escondido en',540,235,-.35,t,'Medium',56,.05,sombra=.5,fin=2.5); palabras(c,'Santa Elena',540,352,-.25,t,'Bold',132,.06,tr=-.04,sombra=.45,fin=2.55)
     if T2<=t<T3:
         k=skia.Paint(Style=skia.Paint.kStroke_Style,StrokeCap=skia.Paint.kRound_Cap,StrokeJoin=skia.Paint.kRound_Join,AntiAlias=True,Color=0xFFFFFFFF); X,Y=f(0,0); c.save(); c.translate(X,Y); c.scale(e,e); bo=int(t*8)
         for a,d,p in AVI:
-            r=eo(a,a+d,t,2.2)
+            a+=.55; r=eo(a,a+d,t,2.2)
             if r<=0: continue
             L=skia.PathMeasure(p,False).getLength(); ef=skia.PathEffect.MakeCompose(skia.DiscretePathEffect.Make(26,2.2,bo),skia.DashPathEffect.Make([L*r,L*2],0)) if r<1 else skia.DiscretePathEffect.Make(26,2.2,bo)
             g=skia.Paint(k); g.setStrokeWidth(22/e*.55); g.setAlphaf(.34); g.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,12)); g.setPathEffect(ef); c.drawPath(p,g); k.setStrokeWidth(5.4/e); k.setPathEffect(ef); c.drawPath(p,k)
-        c.restore(); palabras(c,'¿Ya viste el avión?',540,330,8.3,t,'Bold',88,.08,tr=-.035,sombra=.5)
-        x,y=f(1172,480); etiqueta(c,x,y,60,-300,'Hélice',eo(6.55,6.9,t,3),ss(7.2,7.45,t))
+        c.restore(); palabras(c,'¿Ya viste el avión?',540,330,8.55,t,'Bold',88,.08,tr=-.035,sombra=.5)
+        x,y=f(1172,480); etiqueta(c,x,y,60,-300,'Hélice',eo(6.95,7.3,t,3),ss(7.75,7.95,t))
     if T3<=t<T4:
         # coordenadas tomadas en el cuadro 19 del plano (nítido)
         M=np.array(SG['c5'][min(int(round((t-T3)*FPS)),len(SG['c5'])-1)])@np.linalg.inv(np.array(SG['c5'][19])); pt=[]
@@ -71,7 +63,7 @@ def cuadro(i):
         for x,y in ((292,1000),(484,1042),(384,1066)):
             x,y=ap(M,x,y); o=ss(T3+.3,T3+.55,t); c.drawCircle(x,y,30,skia.Paint(Color=skia.Color4f(1,1,1,.7*o),AntiAlias=True,MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle,17))); c.drawCircle(x,y,6,skia.Paint(Color=skia.Color4f(1,1,1,o),AntiAlias=True))
     if t>=T6-.05: palabras(c,'Comenta',540,1370,T6+.1,t,'Medium',54,.05,sombra=.55); palabras(c,'«piloto»',540,1492,T6+.22,t,'SemiBold',138,.05,sombra=.45,tr=-.035); palabras(c,'y te mandamos la ubicación',540,1562,T6+.7,t,'Medium',42,.06,sombra=.55)
-    else: dialogo(c,t)
+    else: dialogo(c,t,'c',1500)
     return grano(q[...,:3],i,4.)
 if __name__=='__main__':
     if sys.argv[1:2]==['hoja']: hoja('c_escondido','cuadro',[float(x) for x in sys.argv[3:]],sys.argv[2],6)

@@ -27,7 +27,7 @@ def capa(w,h,fn):
 def cuadro(i):
     t=i/FPS; k=next((j for j,(a,b) in enumerate(CO) if a<=t<b-1e-6),len(CO)-1); cl,d,pal,x,y,sz,hora,modo,mov,col=PLANOS[k]; u=t-CO[k][0]; j=int(round(u*FPS)); im=CL[cl](u); M=np.array(SG[cl][min(j,len(SG[cl])-1)]); base=color(im,**col); w,h=im.shape[1],im.shape[0]
     m=mascara(im,modo,120 if k==0 else 330); v0=M@[x,y-sz*.36,1]; v0=v0/v0[2]; e=math.hypot(M[0,0],M[1,0]); an=math.atan2(M[1,0],M[0,0])
-    X,Y=x+(v0[0]-x)*mov,y-sz*.36+(v0[1]-(y-sz*.36))*mov; e=1+(e-1)*mov; an_=ancho(pal,'Bold',sz,-.045); e=min(e,(W-96)/an_); mi=an_*e/2+48; X=clamp(X,mi,W-mi) if k!=0 else X; Y=max(Y,250); en=eo(.02,.55,u,4); fin=ss(d-.12,d,u) if k==len(PLANOS)-1 else 0
+    X,Y=x+(v0[0]-x)*mov,y-sz*.36+(v0[1]-(y-sz*.36))*mov; e=1+(e-1)*mov; an_=ancho(pal,'Bold',sz,-.045); e=min(e,(W-96)/an_); mi=an_*e/2+48; X=clamp(X,mi,W-mi) if k!=0 else min(X,W-40-an_*e/2); Y=max(Y,250); en=eo(.02,.55,u,4); fin=ss(d-.12,d,u) if k==len(PLANOS)-1 else 0
     def dib(c):
         c.save(); c.translate(X,Y+(1-en)*70); c.rotate(math.degrees(an)*mov); c.scale(e,e); texto(c,pal,0,sz*.36,'Bold',sz,a=min(1,en*1.3),tr=-.045,blur=(1-en)*16); c.restore()
     L=capa(w,h,dib); a=L[...,3].astype(np.float32)/255
