@@ -16,11 +16,13 @@ Estado al 22 dic: **sin programar**. Falta reconectar Metricool (marca Aero Burg
 | Mié 30 dic | Escondido en Santa Elena | `AB_2026-12-30_escondido.mp4` |
 | Sáb 2 ene | Vuelo a Santa Elena | `AB_2027-01-02_vuelo.mp4` |
 | Dom 3 ene | Afiche vivo | `AB_2027-01-03_afiche.mp4` |
-| Lun 4 ene | Una vuelta | `AB_2027-01-04_una_vuelta.mp4` |
+| Lun 4 ene | Una vuelta | `AB_2027-01-04_una_vuelta_cancion.mp4` (fuera del repo) |
 | Mar 5 ene | Torre de Control | `AB_2027-01-05_torre_de_control.mp4` |
 
-Los archivos son 1080×1920: Instagram no recibe 4K por programación. La canción de Instagram tampoco se puede poner al programar, por eso «Una vuelta» lleva sonido ambiente (`29-santa-elena/src/sonido_vuelta.py`).
+Los archivos son 1080×1920 y están en `IG/`: Instagram no recibe 4K por programación. El del 22 dic se sube a mano.
 
-Los afiches de platos no van en reels: se publican a mano en historias (`17-afiches/out/negro_1` a `negro_7`, `19-nuevos/out/negro_patacones_story.jpg` y `negro_chuzo_story.jpg`).
+«Una vuelta» va con «Be Like a Woman» (Chris Rainbow) desde el 1:12,6, la misma parte de la referencia, con los cortes al golpe. Ese archivo **no se sube al repositorio** por derechos: al programarlo se le pasa a Metricool con un enlace temporal. Riesgo: Instagram puede silenciarlo. La versión con sonido ambiente queda de respaldo (`29-santa-elena/src/sonido_vuelta.py`).
+
+Los afiches de platos no van en reels: se publican a mano en historias (`32-afiches-emojis/out/historia_1` a `historia_9`, con emojis de Apple e ingredientes).
 
 Los textos para copiar están en `31-fichas-videos/DESCRIPCIONES.md` y el DESIGN.md de cada video en esa misma carpeta.
