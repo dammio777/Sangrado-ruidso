@@ -52,7 +52,7 @@ if __name__ == '__main__':
     if PRU: sube(PRU); cv2.imwrite(SAL, np.hstack([cuadro(n) for n in PRU])); sys.exit()
     sube(range(N)); cv2.setNumThreads(1)
     with Pool(4) as p: p.map(corre, range(N), 8)
-    dur = N / FPS; af = f'atrim={INI}:{INI + dur},asetpts=PTS-STARTPTS,afade=t=in:d=.03,afade=t=out:st={dur - .25}:d=.25'
+    dur = N / FPS; af = f'atrim={INI}:{INI + dur},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={dur - .25}:d=0.25'
     r = subprocess.run(['ffmpeg', '-hide_banner', '-i', CAN, '-vn', '-af', af + ',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; v = {k: re.search(f'"{k}" : "([^"]+)"', r).group(1) for k in ('input_i', 'input_tp', 'input_lra', 'input_thresh', 'target_offset')}
     af += f",loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={v['input_i']}:measured_TP={v['input_tp']}:measured_LRA={v['input_lra']}:measured_thresh={v['input_thresh']}:offset={v['target_offset']}:linear=true"
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', f'{OUT}/%04d.png', '-i', CAN, '-filter_complex', f'[1:a]{af}[a]', '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'slow', '-crf', '15', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-ar', '48000', '-b:a', '256k', '-t', f'{dur:.3f}', '-movflags', '+faststart', SAL], check=True)
