@@ -1,6 +1,6 @@
 # DESIGN.md · Una vuelta
 
-**Aero Burger** · Reel 9:16 · 12,9 s · 30 fps · se publica Lun 28 dic · palabra: «vuelta»
+**Aero Burger** · Reel 9:16 · 12,9 s · 30 fps · se publica Lun 4 ene · palabra: «vuelta»
 
 ## Idea
 Paseo de día que termina en Aero Burger. Sigue la letra y el color del video de referencia.

@@ -1,6 +1,6 @@
 # DESIGN.md · Navidad: ven antes
 
-**Aero Burger** · Reel 9:16 · 17,2 s · 30 fps · se publica Mié 23 dic · palabra: «pista»
+**Aero Burger** · Reel 9:16 · 17,2 s · 30 fps · se publica Mar 22 dic · palabra: «pista»
 
 ## Idea
 Aviso con urgencia: quedan pocos días para venir antes de Navidad. Gancho escrito en pantalla desde el primer segundo.
