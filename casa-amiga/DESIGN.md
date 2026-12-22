@@ -285,3 +285,18 @@ Todo es código que se puede repetir. Cada video es un **guion** (`guiones/vN.py
 **Sonido:** efectos sintetizados suaves (whoosh, golpe grave, campana, pop de burbuja, toque, ding de notificación) siempre por debajo de la música. Mezcla final a −14 LUFS.
 
 **Estado de ElevenLabs (22 de diciembre de 2026):** quedan menos de 100 caracteres del plan; se renueva el **14 de enero de 2027**. Mientras tanto se reutiliza la música de Eleven ya generada (`build/assets/voz-ca/musica-eleven-*.mp3`), una pista distinta por video.
+
+## 15. Estilo «orgánico casero» (pedido del 22 de diciembre de 2026)
+
+La dueña siente que los videos con animaciones se volvieron repetitivos. La dirección nueva es **más sencilla, orgánica y casera**:
+
+- **Tomas reales y bonitas, nada más.** Cortes secos de 1,5 a 2 s mientras se lee la frase; luego una toma principal larga (5 a 7 s). Solo las tomas más limpias y estéticas: la cabaña al atardecer, la ventana iluminada, el camino de bambú, las materas blancas sobre musgo, Gordo. **Nada de carretera, asfalto, conos ni suelo con raíces.**
+- **Una frase grande en amarillo pastel** (`#F4EFA2`, letra condensada Anton en mayúsculas, sombra suave) que aparece línea por línea, rápido, sin efectos. Después, una nota corta entre paréntesis sobre la toma principal. Por ejemplo: «Mi terapia de fin de semana es subir a Santa Elena», luego «(y terminar en Casa Amiga)».
+- **Cierre:** la imagen se oscurece y aparecen el logo, @galeria.casaamiga y «Vereda El Placer · Santa Elena».
+- **Sin música.** La música se pone en Instagram. Referencia de la dueña: «Be Like a Woman» de Chris Rainbow, desde el minuto 1:12. Se puede tomar de referencia el formato, pero no se copia: el restaurante del video de referencia queda cerca de Casa Amiga.
+- **Sin estantes viejos ni barro:** con las fotos de Gordo en la puerta se recorta bien cerca, porque al fondo se ven estantes de metal negro y vasijas de barro.
+- **Archivos:** `build/estudio/organico.html` (la capa de texto), `organico-textos.js` (las frases de cada video) y `guiones/o1.py` a `o5.py` (las tomas). El motor es el mismo `estudio.py`; con `MUSICA = None` el video sale con la pista muda.
+
+**Afiche ilustrado en loop** (`build/estudio/ilustrado/`): Santa Elena de mañana a noche (neblina, tarde naranja, noche con luces de Medellín) con la cabaña dibujada, Gordo durmiendo en el deck y flores silleteras al frente. El sonido es de ambiente sintetizado (pajaritos y grillos). Se renderiza con `python3 hacer.py santa-elena.html salida.mp4`.
+
+**Mundo 3D** (`build/blender/mundo.py`): diorama en miniatura de la cabaña a la hora dorada, hecho en Blender. Se renderiza con `MOTOR=EEVEE`, que necesita las librerías de Mesa/EGL, o con Cycles, que es más lento.

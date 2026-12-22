@@ -223,7 +223,7 @@ def capa():
 def audio(ruta):
     sr = 48000; n = int(D * sr)
     m = sp.run(['ffmpeg', '-v', 'error', '-ss', str(G.MUS_OFF), '-t', str(D), '-i', G.MUSICA, '-ac', '2', '-ar', str(sr), '-f', 'f32le', '-'],
-               stdout=sp.PIPE).stdout
+               stdout=sp.PIPE).stdout if getattr(G, 'MUSICA', None) else b''   # MUSICA = None: video sin música (pista muda)
     mus = np.frombuffer(m, np.float32).reshape(-1, 2).copy()
     mus = np.pad(mus, ((0, max(0, n - len(mus))), (0, 0)))[:n]
     tt = np.arange(n) / sr
@@ -273,7 +273,7 @@ if __name__ == '__main__':
     enc = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '24'] if PREV else \
           ['-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high', '-level', '4.2']
     ff = sp.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{OW}x{OH}', '-r', str(FPS), '-i', '-',
-                   '-i', wav, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-ar', '48000',
+                   '-i', wav, *(['-af', 'loudnorm=I=-14:TP=-1.5:LRA=11'] if getattr(G, 'MUSICA', None) or getattr(G, 'SFX', None) else []), '-ar', '48000',
                    '-map', '0:v', '-map', '1:a', *enc, '-pix_fmt', 'yuv420p', '-r', str(FPS), '-c:a', 'aac', '-b:a', '256k',
                    '-shortest', '-movflags', '+faststart', OUT], stdin=sp.PIPE)
     N = int(round(D * FPS))
