@@ -15,6 +15,7 @@ Es Blender (módulo `bpy` 5.3, Cycles en procesador). Todo es procedural y sale 
 | `src/rodaje.py` | cámara, vuelo, chiva, anochecer y render cuadro a cuadro |
 | `src/uno.py`, `src/pruebas.py` | un cuadro suelto o varias pruebas |
 | `src/avioncito.py` | el mismo avión dándole vueltas a la hamburguesa real, con fondo transparente |
+| `src/arregla.py`, `src/pega.py` | rinde en 4K solo la zona del nombre del avión y la pega sobre la toma (sirve de modelo para corregir un pedazo sin rendir todo) |
 | `src/sube.py` | pasa los cuadros a 2160 × 3840 con superresolución |
 | `src/montaje.py` | une la toma 3D, el plato real, el avioncito, los subtítulos y el cierre (`ESC=2` = 4K) |
 | `src/sonido3d.py` | voz, ambiente y efectos |
