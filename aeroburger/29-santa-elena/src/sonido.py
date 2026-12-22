@@ -46,11 +46,11 @@ def b(m):
     m.cama(fx('pajaros2'),0,6.55,-6,.05,.25); m.cama(fx('pajaros1'),2.6,6.5,-8,.3,.3); m.cama(fx('viento'),0,6.55,-13,.05,.25); m.cama(fx('diner'),6.45,9.55,-8,.08,.12); m.cama(fx('grillos'),9.45,16.55,-9,.08,.5); m.cama(fx('bosque_noche'),9.45,12.1,-10,.1,.4); m.cama(fx('diner'),11.95,16.55,-13,.2,.5)
     for t in (0.0,2.75,4.55,6.5,9.5,12.0): m.pon('ef',fx('pluma'),t-.05,-14,)
 def c(m):
-    m.pon('voz',lee(VOZ+'/detalles.mp3'),0); m.cama(fx('grillos'),0,6.0,-19,.05,.2); m.cama(fx('diner'),0,17.9,-20,.1,.4); m.cama(fx('bosque_noche'),14.8,17.9,-18,.2,.4)
-    for t in (1.12,2.68,7.0): m.pon('ef',fx('burbuja'),t,-14)
-    for t in (4.74,5.92,9.68,11.02,13.42,14.80): m.pon('ef',fx('pluma'),t,-15)
-    for k,t in enumerate((7.5,7.86,8.15,8.4,8.62,8.85)): m.pon('ef',fx('lapiz'),t,-9,(-.3,.3)[k%2])
-    m.pon('ef',fx('campana'),8.6,-17); [m.pon('ef',fx('tick'),10.0+k*.09,-9-k*.4) for k in range(7)]
+    m.pon('voz',lee(VOZ+'/escondido2.mp3'),0); m.cama(fx('diner'),0,18.4,-20,.1,.4); m.cama(fx('grillos'),4.4,6.6,-18,.1,.2); m.cama(fx('grillos'),10.6,18.4,-18,.2,.5)
+    for k,t in enumerate((.10,.43,.75,1.03,1.25,1.45)): m.pon('ef',fx('lapiz'),t,-12,(-.3,.3)[k%2])
+    for t in (2.17,4.37,6.47,10.61,13.79): m.pon('ef',fx('pluma'),t,-15)
+    m.pon('ef',fx('campana'),4.45,-16)
+    for t in (7.92,8.74,9.64,12.62): m.pon('ef',fx('burbuja'),t,-13)
 def d(m):
     m.pon('voz',lee(VOZ+'/plan.mp3'),0); m.cama(fx('pajaros2'),0,12.4,-19,.1,.6); m.cama(fx('viento'),0,17.2,-24,.1,.5); m.cama(fx('diner'),13.9,17.3,-20,.4,.4); m.cama(fx('grillos'),15.4,19.9,-20,.4,.4)
     for t in (1.75,7.35,10.75,17.0): m.pon('ef',fx('pluma'),t,-14)

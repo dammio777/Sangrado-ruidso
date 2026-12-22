@@ -14,7 +14,7 @@ def sigue(p,t0,dur,modo='sim',zona=None,dx=.5):
 C=AB+'/25-biblioteca-hd/clips/'; O=os.environ.get('OUT',AQUI+'/../salida')
 PL={ # nombre: clip, inicio, duración, modo, zona
  'b1':(O+'/164121.mp4',3.0,2.9,'sim',(0,0,1,.45)),'b2':(C+'llegada_letrero.mp4',5.75,1.95,'sim',(0,0,1,1)),'b3':(C+'llegada_letrero.mp4',3.95,1.9,'sim',(0,0,1,1)),'b4':(C+'noche_letrero_recorrido.mp4',9.0,4.6,'sim',None),'b5':(C+'noche_terraza.mp4',.7,2.6,'sim',(0,.2,1,1)),'b6':(C+'mesa_airbus.mp4',.8,3.0,'sim',(0,0,1,.45)),
- 'c1':(C+'noche_lampara_luna.mp4',0.,4.8,'hom',(.35,.1,1,.85)),'c5':(C+'noche_letrero_recorrido.mp4',6.95,1.35,'hom',(.1,.1,.95,.8))}
+ 'c3':(C+'mesa_airbus.mp4',3.9,1.75,'sim',(.1,.3,.95,.85)),'c1':(C+'noche_lampara_luna.mp4',0.,4.8,'hom',(.35,.1,1,.85)),'c5':(C+'noche_letrero_recorrido.mp4',6.95,1.35,'hom',(.1,.1,.95,.8))}
 if __name__=='__main__':
     from concurrent.futures import ThreadPoolExecutor
     ks=sys.argv[1:] or list(PL)
