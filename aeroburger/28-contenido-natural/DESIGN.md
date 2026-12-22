@@ -162,3 +162,12 @@ Código en `aeroburger/29-santa-elena/src/`. Todo se puede volver a sacar en 4K 
 - No repetir la misma animación dos veces en la misma semana.
 
 **Créditos de los mapas** (ponerlos en el texto cuando salga el vuelo o el mapa): «Mapa: datos Copernicus Sentinel, OpenStreetMap y Overture».
+
+## 10. Lo que el dueño de la cuenta corrigió (22 dic 2026)
+
+- **Planos quietos.** Nada de jugar con zooms. Si el clip está grabado caminando, se estabiliza por tramos (`29-santa-elena/src/estabilizar.sh`); si no alcanza, se sostiene un cuadro firme.
+- **Más comercial.** Lugar, producto con sus ingredientes, terraza e invitación, en ese orden. Ejemplo: `c_escondido.py`.
+- **Estilo «Una vuelta»** (`f_vuelta.py`), pedido con video de referencia: Bebas Neue en mayúsculas, renglones pegados, amarillo pálido `#EEF0B2`, letra por letra de izquierda a derecha; remate en blanco entre paréntesis; cierre oscuro con ícono de Instagram y `@AERO.BURGER`. Clips de día y cortes al golpe de la canción.
+- La frase nunca tapa el logo del letrero.
+- La música con derechos no se guarda en el repositorio. Se entrega una versión con la canción y otra sin música.
+- Antes de usar un emoji de la caché, mirarlo: cinco estaban dañados y ya se repararon.

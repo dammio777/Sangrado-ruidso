@@ -45,7 +45,7 @@ def cuadro(i):
         c.drawRect(skia.Rect.MakeWH(W,H),skia.Paint(Color=skia.Color4f(0,0,0,.10)))
         for k,l in enumerate(LIN): letras(c,l,540,640+k*184,258,.02+k*.27,t)
     elif t<T5:
-        y=1230 if t<T3 else 372; degradado(c,*((900,1500,0,.30) if t<T3 else (0,620,.55,0))); letras(c,'(Y TERMINAMOS EN AERO BURGER)',540,y,98,T2+.02,t,.012,.22,-.012,(255,255,255),.004,sombra=.5)
+        y=1230 if t<T3 else 372; [degradado(c,*g) for g in (((880,1220,0,.26),(1220,1920,.26,0)) if t<T3 else ((0,620,.55,0),))]; letras(c,'(Y TERMINAMOS EN AERO BURGER)',540,y,98,T2+.02,t,.012,.22,-.012,(255,255,255),.004,sombra=.5)
     if t>=T5-.12:
         k=ss(T5-.12,T5+.28,t); c.drawRect(skia.Rect.MakeWH(W,H),skia.Paint(Color=skia.Color4f(.02,.02,.02,.80*k)))
         camarita(c,540,800,74,spring(T5+.05,t,1.7,7),t,ss(T5+.75,T5+1.05,t)*(1-ss(T5+2.0,T5+2.35,t)))
