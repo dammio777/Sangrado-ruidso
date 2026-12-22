@@ -28,7 +28,7 @@ Ya salieron, así que no los repito esta semana: Aerosanduche, Local de día, Me
 - **C4 «Elige tu vuelo»:** carrusel de 7 láminas con los 6 platos numerados y una lámina final «comenta tu número».
 - **C5 «Pase de abordar Aero Burger»:** carrusel con los datos del local (Santa Elena, terraza, petfriendly, domicilios en Santa Elena, cómo llegar).
 - **C6 «Estoy a esto… de pedir un Gavilán»:** segunda versión de la mano, para el fin de semana.
-- **H3 encuestas «¿Airbus o Gavilán?» y «¿Malteada o jugo?»:** la imagen va lista. El sticker de encuesta lo pones tú en la app al compartir, porque Metricool no agrega stickers.
+- **H3 encuestas «¿Airbus o Gavilán?»:** la de «¿Malteada o jugo?» no se usa, porque son jugos y no malteadas. La imagen va lista. El sticker de encuesta lo pones tú en la app al compartir, porque Metricool no agrega stickers.
 
 ## B. Calendario propuesto (con lo que ya hay más lo que grabes el domingo)
 
@@ -39,7 +39,7 @@ Horarios: **Reel 12:00 · Carrusel o post 17:30 · Historia 13:00 (el Reel del d
 | **Lun 7** | R1 POV: llegas a Aero Burger | R1 compartido | C5 Pase de abordar (datos del local) | **H1 Volamos los 7 días** |
 | **Mar 8** | R2 ¿Este o este? | R2 compartido | C1 Menú de a bordo | Encuesta ¿Airbus o Gavilán? |
 | **Mié 9** | R5 400 g. ¿Puedes? | R5 compartido | C4 Elige tu vuelo | S_menu_1 (Clásica CTA) |
-| **Jue 10** | R4 Gavilán a primer plano | R4 compartido | C2 Gavilán | Encuesta ¿Malteada o jugo? |
+| **Jue 10** | R4 Gavilán a primer plano | R4 compartido | C2 Gavilán | Encuesta ¿Airbus o Clásica CTA? |
 | **Vie 11** | **NUEVO del domingo:** la mordida / ASMR de la Airbus | Detrás de cámaras de la cocina (nuevo) | C6 Estoy a esto… de pedir un Gavilán | S_menu_4 (Torre de control) |
 | **Sáb 12** | **NUEVO:** el dueño: ¿por qué se llama Aero Burger? | Chimenea de noche (nuevo) | C3 Clásicas o foto nueva de la terraza | Mascotas en la terraza (nuevo) |
 | **Dom 13** | R6 Mándale esto… (o R3 Menú interactivo) | R3 compartido | Recap de la semana: los más pedidos (nuevo) | S_cierre / mapa |
@@ -79,7 +79,7 @@ Esto da 4 piezas por día (28 en la semana): 7 Reels, 7 carruseles o posts y 14 
 5. La Airbus cortada por la mitad, mostrando las capas.
 6. Gavilán: lluvia de queso y salsas a 20 cm, con buena luz (el que tenemos está oscuro).
 7. Papas saliendo del aceite y sacudiendo la canasta.
-8. Malteada y jugo sirviéndose en el vaso, en cámara lenta si el celular lo permite.
+8. Jugos sirviéndose en el vaso, en cámara lenta si el celular lo permite.
 9. Clásica CTA y Aerosanduche siendo servidos en la mesa: la mano deja el plato.
 10. Plato llegando a la mesa del cliente (POV del cliente).
 

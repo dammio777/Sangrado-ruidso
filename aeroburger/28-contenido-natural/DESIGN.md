@@ -19,7 +19,7 @@ Enlace directo: https://raw.githubusercontent.com/dammio777/Sangrado-ruidso/ccr-
   - **Airbus**: doble carne, doble cheddar y tocineta (la estrella).
   - **Clásica CTA**: carne de res y queso cheddar.
   - **Torre de Control personal**: papas, salchicha, carne de res, tocineta, guacamole, pico de gallo y queso.
-  - **Gavilán** (desgranado), **Aerosanduche de pollo**, **Sánduche de la casa**, patacones, malteadas.
+  - **Gavilán** (desgranado), **Aerosanduche de pollo**, **Sánduche de la casa**, patacones, jugos (no son malteadas).
 
 ## 3. Estética de marca
 - **Colores**: negro del logo, blanco, verde de la marca y los tonos cálidos reales del lugar (madera, luces amarillas, fuego). Colores naturales, sin filtros raros.
