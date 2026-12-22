@@ -1,6 +1,6 @@
 // node src/render.js → los 3 posts aprobados (POST_n_…), los que sobraron (EXTRA) y la guía. Imágenes de 2160x2700
 const {chromium}=require('playwright'),path=require('path'),fs=require('fs');const A=path.join(__dirname,'..'),V=path.join(A,'../33-dinamicas/src/dinamicas.html'),P=path.join(__dirname,'posts.html');
-const POSTS=[['Post 1','No leas lo de abajo','POST_1_No_leas_lo_de_abajo',V,['a1','a2']],['Post 2','Mi fruta favorita','POST_2_Mi_fruta_favorita',P,['f1','f2']],['Post 3','Propósitos 2027','POST_3_Propositos_2027',V,['c1','c2','c3','c4','c5','c6','c7']]];
+const POSTS=[['Post 1','No leas lo de abajo','POST_1_No_leas_lo_de_abajo',V,['a1','a2']],['Post 2','Comer más fruta','POST_2_Comer_mas_fruta',P,['f1','f2']],['Post 3','Propósitos 2027','POST_3_Propositos_2027',V,['c1','c2','c3','c4','c5','c6','c7']]];
 const S=POSTS.flatMap((p,i)=>p[4].map((s,j)=>[p[3],s,`${p[2]}/Post${i+1}_imagen${j+1}.jpg`])).concat([['v1','Verde_1'],['v2','Verde_2'],['n1','NoLeas_rojo_1'],['n2','NoLeas_rojo_2']].map(e=>[P,e[0],`EXTRA/${e[1]}.jpg`]));
 (async()=>{const b=await chromium.launch();const uno=async([h,s,f])=>{f=path.join(A,f);fs.mkdirSync(path.dirname(f),{recursive:true});const p=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:2});await p.goto('file://'+h+'?s='+s);await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);await p.screenshot({path:f,type:'jpeg',quality:96});await p.close()};
 const q=[...S];await Promise.all([0,1,2,3].map(async()=>{while(q.length)await uno(q.shift())}));
