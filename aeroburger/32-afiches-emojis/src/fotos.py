@@ -5,7 +5,10 @@ A=os.path.dirname(os.path.abspath(__file__))+'/..'; AB=A+'/..'; os.makedirs(A+'/
 # archivo, recorte x0,y0,x1,y1 (ya girado), ganancias RGB en luz lineal, exposición, sombras, saturación
 F={'patacones':(AB+'/26-reel-producido/fotos/patacones.jpg',(440,1010,2500,3070),(.80,1.03,2.10),1.22,.16,.86),
    'chuzo':(AB+'/26-reel-producido/fotos/chuzo.jpg',(290,170,2150,2030),(.88,1.02,1.42),1.18,.16,.92),
-   'bebidas':(AB+'/06-nuevo/src_media/IMG_bebidas.jpg',(520,800,2252,2800),(1.0,1.02,1.0),1.75,.22,.98)}
+   'bebidas':(AB+'/06-nuevo/src_media/IMG_bebidas.jpg',(520,800,2252,2800),(1.0,1.02,1.0),1.75,.22,.98),
+   # verticales 9:16 para «Una vuelta»
+   'v_torre':(AB+'/26-reel-producido/fotos/torre_1.jpg',(589,300,2489,3678),(.84,1.02,1.70),1.18,.16,.88),
+   'v_patacones':(AB+'/26-reel-producido/fotos/patacones.jpg',(470,560,2382,3959),(.80,1.03,2.10),1.22,.16,.86)}
 lin=lambda x:np.where(x<=.04045,x/12.92,((x+.055)/1.055)**2.4); gam=lambda x:np.where(x<=.0031308,x*12.92,1.055*np.maximum(x,1e-8)**(1/2.4)-.055)
 net=ov.Core().read_model(sys.argv[1])
 def sr(x):
