@@ -12,7 +12,7 @@ Paseo de día que termina en Aero Burger. Sigue la letra y el color del video de
 - Cierre casi negro, con el último plano al fondo
 
 ## Letra
-Bebas Neue en mayúsculas. Título de 258 px con renglones pegados; remate de 98 px entre paréntesis; usuario de 112 px.
+Bebas Neue en mayúsculas. Título de 168 px en tres renglones y remate de 150 px entre paréntesis, siempre en el tercio de abajo; usuario de 112 px.
 
 ## Emojis (siempre de Apple)
 Ninguno en el video. Ícono de Instagram en línea blanca que toma el degradado
@@ -23,17 +23,21 @@ Letra por letra, de izquierda a derecha. Clips de día estabilizados y cortes se
 ## Línea de tiempo
 | Segundos | Qué pasa |
 |---|---|
-| 0,0–4,0 | «SOLO ÍBAMOS A DAR UNA VUELTA POR SANTA ELENA»: carretera y cerca con matas |
-| 4,0–5,5 | El letrero, sin tapar el logo |
-| 5,5–7,0 | «(Y TERMINAMOS EN AERO BURGER)»: la terraza |
+| 0,0–1,0 | Curva verde de Santa Elena; entra «SOLO ÍBAMOS A DAR UNA VUELTA POR SANTA ELENA» |
+| 1,0–3,2 | El letrero, a media velocidad y sin tapar el logo; en 2,5 cambia a «(Y TERMINAMOS EN AERO BURGER)» |
+| 3,2–4,7 | Matas colgantes y mural de los aviones |
+| 4,7–7,0 | Tres planos de 0,75 s: mesa de carrete, salón de día, bombillos y neón |
 | 7,0–9,9 | Llega la Airbus a la mesa |
 | 9,9–12,9 | @AERO.BURGER y «Comenta «vuelta»» |
 
+## Tomas
+Originales 4K del 6 de diciembre en el Drive: `20261206_160126` (curva, carpeta Casa Amiga, permiso solo para este video) y `20261206_164121` (letrero y mural).
+
 ## Sonido
-Versión para programar: pájaros, carretera, conversación y plato. Si se sube a mano, «Be Like a Woman» (Chris Rainbow) desde Instagram, a partir del 1:12.
+«Be Like a Woman» (Chris Rainbow) desde el 1:12,6, con los cortes al golpe. El archivo con canción no se sube al repositorio.
 
 ## Portada
-Segundo 3: el título completo.
+Segundo 2: el título completo con el letrero.
 
 ## No hacer
 - Tapar el logo del letrero, meter zooms o cámara rápida.

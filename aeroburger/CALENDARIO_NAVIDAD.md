@@ -21,7 +21,7 @@ Estado al 22 dic: **sin programar**. Falta reconectar Metricool (marca Aero Burg
 
 Los archivos son 1080×1920 y están en `IG/`: Instagram no recibe 4K por programación. El del 22 dic se sube a mano.
 
-«Una vuelta» va con «Be Like a Woman» (Chris Rainbow) desde el 1:12,6, la misma parte de la referencia, con los cortes al golpe. Ese archivo **no se sube al repositorio** por derechos: al programarlo se le pasa a Metricool con un enlace temporal. Riesgo: Instagram puede silenciarlo. La versión con sonido ambiente queda de respaldo (`29-santa-elena/src/sonido_vuelta.py`).
+«Una vuelta» va con «Be Like a Woman» (Chris Rainbow) desde el 1:12,6, la misma parte de la referencia, con los cortes al golpe. Ese archivo **no se sube al repositorio** por derechos: al programarlo se le pasa a Metricool con un enlace temporal. Riesgo: Instagram puede silenciarlo. Tomas nuevas desde el 22 de diciembre: el letrero sale al segundo 1.
 
 Los afiches de platos no van en reels: se publican a mano en historias (`32-afiches-emojis/out/historia_1` a `historia_9`, con emojis de Apple e ingredientes).
 
