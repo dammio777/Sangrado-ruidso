@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bevan;src:url(../assets/Bevan-Regular.ttf)}
+@font-face{font-family:Reenie;src:url(../assets/reenie-beanie.woff2)}
+@font-face{font-family:Archivo;src:url(../assets/archivo-black.woff2)}
+:root{--crema:#F6EEDF;--tinta:#1E1813;--verde:#1F6B3F;--rojo:#C8321F;--amarillo:#F7C233}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;position:relative;color:var(--tinta);background:var(--crema)}
+.s{position:absolute;inset:0;overflow:hidden;display:none}.on{display:block}
+.abs{position:absolute}
+.logo{position:absolute;width:150px}
+/* 1 · no leas */
+.chk{position:absolute;inset:0;background:var(--crema)}
+.chk i{position:absolute;inset:0;background:url(../assets/cuadros.png) center/cover}
+.eti{position:absolute;background:var(--crema);box-shadow:0 18px 40px rgba(10,40,20,.35)}
+/* pase */
+.pase{position:absolute;left:90px;right:90px;top:120px;height:1110px;background:var(--crema);border-radius:34px;box-shadow:0 24px 50px rgba(10,40,20,.4);-webkit-mask:radial-gradient(circle 26px at 0 764px,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 26px at 100% 764px,transparent 98%,#000) right/51% 100% no-repeat}
+.pase .cab{height:150px;background:var(--tinta);color:var(--crema);display:flex;align-items:center;justify-content:space-between;padding:0 52px;font:46px Bevan}
+.cam{position:absolute}.cam b{display:block;font:400 24px Archivo;color:var(--verde);margin-bottom:6px}.cam span{font:50px/1.05 Bevan;display:block}
+/* 2 · fruta */
+.fr{background:var(--amarillo)}
+.sticker{position:absolute;width:176px;height:136px;border-radius:50%;background:var(--verde);border:5px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 7px rgba(60,20,0,.45);transform:rotate(-12deg)}
+.lab{position:absolute;font:40px/1 Bevan;white-space:nowrap}.lab small{display:block;font:44px/1 Reenie;margin-top:4px}
+/* 3 · propósitos */
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hoja{position:absolute;background:url(../assets/papel.png) center/cover;box-shadow:0 2px 3px rgba(0,0,0,.35),0 26px 44px rgba(20,8,0,.5)}
+.ray:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 107px,rgba(60,110,170,.30) 107px 109px);background-position:0 78px}
+.ray:after{content:"";position:absolute;top:0;bottom:0;left:112px;width:2px;background:rgba(210,60,50,.45)}
+.mano{font-family:Reenie;line-height:.86}.mano,.li,.lab small{-webkit-text-stroke:1.6px currentColor}
+.pol{position:absolute;background:#FBF8F1;box-shadow:0 2px 3px rgba(0,0,0,.35),0 24px 44px rgba(20,8,0,.55)}.pol>img{position:absolute;left:28px;top:28px;width:calc(100% - 56px);object-fit:cover;box-shadow:inset 0 0 6px rgba(0,0,0,.4)}
+.cinta{position:absolute;width:190px;height:54px;background:rgba(240,222,170,.72);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.li{position:absolute;left:150px;font:98px/1 Reenie;white-space:nowrap}
+.li svg{position:absolute;left:-104px;top:12px;overflow:visible}
+</style></head><body>
+
+<!-- 1a -->
+<div class="s" id="a1"><div class="chk"><i></i></div>
+ <div class="eti" style="left:84px;right:84px;top:92px;height:720px"></div>
+ <div class="abs" style="left:138px;top:132px;font:132px/1.0 Bevan;letter-spacing:-3px">NO LEAS<br>LO DE<br>ABAJO.</div>
+ <svg class="abs" style="left:144px;top:552px" width="792" height="24"><g id="tira"></g></svg>
+ <div class="abs mano" style="left:142px;top:608px;font-size:100px;transform:rotate(-1.2deg);transform-origin:0 0;white-space:nowrap">Ya lo leíste.<br>Me debes una de estas.</div>
+ <img class="abs" src="../assets/mano.png" style="left:176px;top:762px;width:740px;filter:drop-shadow(0 16px 22px rgba(10,30,15,.38))">
+ <img class="logo" src="../assets/logo_boceto.svg" style="right:136px;top:300px;width:196px">
+</div>
+
+<!-- 1b -->
+<div class="s" id="a2"><div class="chk"><i></i></div>
+ <div class="pase"><div class="cab"><span>PASE DE DEUDA</span><svg width="76" height="76" viewBox="0 0 24 24" fill="#F6EEDF" style="transform:rotate(45deg)"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+  <div class="cam" style="left:52px;top:206px"><b>PASAJERO</b><span>Quien leyó</span></div>
+  <div class="cam" style="left:548px;top:206px"><b>ASIENTO</b><span>Al lado mío</span></div>
+  <div class="cam" style="left:52px;top:376px"><b>DEBE</b><span style="font-size:92px;letter-spacing:-2px;white-space:nowrap">1 hamburguesa</span></div>
+  <div class="cam" style="left:52px;top:570px"><b>DESTINO</b><span>Santa Elena</span></div>
+  <div class="cam" style="left:548px;top:570px"><b>PAGA</b><span>Tú, obvio</span></div>
+  <div class="abs" style="left:44px;right:44px;top:762px;border-top:5px dotted rgba(30,24,19,.45)"></div>
+  <div class="abs mano" style="left:52px;top:826px;font-size:88px">Mándaselo a quien<br>te va a invitar.</div>
+  <img class="logo" src="../assets/logo_boceto.svg" style="right:54px;top:836px;width:190px">
+  <div class="abs" style="left:52px;bottom:40px;font:26px Archivo;color:var(--verde)">NO ES CUPÓN. LO PAGA TU AMIGO.</div>
+ </div>
+</div>
+
+<!-- 2a -->
+<div class="s fr" id="b1">
+ <div class="abs" style="left:0;right:0;top:96px;text-align:center;font:132px/.98 Bevan;letter-spacing:-2px">Mi fruta<br>favorita</div>
+ <div class="abs" style="left:170px;top:1140px;width:740px;height:64px;border-radius:50%;background:rgba(90,40,0,.45);filter:blur(22px)"></div>
+ <img class="abs" src="../assets/hoja.png" style="left:404px;top:424px;width:390px">
+ <img class="abs" id="fr1" src="../assets/airbus_fruta.png" style="left:100px;top:516px;width:870px">
+ <div class="sticker" style="left:356px;top:610px"><img src="../assets/logo_boceto.svg" style="width:112px;filter:invert(1) brightness(3)"></div>
+ <div class="abs" style="left:0;right:0;bottom:58px;text-align:center;font:38px Bevan">Se da en Santa Elena.</div>
+</div>
+
+<!-- 2b -->
+<div class="s" id="b2" style="background:var(--crema)">
+ <div class="abs" style="left:0;right:0;top:84px;text-align:center;font:80px/1 Bevan;letter-spacing:-1px">Partes de la fruta</div>
+ <div class="abs" style="left:250px;top:958px;width:580px;height:46px;border-radius:50%;background:rgba(90,40,0,.32);filter:blur(18px)"></div>
+ <img class="abs" src="../assets/hoja.png" style="left:448px;top:404px;width:296px">
+ <img class="abs" id="fr2" src="../assets/airbus_fruta.png" style="left:216px;top:474px;width:670px">
+ <svg class="abs" style="left:0;top:0" width="1080" height="1350" fill="none" stroke="#1E1813" stroke-width="3" id="lin"></svg>
+ <div id="labs"></div>
+ <img class="logo" src="../assets/logo_boceto.svg" style="left:455px;bottom:52px;width:170px">
+</div>
+
+<!-- 3 · cada propósito es una foto impresa pegada en la mesa del local -->
+<div class="s" id="c1"><img class="foto" src="../assets/mesa.jpg">
+ <div class="pol" style="left:-70px;top:850px;width:470px;height:560px;transform:rotate(-13deg)"><img src="../assets/bebidas.jpg" style="height:430px;object-position:50% 30%"></div>
+ <div class="pol" style="left:690px;top:-60px;width:480px;height:570px;transform:rotate(12deg)"><img src="../assets/sanduche.jpg" style="height:440px;object-position:60% 40%"></div>
+ <div class="hoja ray" style="left:110px;top:140px;width:830px;height:1080px;transform:rotate(-2deg)">
+  <div class="abs mano" style="left:146px;top:70px;font-size:124px;white-space:nowrap">Propósitos 2027</div><div id="lista1"></div>
+  <div class="abs mano" style="left:146px;bottom:48px;font-size:74px;color:var(--rojo);white-space:nowrap">esta vez sí los cumplo</div></div>
+ <div class="cinta" style="left:430px;top:112px;transform:rotate(-4deg)"></div></div>
+<div class="s foto3" id="c2" data-f="avion.jpg" data-o="50% 100%" data-t="Viajar más" data-n="Con papas al lado." data-r="-1.8"></div>
+<div class="s foto3" id="c3" data-f="tenedor.jpg" data-o="50% 0%" data-t="Hacer pesas" data-n="Levanto el tenedor." data-r="1.6"></div>
+<div class="s foto3" id="c4" data-f="torre.jpg" data-o="50% 80%" data-t="Comer más verde" data-n="El guacamole es verde." data-r="-1.4"></div>
+<div class="s foto3" id="c5" data-f="chuzo.jpg" data-o="50% 6%" data-t="Comer ensalada" data-n="El chuzo trae. Cuenta." data-r="1.8"></div>
+<div class="s foto3" id="c6" data-f="patacones.jpg" data-o="50% 48%" data-t="Compartir más" data-n="Te doy un patacón." data-r="-1.6"></div>
+<div class="s" id="c7"><img class="foto" src="../assets/mesa.jpg">
+ <div class="hoja ray" style="left:120px;top:140px;width:840px;height:1080px;transform:rotate(1.6deg)">
+  <div class="abs mano" style="left:146px;top:70px;font-size:120px;white-space:nowrap">Todos cumplidos</div><div id="lista2"></div>
+  <div class="abs mano" style="left:146px;bottom:40px;font-size:78px;color:var(--rojo)">y en la<br>misma mesa.</div>
+  <img class="logo" src="../assets/logo_boceto.svg" style="right:56px;bottom:40px;width:200px"></div>
+ <div class="cinta" style="left:445px;top:112px;transform:rotate(3deg)"></div></div>
+
+<script>
+const q=new URLSearchParams(location.search).get('s'); document.getElementById(q).classList.add('on');
+let t='';for(let c=0;c<64;c++)for(let r=0;r<2;r++)if((c+r)%2==0)t+=`<rect x="${c*12}" y="${r*12}" width="12" height="12" fill="#1E1813"/>`;document.getElementById('tira').innerHTML=t;
+const caja=`<path d="M4 8 L66 4 L70 66 L7 70 Z" fill="none" stroke="#1E1813" stroke-width="5" stroke-linejoin="round"/>`, chulo=`<path d="M12 36 C20 44 26 54 32 64 C44 34 62 6 92 -18" fill="none" stroke="#C8321F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+const L=['Viajar más','Hacer pesas','Comer más verde','Comer ensalada','Compartir más'];
+for(const [id,ok] of [['lista1',0],['lista2',1]])document.getElementById(id).innerHTML=L.map((x,i)=>`<div class="li" style="top:${240+i*129}px;font-size:96px"><svg width="74" height="74">${caja}${ok?chulo:''}</svg>${x}</div>`).join('');
+document.querySelectorAll('.foto3').forEach(e=>{const d=e.dataset;e.innerHTML=`<img class="foto" src="../assets/mesa.jpg"><div class="pol" style="left:105px;top:70px;width:870px;height:1200px;transform:rotate(${d.r}deg)"><img src="../assets/${d.f}" style="height:900px;object-position:${d.o}"><div class="li" style="left:158px;top:956px;font-size:110px"><svg width="74" height="74" style="top:12px;left:-114px">${caja}${chulo}</svg>${d.t}</div><div class="abs mano" style="left:160px;top:1086px;font-size:80px;color:#1F6B3F;white-space:nowrap">${d.n}</div></div><div class="cinta" style="left:445px;top:44px;transform:rotate(${-d.r*2}deg)"></div>`});
+// partes de la fruta: [texto, nota, x, y, inicio de la línea, punto en la foto]
+const P=[['Semillas','ajonjolí',44,322,[262,352],[440,566]],['Piel','el pan',44,478,[164,512],[352,618]],['Jugo','doble cheddar',44,634,[170,664],[436,668]],
+['Cáscara','el papel',800,392,[868,486],[800,632]],['Pulpa','doble carne',110,1068,[210,1056],[392,738]],['Hojas','lechuga',450,1068,[520,1056],[530,912]],['Fibra','tocineta',790,1068,[850,1056],[694,800]]];
+document.getElementById('labs').innerHTML=P.map(p=>`<div class="lab" style="left:${p[2]}px;top:${p[3]}px">${p[0]}<small>${p[1]}</small></div>`).join('');
+const ln=(p,c,w)=>`<path d="M${p[4]} L${p[5]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+document.getElementById('lin').innerHTML=P.map(p=>ln(p,'#F6EEDF',9)+ln(p,'#1E1813',3.5)+`<circle cx="${p[5][0]}" cy="${p[5][1]}" r="9" fill="#C8321F" stroke="#F6EEDF" stroke-width="4"/>`).join('');
+</script></body></html>
