@@ -25,7 +25,7 @@ for lado in (0,1):
     c.restore()
 for y0,fl in ((160,0),(864,1)):
     c.save(); c.translate(1500,y0)
-    c.scale(1,-1) if fl else None; f=F('Bold',120); c.drawString('AERO BURGER',-430,10,f,skia.Paint(Color=0xFF111318,AntiAlias=True)); c.restore()
+    c.rotate(180) if fl else None; f=F('Bold',120); c.drawString('AERO BURGER',-430,10,f,skia.Paint(Color=0xFF111318,AntiAlias=True)); c.restore()
 c.drawRect(skia.Rect.MakeLTRB(150,90,262,210),skia.Paint(Color=0xFF15181E)); c.drawRect(skia.Rect.MakeLTRB(150,814,262,934),skia.Paint(Color=0xFF15181E)); G(s,'fuselaje')
 # aviso redondo, limpio y grande
 g=cv2.imread(AB+'/28-contenido-natural/logo.png').max(2).astype(np.float32); g=cv2.resize(g,(2048,2048),interpolation=cv2.INTER_LANCZOS4); g=g+.7*(g-cv2.GaussianBlur(g,(0,0),7)); g=np.clip((g-20)/165,0,1)**1.1; yy,xx=np.mgrid[:2048,:2048]; g[np.hypot(xx-1024,yy-1024)>990]=0; cv2.imwrite(T+'/aviso.png',(g*255).astype(np.uint8))
