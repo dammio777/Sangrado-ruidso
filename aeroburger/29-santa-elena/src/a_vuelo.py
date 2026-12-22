@@ -30,15 +30,18 @@ def pin(c,n,sub,i,a,alto=190,sz=46):
     b=min(1,max(0,a*2-.7)); an=ancho(n,'SemiBold',sz); xx=clamp(x,an/2+50,W-50-an/2); texto(c,n,xx,y-L-(52 if sub else 20),'SemiBold',sz,a=b,sombra=.55,halo=18); sub and texto(c,sub,xx,y-L-14,'Medium',30,a=b*.9,sombra=.55,halo=14,tr=0)
 def nube(c,k):
     if k>0: c.drawRect(skia.Rect.MakeWH(W,H),skia.Paint(Color=skia.Color4f(.94,.95,.96,k)))
+def sin_morado(im):
+    """la imagen satelital trae parches magenta en laderas y pista: pasan a tierra"""
+    f=im.astype(np.float32); r,g,b=f[...,0],f[...,1],f[...,2]; m=np.clip((np.minimum(r,b*1.04)-g-1)/9,0,1); m=cv2.GaussianBlur(m,(0,0),1.6*S); f[...,1]=g+m*(.52*r+.48*b-g)*1.08; f[...,2]=b-m*np.maximum(b-f[...,1]*.80,0); return f.clip(0,255).astype(np.uint8)
 C1,C2,C3,C4=11.05,12.35,13.35,16.75
 def cuadro(i):
     t=i/FPS
     if t<C1:
-        k=eio(1.55,2.75,t,3); im=fondo(t); im=color(im,.93,1.32,1.10,.12); e=1.10-.10*k
+        k=eio(1.55,2.75,t,3); im=sin_morado(fondo(t)); im=color(im,.93,1.32,1.10,.12); e=1.10-.10*k
         if e>1.001: h,w=im.shape[:2]; im=cv2.warpAffine(im,cv2.getRotationMatrix2D((w/2,h*.47),0,e),(w,h),flags=cv2.INTER_LINEAR)
         z=ei(10.35,C1,t,2); im=desenfoque(im,z*26*S); q,s,c=lienzo(im); nube(c,z**1.5)
         degradado(c,0,760,.55*ss(2.2,2.9,t),0,(22,58,98)); degradado(c,1120,1920,0,.70*ss(1.9,2.5,t),(8,20,26))
-        pin(c,'Medellín','1.480 m',i,eo(1.0,1.9,t)*(1-ss(3.7,4.1,t)),170,40); 
+        pin(c,'Medellín','1.480 m',i,eo(.95,1.6,t)*(1-ss(2.1,2.35,t)),170,40); 
         ventanilla(c,t)
         if t<2.4: palabras(c,'Próximo destino:',540,248,.12,t,'Medium',46,.06,fin=1.95,sombra=0); palabras(c,'Santa Elena',540,362,.24,t,'SemiBold',118,.09,fin=2.0,sombra=0,tr=-.03)
         m=1480+(2590-1480)*eio(3.7,10.2,t,1.6); a=ss(3.2,3.7,t)*(1-ss(10.3,10.7,t)); s_=f'{int(round(m/10)*10):,}'.replace(',','.'); n=ancho('0.000','Medium',150,-.035); texto(c,s_,540-34,330,'Medium',150,a=a,tr=-.035,sombra=.35); texto(c,'m',540+n/2-10,330,'Medium',64,a=a,al='l',sombra=.35); texto(c,'sobre el nivel del mar',540,392,'Medium',32,a=a*.92,sombra=.5,halo=16,tr=0)
