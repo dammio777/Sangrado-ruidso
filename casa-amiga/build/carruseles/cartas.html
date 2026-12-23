@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Casa Amiga · Las cartas de la casa</title>
+<!-- Carrusel «Elige una carta»: una sola tira de 8 láminas de 1080x1350 unidas por un cordel. Exportar: node carruseles/exportar.js cartas 8 <carpeta> -->
+<style>
+@font-face{font-family:Chango;src:url(../assets/fonts/chango-latin-400-normal.woff2)}
+@font-face{font-family:Brocha;src:url(../assets/fonts/caveat-brush-latin-400-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:700;src:url(../assets/fonts/baloo-2-latin-700-normal.woff2)}
+@font-face{font-family:Baloo;font-weight:800;src:url(../assets/fonts/baloo-2-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ti:#4A1F0E;--cr:#FFF6E3}
+body{background:#fff}#tira{position:relative;width:8640px;height:1350px;overflow:hidden;color:var(--ti);-webkit-font-smoothing:antialiased}
+.l{position:absolute;top:0;width:1080px;height:1350px}
+#cord{position:absolute;left:0;top:0;z-index:2}
+.grano{position:absolute;inset:0;z-index:50;pointer-events:none;opacity:.16;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .9 -.25'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+/* carta */
+.carta{position:absolute;width:716px;height:966px;background:var(--cr);border-radius:46px;box-shadow:0 2px 0 #e6d3b1,0 34px 50px -18px rgba(74,31,14,.42);z-index:4}
+.carta .in{position:absolute;inset:26px 26px 150px;border-radius:28px;overflow:hidden;border:5px solid var(--ti)}
+.rayos{position:absolute;left:-60%;top:-60%;width:220%;height:220%}
+.carta .nom{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:78px/1.15 Chango;letter-spacing:.005em;white-space:nowrap}
+.carta .num{position:absolute;z-index:6;width:98px;height:98px;border-radius:50%;background:var(--cr);border:5px solid var(--ti);display:grid;place-items:center;font:50px/1 Chango;left:46px;top:46px;padding-bottom:4px}
+.carta svg.deco{position:absolute;inset:0;width:100%;height:100%}
+.carta .pz{position:absolute;z-index:3;filter:drop-shadow(0 20px 16px rgba(60,25,8,.34))}
+.som{position:absolute;border-radius:50%;background:rgba(74,31,14,.30);filter:blur(14px);z-index:2}
+.pinza{position:absolute;z-index:8;width:32px;height:104px;border-radius:7px;background:linear-gradient(90deg,#d99a55,#f2c283 45%,#c98743);box-shadow:0 6px 8px rgba(74,31,14,.3)}
+.pinza:after{content:'';position:absolute;left:-3px;right:-3px;top:38px;height:12px;border-radius:5px;background:#b9bec4;box-shadow:inset 0 -4px 0 #8e949b}
+.lee{position:absolute;left:70px;right:70px;top:1140px;text-align:center;font:800 60px/1.06 Baloo;letter-spacing:-.018em;z-index:5}
+.dorso{position:absolute;width:262px;height:356px;border-radius:26px;background:var(--cr);box-shadow:0 2px 0 #e6d3b1,0 20px 28px -10px rgba(74,31,14,.42);z-index:4}
+.dorso i{position:absolute;inset:13px;border-radius:16px;border:4px solid var(--ti);overflow:hidden;display:grid;place-items:center}
+.dorso b{position:relative;width:126px;height:126px;border-radius:50%;background:var(--cr);border:4px solid var(--ti);display:grid;place-items:center;font:74px/1 Chango;color:var(--ti);padding-bottom:6px}
+.mini{position:absolute;width:300px;height:405px;transform-origin:50% 110%;z-index:4}.mini .carta{left:0;top:0;transform:scale(.419);transform-origin:0 0}
+</style></head><body><div id="tira"></div>
+<script>
+const T = document.getElementById('tira'), A = '../assets/', TI = '#4A1F0E', CR = '#FFF6E3';
+const add = (h, p = T) => { const d = document.createElement('div'); d.innerHTML = h.trim(); const e = d.firstChild; p.appendChild(e); return e; };
+let sd = 7; const rnd = () => (sd = (sd * 1664525 + 1013904223) >>> 0, sd / 4294967296), R = (a, b) => a + (b - a) * rnd();
+// ---- dibujitos
+const estrella = (x, y, r, c, g = 0, s = r > 40) => { if (!s) r *= 1.25; let p = ''; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.2832 + g, q = i % 4 === 0 ? r : i % 2 === 0 ? r * .42 : r * .26; p += (i ? 'L' : 'M') + (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + q * Math.sin(a)).toFixed(1); } return `<path d="${p}Z" fill="${c}" ${s ? `stroke="${TI}" stroke-width="4" stroke-linejoin="round"` : ''}/>`; };
+const flor = (x, y, r, c, c2 = '#FFD24A') => { let p = ''; for (let i = 0; i < 6; i++) { const a = i / 6 * 6.2832; p += `<circle cx="${x + r * .62 * Math.cos(a)}" cy="${y + r * .62 * Math.sin(a)}" r="${r * .42}" fill="${c}" stroke="${TI}" stroke-width="4"/>`; } return p + `<circle cx="${x}" cy="${y}" r="${r * .36}" fill="${c2}" stroke="${TI}" stroke-width="4"/>`; };
+const hoja = (x, y, l, a, c) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C${l * .3} ${-l * .34} ${l * .8} ${-l * .28} ${l} 0C${l * .8} ${l * .28} ${l * .3} ${l * .34} 0 0Z" fill="${c}" stroke="${TI}" stroke-width="4" stroke-linejoin="round"/><path d="M${l * .1} 0H${l * .8}" stroke="${TI}" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+const nube = (x, y, e, c = '#fff') => `<g transform="translate(${x} ${y}) scale(${e})"><path d="M-70 26C-104 26-104-14-72-16C-70-52-24-60-8-34C14-58 60-44 56-12C92-14 96 26 62 26Z" fill="${c}" stroke="${TI}" stroke-width="${4 / e}" stroke-linejoin="round"/></g>`;
+const lunita = (x, y, r, c) => `<path transform="translate(${x} ${y}) rotate(-24)" d="M0 ${-r}A${r} ${r} 0 1 0 ${r} 0A${r * .78} ${r * .78} 0 0 1 0 ${-r}Z" fill="${c}" stroke="${TI}" stroke-width="4" stroke-linejoin="round"/>`;
+const sol = (x, y, r, c) => { let p = ''; for (let i = 0; i < 14; i++) { const a = i / 14 * 6.2832; p += `<path d="M${x + r * 1.24 * Math.cos(a)} ${y + r * 1.24 * Math.sin(a)}L${x + r * (i % 2 ? 1.75 : 1.5) * Math.cos(a)} ${y + r * (i % 2 ? 1.75 : 1.5) * Math.sin(a)}" stroke="${TI}" stroke-width="7" stroke-linecap="round"/>`; } return p + `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${TI}" stroke-width="4"/><path d="M${x - r * .42} ${y - r * .08}q${r * .14} ${r * .16} ${r * .28} 0M${x + r * .14} ${y - r * .08}q${r * .14} ${r * .16} ${r * .28} 0M${x - r * .26} ${y + r * .26}q${r * .26} ${r * .26} ${r * .52} 0" stroke="${TI}" stroke-width="4" fill="none" stroke-linecap="round"/>`; };
+const lomo = (y, c, a = 26, f = 0) => { let p = `M-10 ${y}`; for (let x = 0; x <= 670; x += 10) p += `L${x} ${(y - a * Math.sin(x / 670 * 3.1416 + f) - 6 * Math.sin(x / 60 + f)).toFixed(1)}`; return `<path d="${p}L670 800L-10 800Z" fill="${c}" stroke="${TI}" stroke-width="5"/>`; };
+const pasto = (y, n, c) => { let p = ''; for (let i = 0; i < n; i++) { const x = R(10, 650), h = R(20, 44), yy = y + R(0, 50); p += `<path d="M${x} ${yy}q${R(-9, 9)} ${-h * .6} ${R(-14, 14)} ${-h}" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/>`; } return p; };
+const olas = (y, c) => { let p = `M-20 ${y}`; for (let i = 0; i < 9; i++) p += `q40 -44 80 0`; return `<path d="${p}V800H-20Z" fill="${c}" stroke="${TI}" stroke-width="5" stroke-linejoin="round"/>`; };
+// ---- cartas (interior de 654x780)
+const C = [
+  { n: 1, nom: 'El Hongo', f: 'hongo', bg: '#F6A9B8', a: '#FFE7A8', b: '#FFD66B', w: 420, x: 117, y: 116, r: -3, lee: 'Prende una luz bajita<br>y apaga el celular.', d: () => estrella(120, 200, 34, '#fff') + estrella(556, 330, 24, '#fff') + estrella(110, 430, 20, '#fff') + lunita(560, 120, 50, '#FFF6E3') + lomo(676, '#7DB66B') + pasto(706, 26, '#3E7B45') + flor(96, 706, 34, '#fff') + flor(570, 720, 30, '#F27B62'), so: [190, 700, 280, 46] },
+  { n: 2, nom: 'El Erizo', f: 'erizo', bg: '#8FCBC4', a: '#F9A48C', b: '#F58D73', w: 520, x: 74, y: 126, r: 2, lee: 'Pinchas un poquito,<br>pero quien te conoce se queda.', d: () => sol(556, 116, 48, '#FFD24A') + estrella(150, 330, 22, '#FFF6E3') + estrella(80, 270, 14, '#FFF6E3') + lomo(620, '#FFD98A', 20, .4) + flor(70, 700, 36, '#fff', '#F27B62') + flor(596, 716, 32, '#8FCBC4') + hoja(30, 640, 80, -50, '#7DB66B') + hoja(612, 660, 70, -120, '#7DB66B'), so: [100, 660, 450, 56] },
+  { n: 3, nom: 'El Elefante', f: 'elefante', bg: '#FFC65C', a: '#FBC9D6', b: '#F7B1C4', w: 560, x: 46, y: 226, r: -2, tam: 68, lee: 'Hoy camina despacio.<br>Nada se va a caer.', d: () => nube(150, 330, .9) + nube(520, 210, .7) + estrella(330, 130, 22, '#FFF6E3') + lomo(596, '#9AD0C2', 18, .9) + pasto(690, 22, '#3E8A7C') + flor(560, 700, 38, '#FFD24A', '#F27B62') + flor(84, 716, 30, '#fff'), so: [80, 612, 440, 50] },
+  { n: 4, nom: 'El Gato', f: 'gato', bg: '#F58D73', a: '#BFE6D6', b: '#A3DAC6', w: 580, x: 38, y: 128, r: 3, lee: 'Estírate. Lo urgente<br>puede esperar cinco minutos.', d: () => sol(520, 130, 54, '#FFD24A') + estrella(120, 300, 18, '#fff', 0) + lomo(620, '#F8C9B0', 14, .2) + hoja(20, 720, 110, -30, '#4F9E6A') + hoja(40, 740, 100, -4, '#7DB66B') + flor(596, 724, 34, '#F6A9B8'), so: [60, 640, 520, 54] },
+  { n: 5, nom: 'El Perrito', f: 'perrito', bg: '#A9CDEB', a: '#FFE7A8', b: '#FFD66B', w: 390, x: 132, y: 96, r: -2, lee: 'Alguien se va a poner<br>muy feliz de verte.', d: () => `<path d="M112 250c-34-40-84-2-52 40l52 50l52-50c32-42-18-80-52-40Z" fill="#F27B62" stroke="${TI}" stroke-width="5" stroke-linejoin="round"/><path d="M556 170c-22-26-54-2-34 26l34 32l34-32c20-28-12-52-34-26Z" fill="#F6A9B8" stroke="${TI}" stroke-width="4" stroke-linejoin="round"/>` + estrella(560, 380, 22, '#fff') + lomo(660, '#8CC98F') + pasto(700, 26, '#3E7B45') + flor(92, 706, 34, '#fff') + flor(574, 704, 36, '#F58D73'), so: [150, 672, 350, 50] },
+  { n: 6, nom: 'La Ballena', f: 'ballena', bg: '#C3B1E6', a: '#FFD9B8', b: '#FFC79A', w: 520, x: 70, y: 130, r: 2, tam: 72, lee: 'Te falta agua, silencio<br>y un domingo bien largo.', d: () => lunita(270, 104, 46, '#FFF6E3') + estrella(400, 70, 18, '#fff') + estrella(90, 300, 20, '#fff') + nube(560, 420, .62) + olas(620, '#8CC7E3'), fr: () => `<svg class="deco" style="z-index:4" viewBox="0 0 654 780">${olas(668, '#5FA9D0')}${olas(724, '#8CC7E3')}</svg>`, so: null },
+];
+const carta = (c, st) => `<div class="carta" style="${st}"><div class="num">${c.n}</div><div class="in"><div class="rayos" style="background:repeating-conic-gradient(from 4deg at 50% 50%,${c.a} 0 9deg,${c.b} 9deg 18deg)"></div><svg class="deco" viewBox="0 0 654 780">${(sd = c.n * 91, c.d())}</svg>${c.so ? `<div class="som" style="left:${c.so[0]}px;top:${c.so[1]}px;width:${c.so[2]}px;height:${c.so[3]}px"></div>` : ''}<img class="pz" src="${A}cartas/${c.f}.webp" style="left:${c.x}px;top:${c.y}px;width:${c.w}px">${c.fr ? c.fr() : ''}</div><div class="nom" style="${c.tam ? `font-size:${c.tam}px` : ''}">${c.nom}</div></div>`;
+// ---- fondos y cordel
+const BG = ['#FFC93C', ...C.map(c => c.bg), '#FFE9BF'];
+BG.forEach((b, i) => add(`<div class="l" style="left:${i * 1080}px;background:${b}"></div>`));
+let cu = 'M-20 96'; for (let i = 1; i < 8; i++) { const x = i * 1080; cu += i === 1 ? `L${x} 60` : ''; } // el cordel cae en cada carta y sube en cada unión
+cu = 'M-20 70Q540 -10 1080 66'; for (let i = 1; i < 8; i++) cu += `Q${i * 1080 + 540} 150 ${(i + 1) * 1080} 66`;
+add(`<svg id="cord" width="8640" height="1350"><path d="${cu}" transform="translate(0 7)" stroke="rgba(74,31,14,.22)" stroke-width="7" fill="none"/><path d="${cu}" stroke="#7A4A2A" stroke-width="7" fill="none"/><path d="${cu}" stroke="#D9A36A" stroke-width="3" stroke-dasharray="9 7" fill="none"/></svg>`);
+// adornos que cruzan de una lámina a otra
+{ let s = ''; const CO = ['#FFF6E3', '#F27B62', '#FFD24A', '#8FCBC4', '#F6A9B8', '#A9CDEB', '#FFF6E3']; for (let i = 1; i < 8; i++) { const x = i * 1080; s += i % 2 ? flor(x, 690, 62, CO[i - 1] === BG[i] ? '#fff' : CO[i - 1], '#FFD24A') : estrella(x, 660, 66, '#FFF6E3', .2); s += i % 2 ? estrella(x + 88, 420, 26, '#FFF6E3') + estrella(x - 96, 930, 30, '#FFF6E3') : flor(x - 98, 400, 34, '#fff') + estrella(x + 92, 900, 28, '#FFF6E3'); s += hoja(x - 10, 1010, 96, i % 2 ? -38 : -142, '#7DB66B'); } add(`<svg style="position:absolute;left:0;top:0;z-index:3" width="8640" height="1350">${s}</svg>`); }
+// ---- 1 · portada
+add(`<div class="l" style="left:0;z-index:6;text-align:center"><div style="font:150px/.94 Chango;letter-spacing:-.02em;margin-top:118px">Elige<br>una carta</div><div style="font:78px/1 Brocha;margin-top:18px;color:#C2391B;transform:rotate(-2deg)">sin pensarla mucho</div></div>`);
+const DC = ['#F27B62', '#8FCBC4', '#F6A9B8', '#7DB66B', '#A9CDEB', '#C3B1E6'];
+for (let i = 0; i < 6; i++) { const x = 114 + (i % 3) * 296, y = 528 + (i / 3 | 0) * 380, r = [-5, 2, 5, 4, -3, -5][i];
+  add(`<div class="dorso" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><i style="background:${DC[i]}"><span style="position:absolute;inset:0;background:url('data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52"><path d="M26 4C34 14 34 22 26 30C18 22 18 14 26 4Z" fill="none" stroke="#FFF6E3" stroke-width="3"/><circle cx="26" cy="42" r="4" fill="#FFF6E3"/></svg>`)}');opacity:.75"></span><b>${i + 1}</b></i></div>`); }
+// ---- 2 a 7 · cartas
+C.forEach((c, i) => { const x = (i + 1) * 1080; add(carta(c, `left:${x + 182}px;top:122px;transform:rotate(${c.r}deg);transform-origin:50% 0`)); for (const d of [-190, 158]) add(`<div class="pinza" style="left:${x + 540 + d}px;top:66px;transform:rotate(${c.r + (d < 0 ? -3 : 3)}deg)"></div>`); add(`<div class="lee" style="left:${x + 40}px;right:auto;width:1000px">${c.lee}</div>`); });
+// ---- 8 · cierre
+{ const x = 7 * 1080; add(`<div class="l" style="left:${x}px;z-index:6;text-align:center"><div style="font:136px/.95 Chango;letter-spacing:-.02em;margin-top:168px">¿Cuál<br>te salió?</div></div>`);
+  C.forEach((c, i) => { const q = i - 2.5, m = add(`<div class="mini" style="left:${x + 390 + q * 98}px;top:${560 + q * q * 8}px;transform:rotate(${q * 6}deg) scale(.96)"></div>`); m.innerHTML = carta(c, ''); });
+  add(`<div class="l" style="left:${x}px;z-index:9;text-align:center"><div style="position:absolute;left:0;right:0;top:1040px;font:800 56px/1.08 Baloo;letter-spacing:-.018em">Escribe tu número<br>en los comentarios</div><div style="position:absolute;left:0;right:0;top:1206px;display:flex;justify-content:center;align-items:center;gap:20px;text-align:left"><img src="${A}logo-circulo.png" style="width:84px;height:84px;border-radius:50%"><div style="font:700 33px/1.16 Baloo">Las encuentras en Casa Amiga<br>Vereda El Placer, Santa Elena</div></div></div>`); }
+add('<div class="grano"></div>');
+</script></body></html>
