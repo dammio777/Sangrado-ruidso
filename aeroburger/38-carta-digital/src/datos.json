@@ -1,22 +1,60 @@
 {
-  "_nota": "Solo datos confirmados. Para mostrar un precio, escríbelo en \"precio\" (por ejemplo \"$ 00.000\"): si está vacío no sale nada. Después corre: python src/construir.py",
+  "_nota": "Copiado de las cartas impresas del sitio aero-burger-design.lovable.app (assets/carta-original). Precios en pesos, sin puntos. **negrita** igual que en la carta. Un precio null sale como «Pregunta». Después: python src/construir.py",
+  "whatsapp": "573502040475",
   "grupos": [
-    {"id": "hamburguesas", "n": "Hamburguesas", "e": "1f354"},
-    {"id": "sanduches", "n": "Sánduches", "e": "1f96a"},
-    {"id": "bowls", "n": "Bowls", "e": "1f963"},
-    {"id": "chuzo", "n": "Chuzo", "e": "1f525"},
-    {"id": "compartir", "n": "Para compartir", "e": "1f64c"},
-    {"id": "jugos", "n": "Jugos", "e": "1f9c3"}
-  ],
-  "platos": [
-    {"id": "airbus", "g": "hamburguesas", "n": "Airbus", "e": "2708-fe0f", "precio": "", "c": [["Doble carne", "1f969"], ["Doble cheddar", "1f9c0"], ["Tocineta", "1f953"], ["Lechuga", "1f96c"], ["Cebolla", "1f9c5"]], "s": ["1f969", "1f9c0", "1f953", "1f96c"]},
-    {"id": "cta", "g": "hamburguesas", "n": "Clásica CTA", "e": "1f354", "precio": "", "c": [["Carne de res", "1f969"], ["Queso cheddar", "1f9c0"]], "s": ["1f354", "1f9c0", "1f969", "1f525"]},
-    {"id": "sanduche", "g": "sanduches", "n": "Sánduche de la casa", "e": "1f96a", "precio": "", "c": [["Pan artesanal", "1f956"], ["Orégano", "1f33f"]], "s": ["1f956", "1f33f", "1f924", "1f96a"]},
-    {"id": "aerosanduche", "g": "sanduches", "n": "Aerosanduche", "e": "1f96a", "precio": "", "c": [["Pollo desmechado", "1f357"], ["Lechuga", "1f96c"], ["Cebolla", "1f9c5"], ["Papas a la francesa", "1f35f"]], "s": ["1f357", "1f35f", "1f96c", "1f9c5"]},
-    {"id": "torre", "g": "bowls", "n": "Torre de Control", "e": "1f5fc", "precio": "", "c": [["Papas", "1f35f"], ["Salchicha", "1f32d"], ["Carne de res", "1f969"], ["Tocineta", "1f953"], ["Guacamole", "1f951"], ["Pico de gallo", "1f345"], ["Queso", "1f9c0"]], "s": ["1f951", "1f35f", "1f32d", "1f345"]},
-    {"id": "gavilan", "g": "bowls", "n": "Gavilán", "e": "1f985", "precio": "", "c": [["Maicitos", "1f33d"], ["Pollo desmechado", "1f357"], ["Plátano maduro", "1f34c"], ["Salchicha ranchera", "1f32d"], ["Papas", "1f35f"], ["Salsas de la casa", "1f963"], ["Queso", "1f9c0"]], "s": ["1f33d", "1f357", "1f34c", "1f9c0"]},
-    {"id": "chuzo", "g": "chuzo", "n": "Chuzo de pollo", "e": "1f525", "precio": "", "c": [["Pollo", "1f357"], ["Papas", "1f35f"], ["Ensalada", "1f957"], ["Arepa", "1fad3"]], "s": ["1f357", "1f35f", "1f957", "1fad3"]},
-    {"id": "patacones", "g": "compartir", "n": "Canasta de patacones", "e": "1f34c", "precio": "", "c": [["Aeroentrada", "2708-fe0f"], ["Para compartir", "1f64c"]], "s": ["1f34c", "1f924", "1f64c", "1f525"]},
-    {"id": "jugos", "g": "jugos", "n": "Bebidas de la casa", "e": "1f964", "precio": "", "c": [["Jugos", "1f9c3"]], "s": ["1f964", "1f9c3", "1f60b", "2708-fe0f"]}
+    {"id": "burgers", "n": "Burgers", "cinta": "naranja", "pildora": "azul", "cierre": "Pregunta por los platos típicos de fin de semana", "items": [
+      {"id": "atr45", "n": "ATR 45", "d": "Hamburguesa con **180 g de carne de cerdo,** queso cheddar, lechuga, cebolla, tomate, tocineta y salsa casera de ajo.", "p": [["Unidad", 27000], ["Combo", 30000]]},
+      {"id": "learjet45", "n": "Learjet 45", "d": "**Hamburguesa vegetariana,** queso cheddar, lechuga, cebolla, tomate, guacamole y salsa casera de ajo.", "p": [["Unidad", 28000], ["Combo", 32000]]},
+      {"id": "f16", "n": "F 16", "d": "Hamburguesa con **200 g de carne de res con sabor extra picante,** con queso cheddar, lechuga, cebolla, tomate, tocineta y salsa casera de ajo.", "p": [["Unidad", 32000], ["Combo", 35000]]},
+      {"id": "cta", "n": "CTA", "sub": "Tribute's Burger", "d": "Hamburguesa con 200 g de carne de res, queso cheddar, lechuga, cebolla, tomate, tocineta y salsa casera de ajo.", "p": [["Unidad", 32000], ["Combo", 35000]]},
+      {"id": "dromader", "n": "Dromader", "d": "Hamburguesa con **180 g de pollo en salsa BBQ,** queso cheddar, lechuga, cebolla, tomate, tocineta y salsa casera de ajo.", "p": [["Unidad", 32000], ["Combo", 35000]]},
+      {"id": "pilatus", "n": "Pilatus", "d": "Hamburguesa con **200 g de carne de res con arándanos envinados,** con queso cheddar, lechuga, cebolla, tomate, tocineta y salsa casera de ajo.", "p": [["Unidad", 34000], ["Combo", 37000]]},
+      {"id": "boeing737", "n": "Boeing 737", "sello": true, "d": "Hamburguesa con **200 g de carne de res, trozos de chicharrón,** con queso cheddar, lechuga, cebolla, tomate, tocineta y salsa casera de ajo.", "p": [["Unidad", 35000], ["Combo", 38000]]},
+      {"id": "legacy", "n": "Legacy", "d": "Hamburguesa con **200 g de carne 100 % punta de anca,** con queso cheddar, tajada de maduro, lechuga, cebolla, tomate, tocineta y salsa casera de ajo.", "p": [["Unidad", 42000], ["Combo", 45000]]},
+      {"id": "airbus380", "n": "Airbus 380", "foto": "airbus", "d": "**Hamburguesa doble carne de 200 g cada una a tu selección,** queso cheddar, lechuga, cebolla, tomate, tocineta y salsa casera de ajo.", "p": [["Unidad", 45000], ["Combo", 50000]]}
+    ]},
+    {"id": "sanduches", "n": "Aero Sánduches", "corto": "Sánduches", "cinta": "naranja", "pildora": "azul", "items": [
+      {"id": "sanduche-pollo", "n": "Pollo", "pedido": "Sánduche de pollo", "d": "**Pollo desmechado, con salsa queso parmesano,** en una cama de lechuga.", "p": [["Personal", 24000], ["Grande", 28000]]},
+      {"id": "sanduche-res", "n": "Res", "pedido": "Sánduche de res", "d": "**Carne de res desmechada,** en una cama de lechuga.", "p": [["Personal", 28000], ["Grande", 31000]]}
+    ]},
+    {"id": "papas", "n": "Papas especiales", "corto": "Papas", "cinta": "naranja", "pildora": "azul", "items": [
+      {"id": "hercules", "n": "Hércules", "d": "Papas de la casa con queso rallado, salchicha tipo americana, tocineta y nuestra aero salsa.", "p": [["Personal", 24000], ["Grande", 34000]]},
+      {"id": "torre", "n": "Torre de Control", "foto": "torre", "d": "Papas de la casa con queso rallado, salchicha tipo americana, carne de res, guacamole, cebolla, tocineta, tomates picados y salsa.", "p": [["Personal", 27000], ["Grande", 40000]]},
+      {"id": "gavilan", "n": "Gavilán", "foto": "gavilan", "d": "Desgranado servido con cama de lechuga, papas caseras, maicitos, platanitos maduros, pollo desmechado, salchicha ranchera, bañado con una deliciosa salsa de la casa.", "p": [["Grande", 42000]]}
+    ]},
+    {"id": "parrilla", "n": "Aero Parrilla", "corto": "Parrilla", "cinta": "azul", "pildora": "naranja", "items": [
+      {"id": "punta", "n": "Punta de anca", "p": [["", 40000]]},
+      {"id": "costillas", "n": "Costillas BBQ", "p": [["", 44000]]},
+      {"id": "brochetas", "n": "Brochetas de pollo", "foto": "chuzo", "p": [["", 25000]]},
+      {"id": "picada-carnes", "n": "Picada de carnes", "sub": "Para 2 personas", "d": "Pollo, chorizo, solomito, costilla, acompañada de papas a la francesa, patacón y arepa.", "p": [["", 65000]]},
+      {"id": "choripan", "n": "Choripán", "al_reves": true, "p": [["", 25000]]}
+    ]},
+    {"id": "entradas", "n": "Aero Entradas", "corto": "Entradas", "cinta": "azul", "pildora": "naranja", "items": [
+      {"id": "empanadas", "n": "Empanadas", "d": "Semi hojaldradas de pollo o carne / 4 unidades.", "p": [["", 14000]]},
+      {"id": "patacon", "n": "Canasta de patacón", "foto": "patacones", "d": "Porción por 4 unidades.", "p": [["", 20000]]},
+      {"id": "picada-tipica", "n": "Picada típica", "d": "Chicharrón, patacón, chorizo, arepa.", "p": [["", 25000]]}
+    ]},
+    {"id": "bebidas", "n": "Bebidas y licores", "corto": "Bebidas", "cinta": "marino", "pildora": "naranja", "foto": "jugos", "foto_alt": "Dos jugos de la casa", "items": [
+      {"id": "agua", "n": "Agua botella", "p": [["", 4500]]},
+      {"id": "gaseosa", "n": "Gaseosas", "pedido": "Gaseosa", "p": [["", 5000]]},
+      {"id": "jugo-agua", "n": "Jugos en agua", "pedido": "Jugo en agua", "p": [["", 9000]]},
+      {"id": "jugo-leche", "n": "Jugos en leche", "pedido": "Jugo en leche", "p": [["", 10000]]},
+      {"id": "lim-coco", "n": "Limonada de coco", "p": [["", 11000]]},
+      {"id": "lim-tamarindo", "n": "Limonada tamarindo", "p": [["", 11000]]},
+      {"id": "lim-natural", "n": "Limonada natural", "p": [["", 8000]]},
+      {"id": "soda", "n": "Soda saborizada", "p": [["", 10000]]},
+      {"id": "aguila", "n": "Cerveza Águila", "p": [["", 7000]]},
+      {"id": "club", "n": "Club Colombia", "p": [["", 9000]]},
+      {"id": "artesanal", "n": "Cerveza artesanal", "p": [["", null]]}
+    ]},
+    {"id": "calientes", "n": "Bebidas calientes", "corto": "Calientes", "cinta": "naranja", "pildora": "azul", "items": [
+      {"id": "aguapanela", "n": "Aguapanela", "p": [["", 6000]]},
+      {"id": "choco-agua", "n": "Chocolate en agua", "p": [["", 9000]]},
+      {"id": "choco-leche", "n": "Chocolate en leche", "p": [["", 10000]]},
+      {"id": "capuchino", "n": "Capuchino", "p": [["", 10000]]},
+      {"id": "aromatica", "n": "Aromáticas de frutas", "pedido": "Aromática de frutas", "p": [["", 7000]]},
+      {"id": "vino", "n": "Vino caliente", "p": [["", 22000]]},
+      {"id": "canelazo", "n": "Canelazo", "p": [["", 15000]]}
+    ]}
   ]
 }
