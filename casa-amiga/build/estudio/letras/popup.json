@@ -1,0 +1,8 @@
+{"dur":16.5,"f":"Shrik","lineas":[
+{"t":["Había una vez","una ciudad con afán"],"a":1.75,"b":4.45,"y":205,"tam":86},
+{"t":["y una carretera","que subía a las nubes"],"a":5.2,"b":7.85,"y":205,"tam":84},
+{"t":["donde las flores","hacen lo que quieren"],"a":8.6,"b":11.3,"y":205,"tam":86},
+{"t":["Al final había una","cabaña llena de arte"],"a":12.0,"b":14.4,"y":205,"tam":86},
+{"t":["Y sí existe"],"a":14.55,"b":30,"y":185,"tam":138,"quieto":1},
+{"t":["Vereda El Placer, Santa Elena"],"a":14.95,"b":30,"y":350,"tam":60,"quieto":1,"paso":0.05}
+]}

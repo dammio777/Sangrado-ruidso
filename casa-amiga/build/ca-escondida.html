@@ -16,6 +16,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#140c07}
 .shot{position:absolute;inset:0;display:none;overflow:hidden}
 .full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .clip .full{filter:brightness(1.07) saturate(1.14) contrast(1.02)}
+.luz .full{filter:brightness(1.17) saturate(1.2) contrast(1.02)}
 .blur{position:absolute;inset:-90px;width:calc(100% + 180px);height:calc(100% + 180px);object-fit:cover;filter:blur(44px) saturate(1.2) brightness(1.05)}
 .card{position:absolute;left:40px;right:40px;top:560px;height:614px;border-radius:44px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .card img{width:100%;height:100%;object-fit:cover;transform-origin:62% 60%}
@@ -85,22 +86,22 @@ const { ruta: T_RUTA, letrero: T_LETRERO, camino: T_CAMINO, cabana: T_CABANA, ar
 window.DUR = D.dur;
 
 // ---------- tomas ----------
-const C4 = 'assets/clips-4k/', CL = D.clips;   // por toma: f0 = cuadro en que arranca, vel = velocidad, nf = cuadros que tiene (calculado para que no se quede quieta)
+const C4 = 'assets/clips-hd/', CL = D.clips;   // por toma: f0 = cuadro en que arranca, vel = velocidad, nf = cuadros que tiene (calculado para que no se quede quieta)
 const SH = [
   { k: 'clip', f: 'llegada-dia', a: 0, b: T_RUTA, z: [1.10, 1.0], org: '50% 62%', top: 1 },
   { k: 'clip', f: 'ruta-1', a: T_RUTA, b: T_LETRERO, z: [1.06, 1.0], org: '50% 60%' },
-  { k: 'clip', f: 'ruta-2', a: T_LETRERO, b: T_CAMINO, z: [1.40, 1.46], org: '47% 59.5%' },
+  { k: 'clip', f: 'ruta-2-letrero', a: T_LETRERO, b: T_CAMINO, z: [1.0, 1.07], org: '50% 43%', luz: 1 },   // letrero de Casa Amiga solo, grande y legible
   { k: 'clip', f: 'ruta-3', a: T_CAMINO, b: T_CABANA, z: [1.06, 1.0], org: '50% 55%' },
   { k: 'card', f: 'assets/fotos-hist/cabana.jpg', a: T_CABANA, b: T_ARTE },
   { k: 'foto', f: 'assets/fotos-hist/retratos.jpg', a: T_ARTE, b: T_ARTE + (T_GORDO - T_ARTE) / 3, z: [1.03, 1.12], org: '50% 45%', tag: ['Nº 01', 'Retratos', '✏️'] },
   { k: 'foto', f: 'assets/fotos-hist/ilustraciones.jpg', a: T_ARTE + (T_GORDO - T_ARTE) / 3, b: T_ARTE + (T_GORDO - T_ARTE) * 2 / 3, z: [1.03, 1.12], org: '45% 50%', tag: ['Nº 02', 'Ilustración', '🎨'] },
   { k: 'foto', f: 'assets/fotos-hist/plantas.jpg', a: T_ARTE + (T_GORDO - T_ARTE) * 2 / 3, b: T_GORDO, z: [1.03, 1.12], org: '50% 58%', tag: ['Nº 03', 'Materas 3D', '🪴'] },
   { k: 'foto', f: 'assets/semana4/gordo-puerta-cerca.jpg', a: T_GORDO, b: T_FIN, z: [1.0, 1.07], org: '52% 30%', top: 1 },
-  { k: 'fin', f: 'assets/clips-4k/llegada-dia/0090.jpg', a: T_FIN, b: 99 },
+  { k: 'fin', f: 'assets/clips-hd/llegada-dia/0090.jpg', a: T_FIN, b: 99 },
 ];
 const XF = .14;
 SH.forEach((s, i) => {
-  const d = document.createElement('div'); d.className = 'shot' + (s.k === 'clip' ? ' clip' : ''); d.style.zIndex = 1 + i;
+  const d = document.createElement('div'); d.className = 'shot' + (s.k === 'clip' ? ' clip' : '') + (s.luz ? ' luz' : ''); d.style.zIndex = 1 + i;
   if (s.k === 'clip') d.innerHTML = `<img class="full" style="transform-origin:${s.org}">` + (s.top ? '<div class="topsh"></div>' : '');
   if (s.k === 'foto') d.innerHTML = `<img class="full" src="${s.f}" style="transform-origin:${s.org}">` + (s.top ? '<div class="topsh"></div>' : '') +
     (s.tag ? `<div class="tag"><div class="n">${s.tag[0]}</div><div class="t">${s.tag[1]}</div></div>` : '');

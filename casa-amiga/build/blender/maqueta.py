@@ -257,7 +257,8 @@ def pinos(W, MPI):
         for k in range(L):                                                                  # faldas de fieltro recortado en picos
             u = k / (L - 1); z = .32 + u * 1.75; R = (.62 - .50 * u) * r.uniform(.94, 1.06); a = np.linspace(0, TAU, seg * 2, endpoint=False) + r.uniform(0, 1); pic = np.where(np.arange(seg * 2) % 2 == 0, 1.0, .74); P0 = np.stack([.03 * np.cos(a), .03 * np.sin(a), 0 * a + z + .42 - .1 * u], -1); P1 = np.stack([R * .55 * np.cos(a), R * .55 * np.sin(a), 0 * a + z + .15], -1); P2 = np.stack([R * pic * np.cos(a), R * pic * np.sin(a), z - .05 - .06 * (pic > .9)], -1); V = np.vstack([P0, P1, P2]); n = seg * 2; F = np.array([(q * n + i, q * n + (i + 1) % n, (q + 1) * n + (i + 1) % n, (q + 1) * n + i) for q in range(2) for i in range(n)]); c = np.array(lin('#2f6b45')) * (1 - u) + np.array(lin('#5f9a55')) * u; C = np.vstack([np.tile(c * .55, (n, 1)), np.tile(c * .85, (n, 1)), np.tile(c * 1.25, (n, 1))]); J.V.append(V); J.F.append(F + J.n); J.C.append(C); J.n += len(V)
         ms.append(J.cerrar('pino%d' % v, MPI))
-    W.pinos = []; r = np.random.default_rng(3)
+    W.pinos = []; W.pino_ms = ms; r = np.random.default_rng(3)
+    if getattr(W, 'solo_mallas', False): return
     pos = [(-4.3, 2.0, 1.75), (-5.1, .2, 1.45), (4.3, 2.3, 1.95), (5.2, .9, 1.5), (-3.5, 4.3, 1.9), (3.3, 4.6, 1.8), (-5.4, 3.7, 2.1), (5.6, 3.6, 2.0), (-1.9, 5.1, 1.55), (1.5, 5.3, 1.65), (4.75, -1.4, 1.1), (-4.7, -1.7, 1.15)]
     for i in range(46): pos.append((r.uniform(-11, 11), r.uniform(7.5, 14), r.uniform(1.2, 1.9)))
     for x, y, s in pos: W.pinos.append((obj('pino', ms[int(r.integers(0, 3))], (x, y, max(float(alto(x, y)), -4.0) - .05), (0, 0, r.uniform(0, 6)), s * r.uniform(.92, 1.05)), r.uniform(0, TAU)))
@@ -272,7 +273,8 @@ def nubes(W, MA):
             d = -smin(-d, P[:, 2] + .12, .10)
             return d + .012 * np.sin(P[:, 0] * 17 + v) * np.sin(P[:, 1] * 19) * np.sin(P[:, 2] * 18 + 1) + .008 * np.sin(P[:, 0] * 41) * np.sin(P[:, 2] * 39)
         V, F = mallar(f, (-1.8, -1.0, -.4), (1.8, 1.0, 1.25), .045); ms.append(malla('nube%d' % v, V, F, MA))
-    W.nubes = []; r = np.random.default_rng(8)
+    W.nubes = []; W.nube_ms = ms; r = np.random.default_rng(8)
+    if getattr(W, 'solo_mallas', False): return
     for i in range(34): y = r.uniform(12.5, 34); x = r.uniform(-1, 1) * (6 + y * .32); W.nubes.append((obj('nube', ms[i % 4], (x, y, 0), (0, 0, r.uniform(-.3, .3))), x, y, -.9 + (y - 12) * .10 + r.uniform(-.3, .4), r.uniform(1.5, 2.8) * (1 + (y - 12) * .018), r.uniform(.05, .16), r.uniform(0, TAU)))
     W.frente = [(obj('frente', ms[i % 4], (0, 0, 0), (0, 0, r.uniform(-.25, .25))), x, y, z, e, r.uniform(0, TAU)) for i, (x, y, z, e) in enumerate([(-3.2, -4.6, .5, 1.35), (-1.2, -5.4, .1, 1.45), (1.0, -5.0, .25, 1.5), (3.0, -4.7, .55, 1.4), (-2.3, -3.4, 1.55, 1.15), (.1, -3.7, 1.35, 1.3), (2.3, -3.3, 1.7, 1.2), (-4.2, -6.6, -.5, 1.3), (-2.0, -7.6, -.75, 1.35), (.2, -8.0, -.7, 1.45), (2.3, -7.4, -.65, 1.4), (4.2, -6.7, -.4, 1.3), (-1.1, -9.8, -1.2, 1.3), (1.4, -9.9, -1.15, 1.35)])]
     W.cielos = [(obj('nubecita', ms[k], loc, (0, 0, .1), 1), Vector(loc), e, v) for k, loc, e, v in [(0, (-7.6, 40, 15.2), 2.1, .10), (2, (8.2, 42, 12.0), 1.8, -.07), (1, (5.6, 44, 21.0), 1.5, .06)]]
@@ -305,7 +307,8 @@ def flores(W, MO, MV):
     for k in range(15): V, F = petalo(.20, .036, .06, .15, 5, 3); J.mas(V, F, (1, 1, 1), M((0, 0, 0), (0, 0, k / 15 * TAU)) @ M((.05, 0, 0)))
     fl['margarita'] = J.cerrar('margarita', MO); J = Junta(); s = esf(14, 8); J.mas(s[0] * [.07, .07, .045], s[1], lin('#f2b632'), M((0, 0, .015))); fl['boton'] = J.cerrar('boton', MV)
     pal = dict(hortensia=['#f07fb0', '#f7a8c9', '#8f8fe8', '#b79bf0', '#f3d7ea', '#6f9be8'], girasol=['#ffc21f', '#ffb000', '#ffd44d'], clavel=['#e8354a', '#ff6f91', '#ffffff', '#ff8a3d', '#f0508c'], agapanto=['#8a80ee', '#7d97ee', '#b49cf2'], margarita=['#fffaf0', '#fffaf0', '#ffd9e8'])
-    W.flores = []; hoja = petalo(.42, .11, .5, .2, 6, 5); puesto = []
+    W.flores = []; W.fl, W.pal, hoja, puesto = fl, pal, petalo(.42, .11, .5, .2, 6, 5), []
+    if getattr(W, 'solo_mallas', False): return
     def sembrar(x, y, tipo, s, h):
         z = float(alto(x, y)); inc = Euler((rad(r.uniform(18, 46)) if tipo in ('girasol', 'margarita', 'clavel') else rad(r.uniform(4, 20)), rad(r.uniform(-16, 16)), r.uniform(-.4, .4))); c = pal[tipo][int(r.integers(0, len(pal[tipo])))]; o = obj(tipo, fl[tipo], (x, y, z + h), inc, s, lin(c)); w = None
         if tipo == 'girasol': w = obj('centro', fl['centro'], padre=o)
