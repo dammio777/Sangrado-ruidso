@@ -334,6 +334,7 @@ def gordo(W, MF):
         A, B, D = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]; n = np.cross(B - A, D - A); ar = np.linalg.norm(n, axis=1) + 1e-12; n = n / ar[:, None]; ar = ar * (libre(V[F].mean(1)) if libre else 1); k = r.choice(len(F), dens, p=ar / ar.sum()); u, v = r.random((2, dens, 1)); P = A[k] * (1 - u) + B[k] * u; P = P * (1 - v * .5) + D[k] * v * .5; nn = n[k]; f = flujo(P); f = f - nn * (f * nn).sum(1, keepdims=True); f /= np.linalg.norm(f, axis=1, keepdims=True) + 1e-6
         d = nn * .30 + f * 1.0 + r.normal(0, .13, (dens, 3)); d /= np.linalg.norm(d, axis=1, keepdims=True); L = largo * r.uniform(.6, 1.25, (dens, 1)); t = np.cross(d, r.normal(size=(dens, 3))); t = t / np.linalg.norm(t, axis=1, keepdims=True) * .0034; q = r.random((dens, 1)); c = C[F[k, 0]] * (.82 + .36 * q)
         VV = np.stack([P - t, P + t, P + d * L * .6 + t * .6 + nn * .004, P + d * L], 1).reshape(-1, 3); i = np.arange(dens)[:, None] * 4; FF = np.vstack([i + [0, 1, 2], i + [0, 2, 3]]); obj(nombre, malla(nombre, VV, FF, MF, np.repeat(c, 4, 0)), padre=padre)
+    W.pelo = pelo
     def cuerpo(P):
         d = sd_elip(P, (0, .02, .25), (.52, .27, .245))
         for q, k in [(sd_elip(P, (-.40, .02, .23), (.29, .30, .24)), .08), (sd_elip(P, (.36, -.03, .35), (.27, .26, .33)), .09), (sd_elip(P, (.38, -.08, .52), (.19, .19, .20)), .08), (sd_cono(P, (.24, -.16, .14), (.20, -.56, .075), .095, .078), .05), (sd_cono(P, (.50, -.14, .14), (.52, -.57, .075), .095, .078), .05), (sd_cono(P, (-.36, -.18, .1), (-.16, -.42, .07), .10, .075), .05)]: d = smin(d, q, k)

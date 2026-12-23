@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Casa Amiga · Cuento corto para subir a Santa Elena</title>
+<!-- Carrusel «Cuento corto para subir a Santa Elena»: cada lámina es una página del libro pop-up (3D, blender/popup.py con CAM=carrusel y CAM=mesa) y la última es la foto real. 6 láminas de 1080x1350. Exportar: node carruseles/exportar.js cuento 6 <carpeta> -->
+<style>
+@font-face{font-family:Shrik;src:url(../assets/fonts/shrikhand-latin-400-normal.woff2)}
+@font-face{font-family:Brocha;src:url(../assets/fonts/caveat-brush-latin-400-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+#tira{position:relative;width:6480px;height:1350px;overflow:hidden;background:#ecd3ae;-webkit-font-smoothing:antialiased}
+.l{position:absolute;top:0;width:1080px;height:1350px;overflow:hidden}.l>img.f{position:absolute;inset:0;width:1080px;height:1350px}
+.t{position:absolute;left:0;right:0;top:62px;text-align:center;font:400 88px/1.04 Shrik;color:#FFD84A;text-shadow:0 .035em 0 #8a4310,0 .07em .16em rgba(70,28,4,.55),0 0 .5em rgba(90,40,8,.28)}
+.tag{position:absolute;left:50%;bottom:62px;transform:translateX(-50%) rotate(-1.6deg);background:#fff8e8;color:#5a2b14;font:400 50px/1 Brocha;padding:22px 40px 24px;border-radius:10px;box-shadow:0 2px 3px rgba(67,41,26,.25),0 16px 24px -8px rgba(67,41,26,.45);white-space:nowrap}
+.foto{position:absolute;left:142px;top:240px;width:796px;background:#fffdf7;padding:24px 24px 30px;transform:rotate(-2.2deg);box-shadow:0 3px 4px rgba(67,41,26,.3),0 34px 46px -14px rgba(67,41,26,.55)}
+.foto div{height:736px;background:url(../assets/album/hoy.jpg) 0 0/1500px auto;background-position:-560px -27px;filter:brightness(1.16) saturate(1.05)}
+.car{position:absolute;left:50%;top:1010px;transform:translateX(-50%) rotate(1.4deg);background:#e0593a;padding:16px 50px 22px;border-radius:8px;font:400 100px/1 Shrik;color:#FFD84A;text-shadow:0 .035em 0 #8a2c10;box-shadow:0 3px 4px rgba(67,41,26,.3),0 24px 32px -10px rgba(67,41,26,.55);white-space:nowrap}
+.pie{position:absolute;left:0;right:0;top:1186px;text-align:center;color:#5a2b14;font:400 52px/1.12 Brocha}
+</style></head><body><div id="tira"></div><script>
+const T=[null,['Había una vez','una ciudad con afán'],['y una carretera','que subía a las nubes'],['donde las flores','hacen lo que quieren'],['Al final había una','cabaña llena de arte'],null];
+document.getElementById('tira').innerHTML=T.map((t,i)=>`<div class="l" style="left:${i*1080}px"><img class="f" src="../assets/cuento/${i+1}.jpg">${t?`<div class="t">${t.join('<br>')}</div>`:''}${i==0?'<div class="tag">Desliza para pasar la página →</div>':''}${i==5?'<div class="foto"><div></div></div><div class="car">Y sí existe</div><div class="pie">Casa Amiga · Vereda El Placer, Santa Elena<br>Guárdalo para tu próxima subida</div>':''}</div>`).join('');
+</script></body></html>
