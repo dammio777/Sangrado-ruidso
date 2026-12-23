@@ -1,0 +1,3 @@
+// node src/render.js [escala=2] → CARRUSEL_2_Detector_de_mentiras/ (6 imágenes de 2160x2700)
+const {chromium}=require('playwright'),path=require('path'),fs=require('fs');const E=+process.argv[2]||2,O=path.join(__dirname,'..','CARRUSEL_2_Detector_de_mentiras');fs.mkdirSync(O,{recursive:true});
+(async()=>{const b=await chromium.launch();await Promise.all([1,2,3,4,5,6].map(async i=>{const p=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:E});await p.goto('file://'+__dirname+'/post.html?s=m'+i);await p.evaluate(()=>document.fonts.ready);await p.waitForLoadState('networkidle');await p.waitForTimeout(300);await p.screenshot({path:`${O}/Carrusel2_imagen${i}.jpg`,type:'jpeg',quality:96})}));await b.close()})();

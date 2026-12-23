@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Bevan;src:url(../assets/Bevan-Regular.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1350px;overflow:hidden;color:#17130E}
+.s{position:absolute;inset:0;overflow:hidden;display:none}.on{display:block}.s>*{position:absolute}
+.t{left:0;right:0;text-align:center;font:104px/1.04 Bevan;letter-spacing:-1.5px;z-index:3}.p{left:0;right:0;text-align:center;font:44px/1.15 Bevan;z-index:5}
+.w{color:#FFF8EA}.f{filter:drop-shadow(0 16px 20px rgba(30,10,0,.38))}
+#tira{position:absolute;left:0;top:930px;z-index:2;filter:drop-shadow(0 -5px 12px rgba(30,10,0,.22)) drop-shadow(0 7px 12px rgba(30,10,0,.22))}
+.sello{z-index:4;border:11px solid;border-radius:20px;padding:2px 28px 9px;font:80px/1.1 Bevan;letter-spacing:1px;transform:rotate(-7deg);background:#FFFDF4;box-shadow:0 10px 18px rgba(30,10,0,.3)}
+</style></head><body>
+<div class="s" id="m1" style="background:#F6C445" data-k="1"><div class="t" style="top:66px;font-size:138px">Detector<br>de mentiras</div><div class="p" style="top:1240px">Para el amigo que «no tiene hambre».</div><img class="f" src="../assets/papas.webp" style="left:548px;top:404px;width:408px"><img class="f" src="../assets/papa.webp" id="aguja" style="z-index:6"></div>
+<div class="s" id="m2" style="background:#F2674A" data-k="2"><div class="t w" style="top:66px">«Yo no quiero<br>nada.»</div><img class="f" src="../assets/patacones.webp" style="left:228px;top:304px;width:624px"><div class="p w" style="top:1240px">Eran cuatro patacones. Te dejó uno.</div></div>
+<div class="s" id="m3" style="background:#F9BEC7" data-k="3"><div class="t" style="top:66px">«Pidamos uno<br>para los dos.»</div><img class="f" src="../assets/gavilan.webp" style="left:276px;top:290px;width:528px"><div class="p" style="top:1240px">Te dejó el bowl vacío.</div></div>
+<div class="s" id="m4" style="background:#8CCB9B" data-k="4"><div class="t" style="top:66px">«Hoy solo<br>ensalada.»</div><img class="f" src="../assets/chuzo.webp" style="left:234px;top:298px;width:612px"><div class="p" style="top:1240px">La ensalada venía con chuzo.</div></div>
+<div class="s" id="m5" style="background:#6FBCE8" data-k="5"><div class="t" style="top:66px">«Solo me tomo<br>un jugo.»</div><img class="f" src="../assets/jugos.webp" style="left:290px;top:306px;width:500px"><div class="p" style="top:1240px">Y pidió la carta completa.</div></div>
+<div class="s" id="m6" style="background:#F6C445" data-k="6"><div class="t" style="top:62px;font-size:104px;white-space:nowrap">«Tengo hambre.»</div>
+ <img class="f" src="../assets/patacones.webp" style="left:56px;top:212px;width:338px"><img class="f" src="../assets/torre.webp" style="left:414px;top:220px;width:318px"><img class="f" src="../assets/jugos.webp" style="left:768px;top:208px;width:268px"><img class="f" src="../assets/chuzo_b.webp" style="left:56px;top:566px;width:340px"><img class="f" src="../assets/papas.webp" style="left:436px;top:572px;width:262px"><img class="f" src="../assets/gavilan_b.webp" style="left:716px;top:655px;width:340px">
+ <div class="p" style="top:1193px;font-size:42px">Etiqueta al mentiroso de tu mesa.</div><img src="../assets/logo_boceto.svg" style="z-index:6;left:484px;top:1250px;width:112px"></div>
+<script>
+const s=document.getElementById(new URLSearchParams(location.search).get('s')),k=+s.dataset.k;s.classList.add('on');
+// tira de papel del polígrafo: una sola gráfica continua que sigue de una imagen a la otra
+const H=250,G=k==6;let h='<svg id="tira" width="1080" height="'+H+'"><rect width="1080" height="'+H+'" fill="#FFFDF4"/>';
+for(let x=0;x<=1080;x+=27)h+=`<path d="M${x} 30V${H-30}" stroke="#E98B7A" stroke-opacity="${x%135?.28:.6}" stroke-width="${x%135?1.5:2.5}"/>`;
+for(let y=30;y<=H-30;y+=19)h+=`<path d="M0 ${y}H1080" stroke="#E98B7A" stroke-opacity="${(y-30)%95?.28:.6}" stroke-width="${(y-30)%95?1.5:2.5}"/>`;
+for(let x=20;x<1080;x+=40)h+=`<circle cx="${x}" cy="15" r="6.5" fill="${getComputedStyle(s).backgroundColor}"/><circle cx="${x}" cy="${H-15}" r="6.5" fill="${getComputedStyle(s).backgroundColor}"/>`;
+const R=n=>{let v=Math.sin(n*127.1+k*311.7)*43758.5453;return v-Math.floor(v)},Y=125;
+// calma en los bordes (para que empate con la siguiente) y locura donde dice la mentira
+const X0=k==1?190:0;function linea(){let d='';for(let x=X0;x<=1080;x+=9){const c=k==1?600:300,e=G?0:Math.exp(-Math.pow((x-c)/(k==1?300:225),4)),i=(x-X0)/9,cal=6*Math.sin(x/1080*Math.PI*14);d+=(d?'L':'M')+`${x} ${(Y+cal*(1-e)+(i%2?-1:1)*e*(38+58*R(i))).toFixed(1)}`}return d}
+h+=`<path d="${linea()}" fill="none" stroke="${G?'#17803F':'#D3200F'}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;s.insertAdjacentHTML('beforeend',h);
+if(k==1){const a=document.getElementById('aguja'),w=196;a.style.width=w+'px';a.onload=()=>{const q=w*a.naturalHeight/a.naturalWidth;a.style.left=X0-w*.05+'px';a.style.top=930+Y-q*.965+'px';a.style.transformOrigin='5% 96.5%';a.style.transform='rotate(8deg)'};if(a.complete)a.onload()}
+else s.insertAdjacentHTML('beforeend',`<div class="sello" style="left:${G?325:502}px;top:${G?988:994}px;color:${G?'#17803F':'#C81A0C'}">${G?'VERDAD':'MENTIRA'}</div>`);
+</script></body></html>
