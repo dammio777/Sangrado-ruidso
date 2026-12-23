@@ -317,3 +317,16 @@ Es la línea creativa que reemplaza a los videos orgánicos anteriores, que no g
 - **«Gordo se metió al tinto» (3D):** `build/blender/cafe.py` y `cafe_montaje.py`. Pocillo esmaltado con el logo y la cabaña adentro, a 24 cuadros por segundo reales.
 - **Fluidez:** mínimo 24 imágenes distintas por segundo en todos los videos. El efecto cuadro a cuadro a 12 se probó y se siente trabado en el celular: no usarlo.
 - **No repetir tramos de canción** entre videos: 85,5 (maqueta) y 147,7 (subida) ya están usados.
+
+## 17. Semana 5: la subida a Santa Elena, carruseles nuevos y exposiciones (aprobado el 23 de diciembre de 2026)
+Pedido: hacer más cosas con Casa Amiga, con material sin usar, ideas nuevas y otra vibra. Textos listos para publicar en `exports/semana-5/descripciones.txt`.
+- **Marcas que no van en ninguna pieza de esta tanda:** Loren's, Entreverde, London Speak, Los Perritos de Santa, Montaña Frío & Café, La Samaria, Artesano, Soul, CandeLatte y Cumini. Tampoco se habla de café.
+- **Letras de los reels:** Shrikhand amarilla `#FFD84A` con canto café y sombra suave (`build/estudio/letras/`: un guion `.json` por video). `node letras.js guion.json carpeta` avisa si un renglón no cabe.
+- **Montaje de reels 3D:** `build/tools/reel3d.py` sube los cuadros de 540x960 a 1080x1920, pone las letras y deja la canción en -14 LUFS.
+- **Reel 1, «La montaña en espiral»:** `build/blender/montana.py`. Una sola toma: un carrito naranja sube la montaña desde la ciudad hasta la cabaña. «What a Lovely Little Day» desde el segundo 185,36; la canción estalla al llegar.
+- **Reel 2, «Cuento corto para subir a Santa Elena»:** `build/blender/popup.py`. Libro pop-up con mecánica real: cada escena se dobla al cerrar la hoja. Jazz desde el segundo 519,4; cada página cae en un golpe (`popup_tiempos.json`).
+- **Reel 3, «Lo que ve Gordo cuando subimos»:** `build/blender/ventana.py`. Gordo en la ventana de la camioneta y sus pensamientos en texto. «Be Like a Woman» desde el segundo 218,87, el final de la canción.
+- **Tramos de canción ya usados:** «Be Like a Woman» 85,5 · 147,7 · 161,5 · 218,9; «What a Lovely Little Day» 122,0 · 185,4; jazz 88,0 · 162,7 · 519,4 (el jazz se repite cada 248,4 s).
+- **Carruseles:** `build/carruseles/` (`cuento.html`, `cartas.html`, `album.html`) y `exportar.js`. Las láminas del cuento salen de `popup.py` con `CAM=carrusel` y `CAM=mesa`.
+- **«Joya escondida»:** la toma del letrero ahora es `ruta-2-letrero`, donde solo se ve el letrero de Casa Amiga.
+- **Sección «Exposiciones» de la web:** `casa-amiga/web/exposiciones/`. Se inserta con `insertar.py`; no se publica sin el visto bueno de la persona encargada.
