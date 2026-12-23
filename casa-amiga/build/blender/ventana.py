@@ -32,7 +32,7 @@ def construir():
     x = np.linspace(-60, 125, 330); y = np.concatenate([np.linspace(14, -3.0, 9), np.linspace(-3.4, -24, 46), np.linspace(-26, -80, 22)]); X, Y = np.meshgrid(x, y, indexing='ij'); Z = suelo(X, Y); k = np.clip(.5 + .5 * ruido(X * .5, Y * .5, 7), 0, 1)[..., None]; C = np.array(lin('#7fb651')) * (1 - k) + np.array(lin('#a9d05e')) * k; q = np.clip((-Y - 24) / 26, 0, 1)[..., None]; C = C * (1 - q) + np.array(lin('#6fae9c')) * q; F = np.array([(i * len(y) + j, (i + 1) * len(y) + j, (i + 1) * len(y) + j + 1, i * len(y) + j + 1) for i in range(len(x) - 1) for j in range(len(y) - 1)])[:, ::-1]; obj('suelo', malla('suelo', np.stack([X, Y, Z], -1).reshape(-1, 3), F, MP, C.reshape(-1, 3)), padre=T)
     V, F = caja((190, 4.6, .06), .02); obj('via', malla('via', V, F, MP, np.array(lin('#f3dfb8'))), (32, .75, SU + .0), padre=T)
     n = 60000; gx = r.uniform(-50, 100, n); d = r.exponential(4.2, n) + .02; gy = -1.55 - d; gy = np.where(r.random(n) < .12, 3.05 + d, gy); gz = suelo(gx, gy); h = r.uniform(.10, .30, (n, 1)); t = r.normal(size=(n, 2)); t /= np.linalg.norm(t, axis=1, keepdims=True); P0 = np.stack([gx, gy, gz - .02], -1); tt = np.stack([t[:, 0], t[:, 1], 0 * gx], -1); V = np.stack([P0 - tt * .022, P0 + tt * .022, P0 + np.array((0, 0, 1)) * h + r.normal(0, .05, (n, 3))], 1).reshape(-1, 3); c = (np.array(lin('#7fb651')) + r.random((n, 1)) * (np.array(lin('#b8d96a')) - np.array(lin('#7fb651')))) * r.uniform(.75, 1.15, (n, 1)); obj('hojitas', malla('hojitas', V, np.arange(n * 3).reshape(-1, 3), MP, np.stack([c * .7, c * .7, c * 1.2], 1).reshape(-1, 3)), padre=T)
-    pos = []
+    pos = []; tipos_ = ['margarita', 'hortensia', 'clavel']
     def libre(x, y, d):
         if any((x - a) ** 2 + (y - b) ** 2 < (d + e) ** 2 for a, b, e in pos): return False
         pos.append((x, y, d)); return True
@@ -56,10 +56,13 @@ def construir():
     for k in range(46): x, y = r.uniform(12, 30), -r.uniform(6.0, 32); s = r.uniform(1.3, 2.6) * (1 - .3 * (y > -9)); W.nb.append((obj('nube', W.nube_ms[k % 4], (x, y, 0), (0, 0, r.uniform(-.4, .4)), s, padre=T), x, y, -2.2 + r.uniform(-.7, 1.6) - .06 * -y + (2.4 if k % 6 == 0 else 0), r.uniform(0, TAU)))
     W.nb.append((obj('nube', W.nube_ms[1], (0, 0, 0), (0, 0, .2), .80, padre=T), VEL * (6.25 - TA), -2.35, .95, 0.0))
     # pinos: uno grande por pulso doble y bosque atrás
-    for k, t in enumerate(ARB): x = VEL * (t - TA); pos.append((x, -4.6, 1.5)); pon(W.pino_ms[k % 3], x, -4.6, k, 2.25, -.35)
+    for k, t in enumerate(ARB): x = VEL * (t - TA); pos.append((x, -4.2, 1.3)); pon(W.pino_ms[k % 3], x, -4.2, k, 2.05, -.30)
     for _ in range(1600):
-        x, y = r.uniform(19, 45), -r.uniform(7.0, 30)
+        x, y = r.uniform(17, 45), -r.uniform(12.5, 34)
         if libre(x, y, .62): pon(W.pino_ms[int(r.integers(0, 3))], x, y, r.uniform(0, 6), r.uniform(1.6, 2.4), -.2)
+    for _ in range(160):                                                                     # florecitas entre los pinos
+        x, y, t = r.uniform(20, 38), -r.uniform(6, 12), tipos_[int(r.integers(0, 3))]
+        if libre(x, y, .5): o = obj('fl', W.fl[t], (x, y, float(suelo(x, y)) + .25), (0, 0, 0), .8, lin(W.pal[t][int(r.integers(0, len(W.pal[t])))]), T); o.rotation_euler = Vector((0, 1, .9)).to_track_quat('Z', 'Y').to_euler(); t == 'margarita' and obj('boton', W.fl['boton'], padre=o)
     for _ in range(260):                                                                     # bosque en lo alto de las flores
         x, y = r.uniform(44, 118), -r.uniform(18.5, 30)
         if libre(x, y, .8) and not (abs(x - XC) < 3 and y > -14): pon(W.pino_ms[int(r.integers(0, 3))], x, y, r.uniform(0, 6), r.uniform(1.7, 2.6), -.2)
