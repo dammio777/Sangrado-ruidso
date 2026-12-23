@@ -11,7 +11,7 @@ def sube(k):
         o, f = f'{UP}/{n:04d}.png', f'{D}/c_{n:04d}.png'
         if os.path.exists(o) or not os.path.exists(f): continue
         im = cv2.imread(f); h, w = im.shape[:2]
-        if net is None: bw, bh = w // 2, h // 4; m.reshape([1, 3, bh + 2 * B, bw + 2 * B]); net = c.compile_model(m, 'CPU', {'INFERENCE_NUM_THREADS': 1})
+        if net is None: bw, bh = w // 2, h // 4; m.reshape([1, 3, bh + 2 * B, bw + 2 * B]); net = c.compile_model(m, 'CPU', {'INFERENCE_NUM_THREADS': 1, 'INFERENCE_PRECISION_HINT': 'bf16', 'ENABLE_CPU_PINNING': False})
         p = cv2.copyMakeBorder(im, B, B, B, B, cv2.BORDER_REFLECT).astype(np.float32) / 255; q = np.zeros((h * 4, w * 4, 3), np.float32)
         for y in range(0, h, bh):
             for x in range(0, w, bw): r = net(p[y:y + bh + 2 * B, x:x + bw + 2 * B].transpose(2, 0, 1)[::-1][None].copy())[0][0][::-1].transpose(1, 2, 0); q[y * 4:(y + bh) * 4, x * 4:(x + bw) * 4] = r[B * 4:-B * 4, B * 4:-B * 4]

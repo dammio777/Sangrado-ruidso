@@ -11,7 +11,7 @@ Rm = lambda p: np.where(np.asarray(p, float) < 0, R0 - .10 * np.asarray(p, float
 def Zm(p): u = np.clip(np.asarray(p, float) / FI, 0, 1); return H * (u * .94 + .06 * u * u * (3 - 2 * u))
 def borde(p):                                                                                # orilla de arriba de la ladera
     p = np.asarray(p, float); u = np.clip((p - (FI - TAU)) / TAU, 0, 1); u = u * u * (3 - 2 * u); return np.where(p + TAU <= FI, Rm(p + TAU) + W_ / 2, Rm(FI) + W_ / 2 - W_ * 1.02 * u), np.where(p + TAU <= FI, Zm(p + TAU), H)
-AV = .26
+AV = .26; SD = .62                                                                           # SD: dónde empieza la tarima de la cabaña, medido desde el centro de la cima
 def sup(p, v):                                                                               # punto de la montaña: p = giro, v = 0 orilla del camino … AV pared … 1 camino de la vuelta siguiente
     p, v = np.broadcast_arrays(np.asarray(p, float), np.asarray(v, float)); re, ri, z0 = Rm(p) + W_ / 2, Rm(p) - W_ / 2, Zm(p); ru, z1 = borde(p); q = np.clip((v - AV) / (1 - AV), 0, 1); r = np.where(v < AV, re - (v / AV) * W_, ri + (ru - ri) * q ** 1.25); z = np.where(v < AV, z0, z0 + (z1 - z0) * q)
     b = np.sin(np.pi * q) * np.clip((z1 - z0) / 2, 0, 1); n = ruido(p * R0 * .42, z * .55, 5); r = r + b * .30 * n; z = z + b * .10 * ruido(p * 3, v * 5, 8); return np.stack([r * np.cos(p), r * np.sin(p), z], -1)
@@ -75,7 +75,14 @@ def construir():
     P = np.linspace(-TAU, FI, 760); VV = np.concatenate([np.linspace(0, AV, 7), np.linspace(AV, 1, 40)[1:]]); PP, V2 = np.meshgrid(P, VV, indexing='ij'); X = sup(PP, V2); n, m = PP.shape; F = np.array([(i * m + j, (i + 1) * m + j, (i + 1) * m + j + 1, i * m + j + 1) for i in range(n - 1) for j in range(m - 1)]); z = X[..., 2]
     def verde(p, z): k = np.clip(.5 + .5 * ruido(p * 4, z * 1.4, 3), 0, 1)[..., None]; a = np.array(lin('#5f9c48')) * (1 - k) + np.array(lin('#8fbf58')) * k; b = np.array(lin('#3f7f4c')) * (1 - k) + np.array(lin('#5fa05a')) * k; c = np.array(lin('#86b84c')) * (1 - k) + np.array(lin('#b4d068')) * k; q = np.clip((z - 1.0) / 2.4, 0, 1)[..., None]; w = np.clip((z - 5.0) / 1.6, 0, 1)[..., None]; return (a * (1 - q) + b * q) * (1 - w) + c * w
     C = verde(PP, z); cam = (V2 < AV + .012) & (V2 > .02); C[cam] = np.array(lin('#f3dfb8')) * (1 + .05 * ruido(PP[cam] * 9, V2[cam] * 20, 6))[:, None]; C[(V2 <= .02)] = lin('#fff3da'); obj('ladera', malla('ladera', X.reshape(-1, 3), F, MP, C.reshape(-1, 3)), padre=G)
-    q = np.linspace(FI - TAU, FI, 220); ru, _ = borde(q); V = np.vstack([[(0, 0, H + .06)], np.stack([ru * .6 * np.cos(q), ru * .6 * np.sin(q), 0 * q + H + .04], -1), np.stack([ru * np.cos(q), ru * np.sin(q), 0 * q + H], -1)]); k = len(q); F = [(0, i + 1, i + 2, i + 2) for i in range(k - 1)] + [(1 + i, 1 + k + i, 2 + k + i, 2 + i) for i in range(k - 1)]; obj('cima', malla('cima', V, F, MP, verde(np.arctan2(V[:, 1], V[:, 0]), V[:, 2])), padre=G)
+    zc = lambda R: H + .05 * np.clip(1 - np.asarray(R, float) / 2.45, 0, 1)                   # cima: la altura solo depende del radio (sin grieta donde cierra la vuelta)
+    q = np.linspace(FI - TAU, FI, 220); ru, _ = borde(q); AN = [.5, 1.0, 1.5, 2.0, 2.45]; k = len(q); RR = np.vstack([np.full(k, a) for a in AN] + [ru]); V = np.vstack([[(0, 0, float(zc(0)))]] + [np.stack([a * np.cos(q), a * np.sin(q), zc(a)], -1) for a in RR]); F = [(0, i + 1, i + 2, i + 2) for i in range(k - 1)] + [(1 + l * k + i, 1 + (l + 1) * k + i, 2 + (l + 1) * k + i, 2 + l * k + i) for l in range(len(RR) - 1) for i in range(k - 1)]; obj('cima', malla('cima', V, F, MP, verde(np.arctan2(V[:, 1], V[:, 0]), V[:, 2])), padre=G)
+    # sendero: el camino sigue por la cima y llega a la puerta
+    r2 = np.random.default_rng(77); aq = np.linspace(FI - .30, FI, 14); P0 = np.array([3.0 * math.cos(FI), 3.0 * math.sin(FI)]); T = np.array([-math.sin(FI), math.cos(FI)]); D = np.array([math.cos(FF), math.sin(FF)]); PD = D * SD; u = np.linspace(0, 1, 40)[1:, None]; bz = (1 - u) ** 3 * P0 + 3 * (1 - u) ** 2 * u * (P0 + T * .85) + 3 * (1 - u) * u * u * (PD + D * .75) + u ** 3 * PD
+    CL = np.vstack([np.stack([Rm(aq) * np.cos(aq), Rm(aq) * np.sin(aq)], -1), bz]); L = len(CL); tg = np.gradient(CL, axis=0); tg /= np.linalg.norm(tg, axis=1, keepdims=True); nl = np.stack([tg[:, 1], -tg[:, 0]], -1); uu = np.concatenate([np.zeros(14), u[:, 0]]); an = .44 + (.30 - .44) * uu ** .8 + .10 * np.sin(np.pi * uu) + .015 * np.sin(np.arange(L) * .9); zs = np.concatenate([Zm(aq) + np.linspace(-.03, .012, 14).clip(-.03, .012), zc(np.linalg.norm(bz, axis=1)) + .016]); w = np.linspace(-1, 1, 9)
+    V = np.array([(*(CL[i] + nl[i] * an[i] * a), zs[i] - (.03 if abs(a) == 1 else 0)) for i in range(L) for a in w]); F = [(i * 9 + j, (i + 1) * 9 + j, (i + 1) * 9 + j + 1, i * 9 + j + 1) for i in range(L - 1) for j in range(8)]; cs_ = np.array(lin('#f3dfb8')) * (1 + .05 * ruido(V[:, 0] * 5, V[:, 1] * 5, 6))[:, None]; cs_[[i * 9 + j for i in range(L) for j in (0, 8)]] = lin('#fff3da'); obj('sendero', malla('sendero', V, F, MP, cs_), padre=G)
+    # pasto de la cima (sin tapar el sendero ni la cabaña)
+    n = 9000; p = r2.uniform(FI - TAU, FI, n); R = np.sqrt(r2.uniform(.05, .97, n)) * borde(p)[0]; X = np.stack([R * np.cos(p), R * np.sin(p), zc(R)], -1); dm = np.min(np.linalg.norm(X[:, None, :2] - CL[None], axis=2) - an[None], axis=1); lx = X[:, :2] @ np.array([-D[1], D[0]]); ly = X[:, :2] @ D; ok = (dm > .02) & ~((np.abs(lx) < 1.5) & (ly < SD + .02) & (ly > -1.95)); X, p = X[ok], p[ok]; n = len(X); t = r2.normal(size=(n, 3)); t[:, 2] = 0; t /= np.linalg.norm(t, axis=1, keepdims=True); h = r2.uniform(.04, .10, (n, 1)); V = np.stack([X - t * .012, X + t * .012, X + (0, 0, 1) * h + r2.normal(0, .025, (n, 3))], 1).reshape(-1, 3); V[2::3, 2] = np.maximum(V[2::3, 2], np.repeat(X[:, 2], 1) + .02); c = verde(p, X[:, 2]) * r2.uniform(.8, 1.3, (n, 1)); obj('hojitas2', malla('hojitas2', V, np.arange(n * 3).reshape(-1, 3), MP, np.stack([c * .7, c * .7, c * 1.25], 1).reshape(-1, 3)), padre=G)
     V, F = torno([(0, -.02), (7.35, -.02), (7.5, -.07), (7.55, -.20)], 120); obj('plato', malla('plato', V, F, MP, np.array(lin('#8dbb58')) * (1 + .12 * ruido(V[:, 0], V[:, 1], 4))[:, None]), padre=G)
     J = Junta(); V, F = torno([(0, -1.45), (7.6, -1.45), (7.95, -1.35), (8.0, -1.15), (7.8, -1.05), (7.78, -.42), (7.95, -.32), (7.95, -.18), (7.6, -.12), (0, -.12)], 140); J.mas(V, F, lin('#b9743f')); obj('base', J.cerrar('base', mat('madera2', attr='Col', rough=.45, bump=(2.5, .10), var=.20, estira=(1, 1, 5))))
     # pasto
@@ -86,12 +93,26 @@ def construir():
         pos.append((*X, d)); return True
     def pon(me, X, rz, s, fase, color=None, inc=(0, 0)): o = obj('pop', me, X, (inc[0], inc[1], rz), s, color, G); W.pop.append((o, s, fase, r.uniform(0, TAU))); return o
     # ciudad: plato de abajo y barrio trepado en la ladera
-    cs = casas(MC)
+    cs = casas(MC); CO_ = {}; PL = []
+    def choca(me, X, rz, s):                                                                 # ¿alguna parte de la casa queda encima del camino de la vuelta de arriba?
+        if me.name not in CO_: v = np.array([x.co[:] for x in me.vertices]); a, b = v.min(0), v.max(0); CO_[me.name] = np.stack(np.meshgrid(*[np.linspace(a[i], b[i], 7) for i in range(3)], indexing='ij'), -1).reshape(-1, 3)
+        v = CO_[me.name] * s; x = X[0] + v[:, 0] * math.cos(rz) - v[:, 1] * math.sin(rz); y = X[1] + v[:, 0] * math.sin(rz) + v[:, 1] * math.cos(rz); q_ = np.arctan2(y, x) % TAU; return bool((((np.hypot(x, y) - Rm(q_)) < W_ / 2 + .04) & (X[2] + v[:, 2] > Zm(q_) - .03) & (np.hypot(x, y) > Rm(q_) - W_ / 2)).any())
     for _ in range(2600):
         if r.random() < .45: p = r.uniform(-TAU, 0); R = r.uniform(5.0, 7.1); X = np.array([R * math.cos(p), R * math.sin(p), -.03]); ok = abs(R - float(Rm(p if p > -3.4 else p + TAU))) > .82 or p < -3.4 and R > 6.0; q = p if p > -4 else p + TAU
         else: q = r.uniform(-1.6, 1.35); v = r.uniform(AV + .10, .62 if q < .7 else .45); X = sup(q, v); X[2] -= .16; ok = X[2] < 3.0; p = q
         if not ok or not libre(X, .40): continue
-        torre = r.random() < .22 and .1 < X[2] < 1.6; pon(cs[8 + int(r.integers(0, 3))] if torre else cs[int(r.integers(0, 8))], X, p + math.pi / 2 + r.uniform(-.2, .2), r.uniform(.85, 1.12) * (.9 if torre else 1), q)
+        torre = r.random() < .22 and .1 < X[2] < 1.6; me = cs[8 + int(r.integers(0, 3))] if torre else cs[int(r.integers(0, 8))]; rz, es = p + math.pi / 2 + r.uniform(-.2, .2), r.uniform(.85, 1.12) * (.9 if torre else 1)
+        if p < -.3 and X[2] < 0:                                                             # casa del plato: se corre hacia afuera hasta no atravesar el camino de la vuelta de arriba
+            R = math.hypot(X[0], X[1])
+            for _k in range(40):
+                if not choca(me, X, rz, es): break
+                if R < 7.15: R += .05
+                else: es *= .94
+                X = np.array([R * math.cos(p), R * math.sin(p), X[2]])
+            if any(math.hypot(X[0] - a, X[1] - b) < (1.12 if R > 6.75 else .74) for a, b in PL): r.uniform(0, TAU); continue   # sin amontonarse, y con huecos para que se vea el carro
+            PL.append((X[0], X[1]))
+        pon(me, X, rz, es, q)
+    for k, (da, R, e) in enumerate(((.03, 6.62, .40), (.05, 6.95, .48), (.00, 7.25, .36), (-.07, 6.86, .30))): obj('tapa', W.pino_ms[k % 3], (R * math.cos(-TAU + da), R * math.sin(-TAU + da), -.05), (0, 0, k * 1.7), e, None, G)   # pinitos donde arranca el camino
     # pinos
     for _ in range(1500):
         q = r.uniform(1.5, 5.6); v = r.uniform(AV + .07, .93); X = sup(q, v); X[2] -= .12
@@ -112,12 +133,15 @@ def construir():
         if t == 'girasol': obj('centro', W.fl['centro'], padre=o)
         if t == 'margarita': obj('boton', W.fl['boton'], padre=o)
     # orilla de la cima: flores en corona
+    J = Junta(); x_ = np.linspace(0, 1, 7); V = []; [V.extend([(.26 * a, -.055 * math.sin(math.pi * min(1, a * .92 + .06)), .10 * math.sin(a * 2.4) - .05), (.26 * a, 0, .10 * math.sin(a * 2.4) - .065), (.26 * a, .055 * math.sin(math.pi * min(1, a * .92 + .06)), .10 * math.sin(a * 2.4) - .05)]) for a in x_]; J.mas(V, [(i * 3 + j, (i + 1) * 3 + j, (i + 1) * 3 + j + 1, i * 3 + j + 1) for i in range(6) for j in range(2)], lin('#4f9a48')); HO = J.cerrar('hoja_corona', MV)
     for k in range(120):
         q = FI - TAU + .55 + r.uniform(0, TAU - .95); ru = float(borde(q)[0]) - r.uniform(.05, .42); X = np.array([ru * math.cos(q), ru * math.sin(q), H + .10]); da = (q - FF + math.pi) % TAU - math.pi
         if abs(da) < .42 or not libre(X, .20): continue
-        t = tipos[int(r.integers(0, 5))]; s = tam[t] * r.uniform(.5, .78); o = pon(W.fl[t], X + (0, 0, .10), 0, s, 7.2 + .9 * r.random(), lin(W.pal[t][int(r.integers(0, len(W.pal[t])))])); o.rotation_euler = (Vector((math.cos(q) * .8, math.sin(q) * .8, 1))).to_track_quat('Z', 'Y').to_euler()
+        t = tipos[int(r.integers(0, 5))]; s = tam[t] * r.uniform(.5, .78); al = .16 if t == 'hortensia' else .20; X[2] = H + al; o = pon(W.fl[t], X, 0, s, 7.2 + .9 * r.random(), lin(W.pal[t][int(r.integers(0, len(W.pal[t])))])); o.rotation_euler = (Vector((math.cos(q) * .8, math.sin(q) * .8, 1))).to_track_quat('Z', 'Y').to_euler()
         if t == 'girasol': obj('centro', W.fl['centro'], padre=o)
         if t == 'margarita': obj('boton', W.fl['boton'], padre=o)
+        for a in range(7):                                                                   # hojas debajo de la flor
+            g_ = a / 7 * TAU + r2.uniform(-.3, .3); h_ = obj('hoja', HO, (0, 0, 0), (0, 0, 0), 1 / s, None, o); h_.matrix_parent_inverse = Matrix.Identity(4); d_ = (o.rotation_euler.to_matrix().inverted() @ Vector((math.cos(g_), math.sin(g_), -.15))).normalized(); h_.location = o.rotation_euler.to_matrix().inverted() @ Vector((0, 0, -al + .10)) / s; h_.rotation_euler = d_.to_track_quat('X', 'Z').to_euler(); h_.scale = (float(r2.uniform(.75, 1.15)) / s,) * 3
     # la cabaña en la cima
     antes = set(bpy.data.objects); W.c = c = obj('cima_c', None, (.42 * math.cos(FF + math.pi), .42 * math.sin(FF + math.pi), H - .02), (0, 0, FF + math.pi / 2), .50, padre=G); Q.cabana(W, MW, MC, MV, MO); Q.gordo(W, MF); J = Junta(); a_, h0, h1 = Q.A - .03, Q.HI + .16, Q.HD + .14
     for y in (2.70, 2.60): J.mas([(-a_, y, .3), (a_, y, .3), (a_, y, h1), (-a_, y, h0)], [(0, 1, 2, 3)], lin('#7d3a1d'))
@@ -134,7 +158,8 @@ def construir():
     W.car = carro(W, MC, MW, MV); Q.bichos(W, MO); W.ciudad = []; W.letra_mat = mat('x', (1, 1, 1)).node_tree.nodes['Principled BSDF']; Q.cielo(W); W.disco_o.location = W.luna_o.location = (0, 90, -60)
     for o, *_ in W.lucis: o.hide_render = True
     # letras en la base de madera (la base no gira: siempre se leen)
-    f = bpy.data.fonts.load(Q.FUENTE); ml = mat('letra', lin('#ffd84a'), rough=.5, bump=(24, .03)); a = -.5
+    f = bpy.data.fonts.load(Q.FUENTE.replace('.ttf', '-union.ttf'));             # misma letra con los trazos unidos (si no, la A sale mordida)
+    ml = mat('letra', lin('#ffd84a'), rough=.5, bump=(24, .03)); a = -.5
     txt = 'SANTA ELENA'; an = [.0]; ws = []
     for ch in txt:
         c = bpy.data.curves.new('l', 'FONT'); c.body = ch; c.font = f; c.size = .72; c.extrude = .05; c.bevel_depth = .015; c.align_x = 'CENTER'; c.materials.append(ml); o = obj('letra', c); bpy.context.view_layer.update(); ws.append((o, max(o.dimensions.x, .30)))
