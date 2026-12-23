@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Aero Burger: cartel de mesa con QR</title>
+<style>/* 10 px = 1 mm. Tamaño final 105×148 mm (A6) con 3 mm de sangrado por lado: 1110×1540 */
+@font-face{font-family:Bevan;src:url(../assets/Bevan-Regular.ttf)}
+*{margin:0;box-sizing:border-box}body{width:1110px;height:1540px;position:relative;overflow:hidden;background:#F9BEC7;color:#17110D;font-family:Bevan;text-align:center}
+h1{position:absolute;left:0;right:0;top:92px;font-weight:400;font-size:89px;line-height:1.1;letter-spacing:-.01em}
+#caja{position:absolute;left:0;top:14px;width:1110px;filter:saturate(1.12) contrast(1.04);-webkit-mask-image:linear-gradient(#000 80%,transparent 97%)}
+#placa{position:absolute;left:238px;top:545px;width:530px;height:530px;background:#fff;border-radius:20px;box-shadow:0 16px 30px rgba(40,12,8,.42);padding:28px}
+#placa svg{display:block;width:100%;height:100%}
+p{position:absolute;left:60px;right:60px;top:1248px;font-size:41px;line-height:1.28}
+#logo{position:absolute;left:470px;top:1372px;width:170px}
+#muestra{position:absolute;left:650px;top:1108px;border:9px solid #C4140E;color:#C4140E;background:#FFFDF4;border-radius:16px;font-size:58px;line-height:1;padding:14px 24px 18px;transform:rotate(-7deg)}
+</style><h1>En caso de hambre,<br>escanee aquí.</h1><img id="caja" src="../assets/gabinete.webp"><div id="placa"><!--QR--></div><!--MUESTRA-->
+<p>Apunte la cámara de su celular<br>y mire la carta con fotos.</p><img id="logo" src="../assets/logo_boceto.svg">

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es-CO"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#140E0A"><meta name="description" content="La carta de Aero Burger, en Santa Elena.">
+<title>Aero Burger · Menú de a bordo</title>
+<style>
+/*FUENTES*/
+:root{--fondo:#140E0A;--mostaza:#FFC038;--tinta:#17110D;--crema:#FFF6EA;--suave:#CDBFB1}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--crema);font:500 17px/1.4 "Inter Display",system-ui,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mostaza);outline-offset:3px;border-radius:14px}
+.em{display:inline-block;width:1.3em;height:1.3em;vertical-align:-.28em}
+/* portada: la carta completa de un vistazo */
+header{max-width:1080px;margin:auto;padding:calc(26px + env(safe-area-inset-top)) 18px 22px;text-align:center}
+header svg{width:112px;height:auto;display:block;margin:0 auto 14px}
+h1{font-weight:700;font-size:34px;line-height:1.08;letter-spacing:-.025em}
+header p{color:var(--suave);margin-top:8px;font-size:15px}
+#indice{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px;margin-top:24px}
+#indice a{text-decoration:none;font-weight:600;font-size:14px;line-height:1.2;letter-spacing:-.005em;text-wrap:balance}
+#indice img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block;margin-bottom:8px}
+/* categorías fijas arriba */
+nav{position:sticky;top:0;z-index:20;background:var(--fondo);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 18px;padding-top:calc(10px + env(safe-area-inset-top))}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;font-weight:600;font-size:15px;line-height:1;padding:13px 15px;border-radius:99px;background:#2A1F18;white-space:nowrap}
+nav a[aria-current]{background:var(--mostaza);color:var(--tinta)}
+@media(min-width:760px){nav{justify-content:center}}
+/* grupos y afiches */
+.grupo{max-width:1240px;margin:auto;scroll-margin-top:66px}
+.grupo h2{font-weight:700;font-size:28px;letter-spacing:-.02em;line-height:1.1;padding:34px 20px 16px}
+.fila{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));justify-items:center}
+.plato{position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:620px;padding:50px 20px 40px;display:flex;flex-direction:column;align-items:center;scroll-margin-top:64px}
+@media(min-width:760px){.fila{padding:0 20px}.plato{border-radius:34px}.grupo h2{text-align:center}}
+.velo{position:absolute;inset:-30px;z-index:-1;background-size:cover;background-position:center;filter:brightness(.5) saturate(1.1)}
+.foto{position:relative;width:min(80%,360px)}
+.foto>img:first-child{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.pega{position:absolute;width:68px;height:68px;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 6px 9px rgba(0,0,0,.4))}
+.nombre{position:relative;margin-top:30px;background:#fff;color:var(--tinta);font-weight:700;font-size:clamp(21px,6.7vw,26px);letter-spacing:-.02em;line-height:1;padding:14px 22px 15px;border-radius:99px;white-space:nowrap}
+.chips{list-style:none;padding:0;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:370px}
+.chips li{background:var(--mostaza);color:var(--tinta);font-weight:600;font-size:16px;line-height:1;padding:9px 12px 10px 15px;border-radius:99px;white-space:nowrap}
+.precio{margin-top:16px;font-weight:700;font-size:26px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.pide{margin-top:22px;min-height:50px;display:flex;align-items:center;justify-content:center;border-radius:99px;border:2px solid rgba(255,246,234,.75);font-weight:600;overflow:hidden}
+.pide button{min-width:50px;height:46px;padding:0 24px;font-weight:600;font-size:17px}
+.pide.si{background:var(--crema);color:var(--tinta);border-color:var(--crema)}
+.pide.si button{padding:0;font-size:25px;line-height:1}
+.pide b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+footer{text-align:center;color:var(--suave);padding:46px 24px 20px;font-size:16px;line-height:1.55}
+footer a{color:var(--crema);font-weight:600}
+/* mi pedido */
+#barra{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(calc(100% - 32px),430px);height:60px;border-radius:99px;background:var(--mostaza);color:var(--tinta);font-weight:700;font-size:18px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#barra[hidden]{display:none}
+dialog{border:0;padding:26px 22px calc(24px + env(safe-area-inset-bottom));width:min(100%,480px);max-width:none;max-height:86vh;overflow:auto;margin:auto auto 0;border-radius:30px 30px 0 0;background:var(--crema);color:var(--tinta)}
+@media(min-width:760px){dialog{margin:auto;border-radius:30px}}
+dialog::backdrop{background:rgba(10,6,3,.72)}
+dialog h2{font-weight:700;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+dialog p{margin-top:8px;color:#65564A}
+#lista{list-style:none;padding:0;margin:18px 0 22px}
+#lista li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #E6D9C8;font-weight:600;font-size:19px}
+#lista span{flex:1;min-width:0}
+#lista b{min-width:26px;text-align:center;font-size:22px;font-variant-numeric:tabular-nums}
+#lista button{width:44px;height:44px;border-radius:50%;background:#EFE2D0;font-size:23px;line-height:1}
+.pies{display:flex;gap:10px}
+.pies button{flex:1;height:54px;border-radius:99px;font-weight:700;background:var(--tinta);color:var(--crema)}
+.pies button:first-child{background:#EFE2D0;color:var(--tinta)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body>
+<header><!--LOGO--><h1>Menú de a bordo</h1><p>Santa Elena · Terraza al aire libre · Petfriendly</p><div id="indice"></div></header>
+<nav aria-label="Categorías"></nav>
+<main></main>
+<footer><p>Domicilios solo en Santa Elena</p><p><a href="https://www.instagram.com/aero.burger/">@aero.burger</a></p></footer>
+<button id="barra" hidden></button>
+<dialog aria-labelledby="tp"><h2 id="tp">Mi pedido</h2><p>Muéstrale esta lista a quien te atiende.</p><ul id="lista"></ul><div class="pies"><button id="borrar">Borrar todo</button><button id="cerrar">Seguir viendo</button></div></dialog>
+<script>
+const D=/*DATOS*/null, F=/*FOTOS*/null, E=/*EMOJIS*/null;
+const $=s=>document.querySelector(s), em=(e,c='em')=>`<img class="${c}" alt="" src="${E[e]}">`;
+const pos=[[3,5,-14],[97,8,13],[98,92,11],[2,93,-12]], ped={};
+$('#indice').innerHTML=D.platos.map(p=>`<a href="#p-${p.id}"><img alt="" src="${F[p.id].mini}">${p.n}</a>`).join('');
+$('nav').innerHTML=D.grupos.map(g=>`<a href="#g-${g.id}">${g.n} ${em(g.e)}</a>`).join('');
+$('main').innerHTML=D.grupos.map(g=>`<section class="grupo" id="g-${g.id}"><h2>${g.n}</h2><div class="fila">${D.platos.filter(p=>p.g===g.id).map(p=>`<article class="plato" id="p-${p.id}"><div class="velo" style="background-image:url(${F[p.id].velo})"></div>
+<div class="foto"><img alt="${p.n}" src="${F[p.id].foto}" width="${F[p.id].w}" height="${F[p.id].h}">${p.s.map((e,i)=>`<img class="pega" alt="" src="${E[e]}" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--r:${pos[i][2]}deg">`).join('')}</div>
+<h3 class="nombre">${p.n} ${em(p.e)}</h3><ul class="chips">${p.c.map(([t,e])=>`<li>${t} ${em(e)}</li>`).join('')}</ul>${p.precio?`<p class="precio">${p.precio}</p>`:''}<div class="pide" data-p="${p.id}"></div></article>`).join('')}</div></section>`).join('');
+function pinta(){
+  for(const d of document.querySelectorAll('.pide')){const n=ped[d.dataset.p]||0,p=D.platos.find(x=>x.id===d.dataset.p).n; d.classList.toggle('si',n>0);
+    d.innerHTML=n?`<button data-m="-1" aria-label="Quitar ${p}">−</button><b>${n}</b><button data-m="1" aria-label="Agregar otro ${p}">+</button>`:`<button data-m="1" aria-label="Lo quiero: ${p}">Lo quiero</button>`;}
+  const t=Object.values(ped).reduce((a,b)=>a+b,0); $('#barra').hidden=!t; $('#barra').textContent=`Ver mi pedido (${t})`;
+  $('#lista').innerHTML=D.platos.filter(p=>ped[p.id]).map(p=>`<li data-p="${p.id}"><span>${p.n}</span><button data-m="-1" aria-label="Quitar ${p.n}">−</button><b>${ped[p.id]}</b><button data-m="1" aria-label="Agregar otro ${p.n}">+</button></li>`).join('');
+  if(!t&&$('dialog').open) $('dialog').close();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-m]'); if(!b)return; const c=b.closest('[data-p]'),k=c.dataset.p,enL=!!b.closest('#lista'); ped[k]=Math.max(0,(ped[k]||0)+ +b.dataset.m); pinta();
+  const q=document.querySelector(`${enL?'#lista ':'.pide'}[data-p="${k}"] [data-m="${b.dataset.m}"]`)||document.querySelector(`.pide[data-p="${k}"] button`); if(q)q.focus({preventScroll:true});});
+$('#barra').onclick=()=>$('dialog').showModal(); $('#cerrar').onclick=()=>$('dialog').close(); $('#borrar').onclick=()=>{for(const k in ped)delete ped[k]; pinta();};
+$('dialog').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
+// la categoría que se está viendo queda marcada
+const nav=$('nav'), ls=[...nav.children], gs=[...document.querySelectorAll('.grupo')]; let act=-1;
+function marca(){let i=-1; gs.forEach((g,k)=>{if(g.getBoundingClientRect().top<innerHeight*.35)i=k;}); if(i===act)return; act=i; ls.forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')); if(i>=0)nav.scrollTo({left:ls[i].offsetLeft-nav.offsetLeft-18});else nav.scrollTo({left:0});}
+addEventListener('scroll',marca,{passive:true}); marca(); pinta();
+</script></body></html>

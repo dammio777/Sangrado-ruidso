@@ -1,0 +1,22 @@
+{
+  "_nota": "Solo datos confirmados. Para mostrar un precio, escríbelo en \"precio\" (por ejemplo \"$ 00.000\"): si está vacío no sale nada. Después corre: python src/construir.py",
+  "grupos": [
+    {"id": "hamburguesas", "n": "Hamburguesas", "e": "1f354"},
+    {"id": "sanduches", "n": "Sánduches", "e": "1f96a"},
+    {"id": "bowls", "n": "Bowls", "e": "1f963"},
+    {"id": "chuzo", "n": "Chuzo", "e": "1f525"},
+    {"id": "compartir", "n": "Para compartir", "e": "1f64c"},
+    {"id": "jugos", "n": "Jugos", "e": "1f9c3"}
+  ],
+  "platos": [
+    {"id": "airbus", "g": "hamburguesas", "n": "Airbus", "e": "2708-fe0f", "precio": "", "c": [["Doble carne", "1f969"], ["Doble cheddar", "1f9c0"], ["Tocineta", "1f953"], ["Lechuga", "1f96c"], ["Cebolla", "1f9c5"]], "s": ["1f969", "1f9c0", "1f953", "1f96c"]},
+    {"id": "cta", "g": "hamburguesas", "n": "Clásica CTA", "e": "1f354", "precio": "", "c": [["Carne de res", "1f969"], ["Queso cheddar", "1f9c0"]], "s": ["1f354", "1f9c0", "1f969", "1f525"]},
+    {"id": "sanduche", "g": "sanduches", "n": "Sánduche de la casa", "e": "1f96a", "precio": "", "c": [["Pan artesanal", "1f956"], ["Orégano", "1f33f"]], "s": ["1f956", "1f33f", "1f924", "1f96a"]},
+    {"id": "aerosanduche", "g": "sanduches", "n": "Aerosanduche", "e": "1f96a", "precio": "", "c": [["Pollo desmechado", "1f357"], ["Lechuga", "1f96c"], ["Cebolla", "1f9c5"], ["Papas a la francesa", "1f35f"]], "s": ["1f357", "1f35f", "1f96c", "1f9c5"]},
+    {"id": "torre", "g": "bowls", "n": "Torre de Control", "e": "1f5fc", "precio": "", "c": [["Papas", "1f35f"], ["Salchicha", "1f32d"], ["Carne de res", "1f969"], ["Tocineta", "1f953"], ["Guacamole", "1f951"], ["Pico de gallo", "1f345"], ["Queso", "1f9c0"]], "s": ["1f951", "1f35f", "1f32d", "1f345"]},
+    {"id": "gavilan", "g": "bowls", "n": "Gavilán", "e": "1f985", "precio": "", "c": [["Maicitos", "1f33d"], ["Pollo desmechado", "1f357"], ["Plátano maduro", "1f34c"], ["Salchicha ranchera", "1f32d"], ["Papas", "1f35f"], ["Salsas de la casa", "1f963"], ["Queso", "1f9c0"]], "s": ["1f33d", "1f357", "1f34c", "1f9c0"]},
+    {"id": "chuzo", "g": "chuzo", "n": "Chuzo de pollo", "e": "1f525", "precio": "", "c": [["Pollo", "1f357"], ["Papas", "1f35f"], ["Ensalada", "1f957"], ["Arepa", "1fad3"]], "s": ["1f357", "1f35f", "1f957", "1fad3"]},
+    {"id": "patacones", "g": "compartir", "n": "Canasta de patacones", "e": "1f34c", "precio": "", "c": [["Aeroentrada", "2708-fe0f"], ["Para compartir", "1f64c"]], "s": ["1f34c", "1f924", "1f64c", "1f525"]},
+    {"id": "jugos", "g": "jugos", "n": "Bebidas de la casa", "e": "1f964", "precio": "", "c": [["Jugos", "1f9c3"]], "s": ["1f964", "1f9c3", "1f60b", "2708-fe0f"]}
+  ]
+}
