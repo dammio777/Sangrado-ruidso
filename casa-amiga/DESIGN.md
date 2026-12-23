@@ -328,5 +328,6 @@ Pedido: hacer más cosas con Casa Amiga, con material sin usar, ideas nuevas y o
 - **Reel 3, «Lo que ve Gordo cuando subimos»:** `build/blender/ventana.py`. Gordo en la ventana de la camioneta y sus pensamientos en texto. «Be Like a Woman» desde el segundo 218,87, el final de la canción.
 - **Tramos de canción ya usados:** «Be Like a Woman» 85,5 · 147,7 · 161,5 · 218,9; «What a Lovely Little Day» 122,0 · 185,4; jazz 88,0 · 162,7 · 519,4 (el jazz se repite cada 248,4 s).
 - **Carruseles:** `build/carruseles/` (`cuento.html`, `cartas.html`, `album.html`) y `exportar.js`. Las láminas del cuento salen de `popup.py` con `CAM=carrusel` y `CAM=mesa`.
+- **Nombres con personalidad:** las cartas no llevan el nombre literal del objeto («El Gato»), sino un apodo divertido ligado a su mensaje: La Trasnochona, El Abrazo Difícil, Don Sin Afán, Cinco Minuticos, Comité de Bienvenida y Doña Domingo.
 - **«Joya escondida»:** la toma del letrero ahora es `ruta-2-letrero`, donde solo se ve el letrero de Casa Amiga.
 - **Sección «Exposiciones» de la web:** `casa-amiga/web/exposiciones/`. Se inserta con `insertar.py`; no se publica sin el visto bueno de la persona encargada.
