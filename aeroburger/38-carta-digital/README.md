@@ -1,10 +1,17 @@
 # Carta digital con QR para las mesas
 
-- `AeroBurger_carta_digital.html`: la carta en un solo archivo, sin internet ni librerías. Los nueve platos, con las fotos, los ingredientes y los emojis de los afiches (`32-afiches-emojis`). «Lo quiero» arma una lista para mostrársela a quien atiende; no envía nada.
-- `MUESTRA_cartel_mesa.jpg`: el cartel. El QR es de muestra: no imprimir.
+**En internet:** https://aeroburger-carta.vercel.app (proyecto `aeroburger-carta` en Vercel).
 
-**Falta del dueño:** precios, qué llevan los patacones y el Sánduche de la casa, sabores de los jugos y el enlace donde quedará publicada.
+- `publica/`: lo que está publicado. `AeroBurger_carta_digital.html`: lo mismo en un solo archivo.
+- `CARTEL_MESA_QR.pdf` (A6 con 3 mm de sangrado) y `.jpg`: el cartel, con el QR del enlace de arriba.
+- `assets/carta-original/`: las cinco cartas del sitio del cliente (aero-burger-design.lovable.app). De ahí salen el diseño, los platos, los ingredientes y los precios.
 
-- Precios y platos: editar `src/datos.json` y correr `python src/construir.py`. Un precio vacío no se muestra.
-- Cartel final: `python src/cartel.py https://enlace` genera `CARTEL_MESA_QR.pdf` (A6 con 3 mm de sangrado) y comprueba que el QR se lea.
-- Fotos: `src/fotos.py`. El gabinete vacío sale de `36-en-caso-de-hambre/src/escena.py caja salida.png 1400 16 --vacia`. Python necesita `opencv`, `fonttools`, `brotli` y `segno`.
+**Ojo:** en ese sitio, las tarjetas de texto que se abren al tocar una carta traen ingredientes distintos a los de la carta impresa (la CTA sale de pollo, la Learjet con tocineta). Aquí manda la carta impresa.
+
+**Por confirmar con el dueño:** precio de la cerveza artesanal (sale «Pregunta») y qué salsa lleva la Torre de Control (en la carta la frase quedó cortada).
+
+## Cambiar algo
+1. Editar `src/datos.json` y correr `python src/construir.py`.
+2. Subir los cambios y volver a publicar el proyecto `aeroburger-carta` con lo que haya en `publica/`. El enlace no cambia, así que el QR impreso sigue sirviendo.
+
+`src/texturas.py` saca la madera, las franjas, la cinta, el logo y las estampillas; `src/fotos.py` prepara las fotos; `src/cartel.py https://enlace` hace el cartel y comprueba que el QR se lea. Python necesita `opencv`, `pillow`, `fonttools`, `brotli` y `segno`. Letras: Rye, Philosopher y Libre Franklin (licencia OFL).
