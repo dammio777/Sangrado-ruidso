@@ -4,13 +4,17 @@ import cv2, numpy as np, os, sys, subprocess, re
 from multiprocessing import Pool
 D, LE, CAN, INI, N, SAL = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4]), int(sys.argv[5]), sys.argv[6]; FO = float(sys.argv[7]) if len(sys.argv) > 7 else .5
 W, H, FPS = 1080, 1920, 24; UP, OUT = D + '_up', D + '_out'; S = os.environ.get('TOMAS', '/tmp/claude-0/s/793906176791/scratchpad'); PROC = 4
+def borde(im):  # las nubes cortadas por el borde salen con ruido del render y al ampliarlas se ven "agrietadas": se alisan por dentro, sin tocar su contorno
+    h, w = im.shape[:2]; f = im.astype(np.float32); s = cv2.GaussianBlur(f, (0, 0), 1); m = np.clip((s.min(2) - 135) / 25, 0, 1) * np.clip((50 - s.max(2) + s.min(2)) / 14, 0, 1)
+    q = cv2.GaussianBlur(f * m[..., None], (0, 0), 2.6) / np.maximum(cv2.GaussianBlur(m, (0, 0), 2.6), 1e-3)[..., None]; y, x = np.mgrid[:h, :w]; a = m * np.clip((34 - np.minimum(np.minimum(x, w - 1 - x), y)) / 14, 0, 1) * np.clip((h * .42 - y) / 20, 0, 1)
+    return (f + (q - f) * a[..., None] + .5).clip(0, 255).astype(np.uint8)
 def sube(k):
     import openvino as ov
     c = ov.Core(); m = c.read_model(S + '/mod/x4v3.onnx'); B, net = 16, None
     for n in range(k, N, PROC):
         o, f = f'{UP}/{n:04d}.png', f'{D}/c_{n:04d}.png'
         if os.path.exists(o) or not os.path.exists(f): continue
-        im = cv2.imread(f); h, w = im.shape[:2]
+        im = borde(cv2.imread(f)); h, w = im.shape[:2]
         if net is None: bw, bh = w // 2, h // 4; m.reshape([1, 3, bh + 2 * B, bw + 2 * B]); net = c.compile_model(m, 'CPU', {'INFERENCE_NUM_THREADS': 1, 'INFERENCE_PRECISION_HINT': 'bf16', 'ENABLE_CPU_PINNING': False})
         p = cv2.copyMakeBorder(im, B, B, B, B, cv2.BORDER_REFLECT).astype(np.float32) / 255; q = np.zeros((h * 4, w * 4, 3), np.float32)
         for y in range(0, h, bh):
