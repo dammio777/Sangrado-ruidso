@@ -328,19 +328,29 @@ def flores(W, MO, MV):
 
 # ------------------------------------------------------------------ Gordo de fieltro
 def gordo(W, MF):
-    from gordo5 import mallar, sd_elip, sd_cono, smin
+    from gordo5 import mallar, sd_elip, sd_cono, smin; fino = getattr(W, 'gordo_fino', False)               # fino: para verlo de cerca (lomo degradado, patas con deditos)
     N0, N1, BL, CR = np.array(lin('#3b3a3f')), np.array(lin('#5a585c')), np.array(lin('#fbf7f0')), np.array(lin('#e9ddcf')); r = np.random.default_rng(4)
     def pelo(V, F, C, dens, largo, flujo, nombre, padre, libre=None):                                      # fieltro: miles de fibras que nacen de la piel
         A, B, D = V[F[:, 0]], V[F[:, 1]], V[F[:, 2]]; n = np.cross(B - A, D - A); ar = np.linalg.norm(n, axis=1) + 1e-12; n = n / ar[:, None]; ar = ar * (libre(V[F].mean(1)) if libre else 1); k = r.choice(len(F), dens, p=ar / ar.sum()); u, v = r.random((2, dens, 1)); P = A[k] * (1 - u) + B[k] * u; P = P * (1 - v * .5) + D[k] * v * .5; nn = n[k]; f = flujo(P); f = f - nn * (f * nn).sum(1, keepdims=True); f /= np.linalg.norm(f, axis=1, keepdims=True) + 1e-6
-        d = nn * .30 + f * 1.0 + r.normal(0, .13, (dens, 3)); d /= np.linalg.norm(d, axis=1, keepdims=True); L = largo * r.uniform(.6, 1.25, (dens, 1)); t = np.cross(d, r.normal(size=(dens, 3))); t = t / np.linalg.norm(t, axis=1, keepdims=True) * .0034; q = r.random((dens, 1)); c = C[F[k, 0]] * (.82 + .36 * q)
+        d = nn * .30 + f * 1.0 + r.normal(0, .13, (dens, 3)); d /= np.linalg.norm(d, axis=1, keepdims=True); L = (largo(P)[:, None] if callable(largo) else largo) * r.uniform(.6, 1.25, (dens, 1)); t = np.cross(d, r.normal(size=(dens, 3))); t = t / np.linalg.norm(t, axis=1, keepdims=True) * .0034; q = r.random((dens, 1)); c = C[F[k, 0]] * (.82 + .36 * q)
         VV = np.stack([P - t, P + t, P + d * L * .6 + t * .6 + nn * .004, P + d * L], 1).reshape(-1, 3); i = np.arange(dens)[:, None] * 4; FF = np.vstack([i + [0, 1, 2], i + [0, 2, 3]]); obj(nombre, malla(nombre, VV, FF, MF, np.repeat(c, 4, 0)), padre=padre)
     W.pelo = pelo
     def cuerpo(P):
         d = sd_elip(P, (0, .02, .25), (.52, .27, .245))
         for q, k in [(sd_elip(P, (-.40, .02, .23), (.29, .30, .24)), .08), (sd_elip(P, (.36, -.03, .35), (.27, .26, .33)), .09), (sd_elip(P, (.38, -.08, .52), (.19, .19, .20)), .08), (sd_cono(P, (.24, -.16, .14), (.20, -.56, .075), .095, .078), .05), (sd_cono(P, (.50, -.14, .14), (.52, -.57, .075), .095, .078), .05), (sd_cono(P, (-.36, -.18, .1), (-.16, -.42, .07), .10, .075), .05)]: d = smin(d, q, k)
+        if fino:
+            for px, py in ((.20, -.60), (.52, -.61)):
+                for e in (-.050, 0, .050): d = smin(d, sd_elip(P, (px + e, py - .018 * (e == 0), .062), (.034, .056, .046)), .012)
         return np.maximum(d, -P[:, 2] + .0)
     g = W.gordo = obj('gordo', None, (1.58, -1.22, .305), (0, 0, rad(-6)), 1.16); V, F = mallar(cuerpo, (-.8, -.75, -.03), (.75, .42, .8), .02); k = np.clip((V[:, 2] - .22 - .10 * np.clip(V[:, 0], 0, 1) + .22 * np.clip(-V[:, 1] - .12, 0, 1) * -1 + .02 * np.sin(V[:, 0] * 31)) / .06, 0, 1) * np.clip((V[:, 1] + .10) / .05, 0, 1); g_ = np.clip(.5 + .5 * np.sin(V[:, 0] * 23 + V[:, 1] * 17) * np.sin(V[:, 2] * 29), 0, 1)[:, None]; C = BL * (1 - k[:, None]) + (N0 * (1 - g_) + np.array(lin('#8d867f')) * g_) * k[:, None]
-    obj('piel', malla('piel', V, F, MF, C * .9), padre=g); pelo(V, F, C, 52000, .042, lambda P: np.stack([-np.ones(len(P)), .0 * P[:, 0], -.55 * np.ones(len(P))], -1), 'pelo', g)
+    if fino:                                                                                 # manto de malamute: lomo oscuro que se aclara hacia los costados, borde irregular
+        ru_ = lambda a, b, s_: np.clip(ruido(a, b, s_), -1, 1); al = V[:, 2] - .22 - .10 * np.clip(V[:, 0], 0, 1) + .035 * ru_(V[:, 0] * 13, V[:, 1] * 9 + V[:, 2] * 5, 31); k = np.clip(al / .07, 0, 1) * np.clip((V[:, 1] + .10 + .02 * ru_(V[:, 2] * 14, V[:, 0] * 11, 32)) / .06, 0, 1); g_ = np.clip(1.05 - al / .19 + .22 * ru_(V[:, 0] * 7, V[:, 1] * 8 + V[:, 2] * 10, 33), 0, 1)[:, None] * .85; C = BL * (1 - k[:, None]) + (N0 * (1 - g_) + np.array(lin('#8d867f')) * g_) * k[:, None]
+        pata = lambda P: np.clip((-P[:, 1] - .24) / .14, 0, 1); J = Junta(); E0, FE0 = esf(8, 6); neg0 = mat('una', (.05, .04, .04), rough=.5, bump=(5, 0))
+        for px, py in ((.20, -.60), (.52, -.61)):
+            for e in (-.0255, .0255):
+                for a in np.linspace(0, 1, 9): J.mas(E0 * .0062, FE0, (.03, .025, .025), M((px + e, py - .036 - .028 * math.sin(a * 2.2), .100 - .070 * a)))
+        obj('deditos', J.cerrar('deditos', neg0), padre=g)
+    obj('piel', malla('piel', V, F, MF, C * .9), padre=g); pelo(V, F, C, 64000 if fino else 52000, (lambda P: .040 * (1 - .74 * pata(P))) if fino else .042, (lambda P: np.stack([-1 + pata(P), -1.0 * pata(P), -.55 + .25 * pata(P)], -1)) if fino else (lambda P: np.stack([-np.ones(len(P)), .0 * P[:, 0], -.55 * np.ones(len(P))], -1)), 'pelo', g)
     def cab(P):
         d = sd_elip(P, (0, 0, 0), (.235, .215, .205))
         for q, k in [(sd_elip(P, (-.13, -.07, -.075), (.12, .12, .11)), .05), (sd_elip(P, (.13, -.07, -.075), (.12, .12, .11)), .05), (sd_elip(P, (0, -.235, -.075), (.088, .145, .072)), .045), (sd_elip(P, (0, .05, -.12), (.2, .17, .16)), .06)]: d = smin(d, q, k)

@@ -83,7 +83,7 @@ def construir():
         if o.parent is None: o.parent = c
     W.car = Mo.carro(W, MC, MW, MV); W.car.parent = T; W.car.location = (XC + 2.25, -2.9, float(suelo(XC + 2.25, -2.9)) + .03); W.car.rotation_euler = (0, 0, math.pi + .16); W.car.scale = (1.55,) * 3
     # Gordo con su pañoleta amarilla
-    Q.gordo(W, MF); E, FE = esf(20, 12); W.viento = []
+    W.gordo_fino = True; Q.gordo(W, MF); E, FE = esf(20, 12); W.viento = []
     for o in W.cabeza.children:
         if o.data and o.name.split('.')[0] in ('piel_c', 'pelo_c'): V = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get('co', V); V = V.reshape(-1, 3); W.viento.append((o, V.copy(), np.clip((V[:, 2] - .15) / .17, 0, 1) ** 1.4, np.clip((-V[:, 2] + .06) / .2, 0, 1) * np.clip((np.abs(V[:, 0]) - .10) / .12, 0, 1)))
         if o.name.startswith('lengua'): o.hide_render = True
