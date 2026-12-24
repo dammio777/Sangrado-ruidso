@@ -1,5 +1,4 @@
 e01_bolita 144 192 v1
 e08_cubos 48 96 v2
 e08_cubos 96 144 v2
-e11_aterriza 0 48 v1
 FIN

@@ -1,5 +1,4 @@
 e06_vidrio 192 240 v1
 e06_vidrio 240 288 v1
 e11_aterriza 48 96 v1
-e13_grande 96 144 v1
 FIN
