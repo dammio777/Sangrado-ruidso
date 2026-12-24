@@ -26,16 +26,16 @@ Hora de Bogotá. Se programan en vidIQ, en @aero.burger, cuando el cliente autor
 
 | Día | Hora | Reel | Estado |
 |---|---|---|---|
-| Vie 25 dic | 7 p. m. | 9 · 3 razones para subir | Por autorizar |
+| Vie 25 dic | 7 p. m. | 9 · 3 razones para subir | Programado |
 | Mié 30 dic | 7 p. m. | 12 · Las 12 papas | Programado |
 | Sáb 2 ene | 12 m. | 10 · Primer antojo del 2027 | Programado |
-| Jue 7 ene | 7 p. m. | 7 · ¿Qué comes con $35.000? | Por autorizar |
-| Sáb 9 ene | 12 m. | 13 · Nivel de hambre | Por autorizar |
-| Jue 14 ene | 7 p. m. | 15 · Haz captura | Por autorizar |
+| Jue 7 ene | 7 p. m. | 7 · ¿Qué comes con $35.000? | Programado |
+| Sáb 9 ene | 12 m. | 13 · Nivel de hambre | Programado |
+| Jue 14 ene | 7 p. m. | 15 · Haz captura | Programado |
 | Sáb 16 ene | 12 m. | 5 · Yo solo pedí una hamburguesita | Programado |
-| Jue 21 ene | 7 p. m. | 2 · La garra | Por autorizar |
+| Jue 21 ene | 7 p. m. | 2 · La garra | Programado |
 | Sáb 23 ene | 12 m. | 1 · La bolita | Programado |
-| Jue 28 ene | 7 p. m. | 6 · Rompa el vidrio | Por autorizar |
+| Jue 28 ene | 7 p. m. | 6 · Rompa el vidrio | Programado |
 
 ## Material para grabar la próxima vez
 
