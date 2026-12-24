@@ -170,9 +170,17 @@ def giro(i, t):                                                                 
 def dobla(W, i, th):                                                                         # la punta de la hoja va atrasada: se curva
     o, g = W.hoja[i]; nu = W.nu; s = np.linspace(0, 1, nu); q = th / TH; cu = (.05 if i == 0 else .95) * math.sin(math.pi * min(1, max(0, q))) ** 1.0; a = th - cu * s ** 1.4; ds = L / (nu - 1); y = np.concatenate([[0], np.cumsum(-np.cos(a[:-1]) * ds)]); z = np.concatenate([[0], np.cumsum(np.sin(a[:-1]) * ds)]); n = np.stack([np.sin(a), np.cos(a)], -1); up = Z0 + .024 * (4 - i) * (1 - q) + .004; sh = q * (.10 if i == 0 else -.024 * i); w = WX + (.12 if i == 0 else 0); V = []
     for lado in (1, 0): V += [(sx * w, y[k] + n[k, 0] * (sh - (0 if lado else g)), up + z[k] + n[k, 1] * (sh - (0 if lado else g))) for k in range(nu) for sx in (-1, 1)]
-    o.data.vertices.foreach_set('co', np.array(V, np.float32).ravel()); o.data.update()
+    o.data.vertices.foreach_set('co', np.array(V, np.float32).ravel()); o.data.update(); W.curva[i] = np.hypot(y, z), np.arctan2(z, -y + 1e-6), .022 * math.sin(math.pi * min(1, max(0, q)))
+def debajo(W, q, fa, z, R):                                                                  # la hoja que pasa va curvada: lo de abajo se acuesta hasta caber debajo y no la atraviesa
+    r, p, mg = W.curva[q.e - 1]; D = q.d + .024 * q.e
+    if mg < 1e-4: return fa
+    q.alto = getattr(q, 'alto', None) or max(v[2] for v in q.o.bound_box); h = z + R * q.alto * np.linspace(0, 1, 7); cabe = lambda f: np.all(np.arctan2(h * math.sin(f), D + h * math.cos(f)) <= np.interp(np.hypot(D + h * math.cos(f), h * math.sin(f)), r, p) - mg)
+    if fa <= 0 or cabe(fa): return fa
+    a, b = 0.0, fa
+    for _ in range(14): m = (a + b) / 2; a, b = (m, b) if cabe(m) else (a, m)
+    W.toca = max(W.toca, fa - a); return a
 def cuadro(W, n):
-    t = n / FPS; th = [giro(i, t) for i in range(4)]
+    t = n / FPS; th = [giro(i, t) for i in range(4)]; W.curva, W.toca = {}, 0.0
     for i in range(4): dobla(W, i, th[i])
     for q in W.el:
         if q.tipo == 'tapa':                                                                  # pegado a la tapa
@@ -189,7 +197,7 @@ def cuadro(W, n):
         if k.get('gira'): rz = .16 * math.sin(1.4 * t + q.f) + (1 - min(1, s)) * 2.4
         if k.get('ave'): rz = .05 * math.sin(2 * t)
         if k.get('gordo'): rz = .018 * math.sin(3 * t); s *= 1 + .012 * math.sin(2.6 * t)
-        R = k.get('R', 1.0) * s; ap = max(.02, min(1, ab / TH)); pr = min(1.0, ap * 1.1); q.o.location = Vector((x, 0, Z0 + .024 * max(0, 4 - q.e) * (1 - (ce / TH)) + .008)) + e * (q.d + .024 * (q.e - 1) + .024) + up * z + nn * 0
+        R = k.get('R', 1.0) * s; f2 = debajo(W, q, fa, z, R) if q.e > 0 else fa; up = Vector((0, -math.cos(f2), math.sin(f2))) if f2 != fa else up; ap = max(.02, min(1, ab / TH)); pr = min(1.0, ap * 1.1); q.o.location = Vector((x, 0, Z0 + .024 * max(0, 4 - q.e) * (1 - (ce / TH)) + .008)) + e * (q.d + .024 * (q.e - 1) + .024) + up * z + nn * 0
         bas = up; pe = Vector((1, 0, 0)).cross(bas); Rm = __import__('mathutils').Matrix((Vector((1, 0, 0)), pe * -1 if pe.y < 0 else pe, bas)).transposed()
         if k.get('lado'): b = .15 + 1.15 * abs(math.sin(8 * t + k['fase'])); Rm = Rm @ Euler((0, 0, k['lado'] * -b)).to_matrix()
         q.o.rotation_euler = (Rm @ Euler((0, rz, 0)).to_matrix()).to_euler(); q.o.scale = (sx * R, pr * (R if 'R' in k else 1), R)
