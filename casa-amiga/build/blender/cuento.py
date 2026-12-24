@@ -247,7 +247,7 @@ def cuadro(W, n):
         Q.camara(W, (0, -4.0, 12.6), (0, -2.05, 0), 50, 8, 12.6)
 
 if __name__ == '__main__':
-    out, w, h, m, q = sys.argv[1], *map(int, sys.argv[2:5]), sys.argv[5]; os.makedirs(out, exist_ok=True); t0 = time.time(); W = construir(); print('armado %.0f s' % (time.time() - t0), 'cuadros', N, flush=True); Q.ajustes(W, w, h, m, .05); LI.curvas(W.sc); t0 = time.time(); k = 0
+    out, w, h, m, q = sys.argv[1], *map(int, sys.argv[2:5]), sys.argv[5]; os.makedirs(out, exist_ok=True); t0 = time.time(); W = construir(); print('armado %.0f s' % (time.time() - t0), 'cuadros', N, flush=True); Q.ajustes(W, w, h, m, .05); LI.curvas(W.sc); W.sc.cycles.max_bounces, W.sc.cycles.diffuse_bounces = 4, 2; t0 = time.time(); k = 0
     for tr in q.split(','):
         a = [int(x) for x in tr.split(':')]; a = a if len(a) == 3 else [a[0], a[0] + 1, 1]
         for n in range(*a):

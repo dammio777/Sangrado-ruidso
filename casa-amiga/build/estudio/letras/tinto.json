@@ -1,0 +1,48 @@
+{
+ "dur": 15,
+ "f": "Shrik",
+ "lineas": [
+  {
+   "t": [
+    "En Santa Elena",
+    "hace friíto"
+   ],
+   "a": 0,
+   "b": 3.1,
+   "y": 225,
+   "tam": 112,
+   "ya": 1
+  },
+  {
+   "t": [
+    "así que Gordo",
+    "se metió al tinto"
+   ],
+   "a": 3.5,
+   "b": 6.7,
+   "y": 215,
+   "tam": 104
+  },
+  {
+   "t": [
+    "con la casa",
+    "y todo"
+   ],
+   "a": 7.0,
+   "b": 10.0,
+   "y": 215,
+   "tam": 116
+  },
+  {
+   "t": [
+    "¿A quién invitas",
+    "a un tinto?"
+   ],
+   "a": 10.9,
+   "b": 30,
+   "y": 235,
+   "tam": 112
+  }
+ ],
+ "som": "0 .04em 0 #6b2f08,0 .06em .14em rgba(70,28,4,.75),0 0 .4em rgba(90,40,8,.42)"
+}

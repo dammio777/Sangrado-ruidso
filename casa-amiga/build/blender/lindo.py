@@ -19,8 +19,8 @@ def madera(nombre='madera', eje=0, esc=1.0, rough=(.34, .58), fuerza=.55, coat=.
     r2 = N.new('ShaderNodeMapRange'); r2.inputs[1].default_value = .3; r2.inputs[2].default_value = .9; r2.inputs[3].default_value = rough[1]; r2.inputs[4].default_value = rough[0]; L.new(c.outputs[0], r2.inputs[0]); L.new(r2.outputs[0], b.inputs['Roughness']); bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .35; bp.inputs['Distance'].default_value = .02 / esc; L.new(c.outputs[0], bp.inputs['Height']); L.new(bp.outputs[0], b.inputs['Normal']); b.inputs['Coat Weight'].default_value = coat; b.inputs['Coat Roughness'].default_value = .15; return m
 
 # ------------------------------------------------------------------ nubes de coliflor
-def mat_nube(fuerza=.16, sombra='#b9d3ea'):
-    m = bpy.data.materials.new('nube_l'); N, L, b = nodos(m); b.inputs['Base Color'].default_value = (.95, .95, .96, 1); b.inputs['Roughness'].default_value = 1; b.inputs['Specular IOR Level'].default_value = 0; t = N.new('ShaderNodeBsdfTranslucent'); t.inputs[0].default_value = (.97, .93, .90, 1); a = N.new('ShaderNodeMixShader'); a.inputs[0].default_value = .42; L.new(b.outputs[0], a.inputs[1]); L.new(t.outputs[0], a.inputs[2]); e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (*lin(sombra), 1); e.inputs[1].default_value = fuerza; s = N.new('ShaderNodeAddShader'); L.new(a.outputs[0], s.inputs[0]); L.new(e.outputs[0], s.inputs[1]); L.new(s.outputs[0], N['Material Output'].inputs['Surface']); return m
+def mat_nube(fuerza=.16, sombra='#b9d3ea', base=.95, tr=.42):
+    m = bpy.data.materials.new('nube_l'); N, L, b = nodos(m); b.inputs['Base Color'].default_value = (base, base, base + .01, 1); b.inputs['Roughness'].default_value = 1; b.inputs['Specular IOR Level'].default_value = 0; t = N.new('ShaderNodeBsdfTranslucent'); t.inputs[0].default_value = (.97, .93, .90, 1); a = N.new('ShaderNodeMixShader'); a.inputs[0].default_value = tr; L.new(b.outputs[0], a.inputs[1]); L.new(t.outputs[0], a.inputs[2]); e = N.new('ShaderNodeEmission'); e.inputs[0].default_value = (*lin(sombra), 1); e.inputs[1].default_value = fuerza; s = N.new('ShaderNodeAddShader'); L.new(a.outputs[0], s.inputs[0]); L.new(e.outputs[0], s.inputs[1]); L.new(s.outputs[0], N['Material Output'].inputs['Surface']); return m
 def nubes_ms(MA, cuantas=5, h=.040):
     ms = []
     for v in range(cuantas):
@@ -57,9 +57,9 @@ def arboles_ms(MH, pal=(('#3f7d3a', '#8fc75a'), ('#5a8a34', '#c3d86a'), ('#2f6f4
         for i in range(hojas): b, q = BO[i % 5]; d = un(r.normal(size=3) + (0, 0, .15)); k = np.clip(.5 + .5 * d[2] + r.normal(0, .18), 0, 1); J.mas(Vh, Fh, (L_(o) * (1 - k) + L_(c) * k), np.array(Matrix.Translation(Vector(b + d * q * r.uniform(.82, 1.02))) @ Vector(un(d * .6 + r.normal(size=3) * .55 + (0, 0, -.25))).to_track_quat('X', 'Z').to_matrix().to_4x4()))
         ms.append(J.cerrar('arbol%d' % v, MH, liso=True))
     return ms
-def matas_ms(MH):                                                                            # helecho, matica redonda
+def matas_ms(MH, c0='#5fa548', c1='#3f8f4c'):                                                                            # helecho, matica redonda
     r = np.random.default_rng(95); out = []
-    for v, (c, n, l, w, al, cu) in enumerate((('#5fa548', 16, .62, .085, 1.25, -1.5), ('#3f8f4c', 60, .30, .075, .9, -.4))):
+    for v, (c, n, l, w, al, cu) in enumerate(((c0, 16, .62, .085, 1.25, -1.5), (c1, 60, .30, .075, .9, -.4))):
         J = Junta()
         for k in range(n): V, F = petalo(l * r.uniform(.7, 1.15), w, al - k * .02 * (v == 0) - (k / n) * .9 * (v == 1), cu, 6, 3); q = np.clip(V[:, 0] / l, 0, 1)[:, None]; J.mas(V, F, L_(c) * (.55 + .75 * q) * r.uniform(.85, 1.2), M((0, 0, 0), (0, 0, k * 2.4)))
         out.append(J.cerrar('mata%d' % v, MH))
@@ -70,12 +70,12 @@ def mat_pasto():
     m = bpy.data.materials.get('pasto_l')
     if m: return m
     m = bpy.data.materials.new('pasto_l'); N, L, b = nodos(m); a = N.new('ShaderNodeAttribute'); a.attribute_name = 'Col'; L.new(a.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .6; b.inputs['Specular IOR Level'].default_value = .25; return m
-def pasto(P, NO, padre=None, largo=.16, grueso=.011, c0='#3c7a34', c1='#a9cf5c', r=None, viento=(.35, 0, 0), tono=None, nombre='pasto'):
+def pasto(P, NO, padre=None, largo=.16, grueso=.011, c0='#3c7a34', c1='#a9cf5c', r=None, viento=(.35, 0, 0), tono=None, nombre='pasto', color=None):
     """Pelitos de pasto en los puntos P (n,3) con normales NO. tono: 0..1 por punto (mezcla de colores)."""
     r = r or np.random.default_rng(7); n = len(P); k = 3; l = largo * r.uniform(.55, 1.25, n); T = un(r.normal(size=(n, 3)) * .55 + np.array(viento)); T = T - NO * (T * NO).sum(1, keepdims=True); X = np.zeros((n, k, 3))
     for j, t in enumerate((0, .5, 1)): X[:, j] = P + NO * (l * (t - .18 * t * t))[:, None] + T * (l * .75 * t * t)[:, None] - NO * .01
     h = bpy.data.hair_curves.new(nombre); h.add_curves([k] * n); h.position_data.foreach_set('vector', X.astype(np.float32).ravel()); a = h.attributes.get('radius') or h.attributes.new('radius', 'FLOAT', 'POINT'); a.data.foreach_set('value', (np.tile([1, .78, .12], n) * np.repeat(grueso * r.uniform(.7, 1.3, n), k)).astype(np.float32))
-    q = np.clip((tono if tono is not None else .5 + .5 * ruido(P[:, 0], P[:, 1], 3)) + r.normal(0, .15, n), 0, 1)[:, None]; C = L_(c0) * (1 - q) + L_(c1) * q; c4 = np.ones((n * k, 4), np.float32); c4[:, :3] = np.clip(np.repeat(C, k, 0) * np.tile([.62, 1.0, 1.28], n)[:, None], 0, .95); a = h.attributes.new('Col', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', c4.ravel()); h.set_types(type='CATMULL_ROM'); h.materials.append(mat_pasto()); o = bpy.data.objects.new(nombre, h); bpy.context.scene.collection.objects.link(o)
+    q = np.clip((tono if tono is not None else .5 + .5 * ruido(P[:, 0], P[:, 1], 3)) + r.normal(0, .15, n), 0, 1)[:, None]; C = L_(c0) * (1 - q) + L_(c1) * q if color is None else color * r.uniform(.78, 1.28, (n, 1)); c4 = np.ones((n * k, 4), np.float32); c4[:, :3] = np.clip(np.repeat(C, k, 0) * np.tile([.62, 1.0, 1.28], n)[:, None], 0, .95); a = h.attributes.new('Col', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', c4.ravel()); h.set_types(type='CATMULL_ROM'); h.materials.append(mat_pasto()); o = bpy.data.objects.new(nombre, h); bpy.context.scene.collection.objects.link(o)
     if padre: o.parent = padre
     return o
 def florecitas(P, NO, padre=None, tam=.07, alto=.12, cols=('#ffffff', '#ffd23f', '#ff8fb3', '#b79bf0', '#ff6f5e'), r=None, nombre='florecitas'):
