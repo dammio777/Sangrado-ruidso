@@ -28,50 +28,46 @@ El primero, nada. El segundo, se resbaló. ¿Y el último? 😬
 #AeroBurger #SantaElena #Medellin #ComidaColombiana #Antojo
 ```
 
-## 3 · Tablero de salidas
+## 3 · ¿Cuál pides?
 ```
-Atención, pasajeros: cinco vuelos y solo sale uno 🛫
+En este aeropuerto los vuelos se comen 🛫🍔
 
-❌ Lunes: cancelado
-⏳ La dieta: retrasada
-🚗 El trancón: desviado
-❌ El afán: cancelado
-✅ Santa Elena: embarcando
+Nueve hamburguesas en el tablero, desde $27.000. Pausa, lee y escoge la tuya 👀
 
-¿Con quién sales el sábado? 🍔
-
-💬 Comenta «VUELO» y te mandamos la ubicación
-
-#AeroBurger #SantaElena #Medellin #PlanesMedellin #Hamburguesas
-```
-
-## 4 · Dominó de la semana
-```
-Así se siente la semana cuando ya tienes plan para el sábado 😌
-
-Lunes, trancón, reunión… y al final, papas 🍟
-
-Mándaselo a quien ya está contando los días 👇
+¿Cuál pides? Escríbela aquí 👇
 
 📍 Santa Elena, Antioquia
-💬 Comenta «SÁBADO» y te mandamos la ubicación
+💬 Comenta «VUELO» y te mandamos la ubicación
 
-#AeroBurger #SantaElena #Medellin #PlanDeSabado #Papas
+#AeroBurger #SantaElena #Medellin #Hamburguesas #DondeComerMedellin
 ```
 
-## 5 · Exceso de equipaje
+## 4 · La Airbus 380 por capas
 ```
-Su maleta para el 2027 pesa 48 kilos 🧳😅
+Así se arma la Airbus 380 ✈️🍔
 
-Saquemos el estrés, el afán, la dieta, el ex, el grupo del trabajo y el «mañana empiezo».
+Doble carne de 200 g cada una, queso cheddar, tocineta, lechuga, tomate, cebolla y salsa casera de ajo 🧄🥓
 
-La hamburguesa sí puede viajar 🍔✈️
+¿Qué capa no puede faltar en la tuya? 👇
 
-¿Qué sacas tú antes del 2027? 👇
+📍 Santa Elena, Antioquia
+💬 Comenta «CAPAS» y te mandamos la ubicación
 
-💬 Comenta «MALETA» y te mandamos la ubicación
+#AeroBurger #SantaElena #Medellin #Hamburguesas #DobleCarne
+```
 
-#AeroBurger #SantaElena #Medellin #AñoNuevo #Hamburguesas
+## 5 · Yo solo pedí una hamburguesita
+```
+«Yo solo pedí una hamburguesita» 😳🍔
+
+La Airbus 380 trae dos carnes de 200 g cada una. Aquí nadie se va con hambre.
+
+Etiqueta a quien dice «yo solo quiero algo pequeño» 👇
+
+📍 Santa Elena, Antioquia
+💬 Comenta «GRANDE» y te mandamos la ubicación
+
+#AeroBurger #SantaElena #Medellin #Hamburguesas #Antojo
 ```
 
 ## 6 · Rompa el vidrio
@@ -88,73 +84,80 @@ Etiqueta a quien se pone de mal genio cuando tiene hambre 😤👇
 #AeroBurger #SantaElena #Medellin #Hambre #Hamburguesas
 ```
 
-## 7 · Las 3 maletas
+## 7 · ¿Qué comes con $30.000?
 ```
-Una de estas tres maletas lleva la hamburguesa 🧳🍔
+¿Qué comes con $30.000 en Santa Elena? 💸🍟
 
-¿La 1, la 2 o la 3? Escoge antes de que pase el escáner 👀
+1️⃣ Torre de Control personal: $27.000
+2️⃣ Sánduche de pollo grande: $28.000
+3️⃣ ATR 45 en combo: $30.000
 
-Comenta cuál escogiste, sin trampa 👇
+¿1, 2 o 3? Comenta tu número y te mandamos la ubicación 👇
 
 📍 Aero Burger, Santa Elena
 
-#AeroBurger #SantaElena #Medellin #Aviacion #Hamburguesas
+#AeroBurger #SantaElena #Medellin #DondeComerMedellin #Hamburguesas
 ```
 
-## 8 · Adivina el plato
+## 8 · Adivina la hamburguesa
 ```
 ¿Qué plato es? 🤔
 
 Si lo supiste antes del 30 %, eres de la casa 🏠✈️
 
-Pista: lleva salsa de queso parmesano 🧀
+Pista: lleva dos carnes 🥩🥩
 
 Comenta a qué porcentaje lo supiste 👇
 
 📍 Aero Burger, Santa Elena
 
-#AeroBurger #SantaElena #Medellin #Sanduche #Adivina
+#AeroBurger #SantaElena #Medellin #Hamburguesas #Adivina
 ```
 
-## 9 · Ascensor a 2.590 metros
+## 9 · 3 razones para subir este sábado
 ```
-Este ascensor no va a la oficina 🛗⛰️
+Tres razones para subir este sábado ⛰️
 
-Sube a 2.590 metros. ¿En qué piso te bajas? 👀
+1️⃣ La hamburguesa 🍔
+2️⃣ La terraza al aire libre ✨
+3️⃣ Los aviones ✈️
 
-El último es el que huele rico 🍔
+Y una más: tu perro también entra 🐶
+
+Mándaselo a quien va a manejar 👇
 
 📍 Santa Elena, Antioquia
-💬 Comenta «SUBO» y te mandamos la ubicación
+💬 Comenta «SÁBADO» y te mandamos la ubicación
 
-#AeroBurger #SantaElena #Medellin #PlanesMedellin #Antioquia
+#AeroBurger #SantaElena #PlanesMedellin #PetFriendly #Hamburguesas
 ```
 
-## 10 · El ovni
+## 10 · Tu primer antojo del 2027
 ```
-Dejé mi comida sola diez segundos en Santa Elena… 🛸👽
+Tu primer antojo del 2027 ya está listo 🎉🍔
 
-Se llevaron la Torre. Bueno, al menos dejaron nota 📝
+Cinco, cuatro, tres, dos, uno… ¡a comer!
 
-Etiqueta a quien te roba papas cuando te paras de la mesa 🍟👇
-
-💬 Comenta «OVNI» y te mandamos la ubicación
-
-#AeroBurger #SantaElena #Medellin #Ovni #Papas
-```
-
-## 11 · «Ya voy saliendo»
-```
-«Ya voy saliendo» 🏃 (se estaba bañando 🚿)
-
-Todos tenemos ese amigo. Y si no sabes quién es… eres tú 😅
-
-Etiquétalo 👇
+¿Con quién te comes la primera hamburguesa del año? Etiquétalo 👇
 
 📍 Santa Elena, Antioquia
-💬 Comenta «LLEGO» y te mandamos la ubicación
+💬 Comenta «2027» y te mandamos la ubicación
 
-#AeroBurger #SantaElena #Medellin #Amigos #HumorColombiano
+#AeroBurger #SantaElena #Medellin #AñoNuevo #Hamburguesas
+```
+
+## 11 · Aterriza la Airbus 380
+```
+«Torre, aquí Airbus 380. Pedimos pista» 🛬🍔
+
+Doble carne, cheddar y tocineta. Pista libre: ya puede aterrizar en tu mesa.
+
+¿Con quién la recibes? 👇
+
+📍 Santa Elena, Antioquia
+💬 Comenta «PISTA» y te mandamos la ubicación
+
+#AeroBurger #SantaElena #Medellin #Aviacion #Hamburguesas
 ```
 
 ## 12 · Las 12 papas
@@ -170,17 +173,20 @@ Una por cada campanada y un deseo por cada papa 🔔
 #AeroBurger #SantaElena #Medellin #AñoNuevo #12Uvas
 ```
 
-## 13 · Cinco aviones escondidos
+## 13 · Del 1 al 10, ¿cuánta hambre tienes?
 ```
-Hay 5 aviones escondidos en Aero Burger ✈️👀
+Del 1 al 10, ¿cuánta hambre tienes? 😋
 
-Casi nadie ve el cuarto. ¿Y tú?
+3️⃣ Unas papas y ya 🍟
+5️⃣ La Torre de Control
+8️⃣ Hamburguesa con papas 🍔
+🔟 La Airbus 380, doble carne 🥩🥩
 
-Comenta cuántos viste sin ayuda 👇
+Comenta tu nivel y te mandamos la ubicación 👇
 
-📍 Santa Elena, Antioquia
+📍 Aero Burger, Santa Elena
 
-#AeroBurger #SantaElena #Medellin #Aviacion #Reto
+#AeroBurger #SantaElena #Medellin #Hamburguesas #Hambre
 ```
 
 ## 14 · El último interruptor
@@ -194,7 +200,7 @@ Letrero, terraza, barra, lámpara… y el antojo 🤤
 📍 Santa Elena, Antioquia
 💬 Comenta «LUZ» y te mandamos la ubicación
 
-#AeroBurger #SantaElena #Medellin #PlanDeNoche #Patacones
+#AeroBurger #SantaElena #Medellin #PlanDeNoche #Hamburguesas
 ```
 
 ## 15 · Haz captura
