@@ -1,11 +1,13 @@
-"""Sonido de cada reel: voz (vidIQ, Andrea y Francisco) + efectos de la biblioteca + efectos sintetizados aquí. Sin música.
+"""Sonido de cada reel: voz (vidIQ, Andrea y Francisco) + efectos de la biblioteca + efectos sintetizados aquí. La canción es aparte: MUSICA=carpeta con los mp3 (no van al repositorio); sin esa variable sale la versión sin canción.
 FX=carpeta de efectos VOZ=../voz python sonido.py r07 mudo.mp4 salida.mp4"""
 import sys,os; _A=os.path.dirname(os.path.abspath(__file__)); os.environ.setdefault('VOZ',_A+'/../voz')
-exec(compile(open(_A+'/../../29-santa-elena/src/sonido.py').read().split('\ndef radio')[0].replace('s.amb*(1-.62*g)[:,None]+s.ef*(1-.30*g)[:,None]','s.amb*(1-.78*g)[:,None]+np.tanh(s.ef/.7)*.7*(1-.55*g)[:,None]'),'mezcla','exec'))
+exec(compile(open(_A+'/../../29-santa-elena/src/sonido.py').read().split('\ndef radio')[0].replace('s.amb*(1-.62*g)[:,None]+s.ef*(1-.30*g)[:,None]','s.amb*(1-.78*g)[:,None]+np.tanh(s.ef/.7)*.7*(1-.55*g)[:,None]+s.mus*(1-DUC*sosten(g))[:,None]'),'mezcla','exec'))
+MUS=os.environ.get('MUSICA'); DUC=.82; Mezcla.mus=np.zeros((1,2)); from scipy.ndimage import maximum_filter1d,uniform_filter1d
+sosten=lambda g:uniform_filter1d(maximum_filter1d(g,int(.40*SR)),int(.22*SR))      # la canción no sube entre palabra y palabra
 RG=np.random.default_rng(4); tt=lambda d:np.arange(int(d*SR))/SR; st=lambda a:np.repeat(np.asarray(a)[:,None],2,1); pi=np.pi
 def env(d,at=.005,k=5.): t=tt(d); return np.minimum(1,t/at)*np.exp(-k*t)*np.minimum(1,(d-t)/.02)
 def ruido(d,lo,hi,k=5.,at=.004): return st(filtro(RG.normal(0,1,int(d*SR)),lo,hi)*env(d,at,k)*.5)
-def tono(fs,d=1.,k=4.,at=.004,ar=(1,)): t=tt(d); return st(sum(a*np.sin(2*pi*f*t) for f in np.atleast_1d(fs) for a in ar)*env(d,at,k)/max(1,len(np.atleast_1d(fs)))*.5)
+def tono(fs,d=1.,k=4.,at=.004,ar=(1,)): t=tt(d); return st(sum(a*np.sin(2*pi*f*t) for f in np.atleast_1d(fs) for a in ar)*env(d,at,k)/max(1,len(np.atleast_1d(fs)))*(.17 if MUS else .5))      # con canción, los efectos con nota quedan atrás
 def barre(f0,f1,d,k=3.,at=.01,q=1.): t=tt(d); f=f0*(f1/f0)**((t/d)**q); return st(np.sin(2*pi*np.cumsum(f)/SR)*env(d,at,k)*.5)
 click=lambda v=1.: np.concatenate([ruido(.03,1800,9000,90)*v,np.zeros((400,2))])+np.pad(tono(210,.03,70)*v,((0,400),(0,0)))
 golpe=lambda f=70,d=.5: barre(f*2.1,f,d,9)*1.5+np.pad(ruido(.05,300,2600,60),((0,int(d*SR)-int(.05*SR)),(0,0)))
@@ -15,7 +17,7 @@ def exito():
     for i,f in enumerate((659,831,988,1319)): q=tono([f,2*f],1.1,4.5); k=int(i*.075*SR); o[k:k+len(q)]+=q
     return o*.7
 ding=lambda f=988: tono([f,f*2.01],1.3,3.4)+np.pad(tono([f*.794,f*1.59],1.3,3.2),((0,0),(0,0)))*0
-def campanada(f=196,d=2.6): t=tt(d); return st(sum(a*np.sin(2*pi*f*r*t+p)*np.exp(-k*t) for r,a,k,p in ((.5,.5,1.1,0),(1,.8,1.5,1),(1.19,.55,1.9,2),(1.5,.4,2.4,0),(2,.6,2.7,1),(2.52,.28,4,0),(3.0,.22,5,2),(4.1,.16,7,1),(5.4,.1,10,0)))*np.minimum(1,t/.002)*.28)
+def campanada(f=220 if MUS else 196,d=2.6): t=tt(d); return st(sum(a*np.sin(2*pi*f*r*t+p)*np.exp(-k*t) for r,a,k,p in ((.5,.5,1.1,0),(1,.8,1.5,1),(1.19,.55,1.9,2),(1.5,.4,2.4,0),(2,.6,2.7,1),(2.52,.28,4,0),(3.0,.22,5,2),(4.1,.16,7,1),(5.4,.1,10,0)))*np.minimum(1,t/.002)*.28)
 def motor(d,f=48,s=.6): t=tt(d); f_=f*(1+.05*np.sin(2*pi*.7*t)); p=np.cumsum(f_)/SR*2*pi; return st((np.sin(p)+.5*np.sin(2*p)+.25*np.sin(3*p+1))*.22+filtro(RG.normal(0,1,len(t)),60,420)*.18)*s
 def servo(d,f0=240,f1=330): t=tt(d); f=f0+(f1-f0)*np.sin(pi*t/d); p=np.cumsum(f)/SR*2*pi; return st((np.sign(np.sin(p))*.10+np.sin(2*p)*.10)*np.minimum(1,np.minimum(t/.04,(d-t)/.05)))
 def escan(d): t=tt(d); return st((np.sin(2*pi*(880+240*np.sin(2*pi*9*t))*t)*.06+filtro(RG.normal(0,1,len(t)),2500,7000)*.05)*np.minimum(1,np.minimum(t/.08,(d-t)/.08)))
@@ -55,7 +57,7 @@ def r01(m):
 def r02(m):
     m.cama(filtro(fx('diner'),None,3000),0,m.d,-25,.1,.6); m.cama(motor(4,60,.4),0,m.d,-28,.1,.4)
     for k,f in enumerate((523,659,784,659,523,659,880,784)): E(m,tono([f,2*f],.16,16),.02+.09*k,-22)
-    V(m,'02a',.1); V(m,'02b',2.55); V(m,'02c',6.35,1); V(m,'02d',7.75); V(m,'02e',13.2,2)
+    V(m,'02a_airbus',.1); V(m,'02b',2.55); V(m,'02c',6.35,1); V(m,'02d',7.75); V(m,'02e_airbus',13.2,2)
     for a,b in ((.35,1.05),(1.25,2.05),(2.45,3.25),(3.25,3.6),(3.85,4.65),(5.1,6.15),(6.3,6.75),(7.6,8.05),(8.1,9.35),(9.95,11.6)): E(m,servo(b-a,220+60*(a%1),300),a,-17)
     for t in (2.05,4.7,9.5): E(m,click(1.2),t,-6); E(m,tono([420,630],.14,18),t+.05,-14)
     E(m,error(),2.5,-13); E(m,barre(700,190,.4,3),6.22,-13); E(m,golpe(80,.4),6.62,-5); E(m,error(),6.75,-14); E(m,redoble(2.6),10.4,-16); E(m,'riser',11.2,-13); E(m,'pluma',13.0,-8); E(m,exito(),13.1,-5); E(m,'brillo',13.2,-10)
@@ -94,7 +96,7 @@ def r05(m):
     E(m,rampa(ruido(1.0,60,700,.1,.2),.02,1),3.75,-10); E(m,barre(1500,160,.55,1.2,.05),C-.55,-10); E(m,golpe(38,1.4),C,3); E(m,ruido(.5,80,3000,9),C,-3); E(m,balde(),C+.42,-6); E(m,'plato',C+.12,-5); E(m,tono([1870,2810],.5,8),C+.6,-13)
     E(m,exito(),C+.8,-9); E(m,'brillo',C+.75,-11); E(m,ding(1175),C+2.15,-13); E(m,'burbuja',7.85,-13); E(m,'burbuja',11.45,-12)
 def r07(m):
-    T=[2.35,5.25,8.15,11.05]; m.cama(fx('diner'),0,m.d,-24,.1,.6); V(m,'treinta',.08,1)
+    T=[2.4,5.58,8.61,11.05]; m.cama(fx('diner'),0,m.d,-24,.1,.6); V(m,'treinta5',.05,1)
     for k in range(9): E(m,'tick',.03+.065*k,-12)
     E(m,ding(988),.66,-12)
     for t in (.75,T[1],T[2]):
@@ -105,9 +107,9 @@ def r07(m):
     for k in range(3): E(m,'pluma',T[3]-.05+.16*k,-14); E(m,golpe(170,.18),T[3]+.12+.16*k,-9)
     E(m,'brillo',T[3]+.5,-13); E(m,'burbuja',T[3]+1.75,-12)
 def r09(m):
-    m.cama(fx('pajaros2'),0,2.5,-15,.05,.2); m.cama(fx('diner'),2.4,5.8,-18,.2,.3); m.cama(fx('grillos'),5.7,9.0,-15,.2,.3); m.cama(fx('diner'),8.9,12.2,-20,.2,.3); m.cama(fx('grillos'),12.1,m.d,-16,.2,.6); V(m,'razones',.10,1); V(m,'espera',12.5,1)
-    for k,a in enumerate((2.45,5.75,8.95)): E(m,'pluma',a-.30,-8); E(m,golpe(82-8*k,.5),a,-2); E(m,tono([523*2**(k/6),659*2**(k/6)],.5,6),a,-12); E(m,'riser',a-.35,-15); E(m,barre(140,900,.55,1.5,.05),a+.45,-13); E(m,'burbuja',a+.80,-13)
-    E(m,'sobrevuelo',9.6,-13); E(m,'pluma',11.95,-10); E(m,'brillo',12.2,-14); E(m,'burbuja',13.65,-12)
+    m.cama(fx('pajaros2'),0,2.5,-15,.05,.2); m.cama(fx('diner'),2.4,6.6,-18,.2,.3); m.cama(fx('grillos'),6.5,9.35,-15,.2,.3); m.cama(fx('diner'),9.25,13.45,-20,.2,.3); m.cama(fx('grillos'),13.35,m.d,-16,.2,.6); V(m,'razones',.10,1); V(m,'espera',13.8,1)
+    for k,a in enumerate((2.45,6.55,9.28)): E(m,'pluma',a-.30,-8); E(m,golpe(82-8*k,.5),a,-2); E(m,tono([523*2**(k/6),659*2**(k/6)],.5,6),a,-12); E(m,'riser',a-.35,-15); E(m,barre(140,900,.55,1.5,.05),a+.45,-13); E(m,'burbuja',a+.80,-13)
+    E(m,'sobrevuelo',10.0,-13); E(m,'pluma',13.23,-10); E(m,'brillo',13.48,-14); E(m,'burbuja',14.93,-12)
 def r10(m):
     G,C,SA,BA=3.45,4.15,10.0,10.75; m.cama(fx('diner'),0,m.d,-23,.1,.6)
     for k in range(5): E(m,tono([660],.22,9),.68*k,-6); E(m,golpe(95,.3),.68*k,-6)
@@ -120,12 +122,12 @@ def r11(m):
     E(m,servo(.62,200,320),6.12,-9); E(m,click(1.4),6.7,-5); E(m,golpe(55,.8),C,1); E(m,'plato',C+.05,-6); E(m,exito(),C+.35,-8); E(m,'brillo',C+.3,-10); V(m,'aterrizo',C+.15,1); m.cama(fx('diner'),C,m.d,-21,.5,.6); m.cama(fx('grillos'),0,m.d,-26,.2,.5); E(m,'pluma',9.2,-14); E(m,ding(1175),10.05,-13); V(m,'espera',12.35,0); E(m,'burbuja',12.35,-13)
 def r13(m):
     m.cama(fx('diner'),0,m.d,-24,.1,.6); V(m,'hambre',.06,1); E(m,servo(.7,160,420),.04,-15); E(m,servo(1.0,160,300),.98,-17); E(m,click(1.2),2.0,-10); E(m,'pluma',2.2,-11)
-    for k,(a,n) in enumerate(((2.65,3),(5.05,5),(7.45,8),(9.95,10))):
+    for k,(a,n) in enumerate(((2.65,3),(4.87,5),(7.07,8),(10.38,10))):
         E(m,barre(1200,240,.34,1.5,.04),a-.36,-15); E(m,golpe(98-15*k,.55),a,-4+1.4*k); E(m,'plato' if k else balde(),a+.02,-7); E(m,tono([392*2**(q/12) for q in ((0,4,7),(3,7,10),(5,9,12),(7,11,14,19))[k]],.9,3.6),a+.05,-9)
         for q in range(n): E(m,'tick',a-.1+.035*q,-17)
-        if k<3: E(m,'pluma',[5.05,7.45,9.95][k]-.42,-12)
-    for k in range(3): E(m,tono([740],.30,3,.02),10.15+.84*k,-15); E(m,tono([587],.30,3,.02),10.57+.84*k,-15)
-    E(m,exito(),10.1,-9); E(m,'brillo',10.05,-11); E(m,'burbuja',12.75,-12); E(m,'burbuja',13.35,-12)
+        if k<3: E(m,'pluma',[4.87,7.07,10.38][k]-.42,-12)
+    for k in range(3): E(m,tono([740],.30,3,.02),10.58+.84*k,-15); E(m,tono([587],.30,3,.02),11.0+.84*k,-15)
+    E(m,exito(),10.53,-9); E(m,'brillo',10.48,-11); E(m,'burbuja',12.75,-12); E(m,'burbuja',13.35,-12)
 def r12(m):
     V(m,'12a',.05); V(m,'12b',2.75,-1); m.cama(fx('grillos'),0,m.d,-26,.1,.5); m.cama(fx('diner'),0,m.d,-24,.1,.5)
     for k in range(12): t=2.45+.94*k; E(m,'burbuja',.12+.045*k,-17); E(m,campanada(),t,-7 if k<11 else -4); E(m,'pluma',t,-18); E(m,golpe(110,.18),t+.56,-14); E(m,'plato',t+.57,-19)
@@ -137,11 +139,32 @@ def r14(m):
     E(m,click(1.4),11.0,-3); E(m,golpe(160,.2),11.26,-9); E(m,'riser',10.3,-13); E(m,'interruptor',12.13,1); E(m,golpe(62,.7),12.15,-3); E(m,chispa(.26),12.15,-10); E(m,exito(),12.35,-10); E(m,'brillo',12.3,-13); E(m,'pluma',13.0,-11); E(m,'burbuja',13.95,-13)
 def r15(m):
     V(m,'15a',.05); V(m,'15b',.95); m.cama(motor(4,44,.3),0,m.d,-26,.1,.5); m.cama(fx('diner'),0,m.d,-28,.1,.5)
-    for t in (0,.35,.70): E(m,click(1),t,-8)
+    TS=12.42
+    for t in (0,.28,.67): E(m,click(1),t,-8)
     k=0
-    while 1.05+k/15<12.6: E(m,tono(620+90*((k*5)%7),.03,70)+ruido(.03,2500,9000,90)*.6,1.05+k/15,-13); k+=1
+    while 1.05+k/15<TS: E(m,tono(620+90*((k*5)%7),.03,70)+ruido(.03,2500,9000,90)*.6,1.05+k/15,-13); k+=1
     for t in (3.4,6.2,9.1,11.6): E(m,'obturador',t,-6)
-    for t in (12.6,12.82,13.12,13.6): E(m,click(1.2),t,-6)
-    E(m,exito(),13.62,-8); E(m,'obturador',14.2,-7)
+    for t in (0,.194,.418,.698,1.117): E(m,click(1.2),TS+t,-6)
+    E(m,exito(),13.54,-8); E(m,'obturador',14.2,-7)
+# canción de cada reel: archivo, velocidad y tramos (del video: desde, hasta; de la canción: desde). Cada arranque está medido para que los golpes caigan juntos
+CAN={'r09':('elo',1.,[(0,99,46.28)]),                      # el coro entra con la razón 1; la 2, la 3 y el cierre caen en su compás
+'r12':('doce',1.018,[(0,99,8.20)]),                        # «las campanas de la iglesia están sonando» sobre las campanadas (cada una, compás y medio)
+'r10':('mosca',1.,[(0,99,97.83)]),                         # «…para no verte más» en la cuenta y la banda entra cuando explota
+'r05':('elefante',1.,[(0,6.70,2.32),(6.70,99,16.82)]),     # la escala que baja termina en el golpe; a los 8,6 s entra la melodía
+'r13':('tigre',1.,[(0,99,16.83)]),                         # un golpe de guitarra por nivel; la batería entra con el 10
+'r01':('yakety',1.,[(0,11.03,5.92),(12.52,99,24.09)]),     # la persecución con las maletas; silencio en el redoble; vuelve al levantar
+'r02':('pantera',1.,[(0,99,26.10)]),                       # el tema entra en el segundo agarre, la bajada en el tercero y los metales al ganar
+'r06':('queen',1.,[(0,99,54.73)]),                         # «another one bites the dust» termina cuando revienta el vidrio
+'r07':('milhoras',1.,[(0,99,29.86)]),                      # el coro entra al terminar la pregunta; tarjetas sobre la caja
+'r15':('sindoc',1.,[(0,6.04,11.61),(6.04,99,27.645)])}     # la guitarra con los primeros cambios, la banda cuando se acelera; canta «sin documentos» al frenar
+def musica(m,k):
+    f,v,tr=CAN[k]; x=lee(f'{MUS}/{f}.mp3')
+    if v!=1: x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{MUS}/{f}.mp3','-af',f'aresample={SR},atempo={v}','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,2).copy()
+    o=np.zeros((m.n,2)); c=int(.012*SR)
+    for j,(a,b,s0) in enumerate(tr):
+        i=int(a*SR); n=min(m.n-i,int((b-a)*SR)+c); p=int(s0/v*SR); y=x[p:p+n].astype(float); e=np.ones(len(y)); w=c if j or a else int(.05*SR); e[:w]*=np.sin(np.linspace(0,np.pi/2,w)); w=c if i+n<m.n else int(1.1*SR)
+        if i+n<m.n and (j+1==len(tr) or tr[j+1][0]>b+.1): w=int(.14*SR)
+        e[-w:]*=np.cos(np.linspace(0,np.pi/2,w)); o[i:i+len(y)]+=y*e[:,None]
+    r=np.sqrt((o[np.abs(o).max(1)>.004]**2).mean()); m.mus=o*(.135/r); m.amb*=.4
 if __name__=='__main__':
-    k,mudo,o=sys.argv[1:4]; dur=float(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=duration','-of','csv=p=0',mudo],capture_output=True,text=True).stdout); m=Mezcla(dur); globals()[k](m); m.saca(mudo,o,pico={'r06':-4.}.get(k,-1.2))   # el vidrio, muy agudo, sobresale al comprimir
+    k,mudo,o=sys.argv[1:4]; dur=float(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=duration','-of','csv=p=0',mudo],capture_output=True,text=True).stdout); m=Mezcla(dur); globals()[k](m); MUS and musica(m,k); m.saca(mudo,o,pico={'r06':-4.}.get(k,-1.2))   # el vidrio, muy agudo, sobresale al comprimir

@@ -1,6 +1,6 @@
 """13 · Del 1 al 10, ¿cuánta hambre tienes? Un reloj de avión sube de nivel y en la mesa va cayendo el plato de cada nivel. 30 cps."""
 from servida import *; from t3d import tarjeta,INK; fps(30); DUR=16.
-N=[(2.65,3,'papas','Unas papas y ya',400),(5.05,5,'torre','Torre de Control',610),(7.45,8,'combo','Hamburguesa con papas',730),(9.95,10,'doble','La Airbus 380',800)]; FIN=12.6; YB=1400
+N=[(2.65,3,'papas','Unas papas y ya',400),(4.87,5,'torre','Torre de Control',610),(7.07,8,'combo','Hamburguesa con papas',730),(10.38,10,'doble','La Airbus 380',800)]; FIN=12.6; YB=1400
 def nivel(t):
     """aguja: barrido de arranque y después salta de nivel con rebote"""
     if t<2.45: return 10*eo(.05,.75,t,3)*(1-eio(.95,2.0,t,3))

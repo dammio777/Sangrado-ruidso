@@ -16,19 +16,19 @@ La Torre de Control: papas, queso, salchicha, carne de res, guacamole y tocineta
 
 ## 2 · La garra
 ```
-Tres intentos para sacar el Gavilán 🕹️🦅
+Tres intentos para sacar la Airbus 380 🕹️🍔
 
 El primero, nada. El segundo, se resbaló. ¿Y el último? 😬
 
 ¿A quién mandarías a jugar por ti? Etiquétalo 👇
 
 📍 Santa Elena, Antioquia
-💬 Comenta «GAVILÁN» y te mandamos la ubicación
+💬 Comenta «AIRBUS» y te mandamos la ubicación
 
-#AeroBurger #SantaElena #Medellin #ComidaColombiana #Antojo
+#AeroBurger #SantaElena #Medellin #Hamburguesas #Antojo
 ```
 
-## 3 · ¿Cuál pides?
+## 3 · ¿Cuál pides? (descartado, no se publica)
 ```
 En este aeropuerto los vuelos se comen 🛫🍔
 
@@ -42,7 +42,7 @@ Nueve hamburguesas en el tablero, desde $27.000. Pausa, lee y escoge la tuya �
 #AeroBurger #SantaElena #Medellin #Hamburguesas #DondeComerMedellin
 ```
 
-## 4 · La Airbus 380 por capas
+## 4 · La Airbus 380 por capas (descartado, no se publica)
 ```
 Así se arma la Airbus 380 ✈️🍔
 
@@ -84,13 +84,13 @@ Etiqueta a quien se pone de mal genio cuando tiene hambre 😤👇
 #AeroBurger #SantaElena #Medellin #Hambre #Hamburguesas
 ```
 
-## 7 · ¿Qué comes con $30.000?
+## 7 · ¿Qué comes con $35.000?
 ```
-¿Qué comes con $30.000 en Santa Elena? 💸🍟
+¿Qué comes con $35.000 en Santa Elena? 💸🍔
 
 1️⃣ Torre de Control personal: $27.000
 2️⃣ Sánduche de pollo grande: $28.000
-3️⃣ ATR 45 en combo: $30.000
+3️⃣ CTA en combo, con papas y gaseosa: $35.000
 
 ¿1, 2 o 3? Comenta tu número y te mandamos la ubicación 👇
 
@@ -99,7 +99,7 @@ Etiqueta a quien se pone de mal genio cuando tiene hambre 😤👇
 #AeroBurger #SantaElena #Medellin #DondeComerMedellin #Hamburguesas
 ```
 
-## 8 · Adivina la hamburguesa
+## 8 · Adivina la hamburguesa (descartado, no se publica)
 ```
 ¿Qué plato es? 🤔
 
@@ -146,7 +146,7 @@ Cinco, cuatro, tres, dos, uno… ¡a comer!
 #AeroBurger #SantaElena #Medellin #AñoNuevo #Hamburguesas
 ```
 
-## 11 · Aterriza la Airbus 380
+## 11 · Aterriza la Airbus 380 (descartado, no se publica)
 ```
 «Torre, aquí Airbus 380. Pedimos pista» 🛬🍔
 
@@ -189,7 +189,7 @@ Comenta tu nivel y te mandamos la ubicación 👇
 #AeroBurger #SantaElena #Medellin #Hamburguesas #Hambre
 ```
 
-## 14 · El último interruptor
+## 14 · El último interruptor (descartado, no se publica)
 ```
 Cinco interruptores. El último es el mejor 💡
 

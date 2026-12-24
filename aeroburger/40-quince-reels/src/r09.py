@@ -1,6 +1,6 @@
 """9 · 3 razones para subir este sábado: el número es una ventana que se abre hasta llenar la pantalla. Video real del local. 30 cps."""
-from servida import *; from t3d import tarjeta,INK; fps(30); DUR=16.
-R=[(2.45,'1',MAG,'La hamburguesa','con cheddar, lechuga y tocineta'),(5.75,'2',(16,120,86),'La terraza','al aire libre, con luces prendidas'),(8.95,'3',(92,36,160),'Los aviones','comes mirando la pista')]; FIN=12.1
+from servida import *; from t3d import tarjeta,INK; fps(30); DUR=17.2
+R=[(2.45,'1',MAG,'La hamburguesa','con cheddar, lechuga y tocineta'),(6.55,'2',(16,120,86),'La terraza','al aire libre, con luces prendidas'),(9.28,'3',(92,36,160),'Los aviones','comes mirando la pista')]; FIN=13.38
 @functools.lru_cache(4)
 def glifo(n,sz=1150):
     f=skia.Font(skia.Typeface.MakeFromFile(FD%'Black'),sz); p=f.getPath(f.textToGlyphs(n)[0]); b=p.computeTightBounds(); m=skia.Matrix(); m.setTranslate(-b.centerX(),-b.centerY()); p.transform(m); return p

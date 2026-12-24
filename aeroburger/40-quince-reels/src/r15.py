@@ -1,7 +1,8 @@
 """15 · Haz captura: tu vuelo de hoy. El pasabordo cambia 15 veces por segundo; lo que quede en la captura es tu plan. 30 cps."""
-from comun import *; fps(30); DUR=15.5
-P38=AB+'/38-carta-digital/assets/platos/'
-D=[('Torre de Control',R36+'torre.webp',.92),('Gavilán',R36+'gavilan.webp',.98),('Airbus 380',AB+'/34-tres-posts/assets/airbus.png',.86),('Hamburguesa de la casa',AB+'/34-tres-posts/assets/mano.png',.9),('Papas de la casa',R36+'papas.webp',.80),('Jugos de la casa',R37+'jugos.webp',.72),('Hamburguesa con papas',AX+'combo.webp',.98)]
+from comun import *; fps(30); DUR=15.5; TS=12.42      # TS: empieza a frenar (el último cae a los 13,54)
+P41=AB+'/41-historias-diarias/assets/p/'
+# solo fotos completas y buenas (sin recortes): nombre, foto, centro vertical y ancho del encuadre (0-1)
+D=[('Airbus 380','f_airbus2',.47,1.),('CTA','f_cta',.50,1.),('Pilatus','f_pilatus',.52,1.),('Costillas','f_costillas',.56,.96),('Torre de Control','f_torre',.545,.98),('Hércules','f_herc2',.60,1.)]
 CON=['Tu mejor amigo','Tu mamá','Tu crush','Tu ex 😳','El del grupo que nunca llega','Tu perro','Tu vecina','Tu jefe','Tu primo','Nadie: todo para ti']; PAGA=['Tú','La otra persona','El último en llegar','Quien lea esto','Tu mamá','Mitad y mitad','El de la idea','El más hambriento']
 SIL=['Terraza','Barra','Al lado de la luna','Bajo los bombillos','Junto al biplano','Donde te vea el perro']; DIA=['Este sábado','Este domingo','El viernes','Este finde']
 EMC={'Tu ex 😳':('Tu ex','1f631'),'Tu perro':('Tu perro','1f415'),'Tu crush':('Tu crush','1f60b')}
@@ -12,10 +13,11 @@ def orden():
         d=int(r.integers(len(D))); 
         while d==u: d=int(r.integers(len(D)))
         u=d; o.append((d,int(r.integers(len(CON))),int(r.integers(len(PAGA))),int(r.integers(len(SIL))),int(r.integers(len(DIA))),int(r.integers(1,28)),'ABCDEF'[int(r.integers(6))],int(r.integers(100,999))))
+    o=[(d,co,0 if CON[co].startswith('Nadie') else pa,*z) for d,co,pa,*z in o]; o[180]=(0,CON.index('Tu mejor amigo'),PAGA.index('El último en llegar'),0,0,14,'A',380)      # el que queda al final: la Airbus
     return o
 @functools.lru_cache(8)
-def plato(k): 
-    im=cv2.imread(D[k][1],-1); ys,xs=np.where(im[...,3]>20); im=im[ys.min():ys.max()+1,xs.min():xs.max()+1]; return skia.Image.fromarray(cv2.cvtColor(im,cv2.COLOR_BGRA2RGBA).copy(),colorType=skia.kRGBA_8888_ColorType)
+def plato(k):
+    n,f,cy,an=D[k]; im=cv2.imread(P41+f+'.webp')[...,::-1]; h,w=im.shape[:2]; a=int(w*an); b=int(a*528/920); x=(w-a)//2; y=int(min(max(0,cy*h-b/2),h-b)); im=color(cv2.resize(im[y:y+b,x:x+a],(1380,792),interpolation=cv2.INTER_AREA),1.05,1.02,1.03); return skia.Image.fromarray(cv2.cvtColor(im,cv2.COLOR_RGB2RGBA).copy(),colorType=skia.kRGBA_8888_ColorType)
 @functools.lru_cache(1)
 def cielo():
     """fondo: cielo de atardecer morado con nubes suaves"""
@@ -31,11 +33,8 @@ def fila(c,lab,val,x,y,an,e=None):
 def pase(c,o,k):
     d,co,pa,si,di,f,l,nv=o; x,y=X0,Y0; p=skia.Path(); p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x,y,AN,AL),44,44)); q=skia.Path(); [q.addCircle(xx,y+640,30) for xx in (x,x+AN)]; p=skia.Op(p,q,skia.PathOp.kDifference_PathOp)
     c.save(); c.translate(0,22); c.drawPath(p,pint((20,0,30),.45,40)); c.restore(); c.drawPath(p,pint((255,252,247)))
-    c.save(); c.clipPath(p,True); c.drawRect(skia.Rect.MakeXYWH(x,y,AN,112),pint(MAG)); c.drawRect(skia.Rect.MakeXYWH(x,y+112,AN,528),pint((250,236,226))); c.restore()
+    c.save(); c.clipPath(p,True); c.drawRect(skia.Rect.MakeXYWH(x,y,AN,112),pint(MAG)); c.drawImageRect(plato(d),skia.Rect.MakeXYWH(x,y+112,AN,528),MIP); c.restore()
     texto(c,'TU PRÓXIMO VUELO',x+44,y+73,'Bold',44,(255,255,255),1,'l',.01); texto(c,f'AB {nv}',x+AN-104,y+72,'SemiBold',38,(255,255,255),.92,'r'); emo(c,'2708-fe0f',x+AN-64,y+57,50)
-    im=plato(d); w=AN*.80*D[d][2]; h=w*im.height()/im.width()
-    if h>440: w*=440/h; h=440
-    c.save(); c.translate(540,y+112+264+8); c.scale(1,.24); c.restore(); c.drawOval(skia.Rect.MakeXYWH(540-w*.42,y+376+h*.36,w*.84,h*.20),pint((90,40,30),.38,22)); pon(c,im,540,y+376,w)
     pp=pint((190,176,196),1,0,4); pp.setPathEffect(skia.DashPathEffect.Make([14,12],0)); c.drawLine(x+44,y+640,x+AN-44,y+640,pp)
     z=66
     while ancho(D[d][0],'Bold',z)>AN-88: z-=1
@@ -44,12 +43,12 @@ def pase(c,o,k):
 def cuadro(i):
     t=i/30; im=cielo(); im=im if S==1 else cv2.resize(im,(TW,TH),interpolation=cv2.INTER_AREA); q,s,c=lienzo(im); degradado(c,0,520,.42,0); degradado(c,1500,1920,0,.5); o=orden()
     # velocidad: empieza lento (se entiende), corre, y al final frena
-    if t<1.05: k=int(t/.35)
-    elif t<12.6: k=3+int((t-1.05)*15)
-    else: k=3+173+min(4,int(2.2*(1-(1-clamp((t-12.6)/1.6))**2)*2))
-    esc=1+.012*math.exp(-30*(t%(1/15))) if 1<t<12.6 else 1; c.save(); c.translate(540,1005); c.scale(esc,esc); c.translate(-540,-1005); pase(c,o[k],k); c.restore()
-    if t<12.9: titular(c,t,['Haz captura:','este es tu plan'],322,-.3,12.6,100); 
-    else: titular(c,t,['¿Qué te salió?'],322,12.95,None,104); titular(c,t,[('Mándaselo a quien te tocó',AMA)],422,13.2,None,66)
-    if t<12.9: b=.5+.5*math.sin(t*6); emo(c,'1f4f8',540,1600,84,.9,0,1+.09*b); texto(c,'¡Ya!' if (t%1.5)<.75 else 'Captura',540+0,1700,'Bold',46,a=.95,sombra=.5)
-    else: titular(c,t,['Aero Burger · Santa Elena'],1590,13.4,None,48,'SemiBold')
+    if t<1.05: k=(t>=.28)+(t>=.67)
+    elif t<TS: k=3+int((t-1.05)*15)
+    else: k=3+173+min(4,int(2.2*(1-(1-clamp((t-TS)/1.6))**2)*2))
+    esc=1+.012*math.exp(-30*(t%(1/15))) if 1<t<TS else 1; c.save(); c.translate(540,1005); c.scale(esc,esc); c.translate(-540,-1005); pase(c,o[k],k); c.restore()
+    if t<12.72: titular(c,t,['Haz captura:','este es tu plan'],322,-.3,TS,100); 
+    else: titular(c,t,['¿Qué te salió?'],322,12.77,None,104); titular(c,t,[('Mándaselo a quien te tocó',AMA)],422,13.02,None,66)
+    if t<12.72: b=.5+.5*math.sin(t*6); emo(c,'1f4f8',540,1600,84,.9,0,1+.09*b); texto(c,'¡Ya!' if (t%1.5)<.75 else 'Captura',540+0,1700,'Bold',46,a=.95,sombra=.5)
+    else: titular(c,t,['Aero Burger · Santa Elena'],1590,13.2,None,48,'SemiBold')
     return grano(q[...,:3].copy(),i,2.5)

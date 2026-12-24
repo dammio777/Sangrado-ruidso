@@ -1,7 +1,8 @@
-"""2 · La garra: máquina de premios con luz morada. Tres intentos para sacar el Gavilán."""
+"""2 · La garra: máquina de premios con luz morada. Tres intentos para sacar la Airbus."""
 from base import *
 DUR=16.; N=12; MUEVE=[]; AJ=dict(um=.06)
-X0=.55; YG=.1            # sitio del Gavilán
+X0=.55; YG=.1            # sitio de la Airbus
+P41=AB+'41-historias-diarias/assets/p/'; GW=2.05; FIN=.60     # ancho de la Airbus; cuánto crece al salir hacia el que mira
 def brazo(m,mp,pad):
     """uña de la garra: arranca en el eje, sale, baja y cierra hacia adentro"""
     p=vacio(); a=tubo([(0,0,0),(.28,0,.10),(.66,0,-.06),(.88,0,-.55),(.86,0,-1.05),(.66,0,-1.42),(.44,0,-1.60)],.062,m); hijo(a,p); u=esfera(.10,mp,(.43,0,-1.61)); hijo(u,p); j=cil((0,-.09,0),(0,.09,0),.10,m,24); hijo(j,p); return p
@@ -24,9 +25,9 @@ def arma():
     PAL=vacio((-1.5,-2.95,-2.5)); PAL.rotation_mode='XYZ'; c=cil((0,0,0),(0,0,1.05),.075,cr,24); hijo(c,PAL); c=esfera(.27,mat((.02,.02,.025),.12,Coat_Weight=1.),(0,0,1.2)); hijo(c,PAL); torno([(0,.0),(.42,0),(.40,.10),(.2,.2),(0,.2)],gom,48,(-1.5,-2.95,-2.52)); caja((0,-3.9,-5.0),(7.1,.5,3.4),ro,.12)
     # comida
     def som(x,y,r,h): o=fantasma(torno([(0,.02),(r*.72,.02),(r,h*.5),(r*.9,h),(0,h)],mat((.3,.3,.3)),40,(x,y,-2.2))); return o
-    otros=[foto(R36+'torre.webp',2.25,(-1.72,.9,-2.2),.92),foto(R36+'papas.webp',1.55,(2.35,1.25,-2.2),.92),foto(AS+'combo.webp',2.9,(-.75,2.7,-2.2),.80),foto(R37+'jugos.webp',1.75,(1.75,2.85,-2.2),.80)]
+    otros=[foto(R36+'torre.webp',2.25,(-1.72,.9,-2.2),.92),foto(R36+'papas.webp',1.55,(2.35,1.25,-2.2),.92),foto(P41+'boeing.webp',2.75,(-.70,2.7,-2.2),.80),foto(P41+'canelazo.webp',1.50,(1.72,2.85,-2.2),.80)]
     for x,y,r,h in ((-1.72,.9,1.05,1.2),(2.35,1.25,.7,1.2),(-.75,2.7,1.2,1.4),(1.75,2.85,.8,1.4)): som(x,y,r,h)
-    G=foto(R36+'gavilan.webp',2.35,(X0,YG,-2.2),1.0); G.data.transform(M.Translation((0,-.88,0))); GS=som(X0,YG,1.12,1.2)      # gira por el borde del tazón
+    G=foto(AS+'airbus.webp',GW,(X0,YG,-2.2),1.0); G.data.transform(M.Translation((0,-.88,0))); GS=som(X0,YG,1.12,1.2)      # gira por donde la agarra la garra
     GS.data.transform(M.Translation((0,0,-.88)))
     # carro, cable y garra
     caja((0,.2,5.05),(6.6,.16,.14),al,.02); CAR=caja((0,.1,4.88),(.95,.7,.36),osc,.06); CAB=cil((0,0,-1),(0,0,0),.035,al,16,bis=0); HUB=vacio(); h=torno([(0,.42),(.16,.42),(.20,.36),(.22,.18),(.40,.10),(.46,.0),(.44,-.14),(.26,-.22),(0,-.22)],cr,64); hijo(h,HUB); h=torno([(.225,.30),(.25,.28),(.25,.22),(.225,.20)],ros,48); hijo(h,HUB); A=[]
@@ -42,7 +43,7 @@ def llave(t,j):
     for a,b in zip(K,K[1:]):
         if a[0]<=t<=b[0]: return mix(a[j],b[j],s5(a[0],b[0],t))
     return K[-1][j]
-HB=.88                     # altura del borde del tazón sobre su base
+HB=.88                     # altura de agarre sobre la base
 def cuadro(t):
     x,z,ab=(llave(t,j) for j in (1,2,3)); v=(llave(min(16,t+.04),1)-llave(max(0,t-.12),1))/.16
     ba=-v*.05+ .035*sin(t*5.1)*exp(-.0*t)*(1 if t<13 else .6); gol=.05*exp(-9*max(0,t-6.2))*sin(40*(t-6.2)) if t>6.2 else 0
@@ -50,7 +51,7 @@ def cuadro(t):
     top=4.7; L=top-(z+.42); hx=x+sin(ba)*L; hz=top-cos(ba)*L-.42; HUB.location=(hx,YG,hz); HUB.rotation_euler=(0,-ba+gol*.3,0 if t<7.6 else 0)
     CAR.location=(x,YG,4.88); CAB.location=(x,YG,top); CAB.rotation_euler=(0,-ba,0); CAB.scale=(1,1,L)
     for i,b in enumerate(A): b.rotation_euler=(0,-mix(CE,AB,ab)-(R(9)*ss(11.75,11.9,t) if i==0 else 0),0)
-    # el Gavilán
+    # la Airbus
     pi_=-2.2+HB; gx,gz,gr=X0,pi_,0.; sc_=1.; gy=YG
     dz=-.16-pi_                       # distancia garra-borde cuando lo agarra
     if 5.05<t<6.22: gz=max(pi_,z+.12-1.46+.30); gx=hx; gr=-ba*2+R(5)*ss(5.4,6.2,t)
@@ -62,8 +63,18 @@ def cuadro(t):
             e=d-T1; v1=2.6; T2=2*v1/g; gz=pi_+max(0,v1*e-g*e*e/2) if e<T2 else pi_+max(0,1.1*(e-T2)-g*(e-T2)**2/2) if e<T2+.13 else pi_; gr=R(-21)*exp(-5*e)*cos(11*e)
     if t>=9.8: gz=max(pi_,z+.16-1.46+.30); gx=hx; gr=-ba*1.4+R(13)*ss(11.75,11.95,t)*(1+.25*sin(9*(t-11.9))*exp(-1.5*max(0,t-11.9)))
     if t>13.05:                       # se suelta y sale hacia el que mira
-        d=t-13.05; u=s5(0,.62,d); g0=(hx,YG,2.0+.16-1.46+.30); gx=mix(g0[0],0,u); gy=mix(YG,-7.6,u); gz=mix(g0[2],1.16,u)-1.5*sin(pi*u)*.9; gr=R(13)*(1-u)+R(-8)*sin(pi*u); sc_=1+.62*u; b=res(.55,d,2.2,6); gz+=.0 if d<.55 else .10*(b-1); gz+=.05*sin((d-.6)*2.2) if d>.6 else 0
+        d=t-13.05; u=s5(0,.62,d); g0=(hx,YG,2.0+.16-1.46+.30); gx=mix(g0[0],0,u); gy=mix(YG,-7.6,u); gz=mix(g0[2],1.16,u)-1.5*sin(pi*u)*.9; gr=R(13)*(1-u)+R(-8)*sin(pi*u); sc_=1+FIN*u; b=res(.55,d,2.2,6); gz+=.0 if d<.55 else .10*(b-1); gz+=.05*sin((d-.6)*2.2) if d>.6 else 0
     G.location=(gx,gy,gz); G.rotation_euler=(pi/2,-gr if False else gr,0); G.rotation_euler=Euler((pi/2,gr,0),'XYZ'); G.scale=(sc_,)*3; GS.location=(gx,gy+.4,gz) if t<13.05 else (0,0,-30); GS.rotation_euler=(0,gr,0)
     ap=max([exp(-((t-k)/.09)**2) for k in (1.22,3.82,8.0)]+[0]); BOT.location=(1.45,-3.05+.03*ap,-2.42-.13*ap); PAL.rotation_euler=(R(18),max(-.4,min(.4,v*.16))+(.10*sin(t*9) if 6.9<t<8 else 0),0)
     for m,v in zip(BU,(14,4) if int(t*4)%2 else (4,14)): m.node_tree.nodes['Emission'].inputs[1].default_value=v
     TAB.image=IM[0 if t<2.5 else 1 if t<3.55 else 2 if t<6.25 else 3 if t<7.5 else 4 if t<13.1 else 5]
+
+def zona(t):
+    """parte del cuadro que toca la comida (para rehacer solo eso): puntos del mundo que la encierran"""
+    P=[(x,y,z) for x,y in ((-2.95,.9),(3.2,1.2),(-2.3,2.7),(2.7,2.85)) for z in (-2.42,-.15)]+[(-2.95,-1.55,-2.42),(3.2,-1.55,-2.42)]
+    if t>13.05: P+=[(x,3.6,z) for x in (-2.5,2.5) for z in (2.55,4.15)]
+    for d in (-.3/24,0,.3/24):
+        cuadro(max(0,t+d)); k=M.LocRotScale(G.location,G.rotation_euler,G.scale); P+=[k@V((x,z,0)) for x in (-1.24,1.24) for z in (-.93,1.10)]
+    return P
+def luces(t): return [int(t*4)%2,sum(t>=k for k in (2.5,3.55,6.25,7.5,13.1))]      # bombillos y tablero: se reflejan en la mesa
+def ignora(t): return [BOT,PAL] if t<13. else []      # botón y palanca: se quedan los del render viejo (junta.py no los toca)

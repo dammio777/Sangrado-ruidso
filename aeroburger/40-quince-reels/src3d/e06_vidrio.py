@@ -41,7 +41,7 @@ def arma():
     texto('EN CASO DE HAMBRE',.62,bl,(0,-.285,zt+.02),(pi/2,0,0),'ExtraBold',.02,.006); texto('ROMPA EL VIDRIO',.62,bl,(0,-.285,zb+.02),(pi/2,0,0),'ExtraBold',.02,.006)
     for x in (-1,1):
         for z in (top-.32,bot+.32): c=cil((x*(BW/2-.32),-.33,z),(x*(BW/2-.32),-.24,z),.13,me,6)
-    CO=foto(AS+'combo.webp',4.75,(0,1.0,ZB_+.03),1.0); SO=fantasma(caja((0,1.35,ZB_+1.3),(3.9,1.1,2.5),mat((.4,.3,.2)),.4))
+    CO=foto(AS+'airbus.webp',4.45,(0,1.0,ZB_+.03),1.0)      # la Airbus; SO=fantasma(caja((0,1.35,ZB_+1.3),(3.9,1.1,2.5),mat((.4,.3,.2)),.4))
     luz((0,.6,ZA-.08),3.4,95,(0,1.2,-3),(1,.80,.55),.6)
     # vidrio entero, grietas y pedazos
     vm=vidrio_mat(); bo=mat((.70,.95,.88),.15,emi=(.72,1.,.92),ef=.55); gr=emision((.86,1.,.96),1.5)
@@ -92,3 +92,8 @@ def cuadro(t):
         e=max(0,x-r*.35); o.location=(c[0]+v.x*e,v.y*e,c[1]+v.z*e-4.9*e*e*1.25); o.rotation_euler=M.Rotation(w*e,3,ax).to_euler('XYZ',o.rotation_euler)
     u=s5(T3+1.95,T3+3.25,t); b=res(T3+2.9,t,1.6,5)-1 if t>T3+2.9 else 0; k=mix(1,1.13,u); CO.location=(mix(0,0,u),mix(1.0,-1.5,u),ZB_+.03+.42*u+.06*b*0); CO.scale=(k,k,k); sh=sum(.10*exp(-10*(t-a))*sin(70*(t-a)) for a in (T1,T2) if t>a)+(.17*exp(-7*(t-T3))*sin(62*(t-T3)) if t>T3 else 0); CAM.location=(sh*.5,-17.4,.9+sh); apunta(CAM,(sh*.3,0,.42+sh*.5))
 def estado(t): return [t>=T1,t>=T2,t>=T3]
+
+def zona(t):
+    """el hueco del vidrio: lo único que cambia con otra comida"""
+    cuadro(t); k=CO.scale[0]; x,y,z=CO.location; return [(sx*2.55*k,y,z+dz) for sx in (-1,1) for dz in (-.12,4.35*k)]
+def luces(t): return estado(t)
