@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calendario Aero Burger</title>
+<meta name="claude:search" content="Calendario visual de publicaciones de Instagram de Aero Burger: 144 historias y 10 reels del 25 de diciembre de 2026 al 28 de febrero de 2027. Cada día muestra sus afiches con la hora; al tocar uno se ve grande, y los reels traen su descripción para copiar. Amarillo y negro, como los afiches. También: calendario de contenido, parrilla de redes, content calendar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17110e);--ink:light-dark(#1a1310,#fbf3e6);--sub:light-dark(#66584f,#c3b3a5);--card:light-dark(#f6f1e8,#261d18);--line:light-dark(#e2d8c8,#40332b);--sol:#ffc21c;--sol2:#ffd04d;--tinta:#1a1310;--rojo:#d92b1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.n{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+:focus-visible{outline:3px solid var(--rojo);outline-offset:3px;border-radius:6px}
+.band{padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+
+header{background:repeating-conic-gradient(from 4deg at 72% 62%,var(--sol) 0 10deg,var(--sol2) 10deg 20deg);color:var(--tinta);padding-block:clamp(24px,4vw,52px)}
+header .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+header .logo{width:128px;aspect-ratio:auto;filter:brightness(0);margin-bottom:22px}
+h1{font-size:clamp(38px,5.2vw,52px)}
+header p{margin-top:14px;max-width:34em;font-weight:500}
+#prox h2{font-size:24px;margin-bottom:12px}
+#prox .fila{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:12px}
+#prox img{border-radius:12px;box-shadow:0 10px 24px #1a131047}
+#prox .it b{color:var(--tinta)}#prox .it span{color:var(--tinta)}
+
+.meses{background:var(--tinta);color:#fbf3e6;padding-block:clamp(24px,3vw,40px)}
+#mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.meses h3{font-size:24px;margin-bottom:10px}
+.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:14px}
+.sem i{font-style:normal;font-size:13px;color:#c3b3a5;padding-bottom:4px}
+.sem a,.sem s{display:grid;place-items:center;height:40px;border-radius:8px;text-decoration:none;color:#a39488;position:relative}
+.sem a{background:var(--sol);color:var(--tinta);font-weight:700}
+.sem a.r::after{content:"";position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--rojo)}
+.sem .hoy{box-shadow:0 0 0 3px #fbf3e6}
+.clave{margin-top:18px;font-size:15px;color:#e8dccb}
+.clave i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--rojo);margin-right:7px}
+
+.barra{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.barra .in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.barra button{flex:none;height:44px;padding-inline:18px;border-radius:22px;background:var(--card);font-weight:600}
+.barra [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+main{padding-bottom:64px}
+main h2{font-size:clamp(32px,4vw,44px);margin:36px 0 16px}
+.dias{display:flex;flex-wrap:wrap;gap:16px}
+.dia{flex:3 1 342px;background:var(--card);border-radius:16px;padding:14px;scroll-margin-top:80px}
+.dia.r{flex:4 1 450px}
+.solo .dia{flex:1 1 210px}
+.dias::after{content:"";flex:60 1 0}
+.dia.va{outline:3px solid var(--sol);outline-offset:0}
+.cab{display:flex;align-items:baseline;gap:9px;margin-bottom:12px}
+.cab .n{font-size:34px}
+.cab em{font-style:normal;margin-left:auto;font-size:14px;font-weight:600;background:var(--sol);color:var(--tinta);border-radius:12px;padding:2px 10px}
+.fila{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:10px}
+.it{display:block;width:100%;align-self:start}
+.it img{border-radius:9px;background:var(--line)}
+.it b,.it span{display:block;font-size:14px;line-height:1.3}
+.it b{margin-top:8px}.it span{color:var(--sub);font-size:13px}
+.it.reel img{box-shadow:0 0 0 3px var(--rojo)}
+.it.reel b{color:light-dark(#b81f12,#ff8d7e)}
+#prox .it.reel b{color:#8f1409}
+.nota{margin-top:36px;color:var(--sub);font-size:15px;max-width:68ch}
+
+dialog{border:0;padding:0;margin:auto;width:min(940px,100vw);max-width:100vw;max-height:100dvh;background:var(--bg);color:var(--ink);border-radius:18px;overflow:auto}
+dialog::backdrop{background:#0d0806d9}
+#caja{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#caja img{max-height:min(860px,94dvh);object-fit:contain;background:#0d0806;height:100%}
+#txt{padding:26px;display:flex;flex-direction:column;gap:12px}
+#txt h2{font-size:32px}
+#txt pre{font:15px/1.5 Inter,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border-radius:12px;padding:14px;margin:0}
+.sub{color:var(--sub)}
+.bot{height:44px;padding-inline:18px;border-radius:22px;background:var(--card);font-weight:600;text-align:center}
+#copiar{background:var(--sol);color:var(--tinta)}
+#nav{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+#nav #cerrar{margin-left:auto;background:var(--ink);color:var(--bg)}
+
+@media(max-width:860px){
+ header .in{grid-template-columns:minmax(0,1fr)}
+ #mini{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:28px;scrollbar-width:none;padding:3px}
+ .meses section{flex:0 0 min(320px,82%);scroll-snap-align:start}
+}
+@media(max-width:600px){
+ header .logo{width:104px;margin-bottom:14px}
+ .dia,.dia.r{flex-basis:100%}.dias::after{display:none}
+ .dia.r .fila,#prox .fila{--c:3!important}
+ .fila .it.reel{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:14px;align-content:center;grid-template-rows:1fr auto auto 1fr}
+ .fila .it.reel img{grid-row:1/-1}.it.reel b{grid-row:2;font-size:16px;margin:0}.it.reel span{grid-row:3;font-size:16px;color:var(--ink)}
+ .solo .dia .fila{--c:1!important}
+ dialog{border-radius:0;height:100dvh}
+ #caja{grid-template-columns:minmax(0,1fr)}#caja img{max-height:66dvh;height:66dvh}
+ #txt{padding:16px}#txt h2{font-size:26px}
+ #nav{position:sticky;bottom:0;background:var(--bg);padding-block:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+ <div>
+  <img class="logo" src="logo.webp" alt="Aero Burger">
+  <h1>Calendario Aero Burger</h1>
+  <p>144 historias y 10 reels ya programados en Instagram, del 25 de diciembre al 28 de febrero. Toca cualquier imagen para verla grande.</p>
+ </div>
+ <div id="prox"></div>
+</div></header>
+
+<div class="meses band">
+ <div class="in" id="mini"></div>
+ <p class="clave in">En amarillo, los días con tres historias: 11:30&nbsp;a.&nbsp;m., 3:30&nbsp;p.&nbsp;m. y 6:30&nbsp;p.&nbsp;m.<br><i></i><span>El punto rojo es un reel.</span></p>
+</div>
+
+<div class="barra band"><div class="in" role="group" aria-label="Qué mostrar">
+ <button id="f-todo" aria-pressed="true">Todo</button>
+ <button id="f-reels" aria-pressed="false">Solo reels</button>
+ <button id="f-hist" aria-pressed="false">Solo historias</button>
+</div></div>
+
+<main class="band"><div class="in">
+ <div id="lista"></div>
+ <p class="nota">Los lunes y martes no sale nada, salvo el 28 y 29 de diciembre y el lunes festivo 11 de enero. Tampoco sale nada el 24 y 31 de diciembre, el 1 de enero ni el miércoles 13 de enero. Las horas son de Colombia. Esto es lo programado al 24 de diciembre de 2026: si algo cambia en Buffer o en vidIQ, esta página no se actualiza sola.</p>
+</div></main>
+
+<dialog id="ver" aria-labelledby="v-t"><div id="caja">
+ <img id="v-i" alt="">
+ <div id="txt">
+  <h2 id="v-t"></h2>
+  <p id="v-f"></p>
+  <p id="v-o" class="sub"></p>
+  <pre id="v-d" hidden></pre>
+  <button id="copiar" class="bot" hidden>Copiar descripción</button>
+  <div id="nav"><button id="ant" class="bot">Anterior</button><button id="sig" class="bot">Siguiente</button><button id="cerrar" class="bot">Cerrar</button></div>
+ </div>
+</div></dialog>
+
+<script src="datos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const DS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const FIESTA={'2026-12-25':'Navidad','2027-01-11':'Festivo'};
+const mayus=s=>s[0].toUpperCase()+s.slice(1);
+const sem=d=>new Date(d+'T12:00:00Z').getUTCDay();
+const hora=h=>{const [a,m]=h.split(':').map(Number);return a===12&&!m?'12 m.':`${a%12||12}${m?':'+String(m).padStart(2,'0'):''} ${a<12?'a.\u00a0m.':'p.\u00a0m.'}`};
+const largo=d=>`${DS[sem(d)]} ${+d.slice(8)} de ${MS[d.slice(5,7)-1]}`;
+const bog=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Bogota',dateStyle:'short',timeStyle:'short'}).format(new Date()).replace(' ','T');
+const hoy=bog.slice(0,10),man=new Date(Date.parse(hoy+'T12:00:00Z')+864e5).toISOString().slice(0,10);
+
+const T=[...HISTORIAS.map(([f,i,n])=>({f,i,n,q:'Buffer'})),...REELS.map(([f,i,n,q,d])=>({f,i,n,q,d}))].sort((a,b)=>a.f<b.f?-1:a.f>b.f?1:0);
+T.forEach((x,k)=>x.k=k);
+const dias=new Map;T.forEach(x=>{const d=x.f.slice(0,10);dias.has(d)?dias.get(d).push(x):dias.set(d,[x])});
+
+const item=x=>`<button class="it${x.d?' reel':''}" data-k="${x.k}"><img src="t/${x.i}.webp" width="360" height="640" loading="lazy" alt="${x.d?'Reel':'Historia'}: ${x.n}"><b>${x.d?'Reel, ':''}${hora(x.f.slice(11))}</b><span>${x.n}</span></button>`;
+const fila=L=>`<div class="fila" style="--c:${L.length}">${L.map(item).join('')}</div>`;
+
+const p=T.find(x=>x.f>=bog);
+if(p){const d=p.f.slice(0,10);$('prox').innerHTML=`<h2>${d===hoy?'Hoy, ':d===man?'Mañana, ':'Lo próximo: '}${largo(d)}</h2>${fila(dias.get(d))}`}
+
+$('mini').innerHTML=['2026-12','2027-01','2027-02'].map(m=>{
+ const [a,b]=m.split('-').map(Number),n=new Date(Date.UTC(a,b,0)).getUTCDate(),v=(sem(m+'-01')+6)%7;
+ let h='LMXJVSD'.split('').map(l=>`<i>${l}</i>`).join('')+'<s></s>'.repeat(v);
+ for(let k=1;k<=n;k++){const d=`${m}-${String(k).padStart(2,'0')}`,L=dias.get(d),c=d===hoy?' hoy':'';
+  h+=L?`<a href="#d-${d}" class="${L.some(x=>x.d)?'r':''}${c}" aria-label="${largo(d)}">${k}</a>`:`<s class="${c}" style="text-decoration:none">${k}</s>`}
+ return `<section><h3>${mayus(MS[b-1])} ${a}</h3><div class="sem">${h}</div></section>`}).join('');
+
+let modo='todo',ver=T;
+function lista(){
+ const ok=x=>modo==='todo'||(modo==='reels')===!!x.d;
+ ver=T.filter(ok);let mes='',h='';
+ for(const [d,L0] of dias){const L=L0.filter(ok);if(!L.length)continue;
+  if(d.slice(0,7)!==mes){h+=(mes?'</div>':'')+`<h2>${mayus(MS[d.slice(5,7)-1])}</h2><div class="dias${modo==='reels'?' solo':''}">`;mes=d.slice(0,7)}
+  const e=d===hoy?'Hoy':d===man?'Mañana':FIESTA[d];
+  h+=`<section class="dia${modo==='todo'&&L.length>3?' r':''}" id="d-${d}"><div class="cab"><span class="n">${+d.slice(8)}</span><span>${mayus(DS[sem(d)])}</span>${e?`<em>${e}</em>`:''}</div>${fila(L)}</section>`}
+ $('lista').innerHTML=h+'</div>';
+ for(const [i,m] of [['f-todo','todo'],['f-reels','reels'],['f-hist','hist']])$(i).setAttribute('aria-pressed',m===modo);
+}
+lista();
+for(const [i,m] of [['f-todo','todo'],['f-reels','reels'],['f-hist','hist']])$(i).onclick=()=>{modo=m;lista();$('lista').scrollIntoView()};
+
+function ir(){const e=location.hash.startsWith('#d-')&&$(location.hash.slice(1));document.querySelectorAll('.va').forEach(x=>x.classList.remove('va'));if(e){e.classList.add('va');e.scrollIntoView({block:'start'})}}
+addEventListener('hashchange',ir);
+$('mini').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(!$(a.hash.slice(1))){modo='todo';lista()}if(a.hash===location.hash){e.preventDefault();ir()}});
+ir();
+
+let pos=0;
+function abre(x){
+ pos=ver.indexOf(x);if(pos<0){ver=T;pos=T.indexOf(x)}
+ const d=x.f.slice(0,10),otra=!x.d&&T.find(y=>y.i===x.i&&y!==x);
+ $('v-i').src=`t/${x.i}.webp`;const g=new Image;g.onload=()=>{if(ver[pos]===x)$('v-i').src=g.src};g.src=`g/${x.i}.webp`;
+ $('v-i').alt=`${x.d?'Reel':'Historia'}: ${x.n}`;
+ $('v-t').textContent=x.n;
+ $('v-f').textContent=`${x.d?'Reel':'Historia'}. ${mayus(largo(d))}, ${hora(x.f.slice(11))}`;
+ $('v-o').textContent=`Programado en ${x.q}.`+(otra?` Este afiche también sale el ${largo(otra.f.slice(0,10))}.`:'')+(x.d?' La imagen es una escena del video.':'');
+ $('v-d').hidden=$('copiar').hidden=!x.d;$('v-d').textContent=x.d||'';$('copiar').textContent='Copiar descripción';
+ $('ant').disabled=!pos;$('sig').disabled=pos===ver.length-1;$('ant').style.opacity=pos?1:.4;$('sig').style.opacity=$('sig').disabled?.4:1;
+ if(!$('ver').open)$('ver').showModal();$('ver').scrollTop=0;
+}
+const mover=s=>{const x=ver[pos+s];if(x)abre(x)};
+document.addEventListener('click',e=>{const b=e.target.closest('.it');if(b)abre(T[b.dataset.k])});
+$('ant').onclick=()=>mover(-1);$('sig').onclick=()=>mover(1);$('cerrar').onclick=()=>$('ver').close();
+$('ver').addEventListener('click',e=>{if(e.target===$('ver'))$('ver').close()});
+$('ver').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')mover(-1);if(e.key==='ArrowRight')mover(1)});
+let x0=null,y0=0;
+$('v-i').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+$('v-i').addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(t.clientY-y0))mover(dx<0?1:-1)});
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('v-d').textContent);$('copiar').textContent='Copiada'}catch{const r=document.createRange();r.selectNodeContents($('v-d'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copiar').textContent='Quedó seleccionada: cópiala'}};
+}
+</script>
+</body>
+</html>
