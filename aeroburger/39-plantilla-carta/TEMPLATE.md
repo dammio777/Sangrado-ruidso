@@ -15,9 +15,8 @@ El sistema completo y ya probado. No hay que programarlo otra vez: se sacan los 
 | `carta.js` | Todo lo del negocio: platos, precios, colores, WhatsApp | **Sí, es el único** |
 | `index.html` | El sistema | Solo el título y la descripción del principio |
 | `fotos/` | Logo y fotos de los platos | Se llena |
-| `revisar.cjs` | Revisa precios, fotos, contraste, pantallas y pedido | No |
+| `revisar.cjs` | Revisa precios, fotos, contraste, pantallas y pedido. Si todo está bien, deja en `publicar/` lo que se sube | No |
 | `tarjetas.cjs` | Hace las tarjetas con el QR | No |
-| `.vercelignore` | Para que no se publique lo que no es de la carta | No |
 
 ### Sacarlos de este documento
 
@@ -25,6 +24,12 @@ Con terminal, en la carpeta donde está este archivo. Los copia exactos y no pis
 
 ```bash
 node -e "const fs=require('fs');fs.mkdirSync('fotos',{recursive:true});for(const m of fs.readFileSync('TEMPLATE.md','utf8').matchAll(/^~~~~\w+ archivo=(\S+)\n([\s\S]*?)^~~~~$/gm)){if(fs.existsSync(m[1]))console.log('ya estaba: '+m[1]);else{fs.writeFileSync(m[1],m[2]);console.log('listo: '+m[1]);}}"
+```
+
+Los dos programas necesitan esto, una sola vez (si Playwright ya viene instalado, se quita de la línea):
+
+```bash
+npm i qrcode jsqr pngjs playwright && npx playwright install chromium
 ```
 
 Sin terminal: se copia cada bloque del punto 7 en un archivo con su nombre. El código se copia tal cual, sin «mejorarlo».
@@ -43,7 +48,7 @@ Para verla basta con abrir `index.html` en el navegador.
 | `negocio.logo` | `'fotos/logo.svg'` | `''` y sale el nombre escrito |
 | `negocio.frase` | Una frase que ya usen | `''` |
 | `negocio.avisos` | Dirección, zona de domicilios, si admiten mascotas | `[]` |
-| `pedido.whatsapp` | Número con código del país, solo cifras: `573001112233` | `''` y el pedido solo se muestra en la mesa |
+| `pedido.whatsapp` | Número con código del país, solo cifras: `573000000000` | `''` y el pedido solo se muestra en la mesa |
 | `pedido.modos` | `'mesa'`, `'llevar'`, `'domicilio'`: solo los que ofrecen | `[]` y no pregunta nada |
 | `pais`, `moneda`, `decimales` | `'es-CO'`, `'COP'`, `0` | Obligatorio |
 
@@ -58,6 +63,8 @@ Para verla basta con abrir `index.html` en el navegador.
 | `texto` | `'**Camarón, calamar y mejillón,** con ají dulce y limón.'` Entre dobles asteriscos sale en negrilla |
 | `precio` | `32000`: solo el número, sin puntos ni signo |
 | `precios` | `[['Personal', 32000], ['Para dos', 58000]]`: en lugar de `precio` cuando hay tamaños |
+| `opciones` | `['Mora', 'Lulo', 'Mango']`: lo que el cliente escoge antes de pedir y no cambia el precio (opcional) |
+| `elige` | `'Elige el sabor'`: lo que dice el selector (opcional) |
 | `sub` | `'Para compartir'` (opcional) |
 | `foto` | `'fotos/arroz-mar.webp'` (opcional) |
 | `sello` | `'El más pedido'` (opcional, solo si el dueño lo confirma) |
@@ -70,13 +77,15 @@ Para verla basta con abrir `index.html` en el navegador.
 
 | Pasa esto | Se hace esto |
 |---|---|
-| Falta un precio | `precio: null`. Sale «Pregunta el precio» y no se puede pedir |
+| Falta un precio, no se lee o dice «S/C», «P/V», «según peso» | `precio: null`. Sale «Pregunta el precio» y no se puede pedir |
+| Un dato está puesto, pero hay duda | Al lado se escribe `// [CONFIRMAR] qué falta`. `revisar.cjs` lo lista y en `publicar/` ya no sale |
 | Un plato se acabó hoy | `agotado: true` |
 | Un plato ya no va | Se borra su bloque |
 | Adiciones (tocineta, queso) | Una categoría con `vista: 'lista'` |
-| Término de la carne, sin cebolla | La casilla de nota (`pedido.nota: true`) |
+| Sabores, término de la carne, tipo de salsa, al mismo precio | `opciones`. Llega a la cocina: «Jugo (En leche, Mora)» |
+| Sin cebolla, bien tostado | La casilla de nota (`pedido.nota: true`) |
+| El plato que más quieren vender | Va de primero en su categoría y con foto si la hay. El sello, solo con el texto que apruebe el dueño |
 | Plato que cambia a diario | El `aviso` de la categoría: «Pregunta por el plato del día» |
-| Sabores al mismo precio | Van en `texto`; el cliente lo escribe en la nota |
 | Combo | Una opción dentro de `precios`: `['Combo', 35000]`, y en `texto` qué trae |
 | No reciben pedidos por WhatsApp | `whatsapp: ''` |
 | Cuesta más a domicilio | Se avisa en `avisoDomicilio`; el sistema no lo suma |
@@ -88,12 +97,9 @@ Para verla basta con abrir `index.html` en el navegador.
 Primero se publica, para tener el enlace definitivo. **Un QR impreso no se puede corregir.**
 
 ```bash
-npm i qrcode jsqr pngjs playwright && npx playwright install chromium
 node tarjetas.cjs https://enlace-final             # rotulo, foto (si hay fotos) y tiquete, en PDF y PNG
 node tarjetas.cjs https://enlace-final --mesas 12  # además, una tarjeta por mesa
 ```
-
-Si Playwright ya viene instalado, se quita de la primera línea.
 
 - Con `--mesas`, cada tarjeta abre la carta con su número: el pedido llega diciendo «En la mesa: 4». Necesita `'mesa'` en `pedido.modos`.
 - El programa lee cada QR antes de guardarlo; si alguno no se lee, se detiene.
@@ -111,7 +117,7 @@ Todos los textos, en inglés:
   textos: {
     tituloComo: 'Tap to order', paso1: 'Tap {pedir} on anything you like.', paso2: 'Open {ver} below and check the total.',
     paso3wa: 'Show it to your server or send it on WhatsApp.', paso3: 'Show it to your server.',
-    pedir: 'Add', ver: 'My order', vacia: 'Tap “Add” to start your order', pregunta: 'Ask for the price', agotado: 'Sold out',
+    pedir: 'Add', ver: 'My order', vacia: 'Tap “Add” to start your order', pregunta: 'Ask for the price', agotado: 'Sold out', elige: 'Choose one', eligeAntes: 'Choose one first, then tap “Add”.',
     mio: 'My order', ultimo: 'Last step: show this screen to your server.', ultimowa: 'Last step: show this screen to your server or send the order on WhatsApp.',
     total: 'Total', enviar: 'Send on WhatsApp', borrar: 'Clear all', seguir: 'Keep browsing', como: 'How would you like it?', nota: 'Anything we should know?', notaEj: 'Example: no onions',
     mesa: 'At my table', llevar: 'To go', domicilio: 'Delivery', cMesa: 'Table number', cLlevar: 'Name for the order', cDomicilio: 'Delivery address', falta: 'We need this to send your order.',
@@ -125,13 +131,13 @@ Todos los textos, en inglés:
 
 ## 6. Publicar y mantener
 
-1. `node revisar.cjs`. Tiene que terminar en «Todo en orden». Lo que salga en «FALTA CONFIRMAR O PONER» se resuelve con el dueño.
-2. Se suben `index.html`, `carta.js` y `fotos/` a cualquier hosting de páginas estáticas (Vercel, Netlify, Cloudflare Pages, GitHub Pages). No hay nada que compilar.
+1. `node revisar.cjs`. Tiene que terminar en «Todo en orden»; no pasa si quedó un dato de ejemplo. Lo que salga en «FALTA CONFIRMAR» se resuelve con el dueño.
+2. Se sube **solo la carpeta `publicar/`** a cualquier hosting de páginas estáticas (Vercel, Netlify, Cloudflare Pages, GitHub Pages). No hay nada que compilar. Así nunca se suben las notas ni el material del cliente. Sin terminal, se suben `index.html`, `carta.js` y `fotos/`, quitando antes los comentarios con dudas.
 3. `node revisar.cjs https://enlace-final`, para revisar la que quedó publicada.
 4. Un pedido de prueba desde un celular, hasta que el mensaje le llegue al WhatsApp del restaurante.
 5. Las tarjetas con el QR.
 
-**Cambiar un precio:** se edita el número en `carta.js` y se vuelve a subir. El cliente lo ve al recargar.
+**Cambiar un precio:** se edita el número en `carta.js`, se corre `node revisar.cjs` y se vuelve a subir `publicar/`. El cliente lo ve al recargar. En `publicar/` no se edita nada a mano: se reemplaza en cada revisión.
 
 **Un restaurante nuevo:** carpeta nueva y enlace propio. Nunca dos restaurantes en la misma carpeta.
 
@@ -182,7 +188,8 @@ window.CARTA = {
     ] },
     { id: 'bebidas', nombre: 'Bebidas', vista: 'lista', productos: [      // vista 'lista': renglones, sin rótulo ni descripción larga
       { id: 'limonada', nombre: 'Limonadas', pedido: 'Limonada', precio: 9000 },   // «pedido» = cómo sale en el pedido
-      { id: 'jugo', nombre: 'Jugos', pedido: 'Jugo', precios: [['En agua', 9000], ['En leche', 10000]] },
+      { id: 'jugo', nombre: 'Jugos', pedido: 'Jugo', precios: [['En agua', 9000], ['En leche', 10000]],
+        opciones: ['Mora', 'Lulo', 'Mango'], elige: 'Elige el sabor' },          // el cliente escoge antes de pedir y sale en el pedido
       { id: 'cerveza', nombre: 'Cerveza artesanal', precio: null }        // null = «Pregunta el precio»
     ] }
   ],
@@ -202,9 +209,9 @@ window.CARTA = {
 <meta name="description" content="La carta de NOMBRE DEL NEGOCIO, en CIUDAD. Mira los platos y arma tu pedido.">
 <meta property="og:title" content="NOMBRE DEL NEGOCIO · Carta">
 <meta property="og:image" content="https://ENLACE-FINAL/fotos/portada.jpg">
-<meta name="theme-color" content="#0B0B0D">
-<link rel="icon" href="data:,">
 <!-- de aquí para abajo no hace falta tocar nada -->
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--fondo)}
@@ -228,7 +235,7 @@ a{color:inherit}ol,ul{list-style:none;padding:0}
 [data-forma=placa] .rotulo{border-radius:min(var(--radio),14px);box-shadow:inset 0 0 0 4px var(--acento),inset 0 0 0 5px var(--s-acento)}
 [data-forma=placa] .titulo{box-shadow:inset 0 0 0 4px var(--papel),inset 0 0 0 5px var(--s-papel)}
 [data-forma=pildora] .rotulo{border-radius:99px;width:fit-content;max-width:100%}[data-forma=pildora] .titulo,[data-forma=pildora] .indice .rotulo{margin-inline:auto}[data-forma=pildora] .indice .rotulo{width:100%}
-[data-forma=subrayado] .rotulo{background:none;color:var(--acento);justify-content:flex-start;text-align:left;padding:0 0 10px;min-height:0;border-bottom:2px solid var(--acento)}[data-forma=subrayado] .titulo{color:var(--tinta);justify-content:center}[data-forma=subrayado] .indice .rotulo{padding:12px 0;border-color:var(--linea)}
+[data-forma=subrayado] .rotulo{background:none;color:var(--acento);justify-content:flex-start;text-align:left;padding:0 0 10px;min-height:0;border-bottom:2px solid var(--acento)}[data-forma=subrayado] .titulo{color:var(--tinta);justify-content:center;text-align:center}[data-forma=subrayado] .indice .rotulo{padding:12px 0;border-color:var(--linea)}
 /* portada */
 header{text-align:center;padding:44px 20px 16px}
 .logo{width:min(56vw,230px);height:auto;max-height:230px;object-fit:contain;display:block;margin:0 auto 34px}
@@ -259,6 +266,7 @@ section{padding:76px 20px 34px;scroll-margin-top:20px}
 [data-foto=redonda] .foto img{border-radius:22px}
 .detalle{margin-top:20px;max-width:34em}.sub{font:400 18px/1.25 var(--titulo);margin-bottom:8px}
 .precios{margin-top:14px}
+.elige{display:block;margin-top:18px}.elige select{width:100%;height:52px;padding:0 44px 0 18px;border:2px solid var(--linea);border-radius:min(var(--radio),14px);color:var(--tinta);font:400 18px/1.2 var(--texto);appearance:none;-webkit-appearance:none;background:linear-gradient(45deg,transparent 50%,var(--tinta) 50%) calc(100% - 24px) 21px/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--tinta) 50%) calc(100% - 17px) 21px/7px 7px no-repeat,var(--caja)}.elige option{color:#111;background:#fff}.elige select[aria-invalid=true]{border-color:var(--acento2);border-width:3px}.elige b:empty{display:none}.elige b{display:block;margin-top:8px}
 .precio{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0}.precio+.precio{border-top:1px solid var(--linea)}
 .precio small{display:block;font:700 15px/1.2 var(--num);color:var(--suave);margin-bottom:6px}
 .precio strong{display:block;font:900 25px/1.1 var(--num);font-variant-numeric:tabular-nums}.precio .preg{font-size:19px;color:var(--suave)}
@@ -309,7 +317,7 @@ const $=(s,e=D)=>e.querySelector(s), $$=(s,e=D)=>[...e.querySelectorAll(s)];
 const TX=Object.assign({
   tituloComo:'Toca para pedir', paso1:'Toca {pedir} en lo que se te antoje.', paso2:'Abre {ver} abajo y revisa el total.',
   paso3wa:'Muéstraselo a quien te atiende o envíalo por WhatsApp.', paso3:'Muéstraselo a quien te atiende.',
-  pedir:'Pedir', ver:'Ver mi pedido', vacia:'Toca «Pedir» para armar tu pedido', pregunta:'Pregunta el precio', agotado:'Agotado',
+  pedir:'Pedir', ver:'Ver mi pedido', vacia:'Toca «Pedir» para armar tu pedido', pregunta:'Pregunta el precio', agotado:'Agotado', elige:'Elige una opción', eligeAntes:'Elige primero y luego toca «Pedir».',
   mio:'Mi pedido', ultimo:'Último paso: muéstrale esta pantalla a quien te atiende.', ultimowa:'Último paso: muéstrale esta pantalla a quien te atiende o envía el pedido por WhatsApp.',
   total:'Total', enviar:'Enviar por WhatsApp', borrar:'Borrar todo', seguir:'Seguir viendo', como:'¿Cómo lo quieres?', nota:'¿Algo que deban saber?', notaEj:'Ejemplo: sin cebolla',
   mesa:'En la mesa', llevar:'Para llevar', domicilio:'Domicilio', cMesa:'Número de la mesa', cLlevar:'¿A nombre de quién?', cDomicilio:'¿A qué dirección?', falta:'Falta este dato para enviar el pedido.',
@@ -321,18 +329,19 @@ const dec=C.decimales??0, fm=new Intl.NumberFormat(C.pais||'es-CO',{style:'curre
 const luz=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2];}, sobre=h=>1.05/(luz(h)+.05)>(luz(h)+.05)/.0565?'#FFFFFF':'#121212';
 for(const k of ['fondo','tinta','papel','acento','acento2']){R.style.setProperty('--'+k,T[k]);R.style.setProperty('--s-'+k,sobre(T[k]));}
 R.style.setProperty('--titulo',T.letraTitulo);R.style.setProperty('--texto',T.letraTexto);R.style.setProperty('--num',T.letraNumeros||T.letraTexto);R.style.setProperty('--radio',(T.radio??99)+'px');if(T.textura)R.style.setProperty('--textura',`url("${T.textura}")`);
-Object.assign(R.dataset,{forma:T.forma||'subrayado',marco:T.marco||'ninguno',foto:T.foto||'redonda'}); R.lang=(C.pais||'es').slice(0,2);
+$('meta[name=theme-color]').content=T.fondo; Object.assign(R.dataset,{forma:T.forma||'subrayado',marco:T.marco||'ninguno',foto:T.foto||'redonda'}); R.lang=(C.pais||'es').slice(0,2);
 if(T.fuentes)D.head.insertAdjacentHTML('beforeend',`<link rel="stylesheet" href="${esc(T.fuentes)}">`);
 const M=T.mayusculas?' may':'', rotulo=(s,tag='h3',x='',cl='')=>`<${tag} class="rotulo${M} ${cl}" ${x}><span>${esc(s)}</span></${tag}>`;
 /* platos */
 const info={}, precios=p=>p.precios||[['',p.precio??null]];
 function plato(p,g){
-  const lista=g.vista==='lista', nom=p.pedido||p.nombre, pp=precios(p);
-  const pr=pp.map(([t,v],i)=>{const k=p.id+'-'+i, si=v!=null&&!p.agotado; if(si)info[k]={n:nom,t:t||'',v};
-    return `<div class="precio"><div>${t?`<small>${esc(t)}</small>`:''}${v==null?`<strong class="preg">${TX.pregunta}</strong>`:`<strong>${dinero(v)}</strong>`}</div>${si?`<div class="pide" data-k="${k}"></div>`:p.agotado?`<div class="pide"><div class="fin">${TX.agotado}</div></div>`:''}</div>`;}).join('');
+  const lista=g.vista==='lista', nom=p.pedido||p.nombre, pp=precios(p), op=!p.agotado&&pp.some(x=>x[1]!=null)&&p.opciones?.length?p.opciones:null, uno=pp.length<2&&!op;
+  const pr=pp.map(([t,v],i)=>{const k=p.id+'|'+i, si=v!=null&&!p.agotado; if(si)(op||['']).forEach((o,j)=>info[op?k+'|'+j:k]={n:nom,t:[t,o].filter(Boolean).join(', '),v});
+    return `<div class="precio"><div>${t?`<small>${esc(t)}</small>`:''}${v==null?`<strong class="preg">${TX.pregunta}</strong>`:`<strong>${dinero(v)}</strong>`}</div>${si?`<div class="pide" data-k="${op?'':k}" data-b="${k}" data-nom="${esc(nom+(t?' '+t:''))}"></div>`:p.agotado?`<div class="pide"><div class="fin">${TX.agotado}</div></div>`:''}</div>`;}).join('');
   const foto=p.foto?`<figure class="foto" data-pie="${esc(N.nombre)}"${p.proporcion?` style="--pr:${esc(p.proporcion)}"`:''}><img src="${esc(p.foto)}" alt="${esc(nom)}" loading="lazy" decoding="async"></figure>`:'';
   const det=p.sub||p.texto?`<div class="detalle">${p.sub?`<p class="sub${M}">${esc(p.sub)}</p>`:''}${p.texto?`<p>${negrilla(p.texto)}</p>`:''}</div>`:'';
-  return `<article class="plato${pp.length<2?' uno':''}" id="p-${p.id}">${foto}${lista?`<h3 class="${M}">${esc(p.nombre)}</h3>`:rotulo(p.nombre)}${p.sello?`<b class="sello">${esc(p.sello)}</b>`:''}${lista&&pp.length<2?`<div class="precios">${pr}</div>${det}`:`${det}<div class="precios">${pr}</div>`}</article>`;
+  const el=op?`<label class="elige"><select aria-label="${esc(p.elige||TX.elige)}"><option value="">${esc(p.elige||TX.elige)}</option>${op.map((o,j)=>`<option value="${j}">${esc(o)}</option>`).join('')}</select><b role="alert"></b></label>`:'';
+  return `<article class="plato${uno?' uno':''}" id="p-${p.id}">${foto}${lista?`<h3 class="${M}">${esc(p.nombre)}</h3>`:rotulo(p.nombre)}${p.sello?`<b class="sello">${esc(p.sello)}</b>`:''}${lista&&uno?`<div class="precios">${pr}</div>${det}`:`${det}${el}<div class="precios">${pr}</div>`}</article>`;
 }
 const pasos=[TX.paso1.replace('{pedir}',`<mark>${TX.pedir} +</mark>`),TX.paso2.replace('{ver}',`<mark class="v">${TX.ver}</mark>`),P.whatsapp?TX.paso3wa:TX.paso3];
 $('#hoja').innerHTML=`<header>${N.logo?`<img class="logo" src="${esc(N.logo)}" alt="${esc(N.nombre)}">`:`<p class="marca${M}">${esc(N.nombre)}</p>`}${rotulo(N.titulo||'Nuestra carta','h1','','titulo')}${N.frase?`<p class="frase">${esc(N.frase)}</p>`:''}
@@ -354,8 +363,8 @@ const dlg=$('#pedido'), barraEl=$('#barra'), dato=$('#dato'), nota=$('#nota'); i
 function barra(){barraEl.hidden=!lleva&&act<0; barraEl.className=lleva?'':'vacia'; if(!lleva)barraEl.textContent=TX.vacia;}
 function mensaje(ks,t){return [TX.hola.replace('{n}',N.nombre),...ks.map(k=>`${ped[k]} × ${info[k].n}${info[k].t?' ('+info[k].t+')':''}`),`${TX.total}: ${dinero(t)}`,d.modo?`${TX[d.modo]}${d.dato?': '+d.dato:''}`:'',d.nota?'Nota: '+d.nota:''].filter(Boolean).join('\n');}
 function pinta(){
-  $$('.pide[data-k]').forEach(b=>{const k=b.dataset.k,n=ped[k]||0,x=esc(info[k].n+(info[k].t?' '+info[k].t:'')); if(b.dataset.n==n)return; b.dataset.n=n;
-    b.innerHTML=n?`<div class="cuenta"><button data-k="${k}" data-m="-1" aria-label="${TX.quitar} ${x}">−</button><span>${n}</span><button data-k="${k}" data-m="1" aria-label="${TX.agregar} ${x}">+</button></div>`:`<button class="boton" data-k="${k}" aria-label="${TX.pedir} ${x}, ${dinero(info[k].v)}">${TX.pedir}<i aria-hidden="true">+</i></button>`;});
+  $$('.pide[data-k]').forEach(b=>{const k=b.dataset.k,n=ped[k]||0,x=k?esc(info[k].n+(info[k].t?' '+info[k].t:'')):esc(b.dataset.nom); if(b.dataset.n===k+n)return; b.dataset.n=k+n;
+    b.innerHTML=n?`<div class="cuenta"><button data-k="${k}" data-m="-1" aria-label="${TX.quitar} ${x}">−</button><span>${n}</span><button data-k="${k}" data-m="1" aria-label="${TX.agregar} ${x}">+</button></div>`:`<button class="boton" data-k="${k}" aria-label="${TX.pedir} ${x}${k?', '+dinero(info[k].v):''}">${TX.pedir}<i aria-hidden="true">+</i></button>`;});
   const ks=Object.keys(info).filter(k=>ped[k]), t=ks.reduce((a,k)=>a+ped[k]*info[k].v,0); lleva=ks.reduce((a,k)=>a+ped[k],0); barra(); if(lleva)barraEl.innerHTML=`<span>${TX.ver} (${lleva})</span><span>${dinero(t)}</span>`; $('#total').textContent=dinero(t);
   $('#lista').innerHTML=ks.map(k=>`<li><strong>${esc(info[k].n)}</strong><em>${info[k].t?esc(info[k].t)+' · ':''}${dinero(info[k].v)}</em><div class="mas"><button data-k="${k}" data-m="-1" aria-label="${TX.quitar} ${esc(info[k].n)}">−</button><b>${ped[k]}</b><button data-k="${k}" data-m="1" aria-label="${TX.agregar} ${esc(info[k].n)}">+</button></div></li>`).join('');
   if(dato){$('#et').textContent=etiqueta(); dato.inputMode=d.modo==='mesa'?'numeric':'text'; $('#domi').hidden=d.modo!=='domicilio'||!P.avisoDomicilio;}
@@ -363,9 +372,11 @@ function pinta(){
   if(!lleva&&dlg.open)dlg.close();
   try{localStorage[LL]=JSON.stringify({hora:Date.now(),ped,d});}catch(e){}
 }
-D.addEventListener('click',e=>{const b=e.target.closest('button[data-k]'); if(!b)return; const k=b.dataset.k,m=+(b.dataset.m||1),caja=b.closest('.pide'); ped[k]=Math.max(0,(ped[k]||0)+m); if(!ped[k])delete ped[k]; pinta();
+D.addEventListener('click',e=>{const b=e.target.closest('button[data-k]'); if(!b)return; const k=b.dataset.k,m=+(b.dataset.m||1),caja=b.closest('.pide');
+  if(!k){const s=$('.elige select',b.closest('.plato')); s.setAttribute('aria-invalid','true'); s.nextElementSibling.textContent=TX.eligeAntes; s.focus({preventScroll:true}); s.scrollIntoView({block:'center'}); return;} ped[k]=Math.max(0,(ped[k]||0)+m); if(!ped[k])delete ped[k]; pinta();
   const q=caja?$(`[data-m="${m}"]`,caja)||$('button',caja):$(`#lista [data-k="${k}"][data-m="${m}"]`); if(q)q.focus({preventScroll:true});});
 D.addEventListener('input',e=>{if(e.target===dato)d.dato=dato.value.trim();else if(e.target===nota)d.nota=nota.value.trim();else if(e.target.name==='modo'){d.modo=e.target.value;d.dato=d.modo==='mesa'?mesaQR:'';dato.value=d.dato;}else return; if($('#falta'))$('#falta').textContent=''; pinta();});
+D.addEventListener('change',e=>{const s=e.target.closest('.elige select'); if(!s)return; s.removeAttribute('aria-invalid'); s.nextElementSibling.textContent=''; $$('.pide[data-b]',s.closest('.plato')).forEach(b=>b.dataset.k=s.value===''?'':b.dataset.b+'|'+s.value); pinta();});
 if($('#wa'))$('#wa').onclick=e=>{if(dato&&!d.dato){e.preventDefault();$('#falta').textContent=TX.falta;dato.focus();}};
 barraEl.onclick=()=>lleva?dlg.showModal():$('#como').scrollIntoView(); $('#cerrar').onclick=()=>dlg.close(); $('#borrar').onclick=()=>{ped={};d.nota='';if(nota)nota.value='';pinta();}; dlg.onclick=e=>{if(e.target===dlg)dlg.close();};
 /* un nombre largo primero se achica un poco y, si aún no cabe, pasa a dos renglones; el nombre del negocio nunca se parte a mitad de palabra */
@@ -381,15 +392,17 @@ addEventListener('scroll',marca,{passive:true}); addEventListener('resize',ajust
 ### `revisar.cjs`
 
 ~~~~js archivo=revisar.cjs
-// Revisa la carta antes de publicarla: node revisar.cjs            (o node revisar.cjs https://enlace para revisar la publicada)
+// Revisa la carta y, si todo está bien, deja en publicar/ lo que se sube: node revisar.cjs
+// Para revisar la que ya está publicada: node revisar.cjs https://enlace
 const fs=require('fs'),path=require('path'),{chromium}=require('playwright'); global.window={}; require(path.resolve('carta.js')); const C=window.CARTA,T=C.tema,mal=[],falta=[];
 const luz=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2];}, con=(a,b)=>{const [x,y]=[luz(a),luz(b)].sort((p,q)=>q-p);return (x+.05)/(y+.05);};
 // 1. datos
 const pr=C.grupos.flatMap(g=>g.productos), ids=[...C.grupos,...pr].map(x=>x.id);
 ids.filter((x,i)=>ids.indexOf(x)!==i).forEach(x=>mal.push('id repetido: '+x)); ids.filter(x=>!/^[a-z0-9-]+$/.test(x)).forEach(x=>mal.push('id con espacios, tildes o mayúsculas: '+x));
 pr.forEach(p=>(p.precios||[['',p.precio]]).forEach(([t,v])=>{if(v===undefined)mal.push('sin precio: '+p.nombre);else if(v===null)falta.push('precio de '+p.nombre+' (sale «Pregunta el precio»)');else if(typeof v!=='number'||v<=0)mal.push('precio que no es un número: '+p.nombre+' '+v);}));
+pr.filter(p=>p.opciones&&(!Array.isArray(p.opciones)||p.opciones.some(o=>typeof o!=='string'))).forEach(p=>mal.push('opciones mal escritas: '+p.nombre));
 [C.negocio.logo,...pr.map(p=>p.foto),...C.grupos.map(g=>g.foto)].filter(Boolean).forEach(f=>{if(!fs.existsSync(f))mal.push('no está el archivo '+f);else if(fs.statSync(f).size>250e3)mal.push(f+' pesa '+Math.round(fs.statSync(f).size/1024)+' KB: déjala en menos de 250');});
-for(const f of ['carta.js','index.html'])fs.readFileSync(f,'utf8').split('\n').forEach((l,i)=>{if(/\[(PONER|CONFIRMAR|PASAR)\]|NOMBRE DEL NEGOCIO|ENLACE-FINAL|573000000000/.test(l))falta.push(`${f}:${i+1} ${l.trim().slice(0,90)}`);});
+for(const f of ['carta.js','index.html'])fs.readFileSync(f,'utf8').split('\n').forEach((l,i)=>{const x=`${f}:${i+1} ${l.trim().slice(0,90)}`; if(/\[PONER\]|NOMBRE DEL NEGOCIO|CIUDAD\.|Restaurante Ejemplo|573000000000/.test(l))mal.push('dato de ejemplo sin cambiar en '+x); else if(/\[CONFIRMAR\]|ENLACE-FINAL/.test(l))falta.push(x);});
 // 2. contraste
 for(const [n,a,b,m] of [['texto sobre fondo',T.tinta,T.fondo,4.5],['botón contra el fondo',T.acento2,T.fondo,1.5],...(T.forma==='subrayado'?[['rótulo sobre fondo',T.acento,T.fondo,3]]:[])])if(con(a,b)<m)mal.push(`contraste bajo, ${n}: ${con(a,b).toFixed(1)} (mínimo ${m})`);
 // 3. pantalla y pedido
@@ -401,15 +414,17 @@ for(const [n,a,b,m] of [['texto sobre fondo',T.tinta,T.fondo,4.5],['botón contr
     const r=await p.evaluate(()=>({sobra:document.documentElement.scrollWidth-innerWidth,rotas:[...document.images].filter(i=>!i.naturalWidth).map(i=>i.src),cortados:[...document.querySelectorAll('.rotulo>span')].filter(s=>{const a=s.getBoundingClientRect(),c=s.parentNode.getBoundingClientRect();return a.width&&(a.left<c.left-1||a.right>c.right+1);}).map(s=>s.textContent),chicos:[...document.querySelectorAll('button,nav a,.indice a')].filter(e=>{const a=e.getBoundingClientRect();return a.width&&(a.height<44||a.width<44);}).length,n:document.querySelectorAll('.plato').length}));
     if(r.sobra>0)mal.push(`${w}: se sale ${r.sobra}px a lo ancho`); r.rotas.forEach(f=>mal.push(w+' foto rota: '+f)); r.cortados.forEach(f=>mal.push(w+' rótulo cortado: '+f)); if(r.chicos)mal.push(`${w}: ${r.chicos} botones de menos de 44px`); if(r.n!==pr.length)mal.push(`${w}: salen ${r.n} productos y hay ${pr.length}`);
     await p.screenshot({path:`revision/${w}-portada.png`});
-    const ks=await p.$$eval('.pide[data-k]',e=>e.map(x=>x.dataset.k)), pide=[ks[0],ks[0],ks[ks.length-1]]; let suma=0; for(const k of pide){await p.click(`.pide[data-k="${k}"] button:last-of-type`); const i=k.lastIndexOf('-'),q=pr.find(y=>y.id===k.slice(0,i)); suma+=(q.precios||[['',q.precio]])[+k.slice(i+1)][1];}
+    if(await p.$('.elige select')){await p.click('.plato:has(.elige) .boton'); if(await p.$('.cuenta'))mal.push(w+': deja pedir sin elegir la opción'); for(const s of await p.$$('.elige select'))await s.selectOption({index:1});}
+    const ks=await p.$$eval('.pide[data-k]',e=>e.map(x=>x.dataset.k)), pide=[ks[0],ks[0],ks[ks.length-1]]; let suma=0; for(const k of pide){await p.click(`.pide[data-k="${k}"] button:last-of-type`); const [id,i]=k.split('|'),q=pr.find(y=>y.id===id); suma+=(q.precios||[['',q.precio]])[+i][1];}
     await p.evaluate(()=>document.querySelector('.plato').scrollIntoView()); await p.waitForTimeout(200); await p.screenshot({path:`revision/${w}-plato.png`});
-    await p.evaluate(()=>{const g=document.querySelector('section.lista')||document.querySelector('section:last-of-type');g.scrollIntoView();}); await p.waitForTimeout(200); await p.screenshot({path:`revision/${w}-lista.png`});
-    await p.click('#barra'); await p.waitForTimeout(200); const D=C.decimales??0, dig=s=>+s.replace(/\D/g,'')/10**D; if(Math.abs(dig(await p.textContent('#total'))-suma)>.001)mal.push(`${w}: el total da ${await p.textContent('#total')} y debe dar ${suma}`);
+    await p.evaluate(()=>{const l=document.querySelectorAll('section.lista'),g=l[l.length-1]||document.querySelector('section:last-of-type');g.scrollIntoView();}); await p.waitForTimeout(200); await p.screenshot({path:`revision/${w}-lista.png`});
+    await p.click('#barra'); await p.waitForTimeout(200); await p.screenshot({path:`revision/${w}-pedido.png`}); const D=C.decimales??0, dig=s=>+s.replace(/\D/g,'')/10**D; if(Math.abs(dig(await p.textContent('#total'))-suma)>.001)mal.push(`${w}: el total da ${await p.textContent('#total')} y debe dar ${suma}`);
     if(C.pedido?.whatsapp){if(await p.$('#dato')&&!(await p.inputValue('#dato'))){const antes=x.pages().length; await p.click('#wa'); if(x.pages().length!==antes||!(await p.textContent('#falta')))mal.push(w+': deja enviar sin el dato del pedido'); await p.fill('#dato','7');} const m=decodeURIComponent((await p.getAttribute('#wa','href')).split('text=')[1]); if(!m.includes('2 × ')||!m.includes(C.negocio.nombre))mal.push(w+': mensaje de WhatsApp incompleto'); if(w===390)console.log('--- mensaje de WhatsApp ---\n'+m+'\n---');}
-    await p.screenshot({path:`revision/${w}-pedido.png`}); await p.reload({waitUntil:'networkidle'}); if(!/\(3\)/.test(await p.textContent('#barra')))mal.push(w+': el pedido se pierde al recargar'); await p.click('#barra'); await p.click('#borrar'); if(await p.$('.cuenta'))mal.push(w+': «Borrar todo» no borra');
+    await p.screenshot({path:`revision/${w}-pedido-final.png`}); await p.reload({waitUntil:'networkidle'}); if(!/\(3\)/.test(await p.textContent('#barra')))mal.push(w+': el pedido se pierde al recargar'); await p.click('#barra'); await p.click('#borrar'); if(await p.$('.cuenta'))mal.push(w+': «Borrar todo» no borra');
     await p.goto(u+'?mesa=4',{waitUntil:'networkidle'}); if((C.pedido?.modos||[]).includes('mesa')&&(await p.inputValue('#dato'))!=='4')mal.push(w+': no toma la mesa del QR'); await x.close();
   })); await b.close();
-  console.log(`${pr.length} productos en ${C.grupos.length} categorías. Pantallas en revision/`); if(falta.length)console.log('\nFALTA CONFIRMAR O PONER:\n- '+falta.join('\n- ')); if(mal.length){console.log('\nPOR ARREGLAR:\n- '+[...new Set(mal)].join('\n- '));process.exit(1);} console.log('\nTodo en orden.');
+  console.log(`${pr.length} productos en ${C.grupos.length} categorías. Pantallas en revision/`); if(falta.length)console.log('\nFALTA CONFIRMAR:\n- '+falta.join('\n- ')); if(mal.length){console.log('\nPOR ARREGLAR:\n- '+[...new Set(mal)].join('\n- '));process.exit(1);} if(!process.argv[2]){fs.mkdirSync('publicar',{recursive:true}); fs.copyFileSync('index.html','publicar/index.html'); fs.writeFileSync('publicar/carta.js','window.CARTA = '+JSON.stringify(C,null,1)+';\n'); if(fs.existsSync('fotos'))fs.cpSync('fotos','publicar/fotos',{recursive:true});}
+  console.log('\nTodo en orden.'+(process.argv[2]?'':' Lo que se sube quedó en publicar/'));
 })();
 ~~~~
 
@@ -431,13 +446,13 @@ const marca=(alto,color)=>N.logo?`<img class="logo" src="${esc(N.logo)}" style="
 const forma={cinta:'clip-path:polygon(0 0,100% 0,calc(100% - 44px) 50%,100% 100%,0 100%,44px 50%)',placa:'border-radius:14px',pildora:'border-radius:99px',subrayado:'background:none!important;color:inherit!important;border-bottom:4px solid var(--acento)'}[T.forma||'subrayado'];
 const css=`@page{size:111mm 154mm;margin:0}*{box-sizing:border-box;margin:0}html{--fondo:${T.fondo};--tinta:${T.tinta};--papel:${T.papel};--acento:${T.acento};--acento2:${T.acento2};--titulo:${T.letraTitulo};--texto:${T.letraTexto};-webkit-print-color-adjust:exact}
 body{width:111mm}.hoja{zoom:.37795;width:1110px;height:1540px;position:relative;overflow:hidden;background:var(--fondo) ${T.textura?`url("${esc(T.textura)}")`:''};color:var(--tinta);text-align:center;font:400 42px/1.3 var(--texto);break-after:page}.hoja>*{position:absolute}
-.r{left:110px;right:110px;height:140px;background:var(--acento);color:${sobre(T.acento)};display:grid;place-items:center;${forma}}.r span{font:400 70px/1 var(--titulo);${M}white-space:nowrap}
-.qr{background:#fff;padding:34px;border-radius:${Math.min(T.radio??99,24)}px}.qr svg{display:block;width:100%;height:100%}.logo{max-width:100%;object-fit:contain}.c{left:90px;right:90px;display:grid;place-items:center}
-.marco{inset:44px;border:6px double var(--acento)}`;
+.r{left:130px;right:130px;height:140px;background:var(--acento);color:${sobre(T.acento)};display:grid;place-items:center;${forma}}.r span{font:400 70px/1 var(--titulo);${M}white-space:nowrap}
+.qr{background:#fff;padding:34px;border-radius:${Math.min(T.radio??99,24)}px}.qr svg{display:block;width:100%;height:100%}.logo{max-width:100%;object-fit:contain}.c{left:120px;right:120px;display:grid;place-items:center}
+.marco{inset:84px;border:6px double var(--acento)}`;
 const svg=t=>QR.toString(t,{type:'svg',errorCorrectionLevel:'Q',margin:0,color:{dark:'#111111',light:'#ffffff'}});
 const rot=(s,top)=>`<div class="r" style="top:${top}px"><span>${s}</span></div>`;
 const D={
- rotulo:(q,m)=>`<div class="hoja"><div class="marco"></div>${rot(m?`${K.qrMesa} ${m}`:K.qrCarta,120)}<div class="qr" style="left:250px;top:330px;width:610px;height:610px">${q}</div><div class="c" style="top:985px;font-size:46px"><p style="max-width:760px;text-wrap:balance">${K.qrComo}</p></div><div class="c" style="top:1165px;height:240px">${marca(230,'inherit')}</div></div>`,
+ rotulo:(q,m)=>`<div class="hoja">${(T.marco||'ninguno')==='ninguno'?'':'<div class="marco"></div>'}${rot(m?`${K.qrMesa} ${m}`:K.qrCarta,140)}<div class="qr" style="left:260px;top:340px;width:590px;height:590px">${q}</div><div class="c" style="top:972px;font-size:46px"><p style="max-width:760px;text-wrap:balance">${K.qrComo}</p></div><div class="c" style="top:1150px;height:220px">${marca(210,'inherit')}</div></div>`,
  foto:q=>`<div class="hoja" style="background:var(--fondo)"><img src="${esc(foto)}" style="left:0;top:0;width:1110px;height:900px;object-fit:cover"><div style="left:0;right:0;top:640px;height:262px;background:linear-gradient(transparent,var(--fondo))"></div>${rot(K.qrAntojo,830)}<div class="qr" style="left:90px;top:1020px;width:430px;height:430px">${q}</div><div style="left:560px;right:80px;top:1020px;height:430px;display:grid;grid-template-rows:auto auto minmax(0,1fr);text-align:left"><b style="font:400 58px/1.1 var(--titulo);${M}">${K.qrPide}</b><p style="margin-top:12px;font-size:37px;line-height:1.2">${K.qrPlatos}</p><div style="margin-top:22px;display:grid;align-items:end;justify-items:start;min-height:0">${marca(160,'inherit')}</div></div></div>`,
  tiquete:q=>`<div class="hoja" style="background:var(--acento)"><div style="inset:80px;background:var(--papel);border-radius:34px"></div><div class="c" style="top:130px;height:300px;color:${sobre(T.papel)}">${N.logo&&luz(T.papel)>.5&&luz(T.fondo)<.2?`<div style="background:var(--fondo);padding:26px 44px;border-radius:24px">${marca(210)}</div>`:marca(230,sobre(T.papel))}</div><div style="left:120px;right:120px;top:470px;border-top:6px dashed ${sobre(T.papel)}55"></div><div style="left:46px;top:436px;width:68px;height:68px;border-radius:50%;background:var(--acento)"></div><div style="right:46px;top:436px;width:68px;height:68px;border-radius:50%;background:var(--acento)"></div><div class="qr" style="left:265px;top:540px;width:580px;height:580px">${q}</div><div class="c" style="top:1165px;color:${sobre(T.papel)}"><b style="font:400 78px/1.1 var(--titulo);${M}">${K.qrPide}</b><p style="margin-top:20px;font-size:44px">${K.qrTodo}</p></div></div>`};
 (async()=>{
@@ -454,16 +469,4 @@ const D={
   }
   await b.close();
 })();
-~~~~
-
-### `.vercelignore`
-
-~~~~txt archivo=.vercelignore
-*.cjs
-revision
-tarjetas
-node_modules
-package.json
-package-lock.json
-*.md
 ~~~~

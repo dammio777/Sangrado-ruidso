@@ -50,7 +50,7 @@ Solo lo visual. Sirve para cualquier restaurante: la estructura no cambia, cambi
 
 ## 4. Las formas
 
-| Campo | Opciones | Cuándo |
+| Campo | Opciones | Va bien con |
 |---|---|---|
 | `forma` (rótulos) | `cinta` | Vintage, parrilla, mar, bar |
 | | `placa` | Mercado, taquería, comida popular |
@@ -64,6 +64,8 @@ Solo lo visual. Sirve para cualquier restaurante: la estructura no cambia, cambi
 | | `recta` | Sobrio |
 | `radio` | `99` · `12` · `0` | Píldora, suave, recto. El mismo en toda la carta |
 
+La tabla orienta, no obliga: **manda lo que el restaurante ya usa**. Si su carta impresa subraya los títulos, va `subrayado` aunque sea una parrilla.
+
 `textura` acepta una imagen que se repite en el fondo (madera, papel, baldosa). Tiene que ser casi invisible: si compite con el texto, se quita.
 
 ---
@@ -74,7 +76,7 @@ Solo lo visual. Sirve para cualquier restaurante: la estructura no cambia, cambi
 2. **Recuadro «Toca para pedir»:** fondo `papel`, tres pasos numerados. Los nombres de los botones salen dibujados como el botón real.
 3. **Índice:** un rótulo por categoría, que lleva a su sección.
 4. **Menú fijo:** las categorías en una línea que se desliza y marca dónde va uno.
-5. **Plato:** foto (si hay), rótulo con el nombre, subtítulo, descripción a todo el ancho con lo principal en negrilla, y los precios.
+5. **Plato:** foto (si hay), rótulo con el nombre, subtítulo, descripción a todo el ancho con lo principal en negrilla, selector de opciones (sabor, término) si lo necesita, y los precios.
 6. **Lista** (`vista: 'lista'`): bebidas, adiciones y cafés. Renglones sin rótulo, separados por una línea fina.
 7. **Barra de abajo:** vacía explica qué hacer; con productos muestra cuántos van y el total.
 8. **Mi pedido:** sube desde abajo en el celular y sale centrado en computador. Orden: productos, total, cómo lo quiere, nota, enviar.
@@ -91,7 +93,7 @@ Medidas: botón «Pedir» de 138 × 52 px, y nada que se toque por debajo de 44 
 - Color natural. Ni quemadas, ni borrosas, ni pasadas de nitidez.
 - Cuadradas, de 800 × 800 px, en `.webp` y por debajo de 250 KB. Con otra forma, se usa `proporcion: '4/3'`.
 - **Solo fotos reales del restaurante.** Nada de bancos de imágenes ni comida hecha con IA: el cliente va a comparar la foto con el plato.
-- El logo, en `.svg` o `.png` con fondo transparente. Si viene en un cuadro blanco, se le quita el fondo.
+- El logo, en `.svg` o `.png` con fondo transparente. Si viene en un cuadro blanco, se le quita el fondo: a un logo redondo se le recorta el círculo; a los demás se les vuelve transparente el blanco **de afuera**, sin tocar el de adentro. Se mira sobre el `fondo` de la carta para ver que no quede un borde claro.
 
 ---
 
@@ -182,7 +184,7 @@ Pescado, ceviche, mariscos. Contraste: texto 9.8, rótulo 7.3, botón 13.0.
 1. Mide los dos o tres colores que más ocupan en el logo.
 2. Decide si la hoja es oscura o clara según su carta impresa o su local.
 3. Pon el color fuerte en `acento` y el segundo en `acento2`.
-4. Escoge **una** forma que ya exista en su marca: si el logo es redondo, `pildora`; si es un letrero, `placa`; si tiene cinta, `cinta`; si es solo letra, `subrayado`.
+4. Escoge **una** forma. Primero mira cómo separa los títulos su carta impresa y usa la más parecida. Si no tiene carta, sale del logo: con cinta, `cinta`; en letrero o recuadro, `placa`; redondo y juguetón, `pildora`; solo letra, `subrayado`.
 5. Busca en Google Fonts una letra del mismo tipo que la de su letrero.
 6. Corre `node revisar.cjs` y mira las pantallas de la carpeta `revision/`.
 
