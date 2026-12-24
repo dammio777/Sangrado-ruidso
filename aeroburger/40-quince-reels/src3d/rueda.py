@@ -1,9 +1,9 @@
 """Rueda una escena. python rueda.py e01_bolita carpeta ini fin [paso] [escala%] [muestras]
 La escena define DUR, arma() y cuadro(t). Los objetos en MUEVE se graban con llaves para el desenfoque de movimiento. Salta cuadros que ya existen."""
 import sys,os,time,importlib,base; from base import *
-def ajusta(N,esc,um=.05,reb=4,trans=2):
+def ajusta(N,esc,um=.05,reb=4,trans=2,transp=8):
     r=sc.render; r.engine='CYCLES'; r.resolution_x=1080; r.resolution_y=1920; r.resolution_percentage=esc; r.fps=FPS; r.image_settings.file_format='PNG'; r.image_settings.color_mode='RGB'; r.image_settings.compression=25; r.use_persistent_data=True; r.threads_mode='AUTO'
-    c=sc.cycles; c.device='CPU'; c.samples=N; c.use_adaptive_sampling=True; c.adaptive_threshold=um; c.adaptive_min_samples=8; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_input_passes='RGB_ALBEDO_NORMAL'; c.denoising_prefilter='FAST'; c.denoising_quality='BALANCED'; c.max_bounces=reb; c.diffuse_bounces=2; c.glossy_bounces=min(3,reb); c.transmission_bounces=trans; c.transparent_max_bounces=8; c.volume_bounces=0; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=4; c.blur_glossy=.5
+    c=sc.cycles; c.device='CPU'; c.samples=N; c.use_adaptive_sampling=True; c.adaptive_threshold=um; c.adaptive_min_samples=8; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_input_passes='RGB_ALBEDO_NORMAL'; c.denoising_prefilter='FAST'; c.denoising_quality='BALANCED'; c.max_bounces=reb; c.diffuse_bounces=2; c.glossy_bounces=min(3,reb); c.transmission_bounces=trans; c.transparent_max_bounces=transp; c.volume_bounces=0; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=4; c.blur_glossy=.5
     v=sc.view_settings; v.view_transform='Khronos PBR Neutral'; v.look='None'; v.exposure=0
 if __name__=='__main__':
     nom,out=sys.argv[1:3]; a,b=int(sys.argv[3]),int(sys.argv[4]); paso=int(sys.argv[5]) if len(sys.argv)>5 else 1; esc=int(sys.argv[6]) if len(sys.argv)>6 else 100; N=int(sys.argv[7]) if len(sys.argv)>7 else 0
