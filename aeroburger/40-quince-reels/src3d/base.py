@@ -47,9 +47,9 @@ def mat(c=(.8,.8,.8),r=.4,met=0.,n='m',emi=None,ef=0.,ruido=None,var=.2,bump=0.,
 def metal(c=(.72,.72,.74),r=.24,cep=.35,n='metal'):
     """metal con cepillado y golpecitos"""
     m=mat(c,r,1,n); w=Nodo(m); tc=w.n('ShaderNodeTexCoord'); mp=w.n('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1.2,1.2,26); w.l(tc.outputs['Object'],mp.inputs[0]); f=w.ruido(3,6,mp.outputs[0],.7); w.l(w.rampa(f,[(.25,(max(.05,r-.10),)*3),(.8,(r+cep*.5,)*3)]),w.p.inputs['Roughness']); g=w.ruido(1.6,2); w.bump(g,.10,.08); return m
-def madera(esc=1.,giro=0.,off=(0,0),osc=1.,rug=.42,sat=.8):
+def madera(esc=1.,giro=0.,off=(0,0),osc=1.,rug=.42,sat=.8,img='mesa.jpg'):
     """tabla real del local (foto cenital de una mesa)"""
-    m=mat((1,1,1),rug,n='madera'); w=Nodo(m); tc=w.n('ShaderNodeTexCoord'); mp=w.n('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(esc,esc*.75,1); mp.inputs['Rotation'].default_value=(0,0,giro); mp.inputs['Location'].default_value=(*off,0); w.l(tc.outputs['Object'],mp.inputs[0]); i=w.img(AS+'mesa.jpg',mp.outputs[0],'MIRROR'); h=w.n('ShaderNodeHueSaturation'); h.inputs['Value'].default_value=osc; h.inputs['Saturation'].default_value=sat; w.l(i.outputs[0],h.inputs['Color']); w.l(h.outputs[0],w.p.inputs['Base Color']); w.bump(i.outputs[0],.35,.015); w.l(w.rampa(i.outputs[0],[(.0,(rug-.12,)*3),(.8,(rug+.14,)*3)]),w.p.inputs['Roughness']); return m
+    m=mat((1,1,1),rug,n='madera'); w=Nodo(m); tc=w.n('ShaderNodeTexCoord'); mp=w.n('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(esc,esc*.75,1); mp.inputs['Rotation'].default_value=(0,0,giro); mp.inputs['Location'].default_value=(*off,0); w.l(tc.outputs['Object'],mp.inputs[0]); i=w.img(AS+img,mp.outputs[0],'MIRROR'); h=w.n('ShaderNodeHueSaturation'); h.inputs['Value'].default_value=osc; h.inputs['Saturation'].default_value=sat; w.l(i.outputs[0],h.inputs['Color']); w.l(h.outputs[0],w.p.inputs['Base Color']); w.bump(i.outputs[0],.35,.015); w.l(w.rampa(i.outputs[0],[(.0,(rug-.12,)*3),(.8,(rug+.14,)*3)]),w.p.inputs['Roughness']); return m
 def emision(c=(1,1,1),f=1.,n='emi'):
     m=bpy.data.materials.new(n); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); e=t.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value=(*c,1); e.inputs[1].default_value=f; o=t.nodes.new('ShaderNodeOutputMaterial'); t.links.new(e.outputs[0],o.inputs[0]); return m
 def suave(o,ang=None):
