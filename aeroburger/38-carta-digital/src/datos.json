@@ -14,7 +14,7 @@
       {"id": "airbus380", "n": "Airbus 380", "foto": "airbus", "d": "**Hamburguesa doble carne de 200 g cada una a tu selección,** queso cheddar, lechuga, cebolla, tomate, tocineta y salsa casera de ajo.", "p": [["Unidad", 45000], ["Combo", 50000]]}
     ]},
     {"id": "sanduches", "n": "Aero Sánduches", "corto": "Sánduches", "cinta": "naranja", "pildora": "azul", "items": [
-      {"id": "sanduche-pollo", "n": "Pollo", "pedido": "Sánduche de pollo", "d": "**Pollo desmechado, con salsa queso parmesano,** en una cama de lechuga.", "p": [["Personal", 24000], ["Grande", 28000]]},
+      {"id": "sanduche-pollo", "foto": "aerosanduche", "n": "Pollo", "pedido": "Sánduche de pollo", "d": "**Pollo desmechado, con salsa queso parmesano,** en una cama de lechuga.", "p": [["Personal", 24000], ["Grande", 28000]]},
       {"id": "sanduche-res", "n": "Res", "pedido": "Sánduche de res", "d": "**Carne de res desmechada,** en una cama de lechuga.", "p": [["Personal", 28000], ["Grande", 31000]]}
     ]},
     {"id": "papas", "n": "Papas especiales", "corto": "Papas", "cinta": "naranja", "pildora": "azul", "items": [
@@ -25,13 +25,13 @@
     {"id": "parrilla", "n": "Aero Parrilla", "corto": "Parrilla", "cinta": "azul", "pildora": "naranja", "items": [
       {"id": "punta", "n": "Punta de anca", "p": [["", 40000]]},
       {"id": "costillas", "n": "Costillas BBQ", "p": [["", 44000]]},
-      {"id": "brochetas", "n": "Brochetas de pollo", "foto": "chuzo", "p": [["", 25000]]},
+      {"id": "brochetas", "n": "Brochetas de pollo", "p": [["", 25000]]},
       {"id": "picada-carnes", "n": "Picada de carnes", "sub": "Para 2 personas", "d": "Pollo, chorizo, solomito, costilla, acompañada de papas a la francesa, patacón y arepa.", "p": [["", 65000]]},
       {"id": "choripan", "n": "Choripán", "al_reves": true, "p": [["", 25000]]}
     ]},
     {"id": "entradas", "n": "Aero Entradas", "corto": "Entradas", "cinta": "azul", "pildora": "naranja", "items": [
       {"id": "empanadas", "n": "Empanadas", "d": "Semi hojaldradas de pollo o carne / 4 unidades.", "p": [["", 14000]]},
-      {"id": "patacon", "n": "Canasta de patacón", "foto": "patacones", "d": "Porción por 4 unidades.", "p": [["", 20000]]},
+      {"id": "patacon", "n": "Canasta de patacón", "d": "Porción por 4 unidades.", "p": [["", 20000]]},
       {"id": "picada-tipica", "n": "Picada típica", "d": "Chicharrón, patacón, chorizo, arepa.", "p": [["", 25000]]}
     ]},
     {"id": "bebidas", "n": "Bebidas y licores", "corto": "Bebidas", "cinta": "marino", "pildora": "naranja", "foto": "jugos", "foto_alt": "Dos jugos de la casa", "items": [

@@ -1,6 +1,6 @@
 """Arma la carta desde src/datos.json y src/carta.html. Uso: python src/construir.py
 Salen: publica/ (la que va a internet, con las fotos aparte para que cargue rápido) y AeroBurger_carta_digital.html (un solo archivo)."""
-import json,base64,os,re,shutil,math,html
+import json,base64,hashlib,os,re,shutil,math,html
 from fontTools.ttLib import TTFont
 A=os.path.dirname(os.path.abspath(__file__))+'/../'; D=json.load(open(A+'src/datos.json')); t=open(A+'src/carta.html').read(); P=A+'publica/'
 shutil.rmtree(P,ignore_errors=True); os.makedirs(P); e=html.escape
@@ -40,7 +40,7 @@ for k in ('menu','indice','nav','olas','fuentes','whatsapp','w_titulo','w_pedido
 def url(k,junto):
     f=A+AR[k]
     if junto: return f"data:{'font/woff2' if f.endswith('woff2') else 'image/webp'};base64,"+base64.b64encode(open(f,'rb').read()).decode()
-    n=os.path.basename(f); shutil.copy(f,P+n); return n
+    n=os.path.basename(f); shutil.copy(f,P+n); return n+'?v='+hashlib.sha1(open(f,'rb').read()).hexdigest()[:8]   # si la foto cambia, el celular la vuelve a bajar
 for junto,s in ((False,P+'index.html'),(True,A+'AeroBurger_carta_digital.html')):
     x=re.sub(r'\{\{(\w+)\}\}',lambda m:url(m[1],junto),t); assert '{{' not in x; open(s,'w').write(x)
 print(sum(len(g['items']) for g in D['grupos']),'productos · publica/',sum(os.path.getsize(P+f) for f in os.listdir(P))//1024,'KB en',len(os.listdir(P)),'archivos · un solo archivo',os.path.getsize(A+'AeroBurger_carta_digital.html')//1024,'KB')

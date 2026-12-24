@@ -22,7 +22,7 @@ yy,xx=np.mgrid[:l.shape[0],:l.shape[1]]; al[np.hypot(xx/2.4+22-225,yy/2.4+105-22
 g('logo',np.dstack([np.full(l.shape,v,'u1') for v in (224,236,241)]+[al.astype('u1')]),90)
 # estampillas: papel crema con borde perforado y la foto completa del plato
 f=TTFont(A+'assets/fuentes/libre-franklin-latin-700-normal.woff2'); f.flavor=None; o=io.BytesIO(); f.save(o)
-for n in ('airbus','torre','gavilan','chuzo','patacones','jugos'):
+for n in ('airbus','aerosanduche','torre','gavilan','jugos'):
     i=Image.open(A+f'assets/platos/{n}.webp').convert('RGB'); L=1000; s=40; m=46; w=L-2*m; h=round(i.height*w/i.width); h-=(h+2*m+34)%s; i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS); t=(i.height-h)//2; i=i.crop((0,t,w,t+h)); Hh=h+2*m+34
     P=Image.new('RGB',(L,Hh),(241,236,224)); gr=r.normal(0,3.2,(Hh,L,1)); P=Image.fromarray(np.clip(np.asarray(P)+gr,0,255).astype('u1')); P.paste(i,(m,m)); d=ImageDraw.Draw(P)
     ft=ImageFont.truetype(io.BytesIO(o.getvalue()),25)
