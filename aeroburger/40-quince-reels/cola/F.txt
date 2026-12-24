@@ -1,3 +1,6 @@
 e03_tablero 144 192 v2
 e03_tablero 192 240 v2
 e03_tablero 240 288 v2
+e12_2027 96 144 v1
+e12_2027 144 192 v1
+FIN
