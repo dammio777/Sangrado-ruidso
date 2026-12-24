@@ -24,7 +24,7 @@ Sin patacones ni chuzos. Nada se publica el 24 de diciembre, el 31 de diciembre 
 
 ## Calendario: 2 reels por semana
 
-Hora de Bogotá. Programados en vidIQ, en @aero.burger, el 24 de diciembre de 2026. Salen sin canción.
+Hora de Bogotá. En vidIQ como borradores de @aero.burger: se programan cuando el cliente los revise uno por uno.
 
 | Día | Hora | Reel |
 |---|---|---|
