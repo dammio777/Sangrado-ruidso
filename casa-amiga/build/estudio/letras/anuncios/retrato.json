@@ -1,0 +1,74 @@
+{
+ "dur": 8.333333333333334,
+ "f": "Yeseva",
+ "c": "#FFD84A",
+ "borde": ".115em #5a3410",
+ "som": "0 .075em 0 #5a3410,0 .16em .22em rgba(60,24,4,.35)",
+ "lineas": [
+  {
+   "t": [
+    "Tu mascota,",
+    "convertida en arte"
+   ],
+   "a": 0,
+   "b": 4.55,
+   "y": 190,
+   "tam": 96,
+   "ya": 1
+  },
+  {
+   "t": [
+    "Retratos a lápiz",
+    "por encargo"
+   ],
+   "a": 4.95,
+   "b": 99,
+   "y": 180,
+   "tam": 98
+  },
+  {
+   "t": [
+    "Mándanos su foto"
+   ],
+   "a": 5.75,
+   "b": 99,
+   "y": 402,
+   "tam": 62,
+   "f": "Caveat",
+   "c": "#fffaf0"
+  }
+ ],
+ "fin": 5.65,
+ "cancion": [
+  "lovely",
+  122.0
+ ],
+ "efectos": [
+  [
+   0,
+   "lapiz",
+   0.55,
+   3.6
+  ],
+  [
+   4.0,
+   "whoosh",
+   0.3
+  ],
+  [
+   4.33,
+   "golpe",
+   0.55
+  ],
+  [
+   4.36,
+   "fiesta",
+   0.4
+  ],
+  [
+   4.95,
+   "brillo",
+   0.3
+  ]
+ ]
+}

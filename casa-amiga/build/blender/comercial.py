@@ -17,6 +17,11 @@ def une(ds, k=.06):
     return d
 def hueco(d, P, c, r, piso, k=.02):                                                          # hoyo cilíndrico donde va la tierra
     h = np.maximum(np.hypot(P[:, 0] - c[0], P[:, 1] - c[1]) - r, piso - P[:, 2]); return -smin(-d, h, k)
+def baila(g, z, e, t, a, fase=0, per=.46464, h=.17):                                             # brinquitos al compás desde a, con un ladeo suave
+    a = math.ceil(a / per - 1e-6) * per                                                      # cae con el pulso de la canción
+    if t < a: return
+    if 'giro0' not in g: g['giro0'] = list(g.rotation_euler)
+    v = (t - a) / per + fase; u = v % 1; k = min(1, (t - a) / .3); q = g['giro0']; g.location[2] = z + h * 4 * u * (1 - u) * k; aplasta(g, e, k * (.13 * math.exp(-u * 9) + .10 * math.exp(-(1 - u) * 11) - .05 * math.sin(math.pi * u))); g.rotation_euler = (q[0], q[1] + .09 * k * math.sin(math.pi * v), q[2])
 def vacio(n='v', loc=(0, 0, 0), padre=None, rot=(0, 0, 0), esc=1): return obj(n, None, loc, rot, esc, padre=padre)
 def golpe(t, a, dur=.55): return rebote(ent(t, a, a + dur))                                  # aparición con rebote
 def salto(t, a, b, h): u = ent(t, a, b); return h * 4 * u * (1 - u)

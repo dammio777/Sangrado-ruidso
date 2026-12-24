@@ -1,0 +1,57 @@
+{
+ "dur": 8.0,
+ "f": "Shrik",
+ "c": "#FFF4DC",
+ "borde": ".115em #8a3a10",
+ "som": "0 .075em 0 #8a3a10,0 .16em .22em rgba(60,24,4,.35)",
+ "lineas": [
+  {
+   "t": [
+    "Súbete:",
+    "¿cuál te llevas?"
+   ],
+   "a": 0,
+   "b": 4.9,
+   "y": 190,
+   "tam": 104,
+   "ya": 1
+  },
+  {
+   "t": [
+    "Comenta",
+    "tu favorito"
+   ],
+   "a": 5.35,
+   "b": 99,
+   "y": 190,
+   "tam": 116
+  }
+ ],
+ "fin": 5.5,
+ "cancion": [
+  "rainbow",
+  40.82
+ ],
+ "efectos": [
+  [
+   0.05,
+   "campanitas",
+   0.35
+  ],
+  [
+   1.5,
+   "pop",
+   0.25
+  ],
+  [
+   3.0,
+   "pop",
+   0.25
+  ],
+  [
+   5.3,
+   "brillo",
+   0.32
+  ]
+ ]
+}

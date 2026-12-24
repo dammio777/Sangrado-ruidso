@@ -19,7 +19,7 @@ def peinados():                                                                 
     J = Junta()
     for s in (-1, 1): V, F = caja((.10, .035, 1.0), .02); J.mas(V, F, L_('#f4efe8'), M((s * .10, s * .02, .42), (0, s * .22, 0))); q = np.linspace(0, TAU, 30); G6.tubo(J, np.stack([-s * .16 + .15 * np.cos(q), 0 * q, -.20 + .19 * np.sin(q)], -1), .05, .05, L_('#ffc62e'), trenza=.0001)
     W.tij = obj('tijera', J.cerrar('tijera', W.BR), (1.42, -.95, .06), (rad(-86), 0, rad(-30))); W.con = [Confeti(W, 14, (0, 0, 1.75), ('#8fc75a', '#ff8fb3', '#ffd23f'), 3.2, 6, .085, 20 + i) for i in range(5)]
-    area(W, (-3.5, -4, 4.5), (0, 0, 1.2), 2.5, 150); T0 = [0, 1.45, 2.9, 4.35, 5.8]; W.T0 = T0
+    area(W, (-3.5, -4, 4.5), (0, 0, 1.2), 2.5, 150); T0 = [0, 1.485, 2.970, 4.455, 5.940]; W.T0 = T0
     def cuadro(n):
         t = n / FPS; k = max(i for i in range(5) if T0[i] <= t + 1e-6); u = t - T0[k]
         for i, (o, (nm, e)) in enumerate(zip(W.pl, PE)):
@@ -27,7 +27,7 @@ def peinados():                                                                 
         x = .16 * math.exp(-7 * u) * math.cos(20 * u) * (k > 0); aplasta(g, 1.45, x); base.rotation_euler = (0, 0, rad(16) * math.sin(1.35 * t) + (TAU * sm(ent(t, T0[k] - .0, T0[k] + .55)) if k else 0))
         for i, e in enumerate(W.fo): e.inputs[1].default_value = 2.2 + 5.5 * max(0, math.cos((i - t * 9) * TAU / 6)) ** 2
         for i, c in enumerate(W.con): c.pon(t - T0[i] if i else -1, .02)
-        W.tij.rotation_euler[2] = rad(-30) + .03 * math.sin(3 * t); ruta(W, t, [(0, (.35, -7.2, 2.5), (0, 0, 1.75), 50), (5.6, (-.35, -7.6, 2.6), (0, 0, 1.80), 50), (8.4, (0, -8.6, 2.8), (0, 0, 1.70), 50)], 5)
+        W.tij.rotation_euler[2] = rad(-30) + .03 * math.sin(3 * t); ruta(W, t, [(0, (.35, -9.6, 2.6), (0, 0, 2.12), 50), (5.6, (-.35, -9.9, 2.7), (0, 0, 2.16), 50), (8.4, (0, -10.5, 2.8), (0, 0, 2.10), 50)], 5)
     return W, cuadro, NF
 
 @anuncio
@@ -47,7 +47,7 @@ def carrusel():                                                                 
         t = n / FPS; g.rotation_euler[2] = .62 * t + .10 * math.sin(.8 * t)
         for m, i in W.an: m.location[2] = .62 + .26 * math.sin(2.6 * t + i * TAU / 3)
         for j, e in enumerate(W.fo): e.inputs[1].default_value = 1.5 + 6 * (.5 + .5 * math.sin(9 * t + j * math.pi)) ** 2
-        ruta(W, t, [(0, (.3, -7.6, 1.7), (0, -.8, 1.95), 50), (2.6, (.2, -8.6, 1.9), (0, -.6, 2.1), 50), (5.4, (0, -14.8, 3.2), (0, 0, 2.95), 50), (8.2, (0, -15.6, 3.3), (0, 0, 2.95), 50)], 5)
+        ruta(W, t, [(0, (.3, -7.8, 1.8), (0, -.8, 2.15), 50), (2.6, (.2, -8.6, 1.9), (0, -.6, 2.1), 50), (5.4, (0, -14.0, 3.0), (0, 0, 2.80), 50), (8.2, (0, -14.4, 3.1), (0, 0, 2.80), 50)], 5)
     return W, cuadro, NF
 
 @anuncio
@@ -71,14 +71,14 @@ def ajedrez():                                                                  
         y -= .85 * sm(ent(t, 2.25, 2.5)) ** 2; z = salto(t, .55, 1.0, .42) + salto(t, 1.35, 1.80, .42) + salto(t, 2.05, 2.5, .10); at = max(0, 1 - abs(t - 1.03) / .12) + max(0, 1 - abs(t - 1.83) / .12); y -= .15 * sm(ent(t, 2.5, 2.9)) + .55 * sm(ent(t, 3.7, 4.2)); W.tor.location = (.5, y, z); W.tor.rotation_euler = (-.22 * sm(ent(t, 2.2, 2.45)) * (1 - sm(ent(t, 2.5, 2.9))), 0, 0); aplasta(W.tor, 1.02, .14 * at)
         u = ent(t, 2.46, 3.05); c = u * u; an = rad(88) * c; k = max(0, t - 3.05); an -= rad(9) * math.exp(-5 * k) * abs(math.sin(13 * k)) * (k > 0); ru = sm(ent(t, 3.25, 4.1)); W.rey.location = (.5 + 4.2 * ru, .5 - .36 - .25 * sm(ent(t, 2.46, 3.2)) + .5 * ru, .04 * c + .16 * ru); W.rey.rotation_euler = (an, 0, .18 * c + .5 * ru); [setattr(o, 'location', l + Vector((0, .36, 0))) for o, l in W.hijos]
         W.co.pon(t - 2.55, .02); j = max(0, t - 3.6); W.tor.location[2] += .22 * abs(math.sin(5.2 * j)) * (j > 0) * (t < 6.0) * math.exp(-.35 * j)
-        for g, e, a in W.am: h, k = cae(t, a, a + .42, 5.5); g.location[2] = h; g.scale = (.0001,) * 3 if t < a else g.scale; t >= a and aplasta(g, e, k)
+        for g, e, a in W.am: h, k = cae(t, a, a + .42, 5.5); g.location[2] = h; g.scale = (.0001,) * 3 if t < a else g.scale; t >= a and aplasta(g, e, k); baila(g, 0, e, t, 4.9, a)
         for i, p in enumerate(W.pe): p.location[2] = .16 * max(0, math.sin(7 * max(0, t - 3.0) - i * .7)) * (3.0 < t < 6.2)
         ruta(W, t, [(0, (-2.4, -5.4, 1.75), (.35, .9, 1.05), 46), (2.0, (-1.9, -5.3, 1.7), (.45, .5, 1.05), 46), (2.7, (-1.5, -5.6, 2.0), (.5, .2, .95), 46), (4.6, (.4, -8.4, 3.3), (.52, .3, .95), 50), (8.2, (.9, -8.0, 3.0), (.52, .3, .95), 50)], 3.5)
     return W, cuadro, NF
 
 @anuncio
 def banda():                                                                                 # banda transportadora: a cada matera le cae su planta
-    W = estudio('#ffcf6b', '#fff0c8'); NF = 192; P = 1.5; D = 1.75; J = Junta(); V, F = caja((14, 1.55, .26), .12); J.mas(V, F, L_('#e2602f'), M((0, 0, .75))); [J.mas(*caja((.26, .26, .70), .04), L_('#c74f24'), M((x, y, .32))) for x in (-4.2, -1.4, 1.4, 4.2) for y in (-.5, .5)]; [J.mas(*torno([(0, 0), (.12, 0), (.12, .05), (0, .05)], 24), L_('#ffc62e'), M((x, -.80, .75), (rad(90), 0, 0))) for x in np.arange(-6.3, 6.4, .7)]; obj('mesa', J.cerrar('mesa', W.BR))
+    W = estudio('#ffcf6b', '#fff0c8'); NF = 192; P = 1.485; D = 1.75; J = Junta(); V, F = caja((14, 1.55, .26), .12); J.mas(V, F, L_('#e2602f'), M((0, 0, .75))); [J.mas(*caja((.26, .26, .70), .04), L_('#c74f24'), M((x, y, .32))) for x in (-4.2, -1.4, 1.4, 4.2) for y in (-.5, .5)]; [J.mas(*torno([(0, 0), (.12, 0), (.12, .05), (0, .05)], 24), L_('#ffc62e'), M((x, -.80, .75), (rad(90), 0, 0))) for x in np.arange(-6.3, 6.4, .7)]; obj('mesa', J.cerrar('mesa', W.BR))
     J = Junta(); [J.mas(*caja((.40, 1.30, .05), .02), L_('#4fb0a5') * (1 if i % 2 else .86), M((-8 + i * .4375, 0, .90))) for i in range(38)]; W.ban = obj('ban', J.cerrar('ban', W.C))
     m = vacio('maq', (0, 0, 0)); J = Junta(); V, F = caja((2.0, 1.7, 1.35), .22); J.mas(V, F, L_('#4fb0a5'), M((0, .10, 3.75))); V, F = torno([(.52, 0), (.56, .04), (.52, .10), (.46, .10), (.44, .75), (.46, .75)], 48); J.mas(V, F, L_('#fff3df'), M((0, 0, 2.52))); V, F = torno([(.78, 0), (.82, .05), (.48, .62), (.44, .62)], 48); J.mas(V, F, L_('#ff7f6b'), M((0, .1, 5.05), (rad(180), 0, 0))); [J.mas(*caja((.22, .22, 4.4), .05), L_('#fff3df'), M((x, 1.05, 2.2))) for x in (-.8, .8)]; obj('maq', J.cerrar('maq', W.BR), padre=m); W.maq = m
     Q.logo(W, .46, (0, -.78, 3.78), m); W.fo = [bolitas(W, [((x), -.80, 4.28)], .07, c, 3, m)[0] for x, c in ((-.6, '#ff8f6b'), (0, '#ffe08a'), (.6, '#9be07a'))]
@@ -86,11 +86,11 @@ def banda():                                                                    
     def cuadro(n):
         t = n / FPS; paso = t / P; e = math.floor(paso); f = paso - e; av = e + sm(ent(f, .50, 1.0)); W.ban.location[0] = (av * D) % .875
         for i, (g, nm) in enumerate(W.ma):
-            x = (av - i + 1) * D; g.location[0] = x; g.hide_render = False; pl = W.plantas[g.name]; hx, hy, hz, hr = g['h']; ti = (i - 1) * P + .12; u = ent(t, ti, ti + .20); vis = t >= ti; z = (1.75) * (1 - u * u); b = max(0, t - ti - .20); pl.location = (hx, hy, hz + z / g.scale[2]); pl.scale = [q * (1 if vis else .0001) for q in [W_e[g.name] * (1 + .30 * math.exp(-9 * b) * math.sin(22 * b) * (b > 0))] * 2 + [W_e[g.name] * (1 - .35 * math.exp(-9 * b) * math.sin(22 * b) * (b > 0) + .25 * (0 < u < 1))]]
+            x = (av - i + 1) * D; g.location[0] = x; g.hide_render = False; pl = W.plantas[g.name]; hx, hy, hz, hr = g['h']; ti = (i - 1) * P + .171; u = ent(t, ti, ti + .20); vis = t >= ti; z = (1.75) * (1 - u * u); b = max(0, t - ti - .20); pl.location = (hx, hy, hz + z / g.scale[2]); pl.scale = [q * (1 if vis else .0001) for q in [W_e[g.name] * (1 + .30 * math.exp(-9 * b) * math.sin(22 * b) * (b > 0))] * 2 + [W_e[g.name] * (1 - .35 * math.exp(-9 * b) * math.sin(22 * b) * (b > 0) + .25 * (0 < u < 1))]]
             aplasta(g, W_g[g.name], .16 * math.exp(-10 * b) * math.cos(20 * b) * (b > 0) * (b < .6)); g.rotation_euler[0] = 0; g.location[2] = .93
-        W.maq.location[2] = -.10 * math.exp(-12 * max(0, f * P - .10)) * (f * P > .06); [setattr(q.inputs[1], 'default_value', 1.2 + 6 * (int(t * 6) % 3 == i)) for i, q in enumerate(W.fo)]
-        for i, c in enumerate(W.con): c.pon(t - (i * P + .32), .95)
-        ruta(W, t, [(0, (.9, -11.4, 3.6), (.1, 0, 2.75), 50), (4, (-.5, -11.8, 3.4), (0, 0, 2.8), 50), (8, (.4, -12.2, 3.6), (0, 0, 2.85), 50)], 5)
+        W.maq.location[2] = -.10 * math.exp(-12 * max(0, f * P - .15)) * (f * P > .11); [setattr(q.inputs[1], 'default_value', 1.2 + 6 * (int(t * 6) % 3 == i)) for i, q in enumerate(W.fo)]
+        for i, c in enumerate(W.con): c.pon(t - (i * P + .371), .95)
+        ruta(W, t, [(0, (.9, -10.1, 3.4), (.1, 0, 2.68), 50), (4, (-.5, -10.3, 3.3), (0, 0, 2.70), 50), (8, (.4, -10.6, 3.4), (0, 0, 2.72), 50)], 5)
     W_e = {g.name: W.plantas[g.name].scale[0] for g, _ in W.ma}; W_g = {g.name: g.scale[0] for g, _ in W.ma}; return W, cuadro, NF
 
 @anuncio
@@ -106,13 +106,14 @@ def domino():                                                                   
         W.do.append(obj('ficha', ms[k], (X[i], Y[i], 0), (0, 0, A[i])))
     dt = .066; t0 = .05; tf = t0 + dt * nd; W.isla = vacio('isla', (0, 6.7, 0)); disco(W, 2.85, .34, '#a35a2c', padre=W.isla); disco(W, 2.75, .06, '#7fae4a', (0, 0, .33), W.isla); pasto_disco(W, 2.68, (0, 0, .39), W.isla, 6500, .15, lambda x, y: ~((np.abs(x) < 1.62) & (y > -1.05) & (y < 1.7)))
     cabana(W, (0, 0, .36), .52, W.isla, 0); W.arb = bosque(W, [(-2.05, .5, .95, 0), (2.1, .6, 1.0, 1), (-1.75, 1.6, 1.15, 2), (1.8, 1.7, 1.2, 0), (-2.2, -.7, .5, 6), (2.2, -.6, .5, 6)], W.isla); [setattr(o, 'location', (o.location.x, o.location.y, .36)) for o, *_ in W.arb]
-    bo = vacio('bo', (X[-1] + .80 * math.cos(A[-1]), Y[-1] + .80 * math.sin(A[-1]), 0)); disco(W, .42, .12, '#fff3df', padre=bo, seg=48); W.bot = disco(W, .31, .20, '#e2402f', (0, 0, .10), bo, seg=48); W.co = Confeti(W, 90, (0, 5.4, 1.2), CONF, 6.0, 5.5, .12, 6, .8); area(W, (4, -6, 6), (0, 0, 1), 3, 120, '#e6efff'); W.tf = tf; print('fichas', nd, 'cae la última en', round(tf, 2))
+    bo = vacio('bo', (X[-1] + .80 * math.cos(A[-1]), Y[-1] + .80 * math.sin(A[-1]), 0)); disco(W, .42, .12, '#fff3df', padre=bo, seg=48); W.bot = disco(W, .31, .20, '#e2402f', (0, 0, .10), bo, seg=48); W.co = Confeti(W, 90, (0, 5.4, 1.2), CONF, 6.0, 5.5, .12, 6, .8); area(W, (4, -6, 6), (0, 0, 1), 3, 120, '#e6efff'); W.am = [(matera(W, n, (x, y, .38), rad(q), e, pl, padre=W.isla), e, tf + a) for n, x, y, q, e, pl, a in (('gato', -1.15, -1.75, -45, .74, 'roseta3', .75), ('dragon', .05, -2.05, 28, .62, 'roseta2', 1.05), ('perrito', 1.30, -1.75, -14, .74, 'sable', 1.35))]; W.tf = tf; print('fichas', nd, 'cae la última en', round(tf, 2))
     def cuadro(n):
         t = n / FPS; lim = rad(68)
         for i, o in enumerate(W.do):
             u = max(0, t - t0 - i * dt); a = min(lim, 2.2 * u * u * 6 + 1.2 * u); a = lim if i < nd - 1 and a >= lim else min(a, rad(88)) if i == nd - 1 else a; T = Matrix.Translation(Vector((X[i], Y[i], 0))) @ Matrix.Rotation(A[i], 4, 'Z') @ Matrix.Translation(Vector((.06, 0, 0))) @ Matrix.Rotation(a, 4, 'Y') @ Matrix.Translation(Vector((-.06, 0, 0))); o.matrix_world = T
         k = sm(ent(t, tf + .10, tf + .22)); W.bot.location[2] = .10 - .10 * k; lu = ent(t, tf + .22, tf + .9); luces(W, lu, lambda i: rebote(ent(t, tf + .22 + i * .03, tf + .5 + i * .03))); q = max(.0001, golpe(t, tf + .16, .6)); W.casa.scale = (.52 * q, .52 * q, .52 * q * (1 + .16 * math.sin(math.pi * ent(t, tf + .16, tf + .6)))); [setattr(o, 'scale', [s * max(.0001, golpe(t, tf + .34 + .07 * i, .5))] * 3) for o, s, i in W.arb]; W.co.pon(t - tf - .28, .02)
-        q = min(nd - 1, max(0, (t - t0) / dt)); fx, fy = float(np.interp(q, np.arange(nd), X)), float(np.interp(q, np.arange(nd), Y)); c = sm(ent(t, tf - .55, tf + .9)); p = mz((fx * .45 + .6, fy - 6.4, 4.2), (-.6, -5.6, 3.7), c); m = mz((fx * .55, fy + .6, .75), (0, 6.2, 1.95), c); c2 = sm(ent(t, tf + .9, 8.8)); p = mz(p, (1.0, -5.0, 3.0), c2); cam(W, p, m, 50, 4)
+        for i, (g, e, a) in enumerate(W.am): z, k = cae(t, a, a + .4, 4.5); g.location[2] = .38 + z; g.scale = (.0001,) * 3 if t < a else g.scale; t >= a and aplasta(g, e, k); baila(g, .38, e, t, a + 1.0, .33 * i)
+        q = min(nd - 1, max(0, (t - t0) / dt)); fx, fy = float(np.interp(q, np.arange(nd), X)), float(np.interp(q, np.arange(nd), Y)); c = sm(ent(t, tf - .55, tf + .9)); p = mz((fx * .45 + .6, fy - 6.4, 4.2), (-.6, -5.6, 3.7), c); m = mz((fx * .55, fy + .6, .75), (0, 6.2, 1.95), c); c2 = sm(ent(t, tf + .9, 8.8)); p = mz(p, (1.0, -4.6, 3.1), c2); cam(W, p, m, 50, 4)
     return W, cuadro, NF
 
 if __name__ == '__main__':

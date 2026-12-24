@@ -1,0 +1,65 @@
+{
+ "dur": 8.166666666666666,
+ "f": "Yeseva",
+ "c": "#FFF4DC",
+ "borde": ".115em #8a2f1c",
+ "som": "0 .075em 0 #8a2f1c,0 .16em .22em rgba(60,24,4,.35)",
+ "lineas": [
+  {
+   "t": [
+    "Aquí no cae nieve…"
+   ],
+   "a": 0,
+   "b": 2.3,
+   "y": 215,
+   "tam": 98,
+   "ya": 1
+  },
+  {
+   "t": [
+    "caen flores"
+   ],
+   "a": 2.5,
+   "b": 5.0,
+   "y": 205,
+   "tam": 128
+  },
+  {
+   "t": [
+    "Ven a verla",
+    "por dentro"
+   ],
+   "a": 5.4,
+   "b": 99,
+   "y": 180,
+   "tam": 108
+  }
+ ],
+ "fin": 5.65,
+ "cancion": [
+  "lovely",
+  96.04
+ ],
+ "efectos": [
+  [
+   0.02,
+   "campanitas",
+   0.4
+  ],
+  [
+   0.1,
+   "traqueteo",
+   0.25
+  ],
+  [
+   2.5,
+   "brillo",
+   0.36
+  ],
+  [
+   5.4,
+   "brillo",
+   0.25
+  ]
+ ]
+}
