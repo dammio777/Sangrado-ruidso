@@ -17,11 +17,13 @@ amarillo('pilatus','Pilatus','ARÁNDANOS','ENVINADOS','pilatus',930,34000,{px:75
 amarillo('boeing','Boeing 737','TIENE','CHICHARRÓN','boeing',1040,35000,{px:762,py:530});
 amarillo('legacy','Legacy','PUNTA','DE ANCA','legacy',960,42000,{px:752,py:560});
 amarillo('airbus2','Airbus 380','400 G','DE CARNE','airbus2',980,45000,{px:60,py:560});
+amarillo('airbus3','Airbus 380','QUESO','DERRETIDO','airbus3',760,45000,{y:925,px:752,py:590});
 amarillo('f16_b','F 16','PARA','VALIENTES','f16',940,32000,{r:3,px:40,py:560});
 amarillo('cta_b','CTA','CON','TOCINETA','cta',850,32000,{dx:115,y:868,r:0,px:36,py:640});
 amarillo('pilatus_b','Pilatus','DULCE','Y SALADA','pilatus',900,34000,{r:3,px:40,py:560});
 amarillo('boeing_b','Boeing 737','¿TIENES','HAMBRE?','boeing',1040,35000,{r:3,px:40,py:530});
 amarillo('legacy_b','Legacy','CON','MADURO','legacy',960,42000,{r:3,px:40,py:560});
+amarillo('todas','que quieras','VEN CON','HAMBRE','combo2',1000,30000,{y:880,px:44,py:985});
 
 /* AZULES: solo lo que va en combo */
 azul('airbus','LA AIRBUS 380','EN COMBO',[['papas',290,1030,430,-6],['airbus2',650,1095,780,-4]],50000);
@@ -32,6 +34,7 @@ azul('boeing','LA BOEING 737','EN COMBO',[['papas',285,1035,430,-6],['boeing',64
 azul('legacy','LA LEGACY','EN COMBO',[['papas',285,1035,430,-6],['legacy',650,1090,820,-3]],45000);
 azul('airbus_b','DOBLE CARNE','EN COMBO',[['papas',800,1040,430,6],['airbus3',395,1085,560,-3]],50000);
 azul('f16_b','LA PICANTE','EN COMBO',[['papas',800,1040,430,6],['f16',410,1095,760,3]],35000);
+azul('cta_b','CON TOCINETA','EN COMBO',[['cta',415,1045,720,0],['papas',820,1040,420,5]],35000);
 azul('pilatus_b','CON ARÁNDANOS','EN COMBO',[['papas',810,1040,430,6],['pilatus',400,1050,740,-3]],37000);
 azul('boeing_b','CON CHICHARRÓN','EN COMBO',[['papas',810,1040,430,6],['boeing',430,1125,810,3]],38000);
 azul('legacy_b','PUNTA DE ANCA','EN COMBO',[['papas',800,1040,430,6],['legacy',420,1095,800,3]],45000);
@@ -57,6 +60,7 @@ verde('pilatus','Pilatus','pilatus',820,895,'200 g de carne de res con arándano
 verde('boeing','Boeing 737','boeing',1000,900,'200 g de carne de res con trozos de chicharrón, cheddar y tocineta.',[['Sola',35000],['En combo',38000]],{f:190,sy:1200});
 verde('legacy','Legacy','legacy',930,890,'200 g de carne 100 % punta de anca, tajada de maduro y tocineta.',[['Sola',42000],['En combo',45000]],{f:230,sy:1215});
 verde('combo','Hazla combo','combo2',1010,890,'Cualquier hamburguesa con papas a la francesa y gaseosa.',[['Desde',30000]],{sin:'Papas + gaseosa',f:170,sy:1200});
+verde('todas','¿Cuál<br>quieres?','combo',900,905,'Airbus 380, Boeing 737, Legacy, Pilatus, F 16… y todas salen en combo.',[['Desde',30000]],{sin:'Pide la tuya',sy:1225});
 
 /* FICHAS con emojis */
 ficha('torre','Torre de Control','1f5fc','f_torre',720,720,[[['Papas',PAP],['Queso',CHE],['Tocineta',TOC]],[['Carne de res',CAR],['Salchicha',PER]],[['Guacamole',AGU],['Tomate',TOM]]],[AGU,PAP,PER,CHE],'Personal $27.000 · Grande $40.000');

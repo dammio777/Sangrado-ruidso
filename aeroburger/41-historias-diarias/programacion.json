@@ -1,63 +1,99 @@
 [
 {
+"fecha": "2026-12-25T11:30:00-05:00",
+"imagen": "salida/ficha_legacy.jpg"
+},
+{
+"fecha": "2026-12-25T15:30:00-05:00",
+"imagen": "salida/plano_pilatus.jpg"
+},
+{
+"fecha": "2026-12-25T18:30:00-05:00",
+"imagen": "salida/verde_f16.jpg"
+},
+{
 "fecha": "2026-12-26T11:30:00-05:00",
-"imagen": "salida/verde_torre.jpg"
+"imagen": "salida/ficha_torre.jpg"
 },
 {
 "fecha": "2026-12-26T15:30:00-05:00",
-"imagen": "salida/plano_f16.jpg"
+"imagen": "salida/amarillo_todas.jpg"
 },
 {
 "fecha": "2026-12-26T18:30:00-05:00",
-"imagen": "salida/ficha_cta.jpg"
+"imagen": "salida/combo_cta_b.jpg"
 },
 {
 "fecha": "2026-12-27T11:30:00-05:00",
-"imagen": "salida/amarillo_legacy.jpg"
+"imagen": "salida/ficha_airbus_b.jpg"
 },
 {
 "fecha": "2026-12-27T15:30:00-05:00",
-"imagen": "salida/ficha_sanduche_pollo.jpg"
+"imagen": "salida/amarillo_pilatus.jpg"
 },
 {
 "fecha": "2026-12-27T18:30:00-05:00",
-"imagen": "salida/combo_boeing_b.jpg"
+"imagen": "salida/verde_canelazo.jpg"
 },
 {
-"fecha": "2026-12-30T11:30:00-05:00",
-"imagen": "salida/plano_cta.jpg"
+"fecha": "2026-12-28T11:30:00-05:00",
+"imagen": "salida/combo_f16_b.jpg"
 },
 {
-"fecha": "2026-12-30T15:30:00-05:00",
-"imagen": "salida/amarillo_airbus.jpg"
+"fecha": "2026-12-28T15:30:00-05:00",
+"imagen": "salida/verde_todas.jpg"
 },
 {
-"fecha": "2026-12-30T18:30:00-05:00",
-"imagen": "salida/verde_empanadas.jpg"
+"fecha": "2026-12-28T18:30:00-05:00",
+"imagen": "salida/ficha_sanduche_pollo.jpg"
 },
 {
-"fecha": "2027-01-02T11:30:00-05:00",
-"imagen": "salida/ficha_soda.jpg"
+"fecha": "2026-12-29T11:30:00-05:00",
+"imagen": "salida/combo_airbus.jpg"
 },
 {
-"fecha": "2027-01-02T15:30:00-05:00",
-"imagen": "salida/verde_pilatus.jpg"
+"fecha": "2026-12-29T15:30:00-05:00",
+"imagen": "salida/verde_legacy.jpg"
 },
 {
-"fecha": "2027-01-02T18:30:00-05:00",
-"imagen": "salida/amarillo_boeing_b.jpg"
-},
-{
-"fecha": "2027-01-03T11:30:00-05:00",
+"fecha": "2026-12-29T18:30:00-05:00",
 "imagen": "salida/ficha_punta.jpg"
 },
 {
+"fecha": "2026-12-30T11:30:00-05:00",
+"imagen": "salida/verde_cta.jpg"
+},
+{
+"fecha": "2026-12-30T15:30:00-05:00",
+"imagen": "salida/ficha_soda.jpg"
+},
+{
+"fecha": "2026-12-30T18:30:00-05:00",
+"imagen": "salida/combo_pilatus.jpg"
+},
+{
+"fecha": "2027-01-02T11:30:00-05:00",
+"imagen": "salida/amarillo_airbus.jpg"
+},
+{
+"fecha": "2027-01-02T15:30:00-05:00",
+"imagen": "salida/combo_todas.jpg"
+},
+{
+"fecha": "2027-01-02T18:30:00-05:00",
+"imagen": "salida/plano_f16.jpg"
+},
+{
+"fecha": "2027-01-03T11:30:00-05:00",
+"imagen": "salida/ficha_costillas.jpg"
+},
+{
 "fecha": "2027-01-03T15:30:00-05:00",
-"imagen": "salida/verde_airbus.jpg"
+"imagen": "salida/combo_boeing.jpg"
 },
 {
 "fecha": "2027-01-03T18:30:00-05:00",
-"imagen": "salida/combo_todas.jpg"
+"imagen": "salida/amarillo_pilatus_b.jpg"
 },
 {
 "fecha": "2027-01-06T11:30:00-05:00",
@@ -65,115 +101,115 @@
 },
 {
 "fecha": "2027-01-06T15:30:00-05:00",
-"imagen": "salida/combo_legacy.jpg"
+"imagen": "salida/amarillo_legacy.jpg"
 },
 {
 "fecha": "2027-01-06T18:30:00-05:00",
-"imagen": "salida/amarillo_f16_b.jpg"
+"imagen": "salida/verde_empanadas.jpg"
 },
 {
 "fecha": "2027-01-07T11:30:00-05:00",
-"imagen": "salida/combo_pilatus_b.jpg"
+"imagen": "salida/combo_aerosanduche.jpg"
 },
 {
 "fecha": "2027-01-07T15:30:00-05:00",
-"imagen": "salida/verde_soda.jpg"
-},
-{
-"fecha": "2027-01-07T18:30:00-05:00",
-"imagen": "salida/plano_airbus.jpg"
-},
-{
-"fecha": "2027-01-08T11:30:00-05:00",
-"imagen": "salida/combo_boeing.jpg"
-},
-{
-"fecha": "2027-01-08T15:30:00-05:00",
-"imagen": "salida/ficha_f16.jpg"
-},
-{
-"fecha": "2027-01-08T18:30:00-05:00",
-"imagen": "salida/verde_punta.jpg"
-},
-{
-"fecha": "2027-01-09T11:30:00-05:00",
-"imagen": "salida/combo_pilatus.jpg"
-},
-{
-"fecha": "2027-01-09T15:30:00-05:00",
-"imagen": "salida/verde_hercules.jpg"
-},
-{
-"fecha": "2027-01-09T18:30:00-05:00",
-"imagen": "salida/amarillo_legacy_b.jpg"
-},
-{
-"fecha": "2027-01-10T11:30:00-05:00",
 "imagen": "salida/ficha_airbus.jpg"
 },
 {
+"fecha": "2027-01-07T18:30:00-05:00",
+"imagen": "salida/verde_pilatus.jpg"
+},
+{
+"fecha": "2027-01-08T11:30:00-05:00",
+"imagen": "salida/plano_cta.jpg"
+},
+{
+"fecha": "2027-01-08T15:30:00-05:00",
+"imagen": "salida/amarillo_boeing_b.jpg"
+},
+{
+"fecha": "2027-01-08T18:30:00-05:00",
+"imagen": "salida/ficha_combo.jpg"
+},
+{
+"fecha": "2027-01-09T11:30:00-05:00",
+"imagen": "salida/combo_f16.jpg"
+},
+{
+"fecha": "2027-01-09T15:30:00-05:00",
+"imagen": "salida/amarillo_airbus3.jpg"
+},
+{
+"fecha": "2027-01-09T18:30:00-05:00",
+"imagen": "salida/ficha_choripan.jpg"
+},
+{
+"fecha": "2027-01-10T11:30:00-05:00",
+"imagen": "salida/combo_pilatus_b.jpg"
+},
+{
 "fecha": "2027-01-10T15:30:00-05:00",
-"imagen": "salida/amarillo_boeing.jpg"
+"imagen": "salida/verde_torre.jpg"
 },
 {
 "fecha": "2027-01-10T18:30:00-05:00",
-"imagen": "salida/verde_canelazo.jpg"
+"imagen": "salida/amarillo_legacy_b.jpg"
 },
 {
 "fecha": "2027-01-11T11:30:00-05:00",
-"imagen": "salida/combo_cta.jpg"
+"imagen": "salida/combo_airbus_b.jpg"
 },
 {
 "fecha": "2027-01-11T15:30:00-05:00",
-"imagen": "salida/ficha_pilatus.jpg"
+"imagen": "salida/amarillo_cta.jpg"
 },
 {
 "fecha": "2027-01-11T18:30:00-05:00",
-"imagen": "salida/verde_combo.jpg"
+"imagen": "salida/ficha_canelazo.jpg"
 },
 {
 "fecha": "2027-01-14T11:30:00-05:00",
-"imagen": "salida/ficha_legacy.jpg"
-},
-{
-"fecha": "2027-01-14T15:30:00-05:00",
 "imagen": "salida/verde_sanduche_pollo.jpg"
 },
 {
+"fecha": "2027-01-14T15:30:00-05:00",
+"imagen": "salida/amarillo_f16.jpg"
+},
+{
 "fecha": "2027-01-14T18:30:00-05:00",
-"imagen": "salida/combo_airbus.jpg"
+"imagen": "salida/combo_boeing_b.jpg"
 },
 {
 "fecha": "2027-01-15T11:30:00-05:00",
-"imagen": "salida/ficha_torre.jpg"
+"imagen": "salida/verde_hercules.jpg"
 },
 {
 "fecha": "2027-01-15T15:30:00-05:00",
-"imagen": "salida/amarillo_pilatus.jpg"
-},
-{
-"fecha": "2027-01-15T18:30:00-05:00",
-"imagen": "salida/combo_f16_b.jpg"
-},
-{
-"fecha": "2027-01-16T11:30:00-05:00",
-"imagen": "salida/verde_costillas.jpg"
-},
-{
-"fecha": "2027-01-16T15:30:00-05:00",
-"imagen": "salida/ficha_airbus_b.jpg"
-},
-{
-"fecha": "2027-01-16T18:30:00-05:00",
 "imagen": "salida/amarillo_cta_b.jpg"
 },
 {
+"fecha": "2027-01-15T18:30:00-05:00",
+"imagen": "salida/ficha_empanadas.jpg"
+},
+{
+"fecha": "2027-01-16T11:30:00-05:00",
+"imagen": "salida/amarillo_airbus2.jpg"
+},
+{
+"fecha": "2027-01-16T15:30:00-05:00",
+"imagen": "salida/combo_legacy_b.jpg"
+},
+{
+"fecha": "2027-01-16T18:30:00-05:00",
+"imagen": "salida/verde_combo.jpg"
+},
+{
 "fecha": "2027-01-17T11:30:00-05:00",
-"imagen": "salida/combo_sanduche_pollo.jpg"
+"imagen": "salida/amarillo_f16_b.jpg"
 },
 {
 "fecha": "2027-01-17T15:30:00-05:00",
-"imagen": "salida/amarillo_f16.jpg"
+"imagen": "salida/verde_choripan.jpg"
 },
 {
 "fecha": "2027-01-17T18:30:00-05:00",
@@ -181,227 +217,227 @@
 },
 {
 "fecha": "2027-01-20T11:30:00-05:00",
-"imagen": "salida/verde_legacy.jpg"
+"imagen": "salida/verde_costillas.jpg"
 },
 {
 "fecha": "2027-01-20T15:30:00-05:00",
-"imagen": "salida/plano_pilatus.jpg"
-},
-{
-"fecha": "2027-01-20T18:30:00-05:00",
-"imagen": "salida/ficha_canelazo.jpg"
-},
-{
-"fecha": "2027-01-21T11:30:00-05:00",
-"imagen": "salida/verde_cta.jpg"
-},
-{
-"fecha": "2027-01-21T15:30:00-05:00",
-"imagen": "salida/amarillo_airbus2.jpg"
-},
-{
-"fecha": "2027-01-21T18:30:00-05:00",
-"imagen": "salida/ficha_costillas.jpg"
-},
-{
-"fecha": "2027-01-22T11:30:00-05:00",
-"imagen": "salida/combo_aerosanduche.jpg"
-},
-{
-"fecha": "2027-01-22T15:30:00-05:00",
-"imagen": "salida/amarillo_pilatus_b.jpg"
-},
-{
-"fecha": "2027-01-22T18:30:00-05:00",
-"imagen": "salida/plano_boeing.jpg"
-},
-{
-"fecha": "2027-01-23T11:30:00-05:00",
-"imagen": "salida/verde_choripan.jpg"
-},
-{
-"fecha": "2027-01-23T15:30:00-05:00",
-"imagen": "salida/combo_legacy_b.jpg"
-},
-{
-"fecha": "2027-01-23T18:30:00-05:00",
-"imagen": "salida/ficha_cta_b.jpg"
-},
-{
-"fecha": "2027-01-24T11:30:00-05:00",
-"imagen": "salida/combo_airbus_b.jpg"
-},
-{
-"fecha": "2027-01-24T15:30:00-05:00",
-"imagen": "salida/ficha_combo.jpg"
-},
-{
-"fecha": "2027-01-24T18:30:00-05:00",
-"imagen": "salida/verde_f16.jpg"
-},
-{
-"fecha": "2027-01-27T11:30:00-05:00",
-"imagen": "salida/ficha_empanadas.jpg"
-},
-{
-"fecha": "2027-01-27T15:30:00-05:00",
-"imagen": "salida/plano_legacy.jpg"
-},
-{
-"fecha": "2027-01-27T18:30:00-05:00",
-"imagen": "salida/verde_boeing.jpg"
-},
-{
-"fecha": "2027-01-28T11:30:00-05:00",
-"imagen": "salida/amarillo_cta.jpg"
-},
-{
-"fecha": "2027-01-28T15:30:00-05:00",
-"imagen": "salida/ficha_choripan.jpg"
-},
-{
-"fecha": "2027-01-28T18:30:00-05:00",
-"imagen": "salida/combo_f16.jpg"
-},
-{
-"fecha": "2027-01-29T11:30:00-05:00",
-"imagen": "salida/amarillo_airbus.jpg"
-},
-{
-"fecha": "2027-01-29T15:30:00-05:00",
-"imagen": "salida/ficha_hercules.jpg"
-},
-{
-"fecha": "2027-01-29T18:30:00-05:00",
-"imagen": "salida/verde_torre.jpg"
-},
-{
-"fecha": "2027-01-30T11:30:00-05:00",
-"imagen": "salida/combo_boeing_b.jpg"
-},
-{
-"fecha": "2027-01-30T15:30:00-05:00",
-"imagen": "salida/plano_cta.jpg"
-},
-{
-"fecha": "2027-01-30T18:30:00-05:00",
-"imagen": "salida/ficha_sanduche_pollo.jpg"
-},
-{
-"fecha": "2027-01-31T11:30:00-05:00",
-"imagen": "salida/plano_f16.jpg"
-},
-{
-"fecha": "2027-01-31T15:30:00-05:00",
-"imagen": "salida/ficha_soda.jpg"
-},
-{
-"fecha": "2027-01-31T18:30:00-05:00",
-"imagen": "salida/verde_pilatus.jpg"
-},
-{
-"fecha": "2027-02-03T11:30:00-05:00",
-"imagen": "salida/combo_todas.jpg"
-},
-{
-"fecha": "2027-02-03T15:30:00-05:00",
-"imagen": "salida/amarillo_boeing_b.jpg"
-},
-{
-"fecha": "2027-02-03T18:30:00-05:00",
-"imagen": "salida/verde_airbus.jpg"
-},
-{
-"fecha": "2027-02-04T11:30:00-05:00",
-"imagen": "salida/amarillo_f16_b.jpg"
-},
-{
-"fecha": "2027-02-04T15:30:00-05:00",
-"imagen": "salida/ficha_hercules_b.jpg"
-},
-{
-"fecha": "2027-02-04T18:30:00-05:00",
-"imagen": "salida/combo_legacy.jpg"
-},
-{
-"fecha": "2027-02-05T11:30:00-05:00",
-"imagen": "salida/verde_soda.jpg"
-},
-{
-"fecha": "2027-02-05T15:30:00-05:00",
 "imagen": "salida/plano_airbus.jpg"
 },
 {
-"fecha": "2027-02-05T18:30:00-05:00",
-"imagen": "salida/combo_pilatus_b.jpg"
-},
-{
-"fecha": "2027-02-06T11:30:00-05:00",
-"imagen": "salida/ficha_f16.jpg"
-},
-{
-"fecha": "2027-02-06T15:30:00-05:00",
-"imagen": "salida/verde_punta.jpg"
-},
-{
-"fecha": "2027-02-06T18:30:00-05:00",
-"imagen": "salida/amarillo_legacy.jpg"
-},
-{
-"fecha": "2027-02-07T11:30:00-05:00",
-"imagen": "salida/verde_hercules.jpg"
-},
-{
-"fecha": "2027-02-07T15:30:00-05:00",
-"imagen": "salida/ficha_cta.jpg"
-},
-{
-"fecha": "2027-02-07T18:30:00-05:00",
-"imagen": "salida/combo_boeing.jpg"
-},
-{
-"fecha": "2027-02-10T11:30:00-05:00",
-"imagen": "salida/verde_combo.jpg"
-},
-{
-"fecha": "2027-02-10T15:30:00-05:00",
-"imagen": "salida/combo_pilatus.jpg"
-},
-{
-"fecha": "2027-02-10T18:30:00-05:00",
-"imagen": "salida/ficha_airbus.jpg"
-},
-{
-"fecha": "2027-02-11T11:30:00-05:00",
-"imagen": "salida/amarillo_legacy_b.jpg"
-},
-{
-"fecha": "2027-02-11T15:30:00-05:00",
-"imagen": "salida/ficha_punta.jpg"
-},
-{
-"fecha": "2027-02-11T18:30:00-05:00",
+"fecha": "2027-01-20T18:30:00-05:00",
 "imagen": "salida/combo_cta.jpg"
 },
 {
-"fecha": "2027-02-12T11:30:00-05:00",
+"fecha": "2027-01-21T11:30:00-05:00",
 "imagen": "salida/ficha_pilatus.jpg"
 },
 {
-"fecha": "2027-02-12T15:30:00-05:00",
-"imagen": "salida/verde_empanadas.jpg"
+"fecha": "2027-01-21T15:30:00-05:00",
+"imagen": "salida/combo_general.jpg"
 },
 {
-"fecha": "2027-02-12T18:30:00-05:00",
-"imagen": "salida/amarillo_boeing.jpg"
+"fecha": "2027-01-21T18:30:00-05:00",
+"imagen": "salida/verde_boeing.jpg"
 },
 {
-"fecha": "2027-02-13T11:30:00-05:00",
+"fecha": "2027-01-22T11:30:00-05:00",
+"imagen": "salida/combo_legacy.jpg"
+},
+{
+"fecha": "2027-01-22T15:30:00-05:00",
+"imagen": "salida/verde_soda.jpg"
+},
+{
+"fecha": "2027-01-22T18:30:00-05:00",
+"imagen": "salida/ficha_cta_b.jpg"
+},
+{
+"fecha": "2027-01-23T11:30:00-05:00",
+"imagen": "salida/verde_airbus.jpg"
+},
+{
+"fecha": "2027-01-23T15:30:00-05:00",
+"imagen": "salida/combo_sanduche_pollo.jpg"
+},
+{
+"fecha": "2027-01-23T18:30:00-05:00",
+"imagen": "salida/ficha_f16.jpg"
+},
+{
+"fecha": "2027-01-24T11:30:00-05:00",
+"imagen": "salida/amarillo_todas.jpg"
+},
+{
+"fecha": "2027-01-24T15:30:00-05:00",
+"imagen": "salida/ficha_cta.jpg"
+},
+{
+"fecha": "2027-01-24T18:30:00-05:00",
+"imagen": "salida/plano_pilatus.jpg"
+},
+{
+"fecha": "2027-01-27T11:30:00-05:00",
+"imagen": "salida/verde_f16.jpg"
+},
+{
+"fecha": "2027-01-27T15:30:00-05:00",
+"imagen": "salida/plano_boeing.jpg"
+},
+{
+"fecha": "2027-01-27T18:30:00-05:00",
+"imagen": "salida/ficha_hercules.jpg"
+},
+{
+"fecha": "2027-01-28T11:30:00-05:00",
+"imagen": "salida/amarillo_pilatus.jpg"
+},
+{
+"fecha": "2027-01-28T15:30:00-05:00",
 "imagen": "salida/ficha_airbus_b.jpg"
 },
 {
-"fecha": "2027-02-13T15:30:00-05:00",
+"fecha": "2027-01-28T18:30:00-05:00",
+"imagen": "salida/verde_punta.jpg"
+},
+{
+"fecha": "2027-01-29T11:30:00-05:00",
+"imagen": "salida/ficha_sanduche_pollo.jpg"
+},
+{
+"fecha": "2027-01-29T15:30:00-05:00",
 "imagen": "salida/combo_f16_b.jpg"
+},
+{
+"fecha": "2027-01-29T18:30:00-05:00",
+"imagen": "salida/plano_legacy.jpg"
+},
+{
+"fecha": "2027-01-30T11:30:00-05:00",
+"imagen": "salida/verde_todas.jpg"
+},
+{
+"fecha": "2027-01-30T15:30:00-05:00",
+"imagen": "salida/combo_pilatus.jpg"
+},
+{
+"fecha": "2027-01-30T18:30:00-05:00",
+"imagen": "salida/amarillo_boeing.jpg"
+},
+{
+"fecha": "2027-01-31T11:30:00-05:00",
+"imagen": "salida/combo_cta_b.jpg"
+},
+{
+"fecha": "2027-01-31T15:30:00-05:00",
+"imagen": "salida/ficha_punta.jpg"
+},
+{
+"fecha": "2027-01-31T18:30:00-05:00",
+"imagen": "salida/verde_legacy.jpg"
+},
+{
+"fecha": "2027-02-03T11:30:00-05:00",
+"imagen": "salida/plano_f16.jpg"
+},
+{
+"fecha": "2027-02-03T15:30:00-05:00",
+"imagen": "salida/amarillo_pilatus_b.jpg"
+},
+{
+"fecha": "2027-02-03T18:30:00-05:00",
+"imagen": "salida/ficha_costillas.jpg"
+},
+{
+"fecha": "2027-02-04T11:30:00-05:00",
+"imagen": "salida/combo_boeing.jpg"
+},
+{
+"fecha": "2027-02-04T15:30:00-05:00",
+"imagen": "salida/amarillo_airbus.jpg"
+},
+{
+"fecha": "2027-02-04T18:30:00-05:00",
+"imagen": "salida/ficha_hercules_b.jpg"
+},
+{
+"fecha": "2027-02-05T11:30:00-05:00",
+"imagen": "salida/amarillo_legacy.jpg"
+},
+{
+"fecha": "2027-02-05T15:30:00-05:00",
+"imagen": "salida/verde_cta.jpg"
+},
+{
+"fecha": "2027-02-05T18:30:00-05:00",
+"imagen": "salida/combo_todas.jpg"
+},
+{
+"fecha": "2027-02-06T11:30:00-05:00",
+"imagen": "salida/ficha_soda.jpg"
+},
+{
+"fecha": "2027-02-06T15:30:00-05:00",
+"imagen": "salida/verde_pilatus.jpg"
+},
+{
+"fecha": "2027-02-06T18:30:00-05:00",
+"imagen": "salida/combo_airbus.jpg"
+},
+{
+"fecha": "2027-02-07T11:30:00-05:00",
+"imagen": "salida/verde_empanadas.jpg"
+},
+{
+"fecha": "2027-02-07T15:30:00-05:00",
+"imagen": "salida/plano_cta.jpg"
+},
+{
+"fecha": "2027-02-07T18:30:00-05:00",
+"imagen": "salida/ficha_legacy.jpg"
+},
+{
+"fecha": "2027-02-10T11:30:00-05:00",
+"imagen": "salida/amarillo_airbus3.jpg"
+},
+{
+"fecha": "2027-02-10T15:30:00-05:00",
+"imagen": "salida/combo_aerosanduche.jpg"
+},
+{
+"fecha": "2027-02-10T18:30:00-05:00",
+"imagen": "salida/ficha_canelazo.jpg"
+},
+{
+"fecha": "2027-02-11T11:30:00-05:00",
+"imagen": "salida/amarillo_boeing_b.jpg"
+},
+{
+"fecha": "2027-02-11T15:30:00-05:00",
+"imagen": "salida/ficha_combo.jpg"
+},
+{
+"fecha": "2027-02-11T18:30:00-05:00",
+"imagen": "salida/combo_f16.jpg"
+},
+{
+"fecha": "2027-02-12T11:30:00-05:00",
+"imagen": "salida/verde_torre.jpg"
+},
+{
+"fecha": "2027-02-12T15:30:00-05:00",
+"imagen": "salida/amarillo_legacy_b.jpg"
+},
+{
+"fecha": "2027-02-12T18:30:00-05:00",
+"imagen": "salida/ficha_airbus.jpg"
+},
+{
+"fecha": "2027-02-13T11:30:00-05:00",
+"imagen": "salida/amarillo_cta.jpg"
+},
+{
+"fecha": "2027-02-13T15:30:00-05:00",
+"imagen": "salida/combo_boeing_b.jpg"
 },
 {
 "fecha": "2027-02-13T18:30:00-05:00",
@@ -409,134 +445,134 @@
 },
 {
 "fecha": "2027-02-14T11:30:00-05:00",
-"imagen": "salida/amarillo_cta_b.jpg"
+"imagen": "salida/ficha_choripan.jpg"
 },
 {
 "fecha": "2027-02-14T15:30:00-05:00",
-"imagen": "salida/ficha_legacy.jpg"
-},
-{
-"fecha": "2027-02-14T18:30:00-05:00",
-"imagen": "salida/verde_costillas.jpg"
-},
-{
-"fecha": "2027-02-17T11:30:00-05:00",
-"imagen": "salida/combo_airbus.jpg"
-},
-{
-"fecha": "2027-02-17T15:30:00-05:00",
-"imagen": "salida/ficha_torre.jpg"
-},
-{
-"fecha": "2027-02-17T18:30:00-05:00",
-"imagen": "salida/amarillo_pilatus.jpg"
-},
-{
-"fecha": "2027-02-18T11:30:00-05:00",
-"imagen": "salida/ficha_boeing.jpg"
-},
-{
-"fecha": "2027-02-18T15:30:00-05:00",
-"imagen": "salida/combo_sanduche_pollo.jpg"
-},
-{
-"fecha": "2027-02-18T18:30:00-05:00",
-"imagen": "salida/verde_legacy.jpg"
-},
-{
-"fecha": "2027-02-19T11:30:00-05:00",
 "imagen": "salida/amarillo_airbus2.jpg"
 },
 {
-"fecha": "2027-02-19T15:30:00-05:00",
-"imagen": "salida/verde_cta.jpg"
-},
-{
-"fecha": "2027-02-19T18:30:00-05:00",
-"imagen": "salida/ficha_canelazo.jpg"
-},
-{
-"fecha": "2027-02-20T11:30:00-05:00",
-"imagen": "salida/amarillo_f16.jpg"
-},
-{
-"fecha": "2027-02-20T15:30:00-05:00",
-"imagen": "salida/ficha_costillas.jpg"
-},
-{
-"fecha": "2027-02-20T18:30:00-05:00",
-"imagen": "salida/plano_pilatus.jpg"
-},
-{
-"fecha": "2027-02-21T11:30:00-05:00",
-"imagen": "salida/combo_general.jpg"
-},
-{
-"fecha": "2027-02-21T15:30:00-05:00",
-"imagen": "salida/ficha_cta_b.jpg"
-},
-{
-"fecha": "2027-02-21T18:30:00-05:00",
-"imagen": "salida/verde_sanduche_pollo.jpg"
-},
-{
-"fecha": "2027-02-24T11:30:00-05:00",
-"imagen": "salida/plano_boeing.jpg"
-},
-{
-"fecha": "2027-02-24T15:30:00-05:00",
-"imagen": "salida/verde_choripan.jpg"
-},
-{
-"fecha": "2027-02-24T18:30:00-05:00",
+"fecha": "2027-02-14T18:30:00-05:00",
 "imagen": "salida/combo_legacy_b.jpg"
 },
 {
-"fecha": "2027-02-25T11:30:00-05:00",
-"imagen": "salida/amarillo_pilatus_b.jpg"
+"fecha": "2027-02-17T11:30:00-05:00",
+"imagen": "salida/amarillo_f16.jpg"
 },
 {
-"fecha": "2027-02-25T15:30:00-05:00",
-"imagen": "salida/ficha_empanadas.jpg"
+"fecha": "2027-02-17T15:30:00-05:00",
+"imagen": "salida/ficha_boeing.jpg"
 },
 {
-"fecha": "2027-02-25T18:30:00-05:00",
-"imagen": "salida/combo_airbus_b.jpg"
+"fecha": "2027-02-17T18:30:00-05:00",
+"imagen": "salida/verde_sanduche_pollo.jpg"
 },
 {
-"fecha": "2027-02-26T11:30:00-05:00",
-"imagen": "salida/verde_f16.jpg"
+"fecha": "2027-02-18T11:30:00-05:00",
+"imagen": "salida/combo_cta.jpg"
 },
 {
-"fecha": "2027-02-26T15:30:00-05:00",
-"imagen": "salida/amarillo_cta.jpg"
+"fecha": "2027-02-18T15:30:00-05:00",
+"imagen": "salida/verde_costillas.jpg"
 },
 {
-"fecha": "2027-02-26T18:30:00-05:00",
-"imagen": "salida/ficha_combo.jpg"
+"fecha": "2027-02-18T18:30:00-05:00",
+"imagen": "salida/ficha_torre.jpg"
 },
 {
-"fecha": "2027-02-27T11:30:00-05:00",
-"imagen": "salida/plano_legacy.jpg"
+"fecha": "2027-02-19T11:30:00-05:00",
+"imagen": "salida/verde_choripan.jpg"
 },
 {
-"fecha": "2027-02-27T15:30:00-05:00",
-"imagen": "salida/combo_aerosanduche.jpg"
+"fecha": "2027-02-19T15:30:00-05:00",
+"imagen": "salida/combo_pilatus_b.jpg"
 },
 {
-"fecha": "2027-02-27T18:30:00-05:00",
-"imagen": "salida/ficha_hercules.jpg"
+"fecha": "2027-02-19T18:30:00-05:00",
+"imagen": "salida/plano_airbus.jpg"
 },
 {
-"fecha": "2027-02-28T11:30:00-05:00",
+"fecha": "2027-02-20T11:30:00-05:00",
+"imagen": "salida/ficha_cta_b.jpg"
+},
+{
+"fecha": "2027-02-20T15:30:00-05:00",
+"imagen": "salida/verde_hercules.jpg"
+},
+{
+"fecha": "2027-02-20T18:30:00-05:00",
+"imagen": "salida/combo_general.jpg"
+},
+{
+"fecha": "2027-02-21T11:30:00-05:00",
+"imagen": "salida/ficha_f16.jpg"
+},
+{
+"fecha": "2027-02-21T15:30:00-05:00",
 "imagen": "salida/verde_boeing.jpg"
 },
 {
+"fecha": "2027-02-21T18:30:00-05:00",
+"imagen": "salida/combo_sanduche_pollo.jpg"
+},
+{
+"fecha": "2027-02-24T11:30:00-05:00",
+"imagen": "salida/ficha_empanadas.jpg"
+},
+{
+"fecha": "2027-02-24T15:30:00-05:00",
+"imagen": "salida/verde_airbus.jpg"
+},
+{
+"fecha": "2027-02-24T18:30:00-05:00",
+"imagen": "salida/combo_legacy.jpg"
+},
+{
+"fecha": "2027-02-25T11:30:00-05:00",
+"imagen": "salida/plano_boeing.jpg"
+},
+{
+"fecha": "2027-02-25T15:30:00-05:00",
+"imagen": "salida/ficha_hercules.jpg"
+},
+{
+"fecha": "2027-02-25T18:30:00-05:00",
+"imagen": "salida/amarillo_cta_b.jpg"
+},
+{
+"fecha": "2027-02-26T11:30:00-05:00",
+"imagen": "salida/verde_punta.jpg"
+},
+{
+"fecha": "2027-02-26T15:30:00-05:00",
+"imagen": "salida/amarillo_f16_b.jpg"
+},
+{
+"fecha": "2027-02-26T18:30:00-05:00",
+"imagen": "salida/combo_airbus_b.jpg"
+},
+{
+"fecha": "2027-02-27T11:30:00-05:00",
+"imagen": "salida/verde_soda.jpg"
+},
+{
+"fecha": "2027-02-27T15:30:00-05:00",
+"imagen": "salida/plano_legacy.jpg"
+},
+{
+"fecha": "2027-02-27T18:30:00-05:00",
+"imagen": "salida/ficha_cta.jpg"
+},
+{
+"fecha": "2027-02-28T11:30:00-05:00",
+"imagen": "salida/verde_combo.jpg"
+},
+{
 "fecha": "2027-02-28T15:30:00-05:00",
-"imagen": "salida/combo_f16.jpg"
+"imagen": "salida/amarillo_boeing.jpg"
 },
 {
 "fecha": "2027-02-28T18:30:00-05:00",
-"imagen": "salida/ficha_choripan.jpg"
+"imagen": "salida/ficha_pilatus.jpg"
 }
 ]

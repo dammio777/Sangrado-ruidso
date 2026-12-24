@@ -8,7 +8,7 @@ def w(o):
     elif isinstance(o,list): [w(v) for v in o]
 w(J); K={'airbus':'airbus380','atr':'atr45','f16':'f16','cta':'cta','pilatus':'pilatus','boeing':'boeing737','legacy':'legacy'}
 K={k:next((c for c in C if c.startswith(v[:4])),None) for k,v in K.items()}
-K.update({'airbus2':K['airbus'],**{k+'_b':K[k] for k in('airbus','f16','cta','pilatus','boeing','legacy')}})
+K.update({'airbus2':K['airbus'],'airbus3':K['airbus'],**{k+'_b':K[k] for k in('airbus','f16','cta','pilatus','boeing','legacy')}})
 K.update(torre=next(c for c in C if 'torre' in c),hercules=next(c for c in C if 'herc' in c),gavilan=next(c for c in C if 'gavi' in c),choripan='choripan',punta='punta',costillas='costillas',hercules_b=next(c for c in C if 'herc' in c),empanadas='empanadas',soda='soda',canelazo='canelazo')
 t=open(b+'/platos.js').read(); mal=0; n=0
 print({k:(v,C[v]) for k,v in K.items() if v}); print({k:v for k,v in C.items() if 'pollo' in k or 'jugo' in k or 'vino' in k})
