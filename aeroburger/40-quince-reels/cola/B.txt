@@ -5,4 +5,5 @@ e02_garra 336 384 v1
 e03_tablero 288 336 v1
 e03_tablero 336 384 v1
 e03_tablero 384 396 v1
+e06_vidrio 144 192 v1
 FIN

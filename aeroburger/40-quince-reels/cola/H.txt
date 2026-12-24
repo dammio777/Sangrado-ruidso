@@ -4,4 +4,6 @@ e03_tablero 96 144 v1
 e03_tablero 144 192 v1
 e03_tablero 192 240 v1
 e03_tablero 240 288 v1
+e08_cubos 192 240 v1
+e08_cubos 240 288 v1
 FIN
