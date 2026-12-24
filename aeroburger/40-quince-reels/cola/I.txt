@@ -4,5 +4,4 @@ e08_cubos 96 144 v1
 e08_cubos 144 192 v1
 e08_cubos 192 240 v1
 e08_cubos 240 288 v1
-e08_cubos 288 336 v1
-e08_cubos 336 384 v1
+FIN

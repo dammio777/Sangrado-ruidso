@@ -4,3 +4,6 @@ e01_bolita 288 336 v1
 e01_bolita 336 384 v1
 e10_ovni 192 240 v1
 e10_ovni 240 288 v1
+e06_vidrio 192 240 v1
+e06_vidrio 240 288 v1
+FIN

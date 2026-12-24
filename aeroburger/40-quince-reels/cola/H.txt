@@ -4,6 +4,4 @@ e03_tablero 96 144 v1
 e03_tablero 144 192 v1
 e03_tablero 192 240 v1
 e03_tablero 240 288 v1
-e03_tablero 288 336 v1
-e03_tablero 336 384 v1
-e03_tablero 384 396 v1
+FIN

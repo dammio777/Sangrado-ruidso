@@ -81,8 +81,8 @@ def tau(t):
     d=max(0,t-T3); return .05*min(1,d/.05)+(.13*max(0,min(d,2.6)-.05))+max(0,d-2.6)*.13+ .5*max(0,d-2.2)**2*.62
 def cuadro(t):
     for a,b in zip(K,K[1:]):
-        if a[0]<=t<=b[0]:
-            u=(t-a[0])/(b[0]-a[0]); u=u**2.6 if b[1]==0 and a[1]<-50 else s5(0,1,u); g=mix(a[1],b[1],u); s=mix(a[2],b[2],u); break
+        if a[0]<=max(0,t)<=b[0]: # el desenfoque pide un cuadro antes del cero
+            u=(max(0,t)-a[0])/(b[0]-a[0]); u=u**2.6 if b[1]==0 and a[1]<-50 else s5(0,1,u); g=mix(a[1],b[1],u); s=mix(a[2],b[2],u); break
     if 5.3<t<6.78: g+=.7*sin(t*31)*ss(5.6,6.6,t)
     MZ.rotation_quaternion=M.Rotation(R(g),4,EJ).to_quaternion(); en=1-eo(0,.55,t); MZ.location=PV+V((3.2,-2.5,-3.))*en+V((5,-4,-5))*s
     roto=t>=T3; VID.location=(0,0,(ZA+ZB_)/2) if not roto else (0,0,-60); G1.location=(0,0,0) if T1<=t<T2 else (0,0,-60); G2.location=(0,0,0) if T2<=t<T3 else (0,0,-60)
