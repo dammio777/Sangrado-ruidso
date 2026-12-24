@@ -47,7 +47,7 @@ def pinos_ms(MH, cuantos=3, claro='#6fae5a', oscuro='#1f5a3a'):
             u = i / (H - 1); z = .34 + 1.80 * u ** .94; R = (.66 * (1 - u) ** .85 + .07) * r.uniform(.94, 1.07); n = int(30 - 17 * u)
             for j in range(n):
                 a = j / n * TAU + i * .9 + r.uniform(-.08, .08); l = R * r.uniform(.84, 1.12); V, F = petalo(l, .062 + .03 * (1 - u), -.18 - .12 * (1 - u), -.55, 4, 3); q = np.clip(np.hypot(V[:, 0], V[:, 1]) / (R + 1e-6), 0, 1.1)[:, None] ** 1.5; c = (A * (1 - q) + B * q) * r.uniform(.80, 1.18); J.mas(V, F, c, M((0, 0, z + .20 * (1 - u) + .08), (r.uniform(-.2, .2), 0, a)))
-        V, F = petalo(.22, .03, 0, 0, 3, 3); [J.mas(V, F, B, M((0, 0, 2.12), (0, -1.35, a))) for a in (0, 2.1, 4.2)]; ms.append(J.cerrar('pino%d' % v, MH, liso=True))
+        V, F = torno([(0, 0), (.055, 0), (.030, .10), (0, .26)], 8); J.mas(V, F, B, M((0, 0, 2.10))); ms.append(J.cerrar('pino%d' % v, MH, liso=True))
     return ms
 def arboles_ms(MH, pal=(('#3f7d3a', '#8fc75a'), ('#5a8a34', '#c3d86a'), ('#2f6f45', '#74b56a')), hojas=620):
     ms = []
