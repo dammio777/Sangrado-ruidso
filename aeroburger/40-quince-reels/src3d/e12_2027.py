@@ -2,7 +2,7 @@
 from base import *
 import random
 DUR=16.; N=16; MUEVE=[]; AJ=dict(um=.05); OBT=.35
-GIRA,CAE,SALE,BAJA=3.45,4.15,10.0,10.75; AL=2.72; X=1.32
+GIRA,CAE,SALE,BAJA=3.45,4.15,10.0,10.75; AL=2.72; X=1.36
 rg=random.Random(8)
 def fondo_local(z=5.2,d=9,w=17,f=.62):
     """el salón real, desenfocado, detrás de la mesa"""
@@ -15,7 +15,7 @@ def arma():
     for n,t,x,z,m in (('a','2',-X,1,oro),('b','0',X,1,oro),('c','2',-X,0,oro),('d6','6',X,0,oro),('d7','7',X,0,mg)):
         o=texto(t,3.62,m,(0,0,0),(pi/2,0,0),'Black',.34,.05); e=vacio((x,0,z*AL+AL/2+.02)); hijo(o,e); D[n]=(e,o,z)
         bpy.context.view_layer.update(); bb=[V(q) for q in o.bound_box]; o.location=(-(min(q.x for q in bb)+max(q.x for q in bb))/2,0,-(min(q.y for q in bb)+max(q.y for q in bb))/2)
-    HB=foto(R35+'hamburguesa.png',2.95,(X,-.1,AL),1.); global SO; SO=caja((0,.1,.42),(.62,.16,.7),mat((.02,.02,.02),.5),.1); fantasma(SO)
+    HB=foto(R34+'airbus.png',3.35,(X,-.1,AL),1.); global SO; SO=caja((0,.1,.42),(.62,.16,.7),mat((.02,.02,.02),.5),.1); fantasma(SO)
     # confeti
     CO=[mat(c,.35,Coat_Weight=.4) for c in ((1,.68,.12),(.85,.04,.25),(.95,.95,.92),(.10,.62,.36),(.10,.42,.9))]; CONF=[]
     for k in range(150):
@@ -42,7 +42,7 @@ def cuadro(t):
     if t>SALE: u=s5(SALE+.15,BAJA,t); x=mix(X,0,u); z=mix(AL,0,ei(SALE+.25,BAJA,t,2))+.9*sin(pi*q01((t-SALE)/(BAJA-SALE)))*(1 if t<BAJA else 0); e=mix(1,1.52,u); HB.scale=(e,e,e)
     if t>BAJA: k=t-BAJA; z=.20*abs(sin(k*9))*exp(-6*k); q=.05*exp(-8*k)*cos(k*28); HB.scale=(e*(1+q),e,e*(1-q))
     HB.location=(x,-.1,z); HB.rotation_euler=(pi/2,.10*sin(t*3)*(1-q01((t-CAE)*4)) if t<CAE+.3 else 0,0); HB.hide_render=t<CAE-.56
-    w=2.95*e; SO.location=(x,.12,z+w*.40); SO.scale=(w*1.15,3,w*1.05); SO.hide_render=HB.hide_render
+    w=3.35*e; SO.location=(x,.12,z+w*.34); SO.scale=(w*1.12,3,w*.86); SO.hide_render=HB.hide_render
     for o,p,v,g,vi,f in CONF:
         u=t-CAE; o.hide_render=u<0
         if u<0: continue
