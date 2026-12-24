@@ -2,7 +2,7 @@
 RENDERS=carpeta con <escena>_v1_<ini>_<fin>.mp4 ; PREVIA=carpeta con cuadros sueltos de prueba (se usa si falta el tramo)."""
 from comun import *; import glob,re
 INK=(18,18,22); _ab={}
-VERS={'e02_garra':2,'e03_tablero':2,'e08_cubos':2}                       # versión buena de cada escena (las demás, v1)
+VERS={'e02_garra':2,'e06_vidrio':2,'e03_tablero':2,'e08_cubos':2}                       # versión buena de cada escena (las demás, v1)
 def _tramos(n): return sorted((int(a),int(b),p) for p in glob.glob(f'{R3}/{n}_v{VERS.get(n,1)}_*.mp4') for a,b in [re.findall(r'_(\d{4})_(\d{4})\.mp4$',p)[0]])
 def escena(n,k):
     for a,b,p in _tramos(n):
