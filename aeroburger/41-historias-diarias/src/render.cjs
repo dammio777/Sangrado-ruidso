@@ -1,0 +1,4 @@
+// node render.cjs <carpeta> <escala> [filtro]  -> una imagen por historia
+const {chromium}=require('playwright'),path=require('path'),fs=require('fs'),[,,O='../out',K='1',f='']=process.argv;
+(async()=>{const b=await chromium.launch(),u='file://'+path.resolve(__dirname,'historias.html'),q=await b.newPage(); await q.goto(u); const ids=(await q.evaluate(()=>H.map(x=>x.id))).filter(x=>!f||new RegExp(f).test(x)); fs.mkdirSync(O,{recursive:true}); let n=0;
+ await Promise.all([0,1,2].map(async()=>{const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:+K}); p.on('pageerror',e=>console.log('ERR',e.message)); while(n<ids.length){const i=ids[n++]; await p.goto(u+'?i='+i); const r=await p.evaluate(()=>window.ready); if(r!=='ok') console.log(i,'FALTA',r); await p.screenshot({path:`${O}/${i}.jpg`,type:'jpeg',quality:93})}})); await b.close(); console.log(ids.length)})()

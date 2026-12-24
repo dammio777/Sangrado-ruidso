@@ -1,0 +1,10 @@
+@font-face{font-family:ID;font-weight:500;src:url(../assets/f/InterDisplay-Medium.otf)}@font-face{font-family:ID;font-weight:600;src:url(../assets/f/InterDisplay-SemiBold.otf)}
+@font-face{font-family:ID;font-weight:700;src:url(../assets/f/InterDisplay-Bold.otf)}@font-face{font-family:ID;font-weight:800;src:url(../assets/f/InterDisplay-ExtraBold.otf)}
+@font-face{font-family:Mono;font-weight:400;src:url(../assets/f/JetBrainsMono-Regular.ttf)}@font-face{font-family:Mono;font-weight:700;src:url(../assets/f/JetBrainsMono-Bold.ttf)}
+@font-face{font-family:Archivo;src:url(../assets/f/Archivo.ttf);font-weight:100 900;font-stretch:62% 125%}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#000}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:ID,sans-serif;color:#1b1410;-webkit-font-smoothing:antialiased}
+#s>*,.a{position:absolute}.e,.p{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg))}
+.ie{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.2em}.cen{left:0;right:0;text-align:center}
+.con{font-family:Archivo;font-stretch:62%;font-weight:850;letter-spacing:-.012em;line-height:.8;white-space:nowrap}
+.pie{left:0;right:0;top:1548px;display:flex;justify-content:center;align-items:center;gap:12px;font-weight:600;font-size:36px;line-height:1}.pie img{width:42px;height:42px}

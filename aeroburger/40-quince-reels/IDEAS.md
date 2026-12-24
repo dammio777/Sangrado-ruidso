@@ -22,27 +22,27 @@ Sin patacones ni chuzos. Nada se publica el 24 de diciembre, el 31 de diciembre 
 | 14 | El último interruptor | 5 interruptores. El último es el mejor | Cada uno prende una parte real del local | Prende el antojo | Local + 3D | Blinding Lights · The Weeknd |
 | 15 | Haz captura | Haz captura: este es tu plan | Cambia muy rápido: sale distinto cada vez | ¿Qué te salió? | Juego | La Vida Es Un Carnaval · Celia Cruz |
 
-## Calendario propuesto
+## Calendario: 2 reels por semana
 
-Los reels de las 11:00 a. m. que ya están en Metricool no se tocan.
+Hora de Bogotá. Están preparados como borradores; falta el visto bueno para programarlos.
 
-| Fecha | Hora | Reel | Por qué ese día |
-|---|---|---|---|
-| Vie 25 dic | 6 p. m. | 9 · 3 razones para subir | Al otro día es sábado y está abierto |
-| Dom 27 dic | 6 p. m. | 11 · Aterriza la Airbus 380 | El más vistoso, en pleno puente |
-| Lun 28 dic | 6 p. m. | 3 · ¿Cuál pides? | Diciembre abre todos los días: carta con precios |
-| Mar 29 dic | 6 p. m. | 2 · La garra | Juego, para que comenten |
-| Mié 30 dic | 6 p. m. | 12 · Las 12 papas | Tiene que salir antes del 31 |
-| Sáb 2 ene | 6 p. m. | 10 · Primer antojo del 2027 | Primer día abierto del año |
-| Dom 3 ene | 6 p. m. | 7 · ¿Qué comes con $30.000? | Enero: la gente cuida la plata |
-| Mar 5 ene | 6 p. m. | 14 · El último interruptor | Muestra el local antes del fin de semana |
-| Mié 6 ene | 11 a. m. | 1 · La bolita | Juego de mitad de semana |
-| Jue 7 ene | 11 a. m. | 8 · Adivina la hamburguesa | Juego y antojo |
-| Vie 8 ene | 11 a. m. | 15 · Haz captura | Arma el plan del fin de semana |
-| Sáb 9 ene | 11 a. m. | 4 · La Airbus 380 por capas | Hora de almuerzo, día abierto |
-| Dom 10 ene | 11 a. m. | 13 · Nivel de hambre | Hora de almuerzo, día abierto |
-| Lun 11 ene | 11 a. m. | 5 · Yo solo pedí una hamburguesita | Lunes festivo |
-| Mar 12 ene | 11 a. m. | 6 · Rompa el vidrio | Cierra la tanda |
+| Día | Hora | Reel |
+|---|---|---|
+| Vie 25 dic | 7 p. m. | 9 · 3 razones para subir |
+| Dom 27 dic | 12 m. | 3 · ¿Cuál pides? |
+| Mié 30 dic | 7 p. m. | 12 · Las 12 papas |
+| Sáb 2 ene | 12 m. | 10 · Primer antojo del 2027 |
+| Jue 7 ene | 7 p. m. | 7 · ¿Qué comes con $30.000? |
+| Sáb 9 ene | 12 m. | 4 · La Airbus 380 por capas |
+| Jue 14 ene | 7 p. m. | 15 · Haz captura |
+| Sáb 16 ene | 12 m. | 5 · Yo solo pedí una hamburguesita |
+| Jue 21 ene | 7 p. m. | 2 · La garra |
+| Sáb 23 ene | 12 m. | 11 · Aterriza la Airbus 380 |
+| Jue 28 ene | 7 p. m. | 14 · El último interruptor |
+| Sáb 30 ene | 12 m. | 13 · Nivel de hambre |
+| Jue 4 feb | 7 p. m. | 1 · La bolita |
+| Sáb 6 feb | 12 m. | 8 · Adivina la hamburguesa |
+| Jue 11 feb | 7 p. m. | 6 · Rompa el vidrio |
 
 ## Material para grabar la próxima vez
 
