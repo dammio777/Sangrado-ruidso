@@ -44,11 +44,11 @@ azul('sanduche_pollo','EL DE POLLO','EN COMBO',[['aerosand',680,1078,720,0]],0,{
 verde('torre','Torre de<br>Control','torre',930,960,'Papas de la casa, queso, salchicha, carne de res, guacamole y tocineta.',[['Personal',27000],['Grande',40000]]);
 verde('hercules','Hércules','hercules',990,890,'Papas de la casa con queso rallado, salchicha, tocineta y aero salsa.',[['Personal',24000],['Grande',34000]],{f:200,sy:1225});
 verde('sanduche_pollo','Sánduche<br>de pollo','aerosand',730,968,'Pollo desmechado con salsa queso parmesano, en una cama de lechuga.',[['Personal',24000],['Grande',28000]],{som:0});
-verde('choripan','Choripán','choripan',1010,900,'Chorizo doradito al punto, pan tierno y salsas caseras.',[['',25000]],{f:210,x:505,som:0});
-verde('punta','Punta de anca','p_punta',1250,1110,'Con papas crujientes y ensalada fresca.',[['',40000]],{f:140,x:455,bajo:1});
-verde('costillas','Costillas<br>BBQ','p_costillas',1180,1035,'Costillas tiernas, bañadas en nuestra salsa BBQ casera.',[['',44000]],{bajo:1});
-verde('empanadas','Cuatro<br>empanadas','p_empanadas',1120,1030,'Semi hojaldradas, de pollo o carne.',[['Las 4',14000]],{bajo:1});
-verde('soda','Soda<br>saborizada','soda',575,985,'Fría y con toques frutales, para acompañar tu hamburguesa.',[['',10000]],{bajo:1});
+verde('choripan','Choripán','choripan',1010,900,'Chorizo doradito al punto, pan tierno y salsas caseras.',[['',25000]],{sin:'Pídelo así',f:210,x:505,som:0});
+verde('punta','Punta de anca','p_punta',1250,1110,'Con papas crujientes y ensalada fresca.',[['',40000]],{sin:'Pídela así',f:140,x:455,bajo:1});
+verde('costillas','Costillas<br>BBQ','p_costillas',1180,1035,'Costillas tiernas, bañadas en nuestra salsa BBQ casera.',[['',44000]],{sin:'Pídelas así',bajo:1});
+verde('empanadas','Cuatro<br>empanadas','p_empanadas',1120,1030,'Semi hojaldradas, de pollo o carne.',[['Las 4',14000]],{sin:'Vienen 4',bajo:1});
+verde('soda','Soda<br>saborizada','soda',575,985,'Fría y con toques frutales, para acompañar tu hamburguesa.',[['',10000]],{sin:'Bien fría',bajo:1});
 verde('canelazo','Canelazo','canelazo',700,935,'Una bebida caliente para las tardes frías de Santa Elena.',[['Canelazo',15000],['Vino caliente',22000]],{f:200,bajo:1});
 verde('airbus','Airbus 380','airbus',800,890,'Doble carne de 200 g cada una, queso cheddar, tocineta y salsa casera de ajo.',[['Sola',45000],['En combo',50000]],{f:200,sy:1225});
 verde('cta','CTA','cta',900,895,'200 g de carne de res, queso cheddar, tocineta y salsa casera de ajo.',[['Sola',32000],['En combo',35000]],{f:230,x:632,som:0});
@@ -56,7 +56,7 @@ verde('f16','F 16','f16',910,890,'200 g de carne de res extra picante, queso che
 verde('pilatus','Pilatus','pilatus',820,895,'200 g de carne de res con arándanos envinados, cheddar y tocineta.',[['Sola',34000],['En combo',37000]],{f:230,sy:1230});
 verde('boeing','Boeing 737','boeing',1000,900,'200 g de carne de res con trozos de chicharrón, cheddar y tocineta.',[['Sola',35000],['En combo',38000]],{f:190,sy:1200});
 verde('legacy','Legacy','legacy',930,890,'200 g de carne 100 % punta de anca, tajada de maduro y tocineta.',[['Sola',42000],['En combo',45000]],{f:230,sy:1215});
-verde('combo','Hazla combo','combo2',1010,890,'Cualquier hamburguesa con papas a la francesa y gaseosa.',[['Desde',30000]],{f:170,sy:1200});
+verde('combo','Hazla combo','combo2',1010,890,'Cualquier hamburguesa con papas a la francesa y gaseosa.',[['Desde',30000]],{sin:'Papas + gaseosa',f:170,sy:1200});
 
 /* FICHAS con emojis */
 ficha('torre','Torre de Control','1f5fc','f_torre',720,720,[[['Papas',PAP],['Queso',CHE],['Tocineta',TOC]],[['Carne de res',CAR],['Salchicha',PER]],[['Guacamole',AGU],['Tomate',TOM]]],[AGU,PAP,PER,CHE],'Personal $27.000 · Grande $40.000');
