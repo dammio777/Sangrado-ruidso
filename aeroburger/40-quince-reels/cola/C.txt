@@ -2,3 +2,5 @@ e01_bolita 0 48 v1
 e01_bolita 48 96 v1
 e01_bolita 96 144 v1
 e01_bolita 144 192 v1
+e10_ovni 288 336 v1
+e10_ovni 336 384 v1
