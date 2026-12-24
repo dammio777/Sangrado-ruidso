@@ -144,4 +144,4 @@ def r15(m):
     for t in (12.6,12.82,13.12,13.6): E(m,click(1.2),t,-6)
     E(m,exito(),13.62,-8); E(m,'obturador',14.2,-7)
 if __name__=='__main__':
-    k,mudo,o=sys.argv[1:4]; dur=float(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=duration','-of','csv=p=0',mudo],capture_output=True,text=True).stdout); m=Mezcla(dur); globals()[k](m); m.saca(mudo,o)
+    k,mudo,o=sys.argv[1:4]; dur=float(subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=duration','-of','csv=p=0',mudo],capture_output=True,text=True).stdout); m=Mezcla(dur); globals()[k](m); m.saca(mudo,o,pico={'r06':-4.}.get(k,-1.2))   # el vidrio, muy agudo, sobresale al comprimir
