@@ -84,13 +84,15 @@ Etiqueta a quien se pone de mal genio cuando tiene hambre 😤👇
 #AeroBurger #SantaElena #Medellin #Hambre #Hamburguesas
 ```
 
-## 7 · ¿Qué comes con $35.000?
+## 7 · ¿Qué comes con $40.000?
 ```
-¿Qué comes con $35.000 en Santa Elena? 💸🍔
+¿Qué comes con $40.000 en Santa Elena? 💸🍔
 
-1️⃣ Torre de Control personal: $27.000
-2️⃣ Sánduche de pollo grande: $28.000
-3️⃣ CTA en combo, con papas y gaseosa: $35.000
+1️⃣ Torre de Control personal 🥑
+2️⃣ Sánduche de pollo grande 🥪
+3️⃣ CTA en combo, con papas y gaseosa 🍟
+
+Te alcanza para cualquiera de los tres.
 
 ¿1, 2 o 3? Comenta tu número y te mandamos la ubicación 👇
 

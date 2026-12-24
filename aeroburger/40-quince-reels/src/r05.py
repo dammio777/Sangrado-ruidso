@@ -9,6 +9,5 @@ def cuadro(i):
         b=1-ss(CAE,CAE+.22,t); 
         if b>0: c.drawRect(skia.Rect.MakeXYWH(0,0,1080,1920),pint((255,240,215),.55*b))
         titular(c,t,[('Airbus 380',AMA)],290,CAE+.75,None,136); titular(c,t,['2 carnes de 200 g cada una'],374,CAE+1.05,8.9,56,'SemiBold'); titular(c,t,['cheddar, tocineta y salsa de ajo'],374,9.15,None,56,'SemiBold')
-        precio(c,t,CAE+2.1,'$45.000',842,500,76,7)
         titular(c,t,['¿Te la acabas?'],1520,7.8,11.2,100); tarjeta(c,t,11.4,'Comenta «GRANDE»','y te mandamos la ubicación',1488,860,e='1f4cd')
     return grano(q[...,:3].copy(),i,2.2)

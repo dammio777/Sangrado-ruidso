@@ -94,13 +94,12 @@ def r05(m):
     C=4.75; m.cama(fx('diner'),0,2.1,-21,.05,.3); m.cama(fx('diner'),C+1.0,m.d,-22,.6,.6); V(m,'hambur',.12,1)
     for t,g in ((2.15,-7),(3.05,-3),(3.85,0)): E(m,golpe(46,.8),t,g); E(m,tono([1870,2810],.25,16),t+.02,g-13); E(m,tono([640,1130],.22,18),t+.10,g-12)
     E(m,rampa(ruido(1.0,60,700,.1,.2),.02,1),3.75,-10); E(m,barre(1500,160,.55,1.2,.05),C-.55,-10); E(m,golpe(38,1.4),C,3); E(m,ruido(.5,80,3000,9),C,-3); E(m,balde(),C+.42,-6); E(m,'plato',C+.12,-5); E(m,tono([1870,2810],.5,8),C+.6,-13)
-    E(m,exito(),C+.8,-9); E(m,'brillo',C+.75,-11); E(m,ding(1175),C+2.15,-13); E(m,'burbuja',7.85,-13); E(m,'burbuja',11.45,-12)
+    E(m,exito(),C+.8,-9); E(m,'brillo',C+.75,-11); E(m,'burbuja',7.85,-13); E(m,'burbuja',11.45,-12)
 def r07(m):
-    T=[2.4,5.58,8.61,11.05]; m.cama(fx('diner'),0,m.d,-24,.1,.6); V(m,'treinta5',.05,1)
+    T=[2.4,5.58,8.61,11.05]; m.cama(fx('diner'),0,m.d,-24,.1,.6); V(m,'cuarenta',.05,1)
     for k in range(9): E(m,'tick',.03+.065*k,-12)
     E(m,ding(988),.66,-12)
     for t in (.75,T[1],T[2]):
-        for k in range(6): E(m,'tick',t+.04+.075*k,-14)
         E(m,exito() if t==T[2] else ding(1175),t+.52,-12)
     for t in (T[1],T[2]): E(m,click(1.4),t-.68,-5); E(m,golpe(150,.2),t-.68,-9); E(m,'pluma',t-.36,-7)
     E(m,'pluma',T[3]-.35,-9)

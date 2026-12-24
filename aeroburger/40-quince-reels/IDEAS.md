@@ -11,7 +11,7 @@ Sin patacones ni chuzos. Nada se publica el 24 de diciembre, el 31 de diciembre 
 | 2 | La garra | 3 intentos para sacar la Airbus | Falla uno, se le resbala el otro, queda el último | ¡Airbus! | 3D | The Pink Panther Theme · Henry Mancini |
 | 5 | Yo solo pedí una hamburguesita | «Yo solo pedí una hamburguesita» | La mesa tiembla tres veces antes de que caiga | La Airbus gigante | 3D | Baby Elephant Walk · Henry Mancini |
 | 6 | Rompa el vidrio | En caso de hambre, rompa el vidrio | Tres golpes, cada uno más duro | Emergencia superada, con la Airbus | 3D | Another One Bites the Dust · Queen |
-| 7 | ¿Qué comes con $35.000? | ¿Qué comes con $35.000? | Tres platos y cuánto te sobra | ¿1, 2 o 3? | Animación | Mil horas · Los Abuelos de la Nada |
+| 7 | ¿Qué comes con $40.000? | ¿Qué comes con $40.000? | Tres platos y con cada uno te alcanza | ¿1, 2 o 3? | Animación | Mil horas · Los Abuelos de la Nada |
 | 9 | 3 razones para subir | 3 razones para subir este sábado | Cada número es una ventana al local | Tu perro también entra | Local | Mr. Blue Sky · ELO |
 | 10 | Primer antojo del 2027 | 5, 4, 3, 2, 1… | Cuenta regresiva y cae la hamburguesa | ¿Y el tuyo cuál va a ser? | 3D | Para no verte más · La Mosca |
 | 12 | Las 12 papas | ¿Sin uvas? Con 12 papas también | Una papa, una campanada, un deseo | ¿Qué pides tú para el 2027? | Comida real | Faltan Cinco Pa' las Doce · Néstor Zavarce |
@@ -22,17 +22,17 @@ Descartados por el cliente (24 de diciembre), no se publican: 3 · ¿Cuál pides
 
 ## Calendario propuesto: 2 reels por semana
 
-Hora de Bogotá. Se programan en vidIQ, en @aero.burger, cuando el cliente autoriza cada uno.
+Hora de Bogotá. Se programan en @aero.burger cuando el cliente autoriza cada uno: en vidIQ, menos los dos que dicen Buffer. Ningún reel programado muestra precios de platos.
 
 | Día | Hora | Reel | Estado |
 |---|---|---|---|
 | Vie 25 dic | 7 p. m. | 9 · 3 razones para subir | Programado |
 | Mié 30 dic | 7 p. m. | 12 · Las 12 papas | Programado |
 | Sáb 2 ene | 12 m. | 10 · Primer antojo del 2027 | Programado |
-| Jue 7 ene | 7 p. m. | 7 · ¿Qué comes con $35.000? | Programado |
+| Jue 7 ene | 7 p. m. | 7 · ¿Qué comes con $40.000? | Programado en Buffer |
 | Sáb 9 ene | 12 m. | 13 · Nivel de hambre | Programado |
 | Jue 14 ene | 7 p. m. | 15 · Haz captura | Programado |
-| Sáb 16 ene | 12 m. | 5 · Yo solo pedí una hamburguesita | Programado |
+| Sáb 16 ene | 12 m. | 5 · Yo solo pedí una hamburguesita | Programado en Buffer |
 | Jue 21 ene | 7 p. m. | 2 · La garra | Programado |
 | Sáb 23 ene | 12 m. | 1 · La bolita | Programado |
 | Jue 28 ene | 7 p. m. | 6 · Rompa el vidrio | Programado |
