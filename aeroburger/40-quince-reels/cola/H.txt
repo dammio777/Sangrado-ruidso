@@ -1,9 +1,3 @@
-e03_tablero 0 48 v1
-e03_tablero 48 96 v1
-e03_tablero 96 144 v1
-e03_tablero 144 192 v1
-e03_tablero 192 240 v1
-e03_tablero 240 288 v1
-e08_cubos 192 240 v1
-e08_cubos 240 288 v1
-FIN
+e03_tablero 288 336 v2
+e03_tablero 336 384 v2
+e03_tablero 384 396 v2

@@ -1,5 +1,2 @@
-e08_cubos 0 48 v1
-e08_cubos 48 96 v1
-e08_cubos 96 144 v1
-e08_cubos 144 192 v1
-FIN
+e08_cubos 144 192 v2
+e08_cubos 192 240 v2

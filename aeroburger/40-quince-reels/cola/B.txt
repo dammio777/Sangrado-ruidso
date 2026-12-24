@@ -2,8 +2,5 @@ e02_garra 192 240 v1
 e02_garra 240 288 v1
 e02_garra 288 336 v1
 e02_garra 336 384 v1
-e03_tablero 288 336 v1
-e03_tablero 336 384 v1
-e03_tablero 384 396 v1
-e06_vidrio 144 192 v1
-FIN
+e06_vidrio 288 336 v1
+e06_vidrio 336 348 v1

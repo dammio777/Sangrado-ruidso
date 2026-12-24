@@ -2,7 +2,5 @@ e02_garra 0 48 v1
 e02_garra 48 96 v1
 e02_garra 96 144 v1
 e02_garra 144 192 v1
-e06_vidrio 288 336 v1
-e06_vidrio 336 348 v1
-e08_cubos 336 384 v1
-FIN
+e06_vidrio 144 192 v1
+e08_cubos 0 48 v2

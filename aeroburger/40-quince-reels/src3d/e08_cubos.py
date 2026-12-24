@@ -1,7 +1,7 @@
-"""8 · Adivina el plato: un muro de cubos que va girando de color liso a foto. El centro se queda para el final."""
+"""8 · Adivina el hamburguesa: un muro de cubos que va girando de color liso a foto. El centro se queda para el final."""
 from base import *
 import random
-DUR=16.; N=12; MUEVE=[]; AJ=dict(um=.05); K=10
+DUR=16.; N=8; MUEVE=[]; AJ=dict(um=.08); K=10
 rg=random.Random(3); ORD=sorted([(f,c) for f in range(K) for c in range(K)],key=lambda p:-hypot(p[0]-5.2,p[1]-4.6)+rg.uniform(-1.3,1.3)); QUEDAN=22
 TT={}
 for i,p in enumerate(ORD[:-QUEDAN]): u=i/(K*K-QUEDAN-1); TT[p]=.55+10.2*(.80*u+.20*u*u)
@@ -9,8 +9,8 @@ for i,p in enumerate(ORD[-QUEDAN:]): TT[p]=11.45+.035*hypot(p[0]-5,p[1]-4.5)*3+r
 def pct(t): return sum(1 for a in TT.values() if t>=a+.30)/(K*K)
 def arma():
     global CU,CAM
-    im=bpy.data.images.load(os.path.abspath(AS+'t/sanduche.jpg')); w,h=im.size; px=np.empty(w*h*4,'f4'); im.pixels.foreach_get(px); px=px.reshape(h,w,4)[...,:3]
-    mf=mat((1,1,1),.25,n='cubofoto',Coat_Weight=.25,Coat_Roughness=.12); n=Nodo(mf); i=n.img(AS+'t/sanduche.jpg'); n.p.inputs['Base Color'].default_value=(.02,.02,.02,1); n.l(i.outputs[0],n.p.inputs['Emission Color']); n.p.inputs['Emission Strength'].default_value=.96
+    im=bpy.data.images.load(os.path.abspath(AS+'t/burger.jpg')); w,h=im.size; px=np.empty(w*h*4,'f4'); im.pixels.foreach_get(px); px=px.reshape(h,w,4)[...,:3]
+    mf=mat((1,1,1),.25,n='cubofoto',Coat_Weight=.25,Coat_Roughness=.12); n=Nodo(mf); i=n.img(AS+'t/burger.jpg'); n.p.inputs['Base Color'].default_value=(.02,.02,.02,1); n.l(i.outputs[0],n.p.inputs['Emission Color']); n.p.inputs['Emission Strength'].default_value=.96
     mc=mat((1,1,1),.35,n='liso',Coat_Weight=.4,Coat_Roughness=.15); n=Nodo(mc); oi=n.n('ShaderNodeObjectInfo'); n.l(oi.outputs['Color'],n.p.inputs['Base Color']); n.l(oi.outputs['Color'],n.p.inputs['Emission Color']); n.p.inputs['Emission Strength'].default_value=.42
     ml=mat((.10,.035,.14),.4,Coat_Weight=.4); CU={}
     for f in range(K):

@@ -1,2 +1,0 @@
-e05_equipaje 336 384 v1
-e08_cubos 288 336 v1

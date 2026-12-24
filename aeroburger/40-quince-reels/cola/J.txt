@@ -1,5 +1,3 @@
-e10_ovni 0 48 v1
-e10_ovni 48 96 v1
-e10_ovni 96 144 v1
-e10_ovni 144 192 v1
-FIN
+e08_cubos 240 288 v2
+e08_cubos 288 336 v2
+e08_cubos 336 384 v2

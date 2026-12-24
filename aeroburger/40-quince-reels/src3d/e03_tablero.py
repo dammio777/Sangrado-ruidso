@@ -1,11 +1,11 @@
-"""3 · Tablero de salidas: 5 vuelos y solo sale uno. Al final todo el tablero voltea y arma la foto."""
+"""3 · Tablero de salidas con las hamburguesas de la carta y su precio. Al final todo el tablero voltea y arma la foto."""
 from base import *
 import random
 DUR=16.5; N=12; MUEVE=[]; AJ=dict(um=.05)
-C,F=11,10; PX,PZ=1.,1.2; W2,H2=.465,.565; Lt=" ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789!¡:.ÁÉÓ"; D=3/24
+C,F=11,10; PX,PZ=1.,1.2; W2,H2=.465,.565; Lt=" ABCDEFGHIJKLMNÑOPQRSTUVWXYZ0123456789!¡:.ÁÉÓ$¿?"; D=3/24
 rg=random.Random(5)
-V5=['LUNES','LA DIETA','EL TRANCÓN','EL AFÁN','SANTA ELENA']
-EST=[(1.95,0,'CANCELADO',1),(3.75,1,'RETRASADA',2),(5.55,2,'DESVIADO',2),(7.35,3,'CANCELADO',1),(9.35,4,'EMBARCANDO',3)]
+P1=[('ATR 45','$27.000'),('LEARJET 45','$28.000'),('F 16','$32.000'),('CTA','$32.000'),('DROMADER','$32.000')]
+P2=[('PILATUS','$34.000'),('BOEING 737','$35.000'),('LEGACY','$42.000'),('AIRBUS 380','$45.000')]
 def horario():
     """para cada casilla: lista de (instante, letra, color); cada paso es una vuelta de 3 cuadros"""
     H=[[[(-1.,' ',0)] for _ in range(C)] for _ in range(F)]
@@ -15,12 +15,12 @@ def horario():
             if b==' ' and q[-1][1]==' ' and t0>0: continue
             n=k+rg.randint(0,2)
             for i in range(n): q.append((a+i*D,rg.choice(Lt[1:28]) if i<n-1 else b,col))
-    for v,n in enumerate(V5):
+    for v,(n,p) in enumerate(P1):
         for c in range(C):                                   # arranca ya girando
-            H[v*2][c][0]=(-1.,rg.choice(Lt[1:28]),0); H[v*2+1][c][0]=(-1.,rg.choice(Lt[1:28]),0)
-        pon(v*2,n,0,-.10+v*.07,5,.02); pon(v*2+1,'A TIEMPO',0,.05+v*.07,5,.02)
-    for t,v,s,k in EST: pon(v*2+1,s,k,t,6)
-    pon(9,'YA SALE',3,11.05,4,.03)
+            H[v*2][c][0]=(-1.,rg.choice(Lt[1:28]),0); H[v*2+1][c][0]=(-1.,rg.choice(Lt[1:28]),2)
+        pon(v*2,n,0,-.10+v*.02,4+v*3,.02); pon(v*2+1,p,2,-.05+v*.02,5+v*3,.02)
+    for v,(n,p) in enumerate(P2): pon(v*2,n,0,4.9+v*.42,5); pon(v*2+1,p,2,5.05+v*.42,5)
+    pon(8,'¿CUÁL',3,8.55,6); pon(9,'PIDES?',3,8.75,6)
     for f in range(F):
         for c in range(C):
             a=round((12.15+.055*hypot(c-5,(f-4.5)*1.2)*1.5)*24)/24+rg.randint(0,1)/24; n=3
