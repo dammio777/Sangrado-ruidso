@@ -28,3 +28,5 @@ if __name__=='__main__':
     # foto del tablero y foto de los cubos
     a=cv2.imread(A+'../../33-dinamicas/assets/avion.jpg'); cv2.imwrite(A+'t/avion.jpg',a[150:150+1636],[cv2.IMWRITE_JPEG_QUALITY,95])
     a=cv2.imread(A+'../../07-aerosanduche/assets/combo_close_sr.png'); cv2.imwrite(A+'t/sanduche.jpg',a[:,170:2010],[cv2.IMWRITE_JPEG_QUALITY,95])
+    # nota de los marcianos
+    s,c=L(1200,900,0xFFFFF6DC); rg=np.random.default_rng(1); [c.drawLine(70,y,1130,y,skia.Paint(Color=0x305090C0,StrokeWidth=3)) for y in range(210,880,105)]; centro(c,'Perdón, había hambre.',600,170,F('Bold',98),0xFF1B1B1B); centro(c,'10/10',600,470,F('ExtraBold',330),0xFFD21F2B); centro(c,'Volvemos el sábado.',600,740,F('Bold',98),0xFF1B1B1B); G(s,'nota')
