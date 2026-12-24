@@ -22,12 +22,12 @@ def plato(p,g):
     if p.get('al_reves'): c,q=('naranja','pq') if c=='azul' else ('azul','pn')
     nom=p.get('pedido',p['n']); pr=''
     for i,(tam,v) in enumerate(p['p']):
-        b=f'<span class="pildora preg">Pregunta</span>' if v is None else f'<button class="pildora" data-k="{p["id"]}-{i}" data-nom="{e(nom)}" data-tam="{tam}" data-v="{v}" aria-label="Agregar {e(nom)}{" "+tam.lower() if tam else ""}, {pesos(v)}">{pesos(v)}<i aria-hidden="true">+</i></button>'
-        pr+=f'<div>{f"<small>{tam}</small>" if tam else ""}{b}</div>'
-    linea=not any(x for x,_ in p['p']); f=f'<figure>{foto(p["foto"],nom)}</figure>' if p.get('foto') else ''
+        b=f'<div><strong class="preg">Pregunta el precio</strong></div>' if v is None else f'<div>{f"<small>{tam}</small>" if tam else ""}<strong>{pesos(v)}</strong></div><div class="pide" data-k="{p["id"]}-{i}" data-n="0" data-nom="{e(nom)}" data-tam="{tam}" data-v="{v}"><button class="pildora" data-k="{p["id"]}-{i}" aria-label="Pedir {e(nom)}{" "+tam.lower() if tam else ""}, {pesos(v)}">Pedir<i aria-hidden="true">+</i></button></div>'
+        pr+=f'<div class="precio">{b}</div>'
+    fila=g['id'] in ('bebidas','calientes'); f=f'<figure>{foto(p["foto"],nom)}</figure>' if p.get('foto') else ''
     det=(f'<p class="sub">{e(p["sub"],False)}</p>' if p.get('sub') else '')+(f'<p>{negr(p["d"])}</p>' if p.get('d') else ''); det=f'<div class="detalle">{det}</div>' if det else ''
-    k=cinta(p['n'],c); s=estrella() if p.get('sello') else ''; pr=f'<div class="precios">{pr}</div>'
-    return f'<article class="plato {q}{" linea" if linea else ""}" id="p-{p["id"]}">{f}{k}{s}{pr+det if linea else det+pr}</article>'
+    k=f'<h3>{e(p["n"],False)}</h3>' if fila else cinta(p['n'],c); s=estrella() if p.get('sello') else ''
+    return f'<article class="plato {q}{" fila" if fila else ""}" id="p-{p["id"]}">{f}{k}{s}{det}<div class="precios">{pr}</div></article>'
 menu=''.join(f'<section class="{g["id"]}" id="{g["id"]}">{cinta(g["n"],"titulo","h2")}{olas}'+(f'<figure class="solo">{foto(g["foto"],g["foto_alt"])}</figure>' if g.get('foto') else '')+f'<div class="platos">{"".join(plato(p,g) for p in g["items"])}</div>'+(f'<div class="cierre">{olas}<p>{g["cierre"]}</p>{olas}</div>' if g.get('cierre') else '')+'</section>' for g in D['grupos'])
 indice=''.join(f'<a class="{"pq" if i%2==0 else "pn"}" href="#{g["id"]}">{cinta(g["n"],("naranja","azul")[i%2],"span")}<b>{len(g["items"])} {"bebidas" if g["id"] in ("bebidas","calientes") else "platos"}</b></a>' for i,g in enumerate(D['grupos']))
 nav=''.join(f'<a href="#{g["id"]}">{g.get("corto",g["n"])}</a>' for g in D['grupos'])
