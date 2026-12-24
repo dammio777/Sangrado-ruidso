@@ -4,7 +4,7 @@ def cuadro(i):
     t=i/24; q,s,c=lienzo(color(escena('e13_grande',min(i,359)),1.04,1.03,1.03)); degradado(c,0,640,.55,0)
     titular(c,t,['Yo solo pedí','una hamburguesita'],300,-.35,2.0,108)
     for k,(a,tx) in enumerate(zip(TEM,('¿Qué fue eso?','Otra vez…','¡Ahí viene!'))):
-        f=(TEM+[CAE-.12])[k+1]-.06; dx=temblor(t,a,10+6*k); c.save(); c.translate(dx,abs(dx)*.4); titular(c,t,[(tx,AMA if k==2 else (255,255,255))],360,a+.02,f,96+16*k); c.restore()
+        f=(TEM+[CAE-.12])[k+1]-.24; dx=temblor(t,a,10+6*k); c.save(); c.translate(dx,abs(dx)*.4); titular(c,t,[(tx,AMA if k==2 else (255,255,255))],360,a+.02,f,96+16*k); c.restore()
     if t>=CAE:
         b=1-ss(CAE,CAE+.22,t); 
         if b>0: c.drawRect(skia.Rect.MakeXYWH(0,0,1080,1920),pint((255,240,215),.55*b))
