@@ -1,54 +1,50 @@
-"""7 · ¿En cuál maleta va la hamburguesa? Tres maletas en 3D y sus radiografías, alineadas al píxel. 30 cps."""
-from comun import *; fps(30); DUR=16.6
-E3=AB+'/35-escaner/assets/escaner.png'; AW=1230; CX,CY=540,985                 # ancho del cuadro de la maleta grande
-@functools.lru_cache(12)
-def img(p,w):
-    a=cv2.imread(p,-1); a=cv2.cvtColor(a,cv2.COLOR_BGRA2RGBA if a.shape[2]==4 else cv2.COLOR_BGR2RGBA); a=cv2.resize(a,(w,w*5//4),interpolation=cv2.INTER_AREA); return skia.Image.fromarray(a.copy(),colorType=skia.kRGBA_8888_ColorType)
-fuera=lambda n,w=AW:img(AX+f'x/maleta{n}.png',w); dentro=lambda n,w=AW:img(E3 if n==3 else AX+f'x/rayos{n}.png',w)
+"""7 · ¿Qué comes con $30.000? Tres platos de la carta pasan como tarjetas: cuánto valen y cuánto te sobra. 30 cps."""
+from servida import *; from t3d import tarjeta,INK; fps(30); DUR=16.2
+P=[('Torre de Control','papas personales',27000,'torre',.88),('Sánduche de pollo','grande',28000,None,0),('ATR 45 en combo','hamburguesa con papas',30000,'combo',.98)]
+T=[2.35,5.25,8.15,11.05]; CW,CH,FH=880,1060,800; CY=1010; COL=[(46,204,113),(255,122,26),(214,20,92)]
+def mil(n): return '$'+f'{int(n):,}'.replace(',','.')
 @functools.lru_cache(1)
-def fondo():
-    y,x=np.mgrid[0:1920,0:1080].astype(np.float32); l=1-.16*(((x-540)/800)**2+((y-900)/1200)**2); a=np.array([233,238,243.])*l[...,None]
-    # banda transportadora
-    b=y>1590; a[b]=np.array([44,48,56.])*(1.1-.45*((y[b]-1590)/330))[:,None]; a[(y>1582)&(y<=1590)]=(210,215,222); a[(y>1590)&(y<1600)]=(24,26,31); return a.clip(0,255).astype(np.uint8)
-# maleta: (n, entra, escanea desde, hasta, resultado, sale)
-G=[(1,3.35,4.05,5.35,5.30,6.75),(2,6.75,7.35,8.75,8.70,10.55),(3,10.55,11.15,12.35,12.40,99)]
-TE=[('Un balón','274c'),('Un sombrero','274c'),('¡La 3!','1f354')]
-def sombra_piso(c,x,w,a): c.drawOval(skia.Rect.MakeXYWH(x-w/2,1572,w,44),pint((10,14,20),.45*a,18))
+def sand():
+    a=cv2.imread(AB+'/06-nuevo/assets/n_sanduche.jpg')[...,::-1][20:20+982]; a=color(a,1.10,1.02,1.06); return skia.Image.fromarray(cv2.cvtColor(cv2.resize(a,(CW,FH),interpolation=cv2.INTER_AREA),cv2.COLOR_RGB2RGBA).copy(),colorType=skia.kRGBA_8888_ColorType)
+@functools.lru_cache(3)
+def fotoc(k):
+    if P[k][3] is None: return sand()
+    a=servida(1.2+k,P[k][3],'gente',CW,FH,ty=.60,base=.93,ancho=P[k][4]); a=color(a,1.12,1.0,1.03); return skia.Image.fromarray(cv2.cvtColor(a,cv2.COLOR_RGB2RGBA).copy(),colorType=skia.kRGBA_8888_ColorType)
+def carta(c,k,t=0,cx=540,cy=CY,w=CW,rot=0,num=None,sello=0,som=.5,ap=1.):
+    """tarjeta con foto, nombre, precio y lo que sobra"""
+    n,s,p,_,_=P[k]; e=w/CW; c.save(); c.translate(cx,cy); c.rotate(rot); c.scale(e,e); x,y=-CW/2,-CH/2; r=skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x,y,CW,CH),52,52); c.save(); c.translate(0,22); c.drawRRect(r,pint((0,0,0),som,40)); c.restore(); c.drawRRect(r,pint((255,252,246)))
+    c.save(); c.clipRRect(r,True); c.drawImageRect(fotoc(k),skia.Rect.MakeXYWH(x,y,CW,FH),MIP); c.drawRect(skia.Rect.MakeXYWH(x,y+FH-4,CW,8),pint((255,252,246))); c.restore()
+    texto(c,n,x+44,y+FH+96,'Bold',68,(24,18,20),1,'l',-.03); texto(c,s,x+44,y+FH+152,'Medium',44,(110,100,104),1,'l'); 
+    if ap>0:
+        q=eo(0,.55,ap*1.0); v=p*q; texto(c,mil(round(v/500)*500 if q<1 else p),x+44,y+FH+226,'Black',70,MAG,1,'l',-.03)
+        so=30000-p; tx=f'Te sobran {mil(so)}' if so else 'Justo 30.000'; z=spring(.55,ap,2.2,8)
+        if z>.02: an=ancho(tx,'Bold',42); c.save(); c.translate(CW/2-44-an/2-28,y+FH+203); c.scale(z,z); rr(c,-an/2-30,-38,an+60,76,38,COL[k]); texto(c,tx,0,15,'Bold',42,(255,255,255)); c.restore()
+    if num: rr(c,x+34,y+34,150,150,75,AMA,1,.35,18); texto(c,str(num),x+109,y+145,'Black',104,(24,16,8))
+    if sello>.01: c.save(); c.translate(-CW/2+250,y+150); c.rotate(-14); c.scale(1.5-.5*sello,1.5-.5*sello); rr(c,-190,-70,380,140,24,(255,255,255),.92*sello); rr(c,-190,-70,380,140,24,VER,sello,0,0,10); texto(c,'¡SÍ!',0,36,'Black',104,VER,sello); c.restore()
+    c.restore()
 def cuadro(i):
-    t=i/30; f=fondo(); 
-    if S!=1: f=cv2.resize(f,(TW,TH),interpolation=cv2.INTER_AREA)
-    q,s,c=lienzo(f)
-    # rodillos de la banda en movimiento
-    mov=sum(700*eio(g[1]-.05,g[1]+.65,t,2) for g in G); 
-    for k in range(-1,16): x=(k*90-mov)%1440-90; c.drawLine(x,1600,x-40,1920,pint((255,255,255),.05,0,3))
-    INK=(20,24,32)
-    if t<3.9: # las tres juntas
-        u=eio(3.3,3.85,t,3)
-        for n,x in ((1,196),(2,540),(3,884)):
-            e=spring(-.25+.10*n,t,2.0,7); w=486*(.6+.4*e); xx=x-900*u if n!=1 else x+(CX-x)*u; w=w if n!=1 else w+(AW-w)*u; y=1235+(CY-1235)*u if n==1 else 1235
-            if n==1 and t>=3.85: continue
-            sombra_piso(c,xx,220 if n!=1 else 220+390*u,1); pon(c,fuera(n,AW),xx,(1590-w*.4835-w*1.25/2+w*1.25/2) if 0 else 1586-w*(.5975-.0) if n!=1 else (1586-486*.5975)*(1-u)+CY0*u,w)
-    for (n,a,b,d,r,z),(tx,e) in zip(G,TE):
-        if not a+(.5 if n==1 else 0)<=t<z+.62: continue
-        x=CX+(0 if n==1 else 1150*(1-eio(a,a+.62,t,3)))-(1150*eio(z,z+.62,t,3) if z<90 else 0); k=clamp((t-b)/(d-b)); 
-        if n==2: k=(.62*eio(0,.5,k,2)+.38*eio(.62,1,k,2))
-        yt,yb=CY0-AW*.625+AW*.20,CY0+AW*.625-0; yl=yt+(yb-yt)*k; X0=x-AW/2; sombra_piso(c,x,610,1)
-        R_=skia.Rect.MakeXYWH(X0,CY0-AW*.625,AW,AW*1.25)
-        if k>0: # radiografía (multiplica sobre el fondo)
-            c.save(); c.clipRect(skia.Rect.MakeLTRB(X0,0,X0+AW,yl)); c.drawRect(skia.Rect.MakeLTRB(X0+150,yt-10,X0+AW-150,1590),pint((255,255,255),0)); p=skia.Paint(BlendMode=skia.BlendMode.kMultiply); c.drawImageRect(dentro(n),R_,MIP,p); c.restore()
-        if k<1:
-            c.save(); c.clipRect(skia.Rect.MakeLTRB(X0,yl if k>0 else 0,X0+AW,1920)); c.drawImageRect(fuera(n),R_,MIP,skia.Paint()); c.restore()
-        if 0<k<1:
-            c.drawRect(skia.Rect.MakeLTRB(70,yl-150,1010,yl),skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(0,yl-150),skia.Point(0,yl)],[skia.Color4f(0,.75,.45,0).toColor(),skia.Color4f(0,.75,.45,.30).toColor()]))); c.drawLine(70,yl,1010,yl,pint((0,190,120),.9,16,20)); c.drawLine(70,yl,1010,yl,pint((230,255,240),1,0,6))
-        if n<3 and r<=t: pastilla(c,t,tx,540,300,r,z-.05,78,(255,255,255),INK,e)
-        if t<b+.1 and n>1: titular(c,t,[f'¿La {n}?'],330,a+.1,b+.35,120,col=INK,sombra=0)
-        if n==1 and t<b+.6: titular(c,t,['¿La 1?'],330,a+.45,b+.45,120,col=INK,sombra=0)
-        if n==2 and b+.62<t<r: titular(c,t,['Ese pan se ve raro…'],320,b+.65,r-.1,84,col=INK,sombra=0)
-    if t<3.3: titular(c,t,['¿En cuál va','la hamburguesa?'],330,-.35,3.15,112,col=INK,sombra=0); u=clamp((t-.5)/2.7); rr(c,240,520,600,14,7,(200,206,214)); rr(c,240,520,max(14,600*(1-u)),14,7,MAG); texto(c,'Escoge una antes de que se acabe',540,592,'Medium',40,INK,.8*(1-ss(3.0,3.2,t)))
-    if t>=G[2][4]:
-        t0=G[2][4]; titular(c,t,[('¡La 3!',MAG)],300,t0,None,150,sombra=0); 
-        for k in range(16):
-            an=k*2.399; v=520+37*(k*7%11); u=t-t0; x=CX+math.cos(an)*v*(1-math.exp(-2.6*u)); y=930+math.sin(an)*v*.8*(1-math.exp(-2.6*u))+190*u*u; emo(c,'1f354',x,y,84,1-ss(1.0,1.5,u),(k*47%360)+90*u) if u<1.5 else None
-        k=eo(13.75,14.2,t); rr(c,110,1376,860,200,44,(255,255,255),k,.35,34); titular(c,t,['¿Cuál escogiste?'],1462,13.85,None,72,col=INK,sombra=0); titular(c,t,[('Comenta 1, 2 o 3',MAG)],1538,14.1,None,60,col=MAG,sombra=0)
-    return grano(q[...,:3].copy(),i,2.)
-CY0=1590-AW*.5985
+    t=i/30; im=servida(t*.8,None,'gente',TW,TH,ty=.80,vel=.35); im=(im*.62).astype(np.uint8); q,s,c=lienzo(im); degradado(c,0,460,.55,0)
+    if t<T[3]-.1:
+        k=0 if t<T[1]-.35 else 1 if t<T[2]-.35 else 2
+        for j in (k+1,k):                                   # la de atrás y la de adelante
+            if j>2: continue
+            fin=T[j+1]-.35; u=ei(fin,fin+.35,t,2.2) if j<2 else 0; 
+            if j==k: ent=spring(T[k]-.35,t,1.6,6) if k else 1; w=CW*(.93+.07*ent); ap=clamp(t-(T[k] if k else .75)+.2,0,3); bal=1.2*math.sin(t*1.7); carta(c,k,t,540,CY+(1-ent)*-34,w,bal,None,eo(fin-.38,fin-.12,t) if k<2 else 0,.5,ap)
+            else: carta(c,j,t,540,CY-34,CW*.93,-1.5*math.sin(t*1.7),None,0,.35,0)
+        # la que sale volando
+        if k>0:
+            t0=T[k]-.35; u=t-t0
+            if u<.42: carta(c,k-1,t,540+u*u*5200+u*900,CY-60*u,CW,1+34*u,None,1,.5,3)
+        elif t>T[1]-.35: pass
+    else:
+        for j in range(3):
+            z=spring(T[3]-.05+.16*j,t,1.6,6.5)
+            if z<=.01: continue
+            n,su,p,_,_=P[j]; y=430+325*j; x=60+(1-min(1.02,z))*1150; rr(c,x,y,960,300,46,(255,252,246),1,.45,30); c.save(); c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x,y,960,300),46,46),True); im=fotoc(j); c.drawImageRect(im,skia.Rect.MakeXYWH((CW-FH)/2,0,FH,FH),skia.Rect.MakeXYWH(x,y,330,300) if 0 else skia.Rect.MakeXYWH(x,y-15,330,330),MIP); c.restore()
+            texto(c,n,x+372,y+92,'Bold',56,(24,18,20),1,'l',-.03); texto(c,su,x+372,y+146,'Medium',38,(110,100,104),1,'l'); texto(c,mil(p),x+372,y+242,'Black',80,MAG,1,'l',-.03); rr(c,x+960-150,y+300-146,116,116,58,AMA,1); texto(c,str(j+1),x+960-92,y+300-61,'Black',78,(24,16,8))
+    titular(c,t,['¿Qué comes con'],236,-.35,T[3]-.2,82)
+    if t<T[3]:                                                # el billete de 30.000 rueda al empezar
+        z=1+.10*math.exp(-6*max(0,t-.6))*math.sin(max(0,t-.6)*20); v=10000+20000*eo(0,.62,t,3); c.save(); c.translate(540,350); c.scale(z,z); texto(c,mil(round(v/500)*500)+'?',0,20,'Black',138,AMA,1-ss(T[3]-.2,T[3],t),'c',-.04,0,.6,34); c.restore()
+    titular(c,t,['¿1, 2 o 3?'],340,T[3]+.1,None,150,col=AMA); tarjeta(c,t,T[3]+1.7,'Comenta tu número','y te mandamos la ubicación',1506,860,e='1f4cd')
+    if T[2]-.1<t<T[3]-.2 or T[1]-.1<t<T[2]-.35: texto(c,'Foto de referencia',540,1588,'Medium',30,(255,255,255),.7)
+    return grano(q[...,:3].copy(),i,2.2)

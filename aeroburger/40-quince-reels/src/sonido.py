@@ -61,25 +61,6 @@ def r02(m):
     E(m,error(),2.5,-13); E(m,barre(700,190,.4,3),6.22,-13); E(m,golpe(80,.4),6.62,-5); E(m,error(),6.75,-14); E(m,redoble(2.6),10.4,-16); E(m,'riser',11.2,-13); E(m,'pluma',13.0,-8); E(m,exito(),13.1,-5); E(m,'brillo',13.2,-10)
     for k in range(10): E(m,tono([1046*2**(((k*5)%12)/12)],.12,20),13.3+.07*k,-20)
     for t in (2.62,4.7,8.3,10.6,14.35): E(m,'burbuja',t,-14)
-def r03(m):
-    P=38/24; m.cama(fx('cabina'),0,m.d,-22,.1,.6); E(m,tono([659],.5,5),.0,-14); E(m,tono([523],.7,5),.22,-14); V(m,'03a',.25,0,1.13)
-    E(m,aletas(1.9),.0,-15)
-    for n,t in (('03b',1.95),('03c',3.75),('03d',5.55),('03e',7.35),('03f',9.35)): E(m,aletas(.75,34),t+P,-7); V(m,n,t+P+.32)
-    for t in (1.95,7.35): E(m,error(),t+P+.95,-17)
-    E(m,exito(),9.35+P+1.0,-10); E(m,aletas(.7,34),11.05+P,-8); E(m,aletas(1.1,60),12.1+P,-6); E(m,'riser',10.9+P,-14); E(m,'brillo',13.0+P,-11); E(m,'burbuja',13.5+P,-13); E(m,'sobrevuelo',13.0+P,-14)
-def r04(m):
-    TI=[1.55]
-    for d in (.62,.55,.52,.50,.50,.52,.55,.60,.74,1.15): TI.append(TI[-1]+1.24*d)
-    TB=TI[-1]+.95; m.cama(fx('grillos'),0,TB,-25,.1,.1); m.cama(fx('diner'),TB,m.d,-15,.1,.7); V(m,'04a',.05)
-    for k,t in enumerate(TI): E(m,golpe(150-5*k,.22),t+.42,-5+.3*k); E(m,click(1.3),t+.42,-9); E(m,roce(.42),t,-12)
-    E(m,'riser',TB-1.75,-10); E(m,'interruptor',TB,0); E(m,golpe(58,.8),TB+.03,-3); E(m,chispa(.3),TB+.06,-12); E(m,tono([1240,1870,2490],1.4,3.4),TB+.75,-13); E(m,'pluma',TB+.8,-9); E(m,'brillo',TB+1.1,-11); E(m,exito(),TB+1.15,-13); E(m,'burbuja',TB+1.9,-13)
-def r05(m):
-    P=1.75; m.cama(fx('cabina'),0,m.d,-24,.1,.6); V(m,'05a',.05,0,1.14)
-    for t in (0,.5,1.0,1.75,2.25,2.75): E(m,tono([880,1108],.12,14),t,-16)
-    S_=[1.7,3.1,4.5,5.9,7.3,8.7]
-    V(m,'05b',P+1.62-.2,0,1.08); V(m,'05c',P+3.35); V(m,'05d',P+4.75); V(m,'05e',P+6.1); V(m,'05f',P+7.4); V(m,'05g',P+8.85); V(m,'05h',P+10.75,1)
-    for k,t in enumerate(S_): E(m,'pluma',P+t,-14); E(m,barre(180,420,.5,2.5,.08),P+t,-20); E(m,golpe(62,.55),P+t+1.42,-2-.3*k); E(m,tono([310,470],.25,14),P+t+1.42,-14); E(m,tono([660+70*k],.10,24),P+t+.2,-15)
-    E(m,exito(),P+9.0,-13); E(m,'pluma',P+10.3,-10); E(m,'brillo',P+10.6,-11); E(m,exito(),P+10.8,-12); E(m,'burbuja',P+13.05,-13)
 def r06(m):
     m.cama(fx('diner'),0,m.d,-26,.1,.6); V(m,'06a',.05); V(m,'06b',2.45); V(m,'06c',5.3,1)
     for t,g in ((1.55,-6),(3.85,-4)): E(m,golpe(90,.35),t,g); E(m,ruido(.22,1800,13000,18),t,g+1); E(m,tono([3100,4700,5900],.35,14),t,g-8)
@@ -94,48 +75,62 @@ def r08(m):
         for k in range(min(n,3)): E(m,click(.9),i/24+.012*k,-13 if i<270 else -10,.4*np.sin(i*1.7)); E(m,tono([420+7*p*100],.05,50),i/24,-22)
     for k in range(10): E(m,'tick',5.8+.72*k,-20)
     E(m,redoble(1.6),9.9,-17); E(m,'riser',9.75,-12); E(m,exito(),12.95,-7); E(m,'brillo',13.0,-11); E(m,'pluma',13.75,-10); E(m,'burbuja',14.3,-13)
-def r10(m):
-    m.cama(fx('grillos'),0,2.3,-12,.05,.3); m.cama(fx('bosque_noche'),0,m.d,-19,.1,.6); m.cama(fx('grillos'),12.9,m.d,-14,.4,.5); V(m,'10a',.05); V(m,'10b',3.15); V(m,'10c',6.6,1); V(m,'10d',12.85)
-    for t in (.95,1.2,1.5,1.75): E(m,chispa(.22),t,-12)
-    E(m,'interruptor',1.9,-6); E(m,ruido(.32,1500,9000,4),2.22,-13); E(m,ruido(.3,1500,9000,4),12.2,-13); E(m,ovni(10.4),2.35,-10); E(m,barre(90,46,1.4,1.5,.1),2.35,-8); E(m,barre(300,900,.8,2,.1),4.1,-15); E(m,barre(260,620,.9,1.5,.1),4.95,-15); E(m,barre(620,200,.3,2,.02),5.85,-14); E(m,barre(240,1100,1.6,1,.1),6.45,-14)
-    for k in range(9): E(m,ruido(.10,300,2400,30),8.45+.19*k,-7,.3*(-1)**k)
-    E(m,tono([392,494,587],.5,5),10.0,-13); E(m,balde(),11.07,-4); E(m,'plato',11.1,-6); E(m,'lapiz',11.4,-14); E(m,barre(300,1800,.55,2,.03),12.25,-10); E(m,'pluma',12.25,-8); E(m,'interruptor',12.75,-7); E(m,'burbuja',14.0,-13)
+avion=lambda d: motor(d,74,.8)+st(filtro(RG.normal(0,1,int(d*SR)),700,3600)*.10)
+def rampa(a,ini=0.,fin=1.,p=2.): return a*np.linspace(ini**(1/p),fin**(1/p),len(a))[:,None]**p
+def radio(n): return st(filtro(lee(f'{VOZ}/{n}.flac').mean(1),420,3300)*1.5)
+def r03(m):
+    m.cama(fx('cabina'),0,m.d,-22,.1,.6); E(m,tono([659],.5,5),.0,-14); E(m,tono([523],.7,5),.22,-14); V(m,'vuelos',.12,1); E(m,aletas(1.2,34),.0,-11)
+    for k in range(4): E(m,aletas(.55,34),4.9+.42*k,-7); E(m,tono([784+60*k],.12,18),5.5+.42*k,-19)
+    E(m,aletas(1.1,34),8.55,-6); E(m,exito(),9.6,-13); E(m,'riser',11.0,-13); E(m,aletas(1.3,60),12.1,-5); E(m,'brillo',13.0,-10); E(m,'sobrevuelo',13.0,-13); E(m,'burbuja',13.95,-13)
+def r04(m):
+    T0,PA=2.55,1.32; JU=T0+5*PA+.12; m.cama(fx('diner'),0,m.d,-25,.1,.6); V(m,'capas',.08,1); E(m,'pluma',.40,-8); E(m,barre(180,520,.5,3,.05),.42,-15)
+    for k in range(5): E(m,'pluma',T0+k*PA-.05,-15); E(m,tono([392*2**(q/12) for q in ((0,4,7),(2,6,9),(4,7,11),(5,9,12),(7,11,14))[k]],.6,5),T0+k*PA,-11); E(m,'burbuja',T0+k*PA+.12,-18)
+    E(m,'riser',JU-1.2,-11)
+    for k in range(1,5): t=JU+.10*k+.17; E(m,golpe(130-14*k,.35),t,-5+k); E(m,ruido(.09,300,3200,40),t,-9)
+    f=JU+.57; E(m,golpe(52,.9),f,0); E(m,'plato',f+.05,-8); E(m,'brillo',f+.3,-11); E(m,exito(),f+.35,-10); E(m,ding(1175),f+.8,-13); E(m,'burbuja',f+2.0,-12)
+def r05(m):
+    C=4.75; m.cama(fx('diner'),0,2.1,-21,.05,.3); m.cama(fx('diner'),C+1.0,m.d,-22,.6,.6); V(m,'hambur',.12,1)
+    for t,g in ((2.15,-7),(3.05,-3),(3.85,0)): E(m,golpe(46,.8),t,g); E(m,tono([1870,2810],.25,16),t+.02,g-13); E(m,tono([640,1130],.22,18),t+.10,g-12)
+    E(m,rampa(ruido(1.0,60,700,.1,.2),.02,1),3.75,-10); E(m,barre(1500,160,.55,1.2,.05),C-.55,-10); E(m,golpe(38,1.4),C,3); E(m,ruido(.5,80,3000,9),C,-3); E(m,balde(),C+.42,-6); E(m,'plato',C+.12,-5); E(m,tono([1870,2810],.5,8),C+.6,-13)
+    E(m,exito(),C+.8,-9); E(m,'brillo',C+.75,-11); E(m,ding(1175),C+2.15,-13); E(m,'burbuja',7.85,-13); E(m,'burbuja',11.45,-12)
 def r07(m):
-    m.cama(fx('diner'),0,m.d,-27,.1,.5); m.cama(motor(4,38,.5),0,m.d,-24,.1,.4)
-    V(m,'07a',.05); V(m,'07b',5.45); V(m,'07c',8.85); V(m,'07d',12.45,1)
-    for t in (.4,.9,1.4,1.9,2.3,2.6,2.85,3.05): E(m,click(.5),t,-14)
-    for t in (3.32,6.78,10.58): E(m,'pluma',t,-9); E(m,motor(.7,70),t,-10)
-    for t,d in ((4.05,1.3),(7.35,1.4),(11.15,1.2)): E(m,escan(d),t,-4)
-    for t in (5.3,8.7): E(m,error(),t,-10)
-    E(m,exito(),12.4,-6); E(m,'brillo',12.4,-14); E(m,'burbuja',13.8,-12); E(m,'burbuja',14.1,-12)
+    T=[2.35,5.25,8.15,11.05]; m.cama(fx('diner'),0,m.d,-24,.1,.6); V(m,'treinta',.08,1)
+    for k in range(9): E(m,'tick',.03+.065*k,-12)
+    E(m,ding(988),.66,-12)
+    for t in (.75,T[1],T[2]):
+        for k in range(6): E(m,'tick',t+.04+.075*k,-14)
+        E(m,exito() if t==T[2] else ding(1175),t+.52,-12)
+    for t in (T[1],T[2]): E(m,click(1.4),t-.68,-5); E(m,golpe(150,.2),t-.68,-9); E(m,'pluma',t-.36,-7)
+    E(m,'pluma',T[3]-.35,-9)
+    for k in range(3): E(m,'pluma',T[3]-.05+.16*k,-14); E(m,golpe(170,.18),T[3]+.12+.16*k,-9)
+    E(m,'brillo',T[3]+.5,-13); E(m,'burbuja',T[3]+1.75,-12)
 def r09(m):
-    V(m,'09a',.12); V(m,'09b',3.55); V(m,'09c',6.85); V(m,'09d',13.0,1); ST=[(3.05,5.15),(6.35,8.35),(9.5,11.35),(12.55,99)]; ini=1.0; E(m,click(1.),.78,-6)
-    for a,b in ST:
-        d=a-ini-.05; e=motor(d,52,1.); n=int(.25*SR); e[:n]*=np.linspace(0,1,n)[:,None]; e[-n:]*=np.linspace(1,0,n)[:,None]; E(m,e,ini,-9); E(m,golpe(60,.35),a-.12,-14); E(m,ding(880 if a<12 else 1175),a-.06,-10); E(m,filtro(ruido(.8,120,1500,2.4,.12),None,1800),a,-9); E(m,golpe(75,.3),a+.62,-17)
-        if b<90: E(m,filtro(ruido(.7,120,1500,2.4,.12),None,1800),b,-9); E(m,golpe(75,.35),b+.60,-11)
-        ini=b+.65
-    m.cama(fx('pajaros2'),3.1,5.6,-14,.3,.3); m.cama(fx('diner'),6.4,8.8,-14,.3,.3); m.cama(fx('grillos'),9.55,11.8,-15,.3,.3); m.cama(fx('diner'),12.6,m.d,-15,.3,.5); E(m,'brillo',12.7,-13); E(m,'burbuja',14.05,-13); E(m,'plato',13.3,-10)
+    m.cama(fx('pajaros2'),0,2.5,-15,.05,.2); m.cama(fx('diner'),2.4,5.8,-18,.2,.3); m.cama(fx('grillos'),5.7,9.0,-15,.2,.3); m.cama(fx('diner'),8.9,12.2,-20,.2,.3); m.cama(fx('grillos'),12.1,m.d,-16,.2,.6); V(m,'razones',.10,1); V(m,'espera',12.5,1)
+    for k,a in enumerate((2.45,5.75,8.95)): E(m,'pluma',a-.30,-8); E(m,golpe(82-8*k,.5),a,-2); E(m,tono([523*2**(k/6),659*2**(k/6)],.5,6),a,-12); E(m,'riser',a-.35,-15); E(m,barre(140,900,.55,1.5,.05),a+.45,-13); E(m,'burbuja',a+.80,-13)
+    E(m,'sobrevuelo',9.6,-13); E(m,'pluma',11.95,-10); E(m,'brillo',12.2,-14); E(m,'burbuja',13.65,-12)
+def r10(m):
+    G,C,SA,BA=3.45,4.15,10.0,10.75; m.cama(fx('diner'),0,m.d,-23,.1,.6)
+    for k in range(5): E(m,tono([660],.22,9),.68*k,-6); E(m,golpe(95,.3),.68*k,-6)
+    E(m,rampa(redoble(3.3),.1,1),.1,-17); E(m,barre(300,1300,.32,2,.02),G,-9); E(m,tono([1320],.8,4),G+.05,-7); E(m,barre(1600,200,.5,1.2,.05),C-.5,-11); E(m,golpe(48,1.0),C,2); E(m,ruido(.6,1200,11000,7),C,-6); E(m,exito(),C+.12,-5); E(m,'brillo',C+.1,-7); V(m,'antojo',C+.55,1)
+    for k in range(7): E(m,ruido(.35,300+90*k,7000,11),C+.5+.47*k+.1*(k%2),-17,.6*(-1)**k)
+    E(m,'pluma',SA,-8); E(m,barre(220,700,.5,2,.05),SA+.1,-14); E(m,golpe(60,.7),BA,0); E(m,'plato',BA+.05,-7); E(m,'burbuja',BA+.4,-12); E(m,'burbuja',BA+1.75,-12)
 def r11(m):
-    M=[(.10,0),(1.75,1),(2.65,0),(4.35,1),(5.75,0),(7.35,1),(8.85,0),(10.45,1),(11.35,1),(13.0,0)]
-    m.cama(fx('pajaros2'),0,4.3,-20,.1,.6); m.cama(fx('grillos'),3.8,m.d,-21,.6,.5); m.cama(fx('diner'),10.2,m.d,-21,.6,.5)
-    for t,y in M: E(m,barre(520,1040,.10,18) if y else np.concatenate([tono(1046,.07,22),tono(784,.16,16)]),t,-9 if y else -8,.15 if y else -.15)
-    for b in (1.7,4.3,7.3,10.4):
-        for k in range(6): E(m,click(.6),b-.55+.09*k,-13)
-    for t in [x-.7+.13*k for x,y in M if not y and x>1 for k in range(4)]: E(m,'lapiz',t,-26)
-    E(m,'obturador',11.3,-9); E(m,golpe(60,.6),13.0,-9); E(m,'pluma',14.0,-9); E(m,'burbuja',14.95,-12)
+    TO,PA,C=3.35,5.7,6.95; m.cama(fx('cabina'),0,3.3,-20,.05,.3); a=radio('pista'); m.pon('voz',a,.05,3); E(m,ruido(.08,900,5000,30),.0,-12); E(m,ruido(.10,900,5000,26),3.32,-12); E(m,rampa(avion(TO),.10,1,1.4),0,-9); E(m,rampa(avion(PA-TO+.5),1,.05,1.4),TO,-9)
+    E(m,ruido(.5,900,5200,6),TO,-1); E(m,barre(1500,900,.35,5),TO,-11); E(m,golpe(70,.5),TO,-2); E(m,ruido(.35,900,5000,8),TO+.42,-8); E(m,ruido(1.6,500,2600,1.6,.2),TO+.6,-15)
+    E(m,servo(.62,200,320),6.12,-9); E(m,click(1.4),6.7,-5); E(m,golpe(55,.8),C,1); E(m,'plato',C+.05,-6); E(m,exito(),C+.35,-8); E(m,'brillo',C+.3,-10); V(m,'aterrizo',C+.15,1); m.cama(fx('diner'),C,m.d,-21,.5,.6); m.cama(fx('grillos'),0,m.d,-26,.2,.5); E(m,'pluma',9.2,-14); E(m,ding(1175),10.05,-13); V(m,'espera',12.35,0); E(m,'burbuja',12.35,-13)
+def r13(m):
+    m.cama(fx('diner'),0,m.d,-24,.1,.6); V(m,'hambre',.06,1); E(m,servo(.7,160,420),.04,-15); E(m,servo(1.0,160,300),.98,-17); E(m,click(1.2),2.0,-10); E(m,'pluma',2.2,-11)
+    for k,(a,n) in enumerate(((2.65,3),(5.05,5),(7.45,8),(9.95,10))):
+        E(m,barre(1200,240,.34,1.5,.04),a-.36,-15); E(m,golpe(98-15*k,.55),a,-4+1.4*k); E(m,'plato' if k else balde(),a+.02,-7); E(m,tono([392*2**(q/12) for q in ((0,4,7),(3,7,10),(5,9,12),(7,11,14,19))[k]],.9,3.6),a+.05,-9)
+        for q in range(n): E(m,'tick',a-.1+.035*q,-17)
+        if k<3: E(m,'pluma',[5.05,7.45,9.95][k]-.42,-12)
+    for k in range(3): E(m,tono([740],.30,3,.02),10.15+.84*k,-15); E(m,tono([587],.30,3,.02),10.57+.84*k,-15)
+    E(m,exito(),10.1,-9); E(m,'brillo',10.05,-11); E(m,'burbuja',12.75,-12); E(m,'burbuja',13.35,-12)
 def r12(m):
     V(m,'12a',.05); V(m,'12b',2.75,-1); m.cama(fx('grillos'),0,m.d,-26,.1,.5); m.cama(fx('diner'),0,m.d,-24,.1,.5)
     for k in range(12): t=2.45+.94*k; E(m,'burbuja',.12+.045*k,-17); E(m,campanada(),t,-7 if k<11 else -4); E(m,'pluma',t,-18); E(m,golpe(110,.18),t+.56,-14); E(m,'plato',t+.57,-19)
     for k in range(12): E(m,'burbuja',13.75+.035*k,-19)
     E(m,'brillo',13.7,-9); E(m,exito(),13.75,-12)
-def r13(m):
-    V(m,'13a',.08); V(m,'13b',1.85); m.cama(fx('pajaros2'),0,3.5,-15,.05,.15); m.cama(fx('diner'),3.4,m.d,-20,.15,.5); m.cama(fx('grillos'),3.4,12.4,-24,.2,.3)
-    for t in (3.45,5.95,8.6,12.35): E(m,'pluma',t-.08,-11)
-    for t in (2.75,5.0,7.35,14.0): E(m,'lapiz',t,-9); E(m,ding(1047),t+.05,-13)
-    for t in (8.6,9.2,9.7,10.2,10.6,10.9): E(m,click(.8),t,-8)
-    E(m,'riser',9.35,-15); E(m,exito(),11.25,-7); E(m,'brillo',11.25,-11)
-    for k in range(5): E(m,'burbuja',12.85+.14*k,-12)
-    E(m,'burbuja',14.4,-13)
 def r14(m):
     V(m,'14a',.05); V(m,'14b',1.36); TI=[2.35,4.45,6.55,8.65]; m.cama(fx('bosque_noche'),0,2.4,-18,.05,.1); m.cama(fx('grillos'),2.35,6.6,-17,.05,.2); m.cama(fx('diner'),6.55,8.7,-15,.05,.15); m.cama(fx('grillos'),8.65,12.2,-19,.05,.1); m.cama(fx('diner'),12.15,m.d,-15,.05,.6)
     for t in TI: E(m,'interruptor',t-.02,-1); E(m,golpe(130,.12),t,-8); E(m,chispa(.26),t,-11); E(m,st(np.sin(2*pi*120*tt(1.6))*.10+np.sin(2*pi*240*tt(1.6))*.05)*env(1.6,.05,1.5)[:,None],t+.2,-16)

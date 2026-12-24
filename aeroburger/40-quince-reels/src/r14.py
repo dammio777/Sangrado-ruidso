@@ -1,7 +1,7 @@
 """14 · Cinco interruptores: cada uno prende una parte real del local; el último (con tapa roja) es la comida. 30 cps."""
-from comun import *; fps(30); DUR=16.6
+from servida import *; fps(30); DUR=16.6
 J=json.load(open(AX+'x/panel.json')); TI=[2.35,4.45,6.55,8.65]; TT,T5=11.0,12.15      # interruptores 1-4, tapa y quinto
-PLN=['letrero_noche','terraza_noche','barra','lampara','patacones']; GR=[(1.25,1.1,1.05),(1.12,1.05,1.05),(1.05,1.05,1.0),(1.12,1.05,1.0),(1.42,1.02,1.02)]
+PLN=['letrero_noche','terraza_noche','barra','lampara','antojo']; GR=[(1.25,1.1,1.05),(1.12,1.05,1.05),(1.05,1.05,1.0),(1.12,1.05,1.0),(1.42,1.02,1.02)]
 SY=1000/1920                                               # el panel empieza en y=1000
 @functools.lru_cache(20)
 def panel(k):
@@ -26,11 +26,11 @@ def escena(t):
     n=sum(t>=x for x in TI)+(t>=T5); 
     if n==0: j,t0=0,TI[0]
     else: j=n-1; t0=(TI+[T5])[j]
-    prox=(TI+[T5,99])[n]; cl=plano(PLN[j]); L={'letrero_noche':2.2,'terraza_noche':2.6,'barra':2.0,'lampara':2.9,'patacones':2.05}[PLN[j]]
-    d=max(.1,(prox if prox<90 else DUR)-t0); u=clamp((t-t0)/d); im=cl(.05+(L-.1)*u if j<4 else .1+(L-.2)*eo(0,1,u,2)); im=color(im,*GR[j]); l=luzz(t,t0) if n else 0
+    prox=(TI+[T5,99])[n]; cl=plano(PLN[j]) if j<4 else None; L={'letrero_noche':2.2,'terraza_noche':2.6,'barra':2.0,'lampara':2.9,'antojo':2.05}[PLN[j]]
+    d=max(.1,(prox if prox<90 else DUR)-t0); u=clamp((t-t0)/d); im=color(cl(.05+(L-.1)*u),*GR[j]) if j<4 else servida(t-T5,'combo','gente',TW,TH,ty=.55,base=.685,ancho=.97,vel=.3); l=luzz(t,t0) if n else 0
     if t>prox-.07: l*=.12
     return np.clip(im*(.035+.965*l)+np.array([3,4,8])*(1-l),0,255).astype(np.uint8),l,n
-BAJA=236; SUBE=[0,250,330,420,40]                          # el panel va más abajo; cada plano se sube para que se vea lo importante
+BAJA=236; SUBE=[0,250,330,420,400]                          # el panel va más abajo; cada plano se sube para que se vea lo importante
 def cuadro(i):
     t=i/30; im,l,n=escena(t); full=ss(T5+.9,T5+1.7,t); k=eio(T5+.85,T5+1.75,t); dy=int((BAJA+(1000-BAJA)*k)*S); o=int(SUBE[max(0,n-1)]*S*(1-k)); im=np.vstack([im[o:],im[-1:].repeat(o,0)]) if o else im
     P=tablero(t); y0=0; q=np.empty((TH,TW,4),np.uint8); q[...,:3]=im; q[...,3]=255
@@ -46,5 +46,5 @@ def cuadro(i):
     if TT<=t<T5: titular(c,t,['¿Y este?'],1110,TT+.05,T5-.12,110)
     if t>=T5: 
         if full>0: degradado(c,1100,1920,0,.8*full)
-        titular(c,t,[('Prende el antojo',AMA)],300,T5+.9,None,100); cierre(c,t,T5+1.75,'LUZ',y=1420)
+        titular(c,t,[('Prende el antojo',AMA)],300,T5+1.45,None,100); cierre(c,t,T5+1.75,'LUZ',y=1420)
     return grano(q[...,:3].copy(),i,3.)

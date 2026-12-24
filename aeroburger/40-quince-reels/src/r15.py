@@ -1,7 +1,7 @@
 """15 · Haz captura: tu vuelo de hoy. El pasabordo cambia 15 veces por segundo; lo que quede en la captura es tu plan. 30 cps."""
 from comun import *; fps(30); DUR=15.5
 P38=AB+'/38-carta-digital/assets/platos/'
-D=[('Torre de Control',R36+'torre.webp',.92),('Gavilán',R36+'gavilan.webp',.98),('Airbus 380',AB+'/34-tres-posts/assets/airbus.png',.86),('Hamburguesa de la casa',AB+'/34-tres-posts/assets/mano.png',.9),('Papas de la casa',R36+'papas.webp',.80),('Jugos de la casa',R37+'jugos.webp',.72),('Patacones para compartir',R36+'patacones.webp',.88)]
+D=[('Torre de Control',R36+'torre.webp',.92),('Gavilán',R36+'gavilan.webp',.98),('Airbus 380',AB+'/34-tres-posts/assets/airbus.png',.86),('Hamburguesa de la casa',AB+'/34-tres-posts/assets/mano.png',.9),('Papas de la casa',R36+'papas.webp',.80),('Jugos de la casa',R37+'jugos.webp',.72),('Hamburguesa con papas',AX+'combo.webp',.98)]
 CON=['Tu mejor amigo','Tu mamá','Tu crush','Tu ex 😳','El del grupo que nunca llega','Tu perro','Tu vecina','Tu jefe','Tu primo','Nadie: todo para ti']; PAGA=['Tú','La otra persona','El último en llegar','Quien lea esto','Tu mamá','Mitad y mitad','El de la idea','El más hambriento']
 SIL=['Terraza','Barra','Al lado de la luna','Bajo los bombillos','Junto al biplano','Donde te vea el perro']; DIA=['Este sábado','Este domingo','El viernes','Este finde']
 EMC={'Tu ex 😳':('Tu ex','1f631'),'Tu perro':('Tu perro','1f415'),'Tu crush':('Tu crush','1f60b')}

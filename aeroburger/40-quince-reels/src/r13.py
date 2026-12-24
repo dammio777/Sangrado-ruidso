@@ -1,63 +1,45 @@
-"""13 · Encuentra los 5 aviones (todos existen de verdad en el local). 30 cps."""
-from comun import *; fps(30); DUR=16.6; F=os.environ.get('FOTOS','')
-@functools.lru_cache(1)
-def pared():
-    """foto de la pared a 4000 px; los nombres propios de los diplomas quedan borrosos; se alarga hacia arriba y abajo"""
-    a=cv2.imread(F+'/195226.jpg')[...,::-1].copy()
-    for x0,y0,x1,y1 in ((1780,1965,2300,2130),(1780,2110,2260,2210),(3660,1780,3960,2170)): a[y0:y1,x0:x1]=cv2.GaussianBlur(a[y0:y1,x0:x1],(0,0),16)
-    f=a.astype(np.float32)/255; f=np.clip(f*1.18,0,1); f=f+(f*f*(3-2*f)-f)*.25; a=(f*255).astype(np.uint8); return a
-@functools.lru_cache(1)
-def larga():
-    a=cv2.resize(pared(),(1080,810),interpolation=cv2.INTER_AREA); ab=a[705:808]; b=[a]; 
-    for i in range(6): b.append(ab[::-1] if i%2==0 else ab)
-    abajo=np.vstack(b); ar=np.repeat(a[:4],480,0)[:460].astype(np.float32); ar=cv2.GaussianBlur(ar,(0,0),12)*np.linspace(.25,1,460)[:,None,None]; q=np.vstack([ar.astype(np.uint8),abajo])
-    q=q[:1920] if len(q)>=1920 else np.vstack([q,np.repeat(q[-1:],1920-len(q),0)]); return q
-Y0=460; E4=.675   # foto 1600 -> pantalla
-def biplano(c,t,t0,a=1.):
-    P=[]
-    def ala(x0,y0,x1,y1,g): p=skia.Path(); ang=math.degrees(math.atan2(y1-y0,x1-x0)); L=math.hypot(x1-x0,y1-y0); p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(0,-g,L,g),g,g)); m=skia.Matrix(); m.postRotate(ang); m.postTranslate(x0,y0); p.transform(m); P.append(p)
-    ala(25,214,1576,294,30); ala(38,512,1550,545,18)
-    for x,y0,y1 in ((468,262,500),(1226,285,522)): p=skia.Path(); p.addRect(skia.Rect.MakeLTRB(x-14,y0,x+14,y1)); P.append(p)
-    p=skia.Path(); p.moveTo(690,470); p.cubicTo(640,540,730,590,780,555); p.lineTo(1020,300+60); p.moveTo(1015,325); p.lineTo(1165,325); p.cubicTo(1210,240,1120,190,1075,235); p.lineTo(1005,315); P.append(p)
-    p=skia.Path(); p.addCircle(937,385,92); P.append(p); 
-    for x,y in ((478,665),(1188,672)): p=skia.Path(); p.addCircle(x,y,72); P.append(p)
-    c.save(); c.translate(0,Y0); c.scale(E4,E4)
-    for i,p in enumerate(P):
-        k=eo(t0+i*.10,t0+i*.10+.5,t,3)
-        if k<=0: continue
-        m=skia.PathMeasure(p,False); q=skia.Path()
-        while True:
-            m.getSegment(0,m.getLength()*k,q,True)
-            if not m.nextContour(): break
-        c.drawPath(q,pint((255,60,150),.8*a,16,20)); c.drawPath(q,pint((255,255,255),a,0,7))
-    c.restore()
-CO=[2.75,5.0,7.35,11.25,14.0]                                    # cuándo se encuentra cada uno
-@functools.lru_cache(1)
-def combo():
-    a=cv2.imread(AB+'/33-dinamicas/assets/avion.jpg')[...,::-1]; a=cv2.resize(a,(1080,1349),interpolation=cv2.INTER_AREA); f=cv2.GaussianBlur(a[:571][::-1],(0,0),22).astype(np.float32); k=np.linspace(.35,1,571)[:,None,None]; q=np.vstack([(f*k).astype(np.uint8),a]); m=np.clip((np.arange(1920)-571)/60,0,1)[:,None,None]; g=cv2.GaussianBlur(q,(0,0),16); q=np.where((np.arange(1920)[:,None,None]<631),(q*m+g*(1-m)).astype(np.uint8),q); q=color(q,1.04,1.03,1.05); return q if S==1 else cv2.resize(q,(TW,TH),interpolation=cv2.INTER_AREA)
-def contador(c,t):
-    n=sum(t>=x for x in CO); k=max([math.exp(-7*(t-x))*(t>=x) for x in CO]+[0]); c.save(); c.translate(540,250 if not 3.45<=t<5.95 else 1250); c.scale(1+.22*k,1+.22*k); rr(c,-150,-50,300,100,50,(255,255,255) if k<.25 else VER,.97,.4,26); texto(c,f'{n} de 5',-22,17,'Bold',50,(16,16,18)); emo(c,'2708-fe0f',94,0,52); c.restore()
-def reloj(c,t,t0,n=3,y=1430):
-    """cuenta 3-2-1 con anillo"""
-    if not t0<=t<t0+n: return
-    u=t-t0; q=math.ceil(n-u); f=u%1; q=int(q); c.drawCircle(540,y,74,pint((0,0,0),.45)); p=skia.Path(); p.addArc(skia.Rect.MakeLTRB(540-74,y-74,540+74,y+74),-90,360*(1-u/n)); c.drawPath(p,pint((255,255,255),1,0,9)); texto(c,str(q),540,y+29,'Bold',84,a=1.)
+"""13 · Del 1 al 10, ¿cuánta hambre tienes? Un reloj de avión sube de nivel y en la mesa va cayendo el plato de cada nivel. 30 cps."""
+from servida import *; from t3d import tarjeta,INK; fps(30); DUR=16.
+N=[(2.65,3,'papas','Unas papas y ya',400),(5.05,5,'torre','Torre de Control',610),(7.45,8,'combo','Hamburguesa con papas',730),(9.95,10,'doble','La Airbus 380',800)]; FIN=12.6; YB=1400
+def nivel(t):
+    """aguja: barrido de arranque y después salta de nivel con rebote"""
+    if t<2.45: return 10*eo(.05,.75,t,3)*(1-eio(.95,2.0,t,3))
+    v=0
+    for k,(a,n,*_) in enumerate(N): p=N[k-1][1] if k else 0; v+=(n-p)*(spring(a-.12,t,1.5,5) if t>a-.12 else 0)
+    if t>N[3][0]+.2: v+=.12*math.sin(t*47)*(1-ss(13.,14.,t))
+    return v
+A0,A1=150,390                                              # grados: de abajo-izquierda a abajo-derecha
+def reloj(c,cx,cy,r,v,t):
+    c.save(); c.translate(cx,cy); k=r/300; c.scale(k,k)
+    c.save(); c.translate(0,18); c.drawCircle(0,0,318,pint((0,0,0),.55,36)); c.restore()
+    sh=skia.GradientShader.MakeLinear([skia.Point(-300,-300),skia.Point(300,300)],[0xFFF2F2F5,0xFF77787F,0xFFD9DADF,0xFF4A4B52],[0,.45,.6,1]); c.drawCircle(0,0,320,skia.Paint(Shader=sh,AntiAlias=True)); c.drawCircle(0,0,294,pint((20,21,25))); 
+    for a in range(45,360,90): x,y=307*math.cos(math.radians(a)),307*math.sin(math.radians(a)); c.drawCircle(x,y,8,pint((60,60,66))); c.drawLine(x-5,y-3,x+5,y+3,pint((190,190,196),1,0,2.4))
+    sh=skia.GradientShader.MakeRadial(skia.Point(0,-60),360,[0xFF2B2D36,0xFF0C0D11]); c.drawCircle(0,0,286,skia.Paint(Shader=sh,AntiAlias=True)); R=skia.Rect.MakeLTRB(-236,-236,236,236)
+    for a,b,col in ((0,4,VER),(4,7,AMA),(7,9,NAR),(9,10,ROJ)): d=(A1-A0)/10; p=pint(col,1,0,26); p.setStrokeCap(skia.Paint.kButt_Cap); c.drawArc(R,A0+a*d+.8,(b-a)*d-1.6,False,p)
+    for n in range(0,101):
+        g=math.radians(A0+(A1-A0)*n/100); g10=n%10==0; r0=200 if g10 else 212; c.drawLine(r0*math.cos(g),r0*math.sin(g),220*math.cos(g),220*math.sin(g),pint((240,240,244),1 if g10 else .5,0,6 if g10 else 2.5))
+        if g10: texto(c,str(n//10),166*math.cos(g),166*math.sin(g)+16,'Bold',44,(245,245,248))
+    texto(c,'HAMBRE',0,-62,'Bold',34,(200,202,210),.9,'c',.10); texto(c,str(int(clamp(round(v),0,10))),0,214,'Black',120,(255,255,255) if v<8.6 else (255,90,80),1,'c',-.04)
+    g=A0+(A1-A0)*clamp(v,-.1,10.35)/10; c.save(); c.rotate(g); 
+    for dx,co,al,bl in ((9,(0,0,0),.5,8),(0,(255,122,26),1,0)): p=skia.Path(); p.moveTo(-54,-9+dx); p.lineTo(212,-2.5+dx); p.lineTo(222,dx); p.lineTo(212,2.5+dx); p.lineTo(-54,9+dx); p.close(); c.drawPath(p,pint(co,al,bl))
+    c.restore(); c.drawCircle(0,0,34,pint((40,41,48))); c.drawCircle(0,-2,26,pint((96,98,108)))
+    p=skia.Path(); p.addOval(skia.Rect.MakeLTRB(-262,-276,262,60)); c.save(); c.clipPath(p,True); c.drawCircle(0,0,284,skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(0,-280),skia.Point(0,60)],[0x3CFFFFFF,0x00FFFFFF]),AntiAlias=True)); c.restore(); c.restore()
 def cuadro(i):
-    t=i/30
-    if t<3.45: im=color(plano('mural_dia')(min(t,3.4)),1.10,1.12,1.10)
-    elif t<5.95: im=color(plano('mural_noche')((t-3.45)*1.0),1.18,1.10,1.02)
-    elif t<8.6: a=pared(); x=int(20+60*eio(5.95,8.6,t,2)); im=cv2.resize(a[80:2980,x:x+1631],(TW,TH),interpolation=cv2.INTER_AREA)
-    elif t<12.35: im=larga() if S==1 else cv2.resize(larga(),(TW,TH),interpolation=cv2.INTER_AREA)
-    else: im=combo()
-    im=vineta(im,.34); q,s,c=lienzo(im); degradado(c,0,520,.62,0); degradado(c,1120,1920,0,.72)
-    if t<3.45: titular(c,t,['Hay 5 aviones',('escondidos aquí',(255,255,255))],420,-.4,3.3,98); titular(c,t,[('Casi nadie ve el 4.º',AMA)],1430,1.55,3.3,70); marca(c,*M1,t,CO[0],AMA,ry=120,rot=0)
-    elif t<5.95: titular(c,t,['Hay otro en','el mismo mural'],1400,3.55,5.8,84); marca(c,*M2,t,CO[1],AMA)
-    elif t<8.6: titular(c,t,['¿Y el tercero?'],420,6.05,7.3,92); titular(c,t,[('Fácil: el afiche',AMA)],420,7.35,8.45,86); marca(c,*M3,t,CO[2],AMA,ry=425,rot=0,g=10)
-    elif t<12.35:
-        titular(c,t,['El 4.º está aquí…'],420,8.7,11.1,92); titular(c,t,['¿Lo ves?'],1290,9.0,11.1,72); reloj(c,t,8.95+.6,1.65,1460) if 0 else reloj(c,t,8.2+.0,3.0,1480) if t>=8.6 else None
-        biplano(c,t,CO[3]); titular(c,t,[('¡El estante ES un avión!',AMA)],1300,CO[3]+.25,12.3,84)
-    else:
-        titular(c,t,['El 5.º te lo comes'],420,12.45,14.15,96); 
-        for k,(n,x,y) in enumerate((('Airbus 380',300,560),('Boeing 737',780,560),('F 16',240,668),('ATR 45',540,668),('Learjet 45',850,668))): pastilla(c,t,n,x,y,12.85+k*.14,None,40)
-        titular(c,t,['¿Cuántos viste sin ayuda?'],392,14.4,None,78); titular(c,t,[('Comenta el número',AMA)],470,14.65,None,60,'SemiBold'); emo(c,'1f447',850,450,56,eo(14.9,15.3,t),0,1+.08*math.sin(t*7))
-    contador(c,t); return grano(q[...,:3],i,3.)
-M1=(590,1128,250); M2=(560,325,150); M3=(410,1268,325)
+    t=i/30; gol=[a for a,*_ in N]; dy=sum(temblor(t,a,7+5*k) for k,a in enumerate(gol)); im=servida(t,None,'gente',TW,TH,ty=.61,vel=.35); al=ss(N[3][0],N[3][0]+.2,t)*(.5+.5*math.sin((t-N[3][0])*7.5))*(1-ss(12.3,13.2,t)); 
+    if al>0: im=np.clip(im*(1-.16*al)+np.array([70,0,0])*al*.55,0,255).astype(np.uint8)
+    q,s,c=lienzo(im); degradado(c,0,460,.6,0); k=sum(t>=a-.36 for a,*_ in N)-1; c.save(); c.translate(0,dy)
+    if t<2.55: u=ei(2.2,2.5,t,2); apoya(c,'ajonjoli',540-u*1150,YB,660*(.9+.1*spring(-.2,t)),0,-8*u)
+    for j,(a,n,d,tx,w) in enumerate(N):
+        z=cae(t,a,1500,.34,60)
+        if z is None: 
+            if j==0 and t<a-.34: pass
+            continue
+        sal=N[j+1][0]-.42 if j<3 else 99; u=ei(sal,sal+.30,t,2)          # el anterior se va por la mesa
+        if u<1: apoya(c,d,540-u*1150,YB,w,z[0],-8*u,z[1],z[2])
+    c.restore(); g=eio(N[3][0]-.55,N[3][0]-.1,t,3); reloj(c,540,mix_(612,508,g),mix_(258,150,g),nivel(t),t)
+    titular(c,t,['Del 1 al 10,',('¿cuánta hambre tienes?',AMA)],236,-.35,2.35,84)
+    for j,(a,n,d,tx,w) in enumerate(N):
+        f=N[j+1][0]-.45 if j<3 else FIN-.05; titular(c,t,[f'Nivel {n}'],232,a-.1,f,84); titular(c,t,[(tx,AMA)],316,a+.05,f,72)
+    titular(c,t,['¿Y tú?'],300,FIN+.1,None,150,col=AMA); tarjeta(c,t,FIN+.7,'Comenta tu nivel','y te mandamos la ubicación',1500,860,e='1f4cd')
+    return grano(q[...,:3].copy(),i,2.2)
+mix_=lambda a,b,u:a+(b-a)*u

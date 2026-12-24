@@ -1,8 +1,14 @@
-"""5 · Exceso de equipaje: qué dejar antes de volar al 2027. 24 cps. Los primeros 1,5 s de la escena se alargan (P) para que alcance la voz."""
-from t3d import *; fps(24); P=1.75; DUR=16.+P
+"""5 · «Yo solo pedí una hamburguesita»: la mesa tiembla tres veces y cae la Airbus 380. 24 cps."""
+from servida import *; from t3d import *; fps(24); DUR=15.; CAE=4.75; TEM=[2.15,3.05,3.85]
 def cuadro(i):
-    t=i/24; u=t-P; k=i%36 if u<0 else int(round(u*24)); k=min(k,383) if u>=0 else (int(round((t%1.5)*24)))
-    q,s,c=lienzo(color(escena('e05_equipaje',k),1.0,1.05,1.05))
-    tarjeta(c,t,.02 if t>.5 else -.6,'Su maleta para el 2027','lleva exceso de equipaje',1500,900,190,fin=3.3,e='1f9f3',sz=68,sz2=50)
-    tarjeta(c,t,P+10.75,'Esto sí puede viajar',None,1490,800,130,fin=P+12.75,e='2705',sz=64,col1=INK); ubica(c,t,P+13.05,'MALETA',1478)
-    return grano(q[...,:3].copy(),i,1.8)
+    t=i/24; q,s,c=lienzo(color(escena('e13_grande',min(i,359)),1.04,1.03,1.03)); degradado(c,0,640,.55,0)
+    titular(c,t,['Yo solo pedí','una hamburguesita'],300,-.35,2.0,108)
+    for k,(a,tx) in enumerate(zip(TEM,('¿Qué fue eso?','Otra vez…','¡Ahí viene!'))):
+        f=(TEM+[CAE-.12])[k+1]-.06; dx=temblor(t,a,10+6*k); c.save(); c.translate(dx,abs(dx)*.4); titular(c,t,[(tx,AMA if k==2 else (255,255,255))],360,a+.02,f,96+16*k); c.restore()
+    if t>=CAE:
+        b=1-ss(CAE,CAE+.22,t); 
+        if b>0: c.drawRect(skia.Rect.MakeXYWH(0,0,1080,1920),pint((255,240,215),.55*b))
+        titular(c,t,[('Airbus 380',AMA)],290,CAE+.75,None,136); titular(c,t,['2 carnes de 200 g cada una'],374,CAE+1.05,8.9,56,'SemiBold'); titular(c,t,['cheddar, tocineta y salsa de ajo'],374,9.15,None,56,'SemiBold')
+        precio(c,t,CAE+2.1,'$45.000',842,500,76,7)
+        titular(c,t,['¿Te la acabas?'],1520,7.8,11.2,100); tarjeta(c,t,11.4,'Comenta «GRANDE»','y te mandamos la ubicación',1488,860,e='1f4cd')
+    return grano(q[...,:3].copy(),i,2.2)
