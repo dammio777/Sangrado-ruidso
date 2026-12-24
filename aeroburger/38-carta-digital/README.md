@@ -19,3 +19,5 @@
 Fotos que pidió el cliente: el sánduche mordido con luz morada (`combo_close`), el Gavilán de noche y un buen Airbus. **No van** fotos de los chuzos ni de la canasta de patacones.
 
 El cliente pidió la carta con aire, no apretada, y que se entienda cómo pedir: recuadro «Toca para pedir» arriba, cada precio en su renglón con el botón «Pedir +» (después de tocarlo se vuelve − 1 +) y una barra abajo que primero explica y luego dice «Ver mi pedido» con el total.
+
+Antes de enviar por WhatsApp son obligatorios el número de mesa, el nombre y el apellido; salen arriba en el mensaje. Si es a domicilio se marca la casilla y no pide mesa. Esos datos solo quedan en el celular del cliente y se borran al cerrar la página.

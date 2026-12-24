@@ -97,6 +97,16 @@ dialog p{text-align:center;margin-top:22px;text-wrap:balance}
 .mas b{min-width:28px;text-align:center;font:900 19px/1 "Libre Franklin",Arial,sans-serif}
 .mas button{width:44px;height:44px;border-radius:50%;background:var(--azul);color:var(--tinta);font:900 23px/1 "Libre Franklin",Arial,sans-serif}
 .total{display:flex;justify-content:space-between;border-top:3px solid var(--crema);padding:22px 0 26px;font:900 23px/1 "Libre Franklin",Arial,sans-serif}
+.datos{border-top:1px solid #3A3A41;padding:24px 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;align-items:start}
+.datos h3{grid-column:1/-1;font:400 21px/1.2 Rye,Georgia,serif;text-transform:uppercase;color:#F3B25C}
+.campo{display:grid;gap:8px;min-width:0}#c-mesa,.casa{grid-column:1/-1}
+.campo[hidden]{display:none}
+.campo label{font-weight:700;font-size:18px;line-height:1.2}
+.campo input{width:100%;height:54px;border:2px solid #6B6B73;border-radius:14px;background:#0E0E11;color:#fff;padding:0 16px;font:700 19px/1 "Libre Franklin",Arial,sans-serif;appearance:none}
+#mesa{max-width:150px;font-size:24px;font-weight:900}
+.campo input:focus-visible{outline:3px solid var(--azul);outline-offset:2px;border-color:var(--azul)}
+.campo input[aria-invalid=true]{border-color:#FF8A73}.campo small{font-size:16px;line-height:1.25;color:#FFB4A4}.campo small:empty{display:none}
+.casa{display:flex;align-items:center;gap:12px;min-height:44px;font-size:17px;line-height:1.25;cursor:pointer}.casa input{flex:none;width:24px;height:24px;accent-color:#EA8A12;margin:0}
 .pies{display:grid;gap:14px;grid-template-columns:1fr 1fr}
 .pies>*{height:56px;border-radius:99px;display:grid;place-items:center;font:900 17px/1 "Libre Franklin",Arial,sans-serif;text-decoration:none}
 .pies a{grid-column:1/-1;background:var(--naranja);color:var(--tinta)}.pies button{border:2px solid #6B6B73}
@@ -105,7 +115,7 @@ dialog p{text-align:center;margin-top:22px;text-wrap:balance}
 <body>
 <div class="hoja"><div class="borde"></div>
 <header><img class="logo" src="{{logo}}" alt="Aero Burger" width="974" height="588"><p class="nuestro">Nuestro menú</p><h1 class="cinta titulo" style="--w:{{w_titulo}}"><span>Carta de vuelo</span></h1>{{olas}}<p class="lema">Pasión por el sabor y las alturas.</p>
-<div class="como" id="como"><h2>Toca para pedir</h2><ol><li><b>1</b><span>Toca <mark>Pedir +</mark> en lo que se te antoje.</span></li><li><b>2</b><span>Abre <mark class="v">Ver mi pedido</mark> abajo y revisa el total.</span></li><li><b>3</b><span>Muéstraselo a quien te atiende o envíalo por WhatsApp.</span></li></ol></div>
+<div class="como" id="como"><h2>Toca para pedir</h2><ol><li><b>1</b><span>Toca <mark>Pedir +</mark> en lo que se te antoje.</span></li><li><b>2</b><span>Abre <mark class="v">Ver mi pedido</mark> abajo y revisa el total.</span></li><li><b>3</b><span>Escribe tu mesa y tu nombre, y envíalo por WhatsApp.</span></li></ol></div>
 <div class="indice">{{indice}}</div></header>
 <nav aria-label="Categorías">{{nav}}</nav>
 <main>{{menu}}</main>
@@ -113,7 +123,12 @@ dialog p{text-align:center;margin-top:22px;text-wrap:balance}
 <div class="borde"></div></div>
 <button id="barra" hidden></button>
 <dialog aria-labelledby="tp"><div class="borde"></div><div class="dentro"><h2 class="cinta titulo" id="tp" style="--w:{{w_pedido}}"><span>Mi pedido</span></h2>
-<p>Último paso: muéstrale esta pantalla a quien te atiende o envía el pedido por WhatsApp.</p><ul id="lista"></ul><div class="total"><span>Total</span><span id="total"></span></div>
+<p>Revisa tu pedido, escribe tus datos y envíalo por WhatsApp.</p><ul id="lista"></ul><div class="total"><span>Total</span><span id="total"></span></div>
+<div class="datos" id="datos"><h3>¿Para quién es?</h3>
+<div class="campo" id="c-mesa"><label for="mesa">Número de mesa</label><input id="mesa" name="mesa" inputmode="numeric" maxlength="3" autocomplete="off" enterkeyhint="next" aria-describedby="e-mesa"><small id="e-mesa"></small></div>
+<label class="casa"><input type="checkbox" id="casa"><span>No estoy en el local, es a domicilio</span></label>
+<div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" maxlength="40" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" aria-describedby="e-nombre"><small id="e-nombre"></small></div>
+<div class="campo"><label for="apellido">Apellido</label><input id="apellido" name="apellido" maxlength="40" autocomplete="family-name" autocapitalize="words" enterkeyhint="send" aria-describedby="e-apellido"><small id="e-apellido"></small></div></div>
 <div class="pies"><a id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><button id="borrar">Borrar todo</button><button id="cerrar">Seguir viendo</button></div></div></dialog>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], pesos=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.');
@@ -121,19 +136,28 @@ const bs=$$('.pide'), info={}; bs.forEach(b=>info[b.dataset.k]={n:b.dataset.nom,
 let act=-2, lleva=0;   // sección a la vista y cuántas cosas lleva el pedido
 function barra(){const b=$('#barra'); b.hidden=!lleva&&act<0; b.className=lleva?'':'vacia'; if(!lleva)b.textContent='Toca «Pedir» para armar tu pedido';}
 let ped={}; try{ped=JSON.parse(sessionStorage.pedido||'{}');for(const k in ped)if(!info[k])delete ped[k];}catch(e){}
+// mesa, nombre y apellido: sin ellos no se envía, y van arriba en el mensaje de WhatsApp. Se olvidan al cerrar la página
+let lineas=''; const CAMPOS=['mesa','nombre','apellido'], limpia=x=>x.replace(/[*_~`\s]+/g,' ').trim(), val=c=>limpia($('#'+c).value), casa=()=>$('#casa').checked;
+const FALTA={mesa:()=>casa()||/[1-9]/.test(val('mesa'))?'':'Escribe el número de tu mesa',nombre:()=>/\p{L}{2}/u.test(val('nombre'))?'':'Escribe tu nombre',apellido:()=>/\p{L}{2}/u.test(val('apellido'))?'':'Escribe tu apellido'};
+function avisa(c,solo){const m=FALTA[c](), i=$('#'+c); if(solo&&m)return m; $('#e-'+c).textContent=m; m?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid'); return m;}
+function enlace(){$('#c-mesa').hidden=casa(); $('#wa').href='https://wa.me/{{whatsapp}}?text='+encodeURIComponent(`¡Hola, Aero Burger! Quiero pedir:\n\n${casa()?'*A domicilio*':'*Mesa:* '+(+val('mesa')||'')}\n*Nombre:* ${val('nombre')} ${val('apellido')}\n\n${lineas}`); try{sessionStorage.datos=JSON.stringify([...CAMPOS.map(c=>$('#'+c).value),casa()]);}catch(e){}}
+try{const d=JSON.parse(sessionStorage.datos||'[]'); CAMPOS.forEach((c,i)=>$('#'+c).value=d[i]||''); $('#casa').checked=!!d[3];}catch(e){}
+CAMPOS.forEach((c,i)=>{const x=$('#'+c); x.addEventListener('input',()=>{if(c==='mesa')x.value=x.value.replace(/\D/g,''); avisa(c,1); enlace();}); x.addEventListener('keydown',e=>{if(e.key!=='Enter')return; e.preventDefault(); i<2?$('#'+CAMPOS[i+1]).focus():$('#wa').click();});});
+$('#casa').onchange=()=>{avisa('mesa',1); enlace();};
+$('#wa').addEventListener('click',e=>{const f=CAMPOS.filter(c=>avisa(c)); if(f.length){e.preventDefault(); $('#'+f[0]).focus(); return;} enlace();});
 const pedir=k=>`<button class="pildora" data-k="${k}" aria-label="Pedir ${info[k].n}${info[k].t?' '+info[k].t.toLowerCase():''}, ${pesos(info[k].v)}">Pedir<i aria-hidden="true">+</i></button>`;
 function pinta(){
   bs.forEach(b=>{const k=b.dataset.k,n=ped[k]||0; if(+b.dataset.n===n)return; b.dataset.n=n; b.innerHTML=n?`<div class="cuenta"><button data-k="${k}" data-m="-1" aria-label="Quitar ${info[k].n}">−</button><span>${n}</span><button data-k="${k}" data-m="1" aria-label="Agregar otro ${info[k].n}">+</button></div>`:pedir(k);});
   const ks=Object.keys(info).filter(k=>ped[k]), c=ks.reduce((a,k)=>a+ped[k],0), t=ks.reduce((a,k)=>a+ped[k]*info[k].v,0);
   lleva=c; barra(); if(c)$('#barra').innerHTML=`<span>Ver mi pedido (${c})</span><span>${pesos(t)}</span>`; $('#total').textContent=pesos(t);
   $('#lista').innerHTML=ks.map(k=>`<li><strong>${info[k].n}</strong><em>${info[k].t?info[k].t+' · ':''}${pesos(info[k].v)}</em><div class="mas"><button data-k="${k}" data-m="-1" aria-label="Quitar ${info[k].n}">−</button><b>${ped[k]}</b><button data-k="${k}" data-m="1" aria-label="Agregar otro ${info[k].n}">+</button></div></li>`).join('');
-  $('#wa').href='https://wa.me/{{whatsapp}}?text='+encodeURIComponent('¡Hola, Aero Burger! Quiero pedir:\n'+ks.map(k=>`${ped[k]} × ${info[k].n}${info[k].t?' ('+info[k].t+')':''}`).join('\n')+`\nTotal: ${pesos(t)}`);
+  lineas=ks.map(k=>`${ped[k]} × ${info[k].n}${info[k].t?' ('+info[k].t+')':''}`).join('\n')+`\n\n*Total:* ${pesos(t)}`; enlace();
   if(!c&&$('dialog').open)$('dialog').close();
   try{sessionStorage.pedido=JSON.stringify(ped);}catch(e){}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]'); if(!b)return; const caja=b.closest('.pide'); const k=b.dataset.k,m=+(b.dataset.m||1); ped[k]=Math.max(0,(ped[k]||0)+m); if(!ped[k])delete ped[k]; pinta();
   const q=caja?caja.querySelector(`[data-m="${m}"]`)||caja.querySelector('button'):$(`#lista [data-k="${k}"][data-m="${m}"]`); if(q)q.focus({preventScroll:true});});
-$('#barra').onclick=()=>lleva?$('dialog').showModal():$('#como').scrollIntoView(); $('#cerrar').onclick=()=>$('dialog').close(); $('#borrar').onclick=()=>{ped={};pinta();};
+$('#barra').onclick=()=>lleva?$('dialog').showModal():$('#como').scrollIntoView(); $('#cerrar').onclick=()=>$('dialog').close(); $('#borrar').onclick=()=>{ped={};CAMPOS.forEach(c=>{$('#'+c).value='';avisa(c,1);$('#e-'+c).textContent='';$('#'+c).removeAttribute('aria-invalid');});$('#casa').checked=false;pinta();};
 $('dialog').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close();});
 // la categoría que se está viendo queda marcada
 const nav=$('nav'), ls=[...nav.children], gs=$$('section');
