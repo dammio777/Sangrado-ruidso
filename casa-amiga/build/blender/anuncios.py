@@ -121,7 +121,7 @@ if __name__ == '__main__':
     if esc not in AN:
         for x in ('anuncios2', 'anuncios3'):
             if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), x + '.py')): AN.update(importlib.import_module(x).AN)
-    os.makedirs(out, exist_ok=True); t0 = time.time(); W, cuadro, NF = AN[esc](); ajustes(W, w, h, m); print('armado %.1f s, %d cuadros' % (time.time() - t0, NF), flush=True); t0 = time.time(); k = 0
+    os.makedirs(out, exist_ok=True); t0 = time.time(); W, cuadro, NF = AN[esc](); ajustes(W, w, h, m); W.sc.cycles.denoising_prefilter = 'FAST'; print('armado %.1f s, %d cuadros' % (time.time() - t0, NF), flush=True); t0 = time.time(); k = 0
     for tr in q.split(','):
         a = [int(x) if x else NF for x in tr.split(':')]; a = a if len(a) == 3 else [a[0], a[0] + 1, 1]
         for n in range(a[0], min(a[1], NF), a[2]):
