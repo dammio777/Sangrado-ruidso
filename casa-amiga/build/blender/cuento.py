@@ -230,6 +230,7 @@ def cuadro(W, n):
         if q.tipo == 'cable': a, b, f = k['cable']; u = (f + .10 * tt) % 1.0; x = a[0] + (b[0] - a[0]) * u; z = a[1] + (b[1] - a[1]) * u - .14; rz = .05 * math.sin(2.3 * t + q.f); s = min(1, ent(u, 0, .05) * 1.0, ent(1 - u, 0, .05)) or .001
         if q.tipo == 'hilo': x += .05 * math.sin(1.3 * t + q.f); rz = .04 * math.sin(1.6 * t + q.f)
         if q.tipo == 'ala': x += .16 * math.sin(1.5 * t + k['fase'] * 2); z += .12 * math.sin(2.6 * t + k['fase']); 
+        if q.tipo in ('hilo', 'ala'): s *= max(.001, sm(ent(ab, rad(50 if q.z > 1 else 30), rad(104 if q.z > 1 else 80))))   # al cerrarse la hoja se recogen, para que no se salgan del libro
         if k.get('gira'): rz = .16 * math.sin(1.4 * t + q.f) + (1 - min(1, s)) * 2.4
         if k.get('ave'): rz = .05 * math.sin(2 * t)
         if k.get('gordo'): rz = .018 * math.sin(3 * t); s *= 1 + .012 * math.sin(2.6 * t)
