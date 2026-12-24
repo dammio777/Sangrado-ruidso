@@ -1,0 +1,4 @@
+e02_garra 192 240 v1
+e02_garra 240 288 v1
+e02_garra 288 336 v1
+e02_garra 336 384 v1
