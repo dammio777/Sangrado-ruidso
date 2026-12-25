@@ -1,0 +1,7 @@
+# Une los cuadros de render.js con la canción (volumen -14 LUFS). Uso: python3 montar.py <carpeta de cuadros> <canción> <segundo de entrada> <salida.mp4> [fps]
+import subprocess, sys, re, glob
+D, CAN, INI, SAL = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4]; FPS = int(sys.argv[5]) if len(sys.argv) > 5 else 30; dur = len(glob.glob(D + '/*.png')) / FPS
+af = f'atrim={INI}:{INI + dur},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={dur - .5}:d=0.5'
+r = subprocess.run(['ffmpeg', '-hide_banner', '-i', CAN, '-vn', '-af', af + ',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; v = {k: re.search(f'"{k}" : "([^"]+)"', r).group(1) for k in ('input_i', 'input_tp', 'input_lra', 'input_thresh', 'target_offset')}
+af += f",loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={v['input_i']}:measured_TP={v['input_tp']}:measured_LRA={v['input_lra']}:measured_thresh={v['input_thresh']}:offset={v['target_offset']}:linear=true"
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', D + '/%04d.png', '-i', CAN, '-filter_complex', f'[0:v]noise=c0s=5:c0f=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];[1:a]{af}[a]', '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-c:a', 'aac', '-ar', '48000', '-b:a', '256k', '-t', f'{dur:.3f}', '-movflags', '+faststart', SAL], check=True)

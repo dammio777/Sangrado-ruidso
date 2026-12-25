@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · «Gordo dibujado» · presentación sobre fondo blanco (personaje cartoon blanco y negro).
+     Personaje: assets/gordo-toon.js · animación compartida: assets/gordo-anim.js
+     Render 4K: DSF=2 LEVEL=5.2 MAXRATE=60M BUFSIZE=120M bash par_render.sh gordo-presentacion.html salida.mp4 4 60 -->
+<link rel="stylesheet" href="assets/local.css">
+<style>
+@font-face{font-family:'Caveat';font-weight:700;src:url('assets/Caveat-700.woff2') format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff}
+svg{position:absolute;inset:0}
+#end{position:absolute;left:0;right:0;top:1500px;text-align:center;opacity:0}
+#end img{width:120px;height:120px;border-radius:50%}
+#end .a{font-family:Anton;font-size:64px;color:#161616;margin-top:14px;letter-spacing:.01em}
+#end .b{font-family:'Space Mono',monospace;font-weight:700;font-size:25px;letter-spacing:.2em;color:#555;margin-top:8px;text-transform:uppercase}
+#top{position:absolute;left:0;right:0;top:120px;text-align:center;font-family:'Space Mono',monospace;font-weight:700;font-size:24px;letter-spacing:.3em;color:#8a8a8a;text-transform:uppercase}
+</style></head><body>
+<div id="stage">
+  <div id="top">Casa Amiga presenta</div>
+  <svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="end"><img src="assets/logo-circulo.png"><div class="a">CASA AMIGA</div><div class="b">@galeria.casaamiga</div></div>
+</div>
+<script src="assets/gordo-toon.js"></script>
+<script src="assets/gordo-anim.js"></script>
+<script>
+window.DUR = 16.5;
+const GY = 1400, S = 1.22, CX = 540;
+const T_WALK0 = .35, T_WALK1 = 2.55;
+// guion de poses: [tiempo, pose]
+const KEYS = [[T_WALK1, 'quieto'], [3.0, 'saluda'], [5.2, 'yo'], [8.0, 'muestra'], [9.7, 'senala'], [11.3, 'sorpresa'], [11.75, 'feliz'], [14.6, 'amor']];
+const BUB = [ // [t0, t1, líneas]
+  [3.05, 5.0, ['¡Hola!', 'Soy Gordo']],
+  [5.3, 7.8, ['El anfitrión', 'de Casa Amiga']],
+  [8.1, 11.1, ['Te muestro arte,', 'diseño y marcas locales']],
+  [11.9, 14.4, ['¡Te espero en', 'Santa Elena!']],
+];
+const ICONS = [[8.35, 'cuadro', 140, 770, .95], [9.0, 'hongo', 945, 780, 1], [9.9, 'matera', 150, 1590, 1], [10.5, 'taza', 930, 1590, .95]];
+const JUMPS = [[11.8, .62, 120], [12.42, .62, 150], [13.04, .62, 120]];
+
+window.render = t => {
+  const A = GordoAnim;
+  let h = '';
+  // ---- Gordo ----
+  let pose, x = CX;
+  if (t < T_WALK1) {
+    const u = A.clamp((t - T_WALK0) / (T_WALK1 - T_WALK0), 0, 1);
+    x = -260 + (CX + 260) * u;
+    pose = A.walk(u * 3.5 * Math.PI * 2, 1);
+    if (u >= 1) pose = GORDO_POSES.quieto;
+  } else pose = A.keyed(KEYS, t, .32);
+  pose = A.alive(pose, t, { wave: t > 3.0 && t < 5.2 ? 'R' : 0, blinkAt: [4.4, 6.7, 9.2, 15.2] });
+  let jump = 0, sq = 0;
+  for (const [t0, d, hgt] of JUMPS) { const u = (t - t0) / d; if (u >= 0 && u <= 1) { jump = hgt * 4 * u * (1 - u); sq = (u < .12 ? -(1 - u / .12) : u > .88 ? -((u - .88) / .12) : .5 * Math.sin(u * Math.PI)) * .07; } }
+  // rebote al frenar
+  const st = A.clamp((t - T_WALK1) / .4, 0, 1); if (t >= T_WALK1 && st < 1) sq = -.06 * Math.sin(st * Math.PI);
+  h += gordoSVG({ ...pose, x, y: GY, s: S, jump: jump + (pose.jump || 0), sy: 1 + sq, sx: 1 - sq * .8, seed: A.seed(t) });
+  // polvito al caminar
+  if (t < T_WALK1 + .3) for (let i = 0; i < 7; i++) { const tt = T_WALK0 + .25 + i * .31, u = (t - tt) / .5; if (u > 0 && u < 1) { const px = -260 + (CX + 260) * A.clamp((tt - T_WALK0) / (T_WALK1 - T_WALK0), 0, 1) - 60; h += A.puff(px - u * 40, GY - 14 - u * 26, 16 + u * 16, 1 - u); } }
+  // ---- globos ----
+  for (const [a, b, lines] of BUB) if (t >= a && t < b + .2) h += A.bubble(540, 420, lines, A.pop(t, a, b), A.seed(t) + 7, 92);
+  // ---- iconos ----
+  for (const [a, name, ix, iy, sc] of ICONS) if (t >= a && t < 11.5) h += A.icon(name, ix, iy, sc * A.pop(t, a, 11.3), Math.sin((t - a) * 2.2) * 4, A.seed(t) + ix);
+  // ---- corazones ----
+  for (let i = 0; i < 9; i++) { const t0 = 11.85 + i * .3, u = (t - t0) / 1.5; if (u > 0 && u < 1) { const side = i % 2 ? 1 : -1, hx = CX + side * (170 + (i * 53) % 130) + Math.sin(u * 5 + i) * 18; h += A.heart(hx, GY - 380 - u * 330 - (i * 37) % 120, (26 + (i * 7) % 16) * A.clamp(u * 5, 0, 1), 1 - Math.max(0, (u - .7) / .3), side * 10); } }
+  document.getElementById('s').innerHTML = h;
+  document.getElementById('top').style.opacity = A.clamp(1 - (t - 2.4) / .5, 0, 1) * A.clamp(t / .4, 0, 1);
+  const e = document.getElementById('end'), k = A.ease(A.clamp((t - 14.5) / .6, 0, 1));
+  e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 30}px)`;
+};
+render(0);
+</script>
+</body></html>

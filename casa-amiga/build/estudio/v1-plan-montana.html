@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Video 1 · «Un plan de montaña sin salir de Medellín». Capa de textos (fondo transparente) para estudio.py.
+     Tiempos iguales a guiones/v1.py. -->
+<link rel="stylesheet" href="kit.css">
+<style>
+#mapa{top:470px}
+#rutaTxt{font-family:'Inter';font-weight:800;font-size:30px;fill:#7A2E17}
+.lbl{font-family:'Inter';font-weight:800;font-size:30px;fill:#4A1F0E}
+.lbl2{font-family:'Inter';font-weight:600;font-size:24px;fill:#8A6A55}
+</style></head><body>
+<div id="st">
+  <div class="ab sar" id="sar"></div>
+  <div class="ab sab" id="sab"></div>
+
+  <!-- gancho: visible desde el cuadro 0 -->
+  <div id="g" class="ab cen" style="top:170px">
+    <div id="gk" class="kick">Santa Elena · Medellín</div>
+    <div id="gt" class="tit sh" style="font-size:96px;margin-top:22px">Un plan de montaña<br>sin salir de Medellín <span class="e">🌿</span></div>
+  </div>
+
+  <!-- tarjeta tipo Mapas -->
+  <div id="mapa" class="ab mapa">
+    <svg width="940" height="560" viewBox="0 0 940 560">
+      <defs>
+        <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF1E1"/><stop offset="1" stop-color="#D7E3C5"/></linearGradient>
+        <linearGradient id="cerro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9B37E"/><stop offset="1" stop-color="#8E9C66"/></linearGradient>
+      </defs>
+      <rect width="940" height="560" fill="url(#cielo)"/>
+      <!-- montañas de líneas (recurso de la marca) -->
+      <g fill="none" stroke="#B9C59A" stroke-width="3">
+        <path d="M0 330 C120 250 210 300 300 240 S470 160 560 210 S760 120 940 170"/>
+        <path d="M0 380 C130 300 230 350 320 290 S480 220 580 260 S770 180 940 230"/>
+        <path d="M0 430 C140 360 240 400 340 350 S500 280 600 320 S780 250 940 290"/>
+      </g>
+      <path d="M0 560 L0 470 C160 420 300 470 450 420 S720 360 940 390 L940 560 Z" fill="url(#cerro)" opacity=".55"/>
+      <!-- ciudad -->
+      <g id="ciudad" transform="translate(150 440)">
+        <rect x="-60" y="-34" width="22" height="34" rx="3" fill="#C9B9A6"/><rect x="-32" y="-58" width="26" height="58" rx="3" fill="#BFAE9A"/>
+        <rect x="0" y="-44" width="24" height="44" rx="3" fill="#CDBDAA"/><rect x="30" y="-28" width="20" height="28" rx="3" fill="#C2B19D"/>
+        <circle cx="0" cy="22" r="13" fill="#fff" stroke="#7A2E17" stroke-width="6"/>
+        <text x="0" y="78" text-anchor="middle" class="lbl">Medellín</text>
+      </g>
+      <!-- ruta -->
+      <path id="ruta" d="M150 462 C230 455 250 400 320 395 S420 420 450 360 S520 300 600 310 S690 250 720 205 S760 150 790 140"
+            fill="none" stroke="#F29021" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- pino(s) -->
+      <g fill="#6F7D4E"><path d="M560 250 l18 -44 l18 44 z"/><path d="M590 262 l14 -34 l14 34 z"/><path d="M830 230 l16 -40 l16 40 z"/><path d="M240 370 l14 -34 l14 34 z"/></g>
+      <!-- destino -->
+      <g id="pin" transform="translate(790 140)">
+        <ellipse id="sombra" cx="0" cy="6" rx="22" ry="7" fill="rgba(74,31,14,.25)"/>
+        <g id="gota"><path d="M0 0 C-14 -26 -34 -40 -34 -64 A34 34 0 1 1 34 -64 C34 -40 14 -26 0 0 Z" fill="#F29021" stroke="#fff" stroke-width="5"/>
+        <circle cx="0" cy="-64" r="13" fill="#fff"/></g>
+      </g>
+      <text id="destino" x="770" y="196" text-anchor="end" class="lbl">Santa Elena</text>
+    </svg>
+    <div class="info">
+      <div class="t1">Santa Elena</div>
+      <div class="t2">Corregimiento de Medellín · al oriente</div>
+      <div class="bts"><div id="b1" class="bt"><span class="e">🔖</span><span id="b1t">Guardar plan</span></div><div class="bt"><span class="e">🌸</span>Tierra silletera</div></div>
+    </div>
+  </div>
+  <div id="toque" class="ab toque"></div>
+
+  <!-- subtítulos -->
+  <div id="s1" class="ab sub" style="top:1370px">Sigue el letrero de Casa Amiga <span class="e">👀</span></div>
+  <div id="s2" class="ab sub" style="top:1370px">Camina entre árboles y montaña</div>
+  <div id="s3" class="ab sub" style="top:1370px">hasta una cabaña de madera llena de arte</div>
+  <div id="s4" class="ab sub" style="top:1370px">Arte, diseño y marcas locales</div>
+  <div id="s5" class="ab sub" style="top:1370px">y Gordo, que te recibe en la puerta <span class="e paw">🐾</span></div>
+
+  <!-- cierre -->
+  <div id="velo" class="ab velo"></div>
+  <div id="fin" class="ab cen" style="top:430px">
+    <img id="logo" src="../assets/logo-circulo.png">
+    <div id="f1" class="tit sh" style="font-size:84px;margin-top:46px">Guarda este plan <span class="e">🔖</span></div>
+    <div id="f2" class="sh" style="font-family:Inter;font-weight:600;font-size:40px;margin-top:18px;color:#FFE9CF">y envíaselo a quien te va a acompañar</div>
+    <div id="f3" style="margin-top:70px"><span class="pill"><span class="e">📍</span>Vereda El Placer, Santa Elena</span></div>
+    <div id="f4" style="margin-top:22px"><span class="pill"><img src="../assets/logo-circulo.png"><b>@galeria.casaamiga</b></span></div>
+    <div id="f5" class="sh" style="margin-top:34px;font-family:'Space Mono';font-weight:700;font-size:26px;letter-spacing:.14em;color:#FFE9CF">casa-amiga-henna.vercel.app</div>
+  </div>
+</div>
+<script src="kit.js"></script>
+<script>
+['s1','s2','s3','s4','s5'].forEach(palabras);
+const ruta = $('ruta'), L = ruta.getTotalLength(); ruta.style.strokeDasharray = L;
+function setT(t) {
+  // gancho
+  const g = vis(t, -1, 3.25, .01, .35);
+  css('g', { opacity: g.toFixed(3), transform: `translateY(${(-40 * easeIn(pr(t, 2.9, 3.25))).toFixed(1)}px)` });
+  css('gt', { transform: `scale(${(1.04 - .04 * easeOut(pr(t, 0, 1.4))).toFixed(4)})` });
+  css('sar', { opacity: (Math.max(g, vis(t, 3.2, 6.9))).toFixed(3) });
+  // mapa
+  const m = vis(t, 3.25, 6.85, .55, .3), mx = resorte(pr(t, 3.25, 4.0));
+  css('mapa', { opacity: m.toFixed(3), transform: `translateY(${((1 - mx) * 220).toFixed(1)}px) scale(${(.94 + .06 * mx).toFixed(4)})` });
+  ruta.style.strokeDashoffset = (L * (1 - easeIO(pr(t, 3.75, 5.15)))).toFixed(1);
+  const pc = pr(t, 5.0, 5.6), caida = pc <= 0 ? -1 : resorte(pc, 1.3);
+  $('gota').setAttribute('transform', `translate(0 ${(caida < 0 ? -400 : (1 - caida) * -120).toFixed(1)}) scale(${(caida < 0 ? 0 : 1)})`);
+  $('sombra').setAttribute('opacity', cl(pc * 2).toFixed(2));
+  $('destino').setAttribute('opacity', easeOut(pr(t, 5.3, 5.7)).toFixed(2));
+  // toque en «Guardar plan»
+  const tp = pr(t, 5.95, 6.45);
+  css('toque', { left: '160px', top: '1210px', opacity: (t > 5.95 && t < 6.45 ? Math.sin(Math.PI * tp) * .9 : 0).toFixed(3), transform: `scale(${(.5 + .7 * tp).toFixed(3)})` });
+  const on = t >= 6.1; $('b1').className = 'bt' + (on ? ' on' : ''); $('b1t').textContent = on ? 'Guardado' : 'Guardar plan';
+  // subtítulos
+  css('sab', { opacity: vis(t, 6.75, 20.4, .3, .4).toFixed(3) });
+  karaoke('s1', t, 6.95, 9.55);
+  karaoke('s2', t, 9.65, 12.6);
+  karaoke('s3', t, 12.7, 16.55);
+  karaoke('s4', t, 16.65, 18.35);
+  karaoke('s5', t, 18.45, 20.25);
+  // cierre
+  css('velo', { opacity: easeOut(pr(t, 20.2, 20.9)).toFixed(3) });
+  brota('logo', t, 20.45, 99, .7, .2, .4);
+  sube('f1', t, 20.8, 99, 40, .55); sube('f2', t, 21.05, 99, 30, .55);
+  sube('f3', t, 21.4, 99, 30, .5); sube('f4', t, 21.6, 99, 30, .5); sube('f5', t, 21.8, 99, 20, .5);
+}
+setT(0);
+</script></body></html>

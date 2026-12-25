@@ -1,0 +1,67 @@
+{
+ "dur": 8.166666666666666,
+ "f": "Shrik",
+ "c": "#FFD84A",
+ "borde": ".115em #7a3410",
+ "som": "0 .075em 0 #7a3410,0 .16em .22em rgba(60,24,4,.35)",
+ "lineas": [
+  {
+   "t": [
+    "Este anuncio se salió",
+    "de la pantalla"
+   ],
+   "a": 0,
+   "b": 3.6,
+   "y": 165,
+   "tam": 88,
+   "ya": 1
+  },
+  {
+   "t": [
+    "Gordo te está invitando",
+    "a su casa"
+   ],
+   "a": 4.1,
+   "b": 99,
+   "y": 180,
+   "tam": 86
+  }
+ ],
+ "fin": 5.65,
+ "cancion": [
+  "lovely",
+  18.18
+ ],
+ "efectos": [
+  [
+   0.3,
+   "whoosh",
+   0.4
+  ],
+  [
+   0.82,
+   "golpe",
+   0.6
+  ],
+  [
+   0.85,
+   "fiesta",
+   0.5
+  ],
+  [
+   1.55,
+   "pop",
+   0.45
+  ],
+  [
+   1.8,
+   "pop",
+   0.45
+  ],
+  [
+   4.1,
+   "brillo",
+   0.28
+  ]
+ ]
+}

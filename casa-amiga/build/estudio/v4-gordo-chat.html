@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Video 4 · «Gordo, el anfitrión de la montaña» (notificación + chat estilo iMessage). Tiempos = guiones/v4.py -->
+<link rel="stylesheet" href="kit.css">
+<style>
+#chat{position:absolute;left:44px;right:44px;bottom:330px;height:760px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 160px)}
+#pila{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:18px}
+.fila{display:flex;align-items:flex-end;gap:14px}
+.fila.out{justify-content:flex-end}
+.fila img.av{width:74px;height:74px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 6px 18px rgba(20,8,0,.3)}
+.bur{transform-origin:0% 100%}
+.out .bur{transform-origin:100% 100%}
+.leido{font-family:Inter;font-weight:600;font-size:22px;color:rgba(255,255,255,.85);text-align:right;margin-top:-8px;text-shadow:0 1px 6px rgba(20,8,0,.6)}
+</style></head><body>
+<div id="st">
+  <div class="ab sar" id="sar"></div>
+  <div class="ab sab" id="sab" style="height:1100px"></div>
+  <!-- notificación (gancho) -->
+  <div id="noti" class="ab noti" style="top:120px">
+    <img src="../assets/fotos-4k/gordo-sonrie.jpg" style="object-fit:cover;object-position:50% 45%">
+    <div style="flex:1"><div class="a">Gordo <span>ahora</span></div>
+      <div class="m">Te estoy esperando en Santa Elena <span class="e">🐾</span></div></div>
+  </div>
+  <div id="gh" class="ab cen" style="top:400px">
+    <div class="tit sh" style="font-size:84px">Gordo te escribió <span class="e">🥹</span></div>
+  </div>
+  <!-- chat -->
+  <div id="chat"><div id="pila">
+    <div class="fila" id="b1"><img class="av" src="../assets/fotos-4k/gordo-sonrie.jpg"><div class="bur in">Hola, soy Gordo <span class="e">🐾</span></div></div>
+    <div class="fila" id="b2"><img class="av" src="../assets/fotos-4k/gordo-sonrie.jpg"><div class="bur in">Vivo en una cabaña de madera en Santa Elena <span class="e">🌲</span></div></div>
+    <div class="fila out" id="b3"><div class="bur out">¿Y cómo llego? <span class="e">😍</span></div></div>
+    <div class="fila" id="b4"><img class="av" src="../assets/fotos-4k/gordo-sonrie.jpg"><div class="bur in">Sube a Santa Elena y busca el letrero de Casa Amiga <span class="e">👀</span></div></div>
+    <div class="fila" id="b5"><img class="av" src="../assets/fotos-4k/gordo-sonrie.jpg"><div class="bur in">Camina por el sendero de bambú…</div></div>
+    <div class="fila" id="b6"><img class="av" src="../assets/fotos-4k/gordo-sonrie.jpg"><div class="bur in">y yo te recibo en la puerta <span class="e">🧡</span></div></div>
+    <div class="fila" id="ty"><img class="av" src="../assets/fotos-4k/gordo-sonrie.jpg"><div class="bur in puntos"><i></i><i></i><i></i></div></div>
+  </div></div>
+  <!-- cierre -->
+  <div id="velo" class="ab velo"></div>
+  <div id="fin" class="ab cen" style="top:440px">
+    <img id="logo" src="../assets/logo-circulo.png">
+    <div id="f1" class="tit sh" style="font-size:78px;margin-top:44px">Comenta <span class="e paw">🐾</span> si vienes<br>a conocerme</div>
+    <div id="f2" class="sh" style="font-family:Inter;font-weight:600;font-size:38px;margin-top:20px;color:#FFE9CF">— Gordo, anfitrión de Casa Amiga</div>
+    <div id="f3" style="margin-top:60px"><span class="pill"><span class="e">📍</span>Vereda El Placer, Santa Elena</span></div>
+    <div id="f4" style="margin-top:22px"><span class="pill"><img src="../assets/logo-circulo.png"><b>@galeria.casaamiga</b></span></div>
+  </div>
+</div>
+<script src="kit.js"></script>
+<script>
+// cada burbuja: [id, aparece, escribiendo desde]
+const B = [['b1', 3.6, 3.0], ['b2', 5.9, 5.0], ['b3', 8.6, null], ['b4', 10.9, 9.8], ['b5', 13.9, 13.1], ['b6', 16.6, 15.8]];
+const FIN = 19.6;
+function setT(t) {
+  // notificación: baja con resorte desde arriba, se va hacia arriba
+  const nx = resorte(pr(t, 0, .55), 1.1), nout = easeIn(pr(t, 2.65, 3.0));
+  css('noti', { transform: `translateY(${((1 - nx) * -260 - nout * 300).toFixed(1)}px) scale(${(.96 + .04 * nx).toFixed(3)})`, opacity: (t < 3.0 ? 1 : 0) });
+  sube('gh', t, .5, 3.0, 30, .5, .3);
+  css('sar', { opacity: vis(t, -1, 3.1, .01, .3).toFixed(3) });
+  css('sab', { opacity: vis(t, 2.9, FIN + .2, .4, .4).toFixed(3) });
+  // chat
+  let alto = 0; const pila = [];
+  B.forEach(([id, a, esc]) => {
+    const el = $(id), v = t >= a;
+    el.style.display = v ? 'flex' : 'none';
+    if (v) { const x = resorte(pr(t, a, a + .45), 1.15); css(el.querySelector('.bur'), { transform: `scale(${(.55 + .45 * x).toFixed(4)})`, opacity: cl(pr(t, a, a + .12)).toFixed(3) }); }
+  });
+  // puntos «escribiendo…» antes de cada mensaje de Gordo
+  const esc = B.find(([id, a, e]) => e !== null && t >= e && t < a);
+  $('ty').style.display = esc ? 'flex' : 'none';
+  if (esc) $('ty').querySelectorAll('i').forEach((d, i) => { const k = (Math.sin((t - esc[2]) * 9 - i * 1.1) + 1) / 2; css(d, { opacity: (.35 + .65 * k).toFixed(2), transform: `translateY(${(-6 * k).toFixed(1)}px)` }); });
+  css('chat', { opacity: (vis(t, 3.0, FIN, .2, .45)).toFixed(3) });
+  // cierre
+  css('velo', { opacity: easeOut(pr(t, FIN - .1, FIN + .6)).toFixed(3) });
+  brota('logo', t, FIN + .2, 99, .7, .2, .4);
+  sube('f1', t, FIN + .5, 99, 40, .55); sube('f2', t, FIN + .8, 99, 30, .55);
+  sube('f3', t, FIN + 1.1, 99, 30, .5); sube('f4', t, FIN + 1.3, 99, 30, .5);
+}
+setT(0);
+</script></body></html>

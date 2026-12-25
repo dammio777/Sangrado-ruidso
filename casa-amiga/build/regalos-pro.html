@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Navidad PRO (versión para pauta): gancho + 8 regalos explicados, cortes sincronizados con
+     "All I Want for Christmas Is You" (Mariah Carey). El video arranca en el segundo 54.2 de la canción
+     (las campanitas); la batería entra en t=3.014. Beats medidos con librosa (152 BPM). -->
+<link rel="stylesheet" href="assets/local.css"><link rel="stylesheet" href="kit.css">
+<style>
+:root{--rojo:#C62A20;--rojo2:#E0473B;--verde:#2F6B3E;--oro:#F6C85F;--crema:#FFF6E8;--ink:#3E120D}
+.L{position:absolute;inset:0;overflow:hidden;display:none}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.shade{position:absolute;left:0;right:0;pointer-events:none}
+.shade.top{top:0;height:860px;background:linear-gradient(rgba(120,20,14,.62),rgba(120,20,14,.28) 55%,rgba(120,20,14,0))}
+.shade.bot{bottom:0;height:760px;background:linear-gradient(rgba(60,10,6,0),rgba(60,10,6,.5))}
+/* gancho */
+#H{background:radial-gradient(circle at 50% 40%,#E0473B,#B3221A 70%)}
+#H .q{position:absolute;left:70px;right:70px;text-align:center;color:var(--crema);font-family:Anton,sans-serif;text-transform:uppercase;line-height:.98;text-shadow:0 8px 30px rgba(60,10,6,.4)}
+#H .e{position:absolute;font-size:250px;line-height:1;filter:drop-shadow(0 18px 30px rgba(60,10,6,.35))}
+#H .x{position:absolute;left:50%;top:50%;width:900px;height:36px;margin:-18px 0 0 -450px;border-radius:20px;background:var(--oro);box-shadow:0 8px 24px rgba(60,10,6,.4)}
+/* ráfaga */
+#B .cap{position:absolute;left:60px;right:60px;top:560px;text-align:center;color:var(--crema);font-family:Anton,sans-serif;text-transform:uppercase;line-height:.95;text-shadow:0 10px 40px rgba(60,10,6,.6)}
+#B .cap .s{font-size:96px;display:block}
+#B .cap .b{font-size:210px;display:block;color:var(--oro)}
+#B .cap .s2{font-size:84px;display:block}
+/* producto */
+.P .num{position:absolute;left:80px;top:250px;font-family:Anton,sans-serif;font-size:44px;color:var(--ink);background:var(--oro);padding:6px 22px;border-radius:14px;box-shadow:0 10px 26px rgba(60,10,6,.3)}
+.P .k{position:absolute;left:80px;right:80px;top:340px;font-family:'Great Vibes',cursive;font-size:84px;color:var(--oro);text-shadow:0 4px 20px rgba(60,10,6,.55);white-space:nowrap}
+.P .t{position:absolute;left:80px;right:60px;top:440px;font-family:Anton,sans-serif;text-transform:uppercase;font-size:132px;line-height:.98;color:var(--crema);text-shadow:0 6px 30px rgba(60,10,6,.55)}
+.P .pill{position:absolute;left:80px;bottom:430px;max-width:900px;padding:22px 34px;border-radius:30px;background:rgba(255,246,232,.97);color:var(--ink);font-family:'Space Mono',monospace;font-weight:700;font-size:34px;line-height:1.25;box-shadow:0 18px 44px rgba(60,10,6,.35)}
+.P .pill b{color:var(--rojo)}
+.P.h{background:var(--verde)}
+.P.h.r{background:var(--rojo)}
+.P .hcard{position:absolute;left:46px;right:46px;top:760px;height:720px;border-radius:40px;background:#fffaf2;padding:16px;box-shadow:0 36px 90px rgba(40,8,4,.4)}
+.P .hcard .in{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden}
+.P .hcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.P.h .pill{bottom:300px}
+/* urgencia y cierre */
+#U .t{position:absolute;left:70px;right:70px;top:300px;color:var(--crema);font-family:Anton,sans-serif;text-transform:uppercase;line-height:.96;text-shadow:0 8px 34px rgba(60,10,6,.6)}
+#U .t .a{font-size:170px;display:block;color:var(--oro)} #U .t .b{font-size:120px;display:block}
+#U .stamp{position:absolute;left:80px;right:80px;bottom:440px;text-align:center;padding:20px 34px;border-radius:24px;background:var(--crema);color:var(--rojo);font-family:'Space Mono',monospace;font-weight:700;font-size:36px;box-shadow:0 16px 40px rgba(60,10,6,.35);transform:rotate(-4deg)}
+#F .t{position:absolute;left:70px;right:70px;top:280px;color:var(--crema);text-shadow:0 8px 34px rgba(60,10,6,.6)}
+#F .t .v{font-family:'Great Vibes',cursive;font-size:120px;color:var(--oro)}
+#F .t .a{font-family:Anton,sans-serif;text-transform:uppercase;font-size:150px;line-height:.96}
+#F .lg{position:absolute;right:70px;top:700px;width:220px;height:220px;border-radius:50%;box-shadow:0 0 0 10px rgba(255,246,232,.9),0 18px 40px rgba(40,8,4,.4)}
+#F .rows{position:absolute;left:70px;right:70px;bottom:420px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+#F .row{padding:18px 30px;border-radius:999px;background:rgba(255,246,232,.97);color:var(--ink);font-family:'Space Mono',monospace;font-weight:700;font-size:34px;box-shadow:0 14px 34px rgba(40,8,4,.3)}
+#F .row.dm{background:var(--oro)}
+/* global */
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:60;pointer-events:none}
+#chip{position:absolute;left:70px;top:150px;z-index:58;display:flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;border-radius:999px;background:rgba(255,246,232,.9);font-family:'Space Mono',monospace;font-weight:700;font-size:22px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+#chip img{width:60px;height:60px;border-radius:50%}
+#snow{position:absolute;inset:0;z-index:57;pointer-events:none}
+#snow i{position:absolute;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 6px rgba(255,255,255,.6)}
+#lights{position:absolute;left:-20px;right:-20px;top:0;height:120px;z-index:56;pointer-events:none}
+#lights i{position:absolute;width:26px;height:36px;border-radius:50% 50% 45% 45%}
+.pg.big{color:rgba(255,255,255,.13)!important}
+</style></head><body>
+<div id="stage">
+  <div class="L" id="H">
+    <div class="q" id="Hq1" style="top:300px;font-size:150px">¿Otra vez</div>
+    <div class="e" id="He1" style="left:150px;top:720px">🧦</div>
+    <div class="e" id="He2" style="right:150px;top:720px">🧴</div>
+    <div class="x" id="Hx" style="top:850px"></div>
+    <div class="q" id="Hq2" style="top:1100px;font-size:120px">medias y<br>perfume?</div>
+  </div>
+  <div class="L" id="B">
+    <img class="full" id="Bimg" src="assets/navidad/yoda.jpg">
+    <div class="shade top" style="height:1500px;background:linear-gradient(rgba(120,20,14,.55),rgba(120,20,14,.35))"></div>
+    <div class="cap"><span class="s" id="B1">Este año</span><span class="b" id="B2">regala</span><span class="s2" id="B3">algo único</span></div>
+  </div>
+  <div id="prods"></div>
+  <div class="L" id="U">
+    <img class="full" id="Uimg" src="assets/navidad/gordo-puerta-1.jpg" style="object-position:50% 55%">
+    <div class="shade top" style="height:1200px"></div><div class="shade bot"></div>
+    <div class="t"><span class="a" id="U1">Piezas únicas</span><span class="b" id="U2">hechas a mano</span></div>
+    <div class="stamp" id="U3">🎄 Antes del 24 · ¡no te quedes sin el tuyo!</div>
+  </div>
+  <div class="L" id="F">
+    <img class="full" id="Fimg" src="assets/navidad/gordo-sonrie.jpg" style="object-position:50% 50%">
+    <div class="shade top" style="height:1100px"></div><div class="shade bot"></div>
+    <div class="t"><div class="v" id="F1">Ven por tu</div><div class="a" id="F2">regalo<br>a Casa Amiga</div></div>
+    <img class="lg" id="Flogo" src="assets/logo-circulo.png">
+    <div class="rows" id="Frows"><div class="row">📍 Santa Elena · Vereda El Placer</div><div class="row dm">💬 Escríbenos por DM</div><div class="row">@galeria.casaamiga</div></div>
+  </div>
+  <div id="chip"><img src="assets/logo-circulo.png">Casa Amiga · Navidad</div>
+  <div id="lights"><svg width="1120" height="120" style="position:absolute;left:0;top:0"><path d="M0 30 Q 140 110 280 40 T 560 40 T 840 40 T 1120 40" fill="none" stroke="#2B1A12" stroke-width="3" opacity=".6"/></svg></div><div id="snow"></div><div id="flash"></div><div id="vig"></div><div id="grain"></div>
+</div>
+<script src="kit.js"></script>
+<script>
+const BT = [3.014, 3.409, 3.803, 4.198, 4.593, 5.011, 5.406, 5.8, 6.195, 6.59, 7.008, 7.403, 7.797, 8.192, 8.587, 9.005, 9.399, 9.794, 10.189, 10.584, 10.978, 11.396, 11.791, 12.186, 12.581, 12.999, 13.393, 13.811, 14.206, 14.601, 14.995, 15.39, 15.808, 16.203, 16.598, 16.992, 17.387, 17.782, 18.2, 18.595, 18.989, 19.384, 19.802, 20.197, 20.591, 20.986, 21.404, 21.799, 22.194, 22.588, 22.983, 23.378, 23.796, 24.191, 24.585, 24.98, 25.398, 25.793, 26.187, 26.582, 27.0, 27.395, 27.79, 28.184, 28.602, 28.997, 29.392, 29.787, 30.181, 30.599, 30.994, 31.389, 31.783, 32.201, 32.596, 32.991, 33.386, 33.78, 34.198, 34.593, 34.988, 35.383, 35.801, 36.195, 36.59, 36.985, 37.38, 37.797, 38.192, 38.587, 38.982, 39.4, 39.794, 40.189, 40.584, 40.979, 41.373, 41.791, 42.186, 42.604, 42.999, 43.393, 43.788, 44.183, 44.601, 44.996, 45.39, 45.785];            // beats del video (s); BT[0] = entra la batería
+const DB = k => BT[4 * k];       // tiempo del compás k (downbeat)
+const N = 'assets/navidad/';
+const BURST = ['yoda', 'gatos', 'retrato', 'cafe'];
+const PRODS = [
+  { k: 'Para quien ama a su perro', t: ['Su perro,', 'dibujado', 'a mano'], img: 'retrato', pos: '45% 70%', pill: 'Retrato a lápiz <b>por encargo</b> ✏️<br>¡Pídelo ya para Navidad!' },
+  { k: 'Para quien ama las plantas', t: ['Macetas 3D', 'con suculenta'], imgs: ['yoda', 'buda', 'gatos', 'bulldog'], pos: ['35% 62%', '50% 60%', '50% 55%', '55% 62%'], pill: 'Yoda, Buda, gatos y bulldogs 🪴<br><b>Casa Suculenta</b>' },
+  { k: 'Para el cafetero', t: ['Café de', 'la montaña'], img: 'cafe', pos: '88% 72%', pill: '<b>Montaña, Frío & Café</b> ☕<br>100% colombiano' },
+  { k: 'Para quien se consiente', t: ['Cosmética', 'natural'], img: 'alima', pos: '50% 50%', h: 1, pill: '<b>Alima</b> · hecha con plantas 🌿' },
+  { k: 'Para quien cree en las plantas', t: ['Medicina', 'con plantas'], img: 'hizca', pos: '45% 60%', pill: '<b>Hizca</b> · extractos y ungüentos 🌱' },
+  { k: 'Para brindar en Nochebuena', t: ['Tomaseca', 'Origen de', 'la Tierra'], img: 'tomaseca', pos: '50% 70%', pill: 'Bebida de la tierra para <b>brindar</b> 🥂' },
+  { k: 'Para quien ama Santa Elena', t: ['Calendario', '2027'], img: 'calendario', pos: '60% 50%', h: 1, r: 1, pill: 'Ilustrado · <b>la memoria de Santa Elena</b> ' },
+  { k: 'Para quien sueña despierto', t: ['Libro', 'ilustrado'], img: 'libro', pos: '55% 45%', h: 1, pill: 'En acordeón, para <b>soñar despierto</b> 📖' },
+];
+// línea de tiempo en compases: ráfaga 1 compás, cada producto 2, urgencia 2, cierre 3
+const S = { H: [0, DB(0)], B: [DB(0), DB(1)] };
+PRODS.forEach((x, i) => S['P' + i] = [DB(1 + 2 * i), DB(3 + 2 * i)]);
+const UB = 1 + 2 * PRODS.length; S.U = [DB(UB), DB(UB + 2)]; S.F = [DB(UB + 2), DB(UB + 2) + 5.2];
+const DUR = S.F[1];
+function on(id, t) { const [a, b] = S[id]; const v = t >= a && t < b; $(id).style.display = v ? 'block' : 'none'; return v ? t - a : null; }
+// beat actual: índice y fase (0..1)
+function beat(t) { let i = -1; for (let k = 0; k < BT.length; k++) if (BT[k] <= t) i = k; else break; if (i < 0) return { i: -1, f: 0, d: 9 }; return { i, d: t - BT[i] }; }
+const pulse = d => Math.exp(-d * 9);   // golpe que decae rápido
+PRODS.forEach((x, i) => {
+  const d = document.createElement('div'); d.className = 'L P' + (x.h ? ' h' : '') + (x.r ? ' r' : ''); d.id = 'P' + i;
+  const pics = x.imgs ? x.imgs.map((m, k) => `<img class="full sw" src="${N + m}.jpg" style="object-position:${x.pos[k]};opacity:${k ? 0 : 1}">`).join('') : `<img class="full" src="${N + x.img}.jpg" style="object-position:${x.pos}">`;
+  const fs = Math.max(...x.t.map(l => l.length)) > 11 ? 112 : 132;
+  d.innerHTML = (x.h ? `<div class="hcard"><div class="in"><img src="${N + x.img}.jpg" style="object-position:${x.pos}"></div></div>` : pics + '<div class="shade top"></div><div class="shade bot"></div>')
+    + `<div class="num">${i + 1}/${PRODS.length}</div><div class="k">${x.k}</div><div class="t" style="font-size:${fs}px">${x.t.map(l => `<span class="mask"><span class="ch">${l}</span></span>`).join('<br>')}</div><div class="pill">${x.pill}</div>`;
+  $('prods').appendChild(d); if (x.h) poster('P' + i, x.r ? '#C62A20' : '#2F6B3E', 'Regalo', null);
+});
+const FL = []; for (let k = 0; k < 60; k++) { const e = document.createElement('i'); const r = 5 + (k * 37) % 9; e.style.width = e.style.height = r + 'px'; $('snow').appendChild(e); FL.push({ e, x: (k * 151) % 1080, sp: 60 + (k * 53) % 90, ph: k * 1.3 }); }
+const LC = ['#F6C85F', '#E0473B', '#6FBF73', '#F6C85F', '#FFF6E8'];
+const LI = []; for (let k = 0; k < 16; k++) { const e = document.createElement('i'); const x = 20 + k * 70; e.style.left = x + 'px'; e.style.top = (30 + Math.sin((x / 1120) * Math.PI * 4 + .3) * 28 + 22) + 'px'; e.style.background = LC[k % 5]; $('lights').appendChild(e); LI.push(e); }
+const pop = (el, z) => { el.style.opacity = clamp(z * 3); el.style.transform = `scale(${lerp(.4, 1, soft(z))})`; };
+async function render(t) {
+  let u; const b = beat(t), pb = b.i >= 0 ? pulse(b.d) : 0;
+  // flash en cada cambio de escena (downbeat de corte)
+  let fl = 0; Object.keys(S).forEach(k => { const d = t - S[k][0]; if (k !== 'H' && d >= 0 && d < .25) fl = Math.max(fl, (1 - d / .25) * (k === 'B' ? 1 : .55)); }); $('flash').style.opacity = fl;
+  if ((u = on('H', t)) !== null) {
+    rise($('Hq1'), p(u, .05, .45)); $('Hq1').style.transform += ` scale(${1 + .04 * Math.sin(u * 6)})`;
+    pop($('He1'), p(u, .55, 1.0)); pop($('He2'), p(u, .8, 1.25));
+    $('He1').style.transform += ` rotate(${Math.sin(u * 5) * 8}deg)`; $('He2').style.transform += ` rotate(${-Math.sin(u * 5) * 8}deg)`;
+    const q2 = p(u, 1.1, 1.6); $('Hq2').style.opacity = q2; $('Hq2').style.transform = `translateY(${(1 - eo(q2)) * 60}px)`;
+    const x = eo(p(u, 2.0, 2.35)); $('Hx').style.transform = `rotate(-14deg) scaleX(${x})`; $('Hx').style.opacity = x > 0 ? 1 : 0;
+    $('H').style.transform = `scale(${1 + eio(p(u, 2.5, 3.0)) * .12})`;
+  }
+  if ((u = on('B', t)) !== null) {
+    const k = clamp(b.i, 0, 3); $('Bimg').src = N + BURST[k] + '.jpg'; $('Bimg').style.transform = `scale(${1.04 + pb * .08})`;
+    pop($('B1'), p(u, 0, .25)); pop($('B2'), p(u, .1, .4)); pop($('B3'), p(u, .25, .55));
+    $('B2').style.transform += ` scale(${1 + pb * .06})`;
+  }
+  PRODS.forEach((x, i) => {
+    const id = 'P' + i; if ((u = on(id, t)) === null) return; const L = $(id), len = S[id][1] - S[id][0];
+    const bi = b.i - 4 * (1 + 2 * i);         // beat dentro del producto (0..7)
+    if (x.imgs) { const k = clamp(Math.floor(bi / 2), 0, 3); L.querySelectorAll('.sw').forEach((im, j) => { im.style.opacity = j === k ? 1 : 0; im.style.transform = `scale(${1.05 + pb * .05})`; }); }
+    else if (x.h) { const c = L.querySelector('.hcard'), z = p(u, 0, .45); c.style.transform = `translateY(${(1 - eo(z)) * 300}px) rotate(${(1 - eo(z)) * -5}deg) scale(${1 + pb * .02})`; c.style.opacity = eo(p(u, 0, .2)); L.querySelector('.hcard img').style.transform = `scale(${lerp(1.15, 1.03, eo(p(u, 0, len)))})`; }
+    else { const zoom = lerp(1.18, 1.04, eo(p(u, 0, len))) + (bi >= 4 ? .05 * eo(p(u, BT[4 * (2 + 2 * i)] - S[id][0], BT[4 * (2 + 2 * i)] - S[id][0] + .3)) : 0); L.querySelector('.full').style.transform = `scale(${zoom + pb * .025})`; }
+    const n = L.querySelector('.num'); pop(n, p(u, 0, .2)); n.style.transform += ` rotate(-4deg)`;
+    const k = L.querySelector('.k'), kz = p(u, .1, .45); k.style.opacity = kz; k.style.transform = `translateX(${(1 - eo(kz)) * -60}px)`;
+    [...L.querySelectorAll('.t .ch')].forEach((c, j) => rise(c, p(u, .15 + j * .1, .55 + j * .1)));
+    const pill = L.querySelector('.pill'), pd = BT[4 * (2 + 2 * i)] - S[id][0] - .8; pop(pill, p(u, pd, pd + .35));
+  });
+  if ((u = on('U', t)) !== null) {
+    $('Uimg').style.transform = `scale(${lerp(1.15, 1.04, eo(p(u, 0, 3.2))) + pb * .02})`;
+    pop($('U1'), p(u, 0, .3)); pop($('U2'), p(u, .4, .7)); const s = p(u, 1.6, 1.9); $('U3').style.opacity = clamp(s * 3); $('U3').style.transform = `rotate(-4deg) scale(${lerp(1.8, 1, eo(s))})`;
+  }
+  if ((u = on('F', t)) !== null) {
+    $('Fimg').style.transform = `scale(${lerp(1.12, 1.02, eo(p(u, 0, 5))) + pb * .015})`;
+    const v = p(u, 0, .4); $('F1').style.opacity = v; pop($('F2'), p(u, .2, .55));
+    const l = p(u, .6, 1.3); $('Flogo').style.opacity = eo(p(u, .6, .9)); $('Flogo').style.transform = `scale(${lerp(.4, 1, soft(l)) + pb * .04}) rotate(${(1 - eo(l)) * -30}deg)`;
+    [...$('Frows').children].forEach((r, j) => { const z = p(u, 1.0 + j * .3, 1.4 + j * .3); r.style.opacity = z; r.style.transform = `translateX(${(1 - eo(z)) * -80}px)`; });
+  }
+  FL.forEach(f => { const y = ((t * f.sp + f.ph * 300) % 2050) - 80; f.e.style.transform = `translate(${f.x + Math.sin(t * .9 + f.ph) * 26}px,${y}px)`; });
+  LI.forEach((e, k) => { const o = b.i >= 0 ? (k % 2 === b.i % 2 ? .45 + .55 * pb : .35) : .55 + .45 * Math.sin(t * 6 + k * 1.9); e.style.opacity = o; e.style.boxShadow = `0 0 ${10 + o * 24}px ${e.style.background}`; });
+  $('chip').style.opacity = p(t, .2, .6);
+  grain(t); await waitImgs();
+}
+window.render = render; window.DUR = DUR;
+</script></body></html>

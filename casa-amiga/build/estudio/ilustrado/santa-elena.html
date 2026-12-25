@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · «Santa Elena, de mañana a noche». Afiche ilustrado en loop (día → tarde → noche → día).
+     Todo depende de setT(t); el guion de textos va en TEXTOS (se cambia por video). -->
+<style>
+@font-face{font-family:'Inter';font-weight:600;src:url('../../assets/Inter-600.woff2')}
+@font-face{font-family:'Inter';font-weight:800;src:url('../../assets/Inter-800.woff2')}
+@font-face{font-family:'AppleEmoji';src:url('../emoji.ttf')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#cfe3e6}
+#st{position:relative;width:1080px;height:1920px;overflow:hidden}
+svg{position:absolute;inset:0}
+#tit{position:absolute;left:0;right:0;top:220px;text-align:center;font-family:'Inter';font-weight:800;font-size:168px;letter-spacing:-.045em;color:#fff;
+  text-shadow:0 4px 30px rgba(40,30,20,.18)}
+.lin{position:absolute;left:60px;right:60px;top:420px;text-align:center;font-family:'Inter','AppleEmoji';font-weight:600;font-size:54px;letter-spacing:-.015em;color:#fff;
+  text-shadow:0 2px 16px rgba(40,30,20,.22)}
+.lin.big{font-weight:800;font-size:76px;letter-spacing:-.03em;top:405px}
+.lin.sub2{top:505px;font-size:44px}
+#papel{position:absolute;inset:0;mix-blend-mode:soft-light;opacity:.55;pointer-events:none}
+</style></head><body>
+<div id="st">
+<svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="gCielo" x1="0" y1="0" x2="0" y2="1">
+      <stop id="c0" offset="0"/><stop id="c1" offset=".42"/><stop id="c2" offset=".62"/>
+    </linearGradient>
+    <radialGradient id="gSol"><stop offset="0" stop-color="#FFF6DC"/><stop offset=".55" stop-color="#FFF1CF"/><stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gHalo"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gLuz"><stop offset="0" stop-color="#FFD58A" stop-opacity=".95"/><stop offset=".4" stop-color="#FFB45A" stop-opacity=".35"/><stop offset="1" stop-color="#FF9A3A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gNiebla" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+    <filter id="fBorde" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="3" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="14"/>
+    </filter>
+    <linearGradient id="gTm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff" stop-opacity="1"/></linearGradient>
+    <mask id="mTinte" maskUnits="userSpaceOnUse" x="0" y="700" width="1080" height="1220"><rect y="700" width="1080" height="1220" fill="url(#gTm)"/></mask>
+    <filter id="fNiebla" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="fSuave"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="fBrillo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#gCielo)"/>
+  <g id="estrellas"></g>
+  <!-- sol y luna -->
+  <g id="sol"><circle r="150" fill="url(#gSol)" opacity=".55"/><circle id="disco" r="62" fill="#FFF3D6"/></g>
+  <!-- avión -->
+  <g id="avion"><line id="estela" x1="0" y1="0" x2="-260" y2="34" stroke="#fff" stroke-width="2.5" stroke-opacity=".55" stroke-linecap="round"/>
+    <path d="M0 0 l-46 6 l-6 -2 l14 -6 l-12 -14 l7 0 l20 12 l18 -2 z M-26 3 l-14 14 l6 1 l20 -12 z" fill="#fff"/></g>
+  <!-- montañas (se generan) -->
+  <g id="montes" filter="url(#fBorde)"></g>
+  <!-- valle y luces de la ciudad -->
+  <g id="valle"></g>
+  <g id="ciudad"></g>
+  <!-- neblina -->
+  <g id="niebla" filter="url(#fNiebla)"></g>
+  <!-- colina cercana, pinos, bambú -->
+  <g id="colina"></g>
+  <!-- cabaña de Casa Amiga -->
+  <g id="cabana" transform="translate(395 1212) scale(1.32)">
+    <!-- deck -->
+    <rect x="-40" y="214" width="520" height="34" fill="#6B3F22"/>
+    <g stroke="#5A331B" stroke-width="3"><line x1="-40" y1="222" x2="480" y2="222"/><line x1="-40" y1="232" x2="480" y2="232"/><line x1="-40" y1="241" x2="480" y2="241"/></g>
+    <rect x="-40" y="246" width="520" height="12" fill="#4E2A15"/>
+    <!-- cuerpo de madera -->
+    <path d="M0 214 L0 30 L440 70 L440 214 Z" fill="#7A4425"/>
+    <g id="tablas" stroke="#62341B" stroke-width="3" opacity=".9"></g>
+    <!-- techo inclinado (alto a la izquierda) -->
+    <path d="M-34 22 L474 68 L474 84 L-34 38 Z" fill="#3E2416"/>
+    <path d="M-34 22 L474 68" stroke="#5E3A24" stroke-width="4"/>
+    <!-- letrero de madera -->
+    <rect x="66" y="58" width="128" height="34" rx="4" fill="#C9A06A"/><text x="130" y="81" text-anchor="middle" font-family="Inter" font-weight="800" font-size="17" fill="#4A1F0E">CASA AMIGA</text>
+    <!-- ventana grande con repisas -->
+    <rect id="ventana" x="40" y="104" width="210" height="96" fill="#F6E9CF"/>
+    <g id="repisas"><rect x="40" y="134" width="210" height="4" fill="#B98957"/><rect x="40" y="168" width="210" height="4" fill="#B98957"/></g>
+    <g id="objetos"></g>
+    <rect x="40" y="104" width="210" height="96" fill="none" stroke="#EDE3D2" stroke-width="7"/>
+    <line x1="145" y1="104" x2="145" y2="200" stroke="#EDE3D2" stroke-width="5"/>
+    <!-- puerta de vidrio -->
+    <rect id="puerta" x="290" y="96" width="92" height="118" fill="#F3E6CB"/>
+    <g fill="none" stroke="#EDE3D2" stroke-width="6"><rect x="290" y="96" width="92" height="118"/><line x1="336" y1="96" x2="336" y2="214"/><line x1="290" y1="136" x2="382" y2="136"/><line x1="290" y1="176" x2="382" y2="176"/></g>
+    <!-- matas en materas -->
+    <g id="matas"></g>
+    <!-- guirnalda de bombillos -->
+    <path id="cable" d="M-20 40 Q 110 74 225 60 Q 340 92 456 82" fill="none" stroke="#2F1D12" stroke-width="2.5"/>
+    <g id="bombillos"></g>
+    <!-- tapete Bienvenido -->
+    <rect x="300" y="216" width="80" height="12" rx="2" fill="#8E7A63"/>
+    <!-- Gordo echado en el deck -->
+    <g id="gordo" transform="translate(196 206)">
+      <ellipse cx="0" cy="8" rx="70" ry="9" fill="#000" opacity=".18"/>
+      <path d="M-62 4 C-66 -26 -30 -40 6 -38 C40 -38 66 -26 64 2 Z" fill="#F4F1EC"/>
+      <path d="M-50 -22 C-30 -40 20 -44 46 -30 C30 -24 -20 -20 -50 -22 Z" fill="#9C9690"/>
+      <path d="M48 -26 C70 -34 82 -20 74 -6 C70 0 62 0 58 -6" fill="#EFEBE5"/>
+      <!-- patas delanteras -->
+      <rect x="-60" y="-6" width="46" height="13" rx="6.5" fill="#FBF9F6"/><rect x="-62" y="-2" width="40" height="11" rx="5.5" fill="#F6F3EE"/>
+      <!-- cabeza -->
+      <g id="cabeza" transform="translate(-40 -40)">
+        <path d="M-34 -12 L-28 -48 L-12 -26 Z" fill="#8E8882"/><path d="M34 -12 L28 -48 L12 -26 Z" fill="#8E8882"/>
+        <path d="M-27 -40 L-24 -30 L-16 -27 Z M27 -40 L24 -30 L16 -27 Z" fill="#E9C9BE"/>
+        <ellipse cx="0" cy="-6" rx="38" ry="32" fill="#F7F4EF"/>
+        <path d="M-36 -12 C-30 -36 30 -36 36 -12 C24 -20 12 -14 0 -4 C-12 -14 -24 -20 -36 -12 Z" fill="#8E8882"/>
+        <ellipse cx="0" cy="14" rx="17" ry="12" fill="#FFFFFF"/>
+        <ellipse cx="0" cy="7" rx="7" ry="5" fill="#2A2420"/>
+        <g id="ojos"><ellipse cx="-14" cy="-6" rx="4.5" ry="5" fill="#2A2420"/><ellipse cx="14" cy="-6" rx="4.5" ry="5" fill="#2A2420"/></g>
+        <g id="ojosC" stroke="#2A2420" stroke-width="3" stroke-linecap="round" fill="none"><path d="M-19 -5 q5 4 10 0"/><path d="M9 -5 q5 4 10 0"/></g>
+      </g>
+      <text id="zz" x="-6" y="-98" font-family="Inter" font-weight="800" font-size="26" fill="#fff" opacity="0">z</text>
+    </g>
+  </g>
+  <!-- poste con el logo -->
+  <g id="poste" transform="translate(300 1262) scale(1.3)">
+    <rect x="-5" y="0" width="10" height="200" fill="#3A2416"/>
+    <circle cx="0" cy="-6" r="50" fill="#F29021" stroke="#fff" stroke-width="5"/>
+    <image href="../../assets/logo-circulo.png" x="-46" y="-52" width="92" height="92"/>
+  </g>
+  <!-- tinte de la hora del día -->
+  <rect id="tinte" y="700" width="1080" height="1220" mask="url(#mTinte)" fill="#000" opacity="0" style="mix-blend-mode:multiply"/>
+  <!-- luces que brillan sobre el tinte -->
+  <g id="brillos">
+  <g id="luna"><circle r="190" fill="url(#gHalo)" opacity=".35"/><circle r="135" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="40"/><circle r="66" fill="#FFF6E2"/></g>
+    <ellipse id="glowCab" cx="690" cy="1400" rx="520" ry="240" fill="url(#gLuz)" opacity="0"/>
+    <g id="ventLuz" transform="translate(395 1212) scale(1.32)" opacity="0">
+      <rect x="40" y="104" width="210" height="96" fill="#FFD48A"/><rect x="290" y="96" width="92" height="118" fill="#FFD48A"/>
+      <g id="objetosN"></g>
+      <g fill="none" stroke="#4A2A14" stroke-width="6" opacity=".55"><rect x="40" y="104" width="210" height="96"/><line x1="145" y1="104" x2="145" y2="200"/><rect x="290" y="96" width="92" height="118"/><line x1="336" y1="96" x2="336" y2="214"/></g>
+    </g>
+    <g id="bombN" filter="url(#fBrillo)" opacity="0" transform="translate(395 1212) scale(1.32)"></g>
+    <g id="ciudadN" opacity="0"></g>
+  </g>
+  <!-- flores silleteras al frente -->
+  <g id="flores"></g>
+  <g id="floresT"><rect id="tinte2" width="1080" height="1920" fill="#000" opacity="0" style="mix-blend-mode:multiply"/></g>
+</svg>
+<canvas id="papel" width="540" height="960"></canvas>
+<div id="tit">Santa Elena</div>
+<div id="textos"></div>
+</div>
+<script>
+// ---------- utilidades
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const pr = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - cl(x), 3);
+const ei = x => Math.pow(cl(x), 3);
+const sm = x => (x = cl(x), x * x * (3 - 2 * x));
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, at, padre) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (padre) padre.appendChild(e); return e; }
+let semilla = 7; const rnd = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+const hex = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16));
+const mezcla = (a, b, x) => { const A = hex(a), B = hex(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * x)).join(',') + ')'; };
+const mezclaRGB = (a, b, x) => { const A = hex(a), B = hex(b); return A.map((v, i) => v + (B[i] - v) * x); };
+const rgb = v => 'rgb(' + v.map(Math.round).join(',') + ')';
+
+// ---------- ciclo del día. D = duración del loop. Claves: [t, cielo arriba, cielo medio, horizonte, tinte(color,opacidad), noche(0..1)]
+const D = window.D_LOOP || 15;
+const K = [
+  [0.0, '#7FB2C6', '#BFD9D6', '#F4E6C6', '#FFFFFF', 0, 0],   // mañana con neblina
+  [3.6, '#78AECB', '#CFDCCB', '#F8DDB0', '#FFFFFF', 0, 0],
+  [5.2, '#5F8DB4', '#F2B26E', '#F79A55', '#FFB36B', .16, 0],  // tarde
+  [7.4, '#5A6FA6', '#E98A6A', '#F2A15E', '#FF9E6A', .22, .1],
+  [8.6, '#3E4D8C', '#B8718F', '#D98C7C', '#8F7AB8', .30, .45],// atardecer violeta
+  [9.6, '#22346A', '#3A4C8A', '#5A66A0', '#4A5A9E', .40, 1],  // noche
+  [13.2, '#203265', '#384A86', '#56629C', '#4A5A9E', .40, 1],
+  [14.4, '#5D86A9', '#AFC8CF', '#E9DCC0', '#C8D6E8', .10, .15],
+  [15.0, '#7FB2C6', '#BFD9D6', '#F4E6C6', '#FFFFFF', 0, 0],
+];
+function clave(t) {
+  t = ((t % D) + D) % D * (15 / D);
+  let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++;
+  const a = K[i], b = K[i + 1], x = sm((t - a[0]) / (b[0] - a[0]));
+  return { top: mezclaRGB(a[1], b[1], x), mid: mezclaRGB(a[2], b[2], x), hor: mezclaRGB(a[3], b[3], x),
+    tin: mezcla(a[4], b[4], x), tinO: a[5] + (b[5] - a[5]) * x, noche: a[6] + (b[6] - a[6]) * x, t };
+}
+
+// ---------- construcción de la escena (determinista)
+const W = 1080;
+function cresta(y0, amp, frs, fases, n = 90) {
+  let d = `M -40 1920 L -40 ${y0}`;
+  for (let i = 0; i <= n; i++) {
+    const x = -40 + (W + 80) * i / n;
+    let y = y0; frs.forEach((f, k) => y -= amp[k] * Math.sin(x * f + fases[k]));
+    d += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
+  }
+  return d + ` L ${W + 40} 1920 Z`;
+}
+const montes = document.getElementById('montes');
+const CAPAS = [ // y, amplitudes, frecuencias, fases, color día, color tarde, color noche
+  { y: 880, a: [70, 26, 9], f: [.0042, .013, .041], p: [1.1, .4, 2], d: '#9DB3B4', t: '#B59A86', n: '#2C3A6A' },
+  { y: 965, a: [48, 22, 8], f: [.0058, .017, .05], p: [2.6, 1.3, .2], d: '#86A3A2', t: '#A38672', n: '#26335E' },
+  { y: 1040, a: [36, 16, 7], f: [.007, .021, .06], p: [.3, 2.2, 1], d: '#7E9C93', t: '#957A63', n: '#212C53' },
+];
+CAPAS.forEach((c, i) => { c.el = el('path', { d: cresta(c.y, c.a, c.f, c.p) }, montes);
+  // vetas claras siguiendo la cresta (textura de afiche)
+  c.vetas = [];
+  for (let k = 1; k <= 3; k++) c.vetas.push(el('path', { d: cresta(c.y + k * 26 + i * 4, c.a.map(v => v * (1 - k * .12)), c.f, c.p.map(p => p + k * .15), 60), fill: 'none', stroke: '#fff', 'stroke-opacity': .07, 'stroke-width': 3 }, montes));
+});
+// valle (donde está la ciudad) y luces
+const valle = document.getElementById('valle');
+const vPath = el('path', { d: cresta(1110, [14, 6], [.006, .02], [1, 2], 60) }, valle);
+const ciudadN = document.getElementById('ciudadN'), LUCES = [];
+for (let i = 0; i < 520; i++) {
+  const x = rnd() * W, y = 1060 + Math.pow(rnd(), 1.4) * 170 + Math.sin(x * .01) * 12;
+  const r = .9 + rnd() * 1.9, c = rnd() < .75 ? '#FFD27A' : (rnd() < .5 ? '#FFF1C9' : '#FFB25E');
+  LUCES.push({ e: el('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(2), fill: c }, ciudadN), f: rnd() * 6, s: .5 + rnd() });
+}
+// estrellas
+const est = document.getElementById('estrellas'), ESTR = [];
+for (let i = 0; i < 140; i++) ESTR.push({ e: el('circle', { cx: (rnd() * W).toFixed(1), cy: (rnd() * 820).toFixed(1), r: (.6 + rnd() * 1.6).toFixed(2), fill: '#fff' }, est), f: rnd() * 6 });
+// neblina: bandas blancas que se desplazan
+const niebla = document.getElementById('niebla'), NIE = [];
+for (let i = 0; i < 22; i++) NIE.push({ e: el('ellipse', { cx: 0, cy: 990 + (i % 4) * 48 + rnd() * 30, rx: 240 + rnd() * 220, ry: 24 + rnd() * 26, fill: '#fff' }, niebla), x0: (i / 22) * 1500 + rnd() * 80, v: 5 + rnd() * 8 });
+el('rect', { x: -60, y: 1060, width: 1200, height: 130, fill: '#fff', opacity: .55 }, niebla);
+// colina cercana con pinos y bambú
+const colina = document.getElementById('colina');
+const cPath = el('path', { d: 'M -40 1920 L -40 1330 C 200 1280 380 1300 560 1310 S 900 1290 1120 1320 L 1120 1920 Z' }, colina);
+const PINOS = [];
+function pino(x, y, h, padre) { const g = el('g', { transform: `translate(${x} ${y})` }, padre);
+  for (let k = 0; k < 4; k++) { const w = h * (.42 - k * .07), yy = -h * (k * .22); el('path', { d: `M ${-w} ${yy} L 0 ${yy - h * .42} L ${w} ${yy} Z` }, g); }
+  el('rect', { x: -h * .03, y: 0, width: h * .06, height: h * .12, fill: '#3A2A1E' }, g); return g; }
+[[30, 1350, 300], [100, 1330, 220], [170, 1345, 160], [930, 1330, 210], [1000, 1345, 290], [1060, 1360, 180], [610, 1290, 120], [660, 1285, 100], [880, 1300, 130]].forEach(([x, y, h]) => PINOS.push(pino(x, y, h, colina)));
+// bambú al lado izquierdo de la cabaña
+const BAMBU = [];
+for (let i = 0; i < 9; i++) { const x = 318 + i * 10 + rnd() * 6, h = 260 + rnd() * 110, g = el('g', {}, colina);
+  el('path', { d: `M ${x} 1552 Q ${x + 6} ${1552 - h / 2} ${x + (rnd() - .5) * 30} ${1552 - h}`, fill: 'none', stroke: '#7E9A4A', 'stroke-width': 5 }, g);
+  for (let k = 0; k < 6; k++) { const yy = 1552 - h * (.35 + k * .11), s = rnd() < .5 ? -1 : 1; el('path', { d: `M ${x} ${yy} q ${s * 26} -10 ${s * 46} 4 q ${-s * 24} 0 ${-s * 46} -4`, fill: '#8FAE55' }, g); }
+  BAMBU.push(g); }
+// tablas de la cabaña, objetos de la vitrina, matas, bombillos
+const tablas = document.getElementById('tablas');
+for (let y = 48; y < 214; y += 14) el('line', { x1: 0, y1: y, x2: 440, y2: y + 3 }, tablas);
+const OBJ = ['#F29021', '#7FB0A2', '#E7B9C0', '#F4D06F', '#8C6E57', '#5E8C61', '#D9774B', '#A8C3D9'];
+['objetos', 'objetosN'].forEach(id => { const g = document.getElementById(id); semilla = 99;
+  [[108, 134], [142, 168], [176, 200]].forEach(([y0, y1]) => { let x = 50; while (x < 238) { if (x > 138 && x < 152) { x = 153; continue; }
+    const w = 10 + rnd() * 14, h = 10 + rnd() * (y1 - y0 - 14); el(rnd() < .4 ? 'ellipse' : 'rect', rnd() < .4 ? { cx: x + w / 2, cy: y1 - h / 2, rx: w / 2, ry: h / 2, fill: OBJ[Math.floor(rnd() * 8)] } : { x, y: y1 - h, width: w, height: h, rx: 2, fill: OBJ[Math.floor(rnd() * 8)] }, g); x += w + 5 + rnd() * 6; } }); });
+const matas = document.getElementById('matas');
+[[10, 214, 1.0], [262, 214, .8], [404, 214, 1.1]].forEach(([x, y, s]) => { const g = el('g', { transform: `translate(${x} ${y}) scale(${s})` }, matas);
+  el('path', { d: 'M -14 0 L -11 -26 L 11 -26 L 14 0 Z', fill: '#C8714A' }, g);
+  for (let k = 0; k < 7; k++) { const a = -Math.PI / 2 + (k - 3) * .38; el('path', { d: `M 0 -24 Q ${Math.cos(a) * 20} ${-24 + Math.sin(a) * 30} ${Math.cos(a) * 34} ${-24 + Math.sin(a) * 46}`, fill: 'none', stroke: '#5E8C4E', 'stroke-width': 7, 'stroke-linecap': 'round' }, g); } });
+const bomb = document.getElementById('bombillos'), bombN = document.getElementById('bombN'), cable = document.getElementById('cable'), Lc = cable.getTotalLength();
+for (let i = 0; i <= 14; i++) { const p = cable.getPointAtLength(Lc * i / 14);
+  el('circle', { cx: p.x, cy: p.y + 6, r: 5, fill: '#F2E6CC' }, bomb);
+  el('circle', { cx: p.x, cy: p.y + 6, r: 5, fill: '#FFE3A1' }, bombN); }
+// flores silleteras: hortensias, girasoles, claveles, con hojas
+const flores = document.getElementById('flores'), FLOR = [];
+function hortensia(x, y, r, cols, g) { for (let i = 0; i < 34; i++) { const a = rnd() * 6.283, d = Math.sqrt(rnd()) * r, cx = x + Math.cos(a) * d, cy = y + Math.sin(a) * d * .85, c = cols[Math.floor(rnd() * cols.length)], s = r * .2;
+  const f = el('g', { transform: `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${(rnd() * 90).toFixed(0)})` }, g);
+  for (let k = 0; k < 4; k++) el('ellipse', { cx: 0, cy: -s * .55, rx: s * .45, ry: s * .6, fill: c, transform: `rotate(${k * 90})` }, f);
+  el('circle', { r: s * .14, fill: '#fff', opacity: .7 }, f); } }
+function girasol(x, y, r, g) { for (let k = 0; k < 16; k++) el('ellipse', { cx: x, cy: y - r * .72, rx: r * .2, ry: r * .45, fill: k % 2 ? '#F6C33B' : '#F9D35A', transform: `rotate(${k * 22.5} ${x} ${y})` }, g);
+  el('circle', { cx: x, cy: y, r: r * .42, fill: '#6B3E1E' }, g); el('circle', { cx: x, cy: y, r: r * .3, fill: '#83502A' }, g); }
+function clavel(x, y, r, c, g) { for (let k = 0; k < 3; k++) el('circle', { cx: x, cy: y, r: r * (1 - k * .28), fill: c, opacity: 1 - k * .15, stroke: '#fff', 'stroke-opacity': .25, 'stroke-width': 2 }, g); }
+function hoja(x, y, s, a, g) { el('path', { d: `M ${x} ${y} q ${s * .5} ${-s * .55} ${s} 0 q ${-s * .5} ${s * .45} ${-s} 0`, fill: '#3F7A45', transform: `rotate(${a} ${x} ${y})` }, g); }
+semilla = 21;
+for (let fila = 0; fila < 3; fila++) {
+  const y0 = 1580 + fila * 112, n = 9 + fila * 2;
+  for (let i = 0; i < n; i++) {
+    const x = -40 + (i + rnd() * .6) * (1160 / n), y = y0 + rnd() * 60, g = el('g', {}, flores), s = 1 + fila * .25;
+    for (let k = 0; k < 4; k++) hoja(x + (rnd() - .5) * 60, y + 40 + rnd() * 30, 50 * s, rnd() * 360, g);
+    const tipo = rnd();
+    if (tipo < .5) hortensia(x, y, 46 * s, rnd() < .5 ? ['#E58FB5', '#F3A9C8', '#D873A6', '#F7C3D9'] : ['#8FA7E0', '#A9B9EE', '#7C8FD6', '#B79BE0'], g);
+    else if (tipo < .72) girasol(x, y, 36 * s, g);
+    else clavel(x, y, 26 * s, rnd() < .5 ? '#E2473E' : '#F07C8E', g);
+    FLOR.push({ g, x, y, f: rnd() * 6, a: 1 + rnd() * 1.5 });
+  }
+}
+// textura de papel (estática)
+(() => { const c = document.getElementById('papel'), x = c.getContext('2d'), im = x.createImageData(540, 960); semilla = 5;
+  for (let i = 0; i < im.data.length; i += 4) { const v = 118 + (rnd() - .5) * 90; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  x.putImageData(im, 0, 0); c.style.width = '1080px'; c.style.height = '1920px'; })();
+
+// ---------- textos (cada video define su propio guion)
+const TEXTOS = window.TEXTOS || [
+  { a: 0.0, b: 4.3, html: 'De mañana, neblina.' },
+  { a: 4.5, b: 8.1, html: 'De tarde, montaña.' },
+  { a: 8.3, b: 10.9, html: 'Y siempre, Casa Amiga <span style="font-family:AppleEmoji">🧡</span>' },
+  { a: 11.1, b: 13.9, html: 'Comenta «luna»', cls: 'big', html2: 'y te mandamos la ubicación' },
+];
+const caja = document.getElementById('textos');
+TEXTOS.forEach(T => { T.e = document.createElement('div'); T.e.className = 'lin' + (T.cls ? ' ' + T.cls : ''); T.e.innerHTML = T.html; caja.appendChild(T.e);
+  if (T.html2) { T.e2 = document.createElement('div'); T.e2.className = 'lin sub2'; T.e2.innerHTML = T.html2; caja.appendChild(T.e2); } });
+function aparece(e, t, a, b) { const x = eo(pr(t, a, a + .6)), o = Math.min(x, 1 - ei(pr(t, b - .45, b)));
+  e.style.opacity = o.toFixed(3); e.style.filter = `blur(${((1 - x) * 10 + ei(pr(t, b - .45, b)) * 8).toFixed(1)}px)`; e.style.transform = `translateY(${((1 - x) * 14).toFixed(1)}px)`; }
+
+// ---------- animación
+function setT(t) {
+  const k = clave(t), tt = k.t, n = k.noche;
+  document.getElementById('c0').setAttribute('stop-color', rgb(k.top));
+  document.getElementById('c1').setAttribute('stop-color', rgb(k.mid));
+  document.getElementById('c2').setAttribute('stop-color', rgb(k.hor));
+  // sol: baja de arriba a la derecha hasta ocultarse tras la montaña; luna sube de noche
+  const ps = pr(tt, 0, 8.8), sx = 760 - 120 * ps, sy = 560 + 300 * ps * ps;
+  const sol = document.getElementById('sol'); sol.setAttribute('transform', `translate(${sx.toFixed(1)} ${sy.toFixed(1)})`);
+  sol.style.opacity = (tt < 14.2 ? 1 - pr(tt, 8.2, 8.9) : pr(tt, 14.2, 15)).toFixed(3);
+  document.getElementById('disco').setAttribute('fill', rgb(mezclaRGB('#FFF3D6', '#FF8A4C', sm(pr(tt, 3.8, 7.6)))));
+  const pl = pr(tt, 8.6, 13.6), luna = document.getElementById('luna');
+  luna.setAttribute('transform', `translate(${(700 - 40 * pl).toFixed(1)} ${(760 - 150 * eo(pr(tt, 8.6, 10.4))).toFixed(1)})`);
+  luna.style.opacity = (Math.min(pr(tt, 8.8, 9.8), 1 - pr(tt, 13.4, 14.3))).toFixed(3);
+  ESTR.forEach(s => s.e.setAttribute('opacity', (n * (.45 + .55 * (0.5 + 0.5 * Math.sin(t * 2.2 + s.f)))).toFixed(2)));
+  // avión cruzando (dos pasadas por loop)
+  const pa = ((tt % 7.5) / 7.5), av = document.getElementById('avion');
+  av.setAttribute('transform', `translate(${(-120 + 1350 * pa).toFixed(1)} ${(640 - 140 * pa).toFixed(1)}) rotate(-6)`);
+  av.style.opacity = (Math.min(pr(pa, 0, .08), 1 - pr(pa, .9, 1)) * (n > .5 ? .7 : .95)).toFixed(2);
+  // montañas: color según la hora (más claras con neblina)
+  const tarde = sm(pr(tt, 3.6, 5.6)) * (1 - sm(pr(tt, 8.4, 9.6))) + sm(pr(tt, 14.4, 15)) * 0;
+  CAPAS.forEach(c => { const d = mezclaRGB(c.d, c.t, tarde); c.el.setAttribute('fill', rgb(d.map((v, i) => v + (hex(c.n)[i] - v) * n))); });
+  vPath.setAttribute('fill', rgb(mezclaRGB('#7E9A8C', '#1E2A4E', n)));
+  document.getElementById('ciudadN').setAttribute('opacity', n.toFixed(3));
+  LUCES.forEach(l => l.e.setAttribute('opacity', (.55 + .45 * Math.sin(t * l.s * 3 + l.f)).toFixed(2)));
+  // neblina: fuerte en la mañana, se va en la tarde, vuelve al final del loop
+  const nb = Math.max(1 - sm(pr(tt, 3.2, 5.0)), sm(pr(tt, 13.6, 15))) * .92;
+  document.getElementById('niebla').setAttribute('opacity', nb.toFixed(3));
+  NIE.forEach(f => { const x = ((f.x0 + f.v * t) % 1500) - 200; f.e.setAttribute('cx', x.toFixed(1)); });
+  // colina, pinos, bambú
+  cPath.setAttribute('fill', rgb(mezclaRGB('#5E8E58', '#4F7A4E', tarde)));
+  PINOS.forEach(p => p.setAttribute('fill', rgb(mezclaRGB('#2F5E3C', '#2B5236', tarde))));
+  BAMBU.forEach((b, i) => b.setAttribute('transform', `rotate(${(Math.sin(t * 1.3 + i) * 1.2).toFixed(2)} ${318 + i * 10} 1552)`));
+  // tinte de hora y luces cálidas encima
+  const tin = document.getElementById('tinte'); tin.setAttribute('fill', k.tin); tin.setAttribute('opacity', k.tinO.toFixed(3));
+  const t2 = document.getElementById('tinte2'); t2.setAttribute('fill', k.tin); t2.setAttribute('opacity', (k.tinO * .9).toFixed(3));
+  const luz = sm(pr(n, .25, .8));
+  document.getElementById('ventLuz').setAttribute('opacity', luz.toFixed(3));
+  document.getElementById('glowCab').setAttribute('opacity', (luz * .75).toFixed(3));
+  document.getElementById('bombN').setAttribute('opacity', (Math.max(luz, sm(pr(tt, 7.6, 8.6)) * .6)).toFixed(3));
+  // Gordo: duerme en la mañana (zZ), despierto en la tarde, duerme de noche
+  const despierto = tt > 4.6 && tt < 8.8;
+  document.getElementById('ojos').style.display = despierto ? '' : 'none';
+  document.getElementById('ojosC').style.display = despierto ? 'none' : '';
+  const zz = document.getElementById('zz'), pz = (t * .45) % 1;
+  zz.setAttribute('opacity', despierto ? 0 : (Math.sin(Math.PI * pz) * .9).toFixed(2));
+  zz.setAttribute('transform', `translate(${(pz * 14).toFixed(1)} ${(-pz * 40).toFixed(1)})`);
+  document.getElementById('cabeza').setAttribute('transform', `translate(-40 ${(-40 + (despierto ? 0 : 6) + Math.sin(t * 1.6) * 1.2).toFixed(1)})`);
+  // flores meciéndose
+  FLOR.forEach(f => f.g.setAttribute('transform', `rotate(${(Math.sin(t * 1.1 + f.f) * f.a).toFixed(2)} ${f.x.toFixed(0)} ${(f.y + 120).toFixed(0)})`));
+  // textos
+  TEXTOS.forEach(T => { aparece(T.e, t, T.a, T.b); if (T.e2) aparece(T.e2, t, T.a + .5, T.b); });
+}
+setT(0);
+</script></body></html>

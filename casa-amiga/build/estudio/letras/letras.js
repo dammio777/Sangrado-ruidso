@@ -1,0 +1,5 @@
+// Capa de letras → cuadros PNG transparentes. Uso: node letras.js <guion.json> <carpeta> [fps=24]
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');(async()=>{const G=JSON.parse(fs.readFileSync(process.argv[2])),O=process.argv[3],F=+(process.argv[4]||24);fs.mkdirSync(O,{recursive:true});const b=await chromium.launch({args:['--allow-file-access-from-files']});const N=Math.round(G.dur*F);let vacio=null;
+const parte=async(i0,i1,dice)=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+path.join(__dirname,'letras.html'));const m=await p.evaluate(g=>poner(g),G);if(dice){console.log(m.map(x=>x.join(' → ')+' px').join('\n'));if(m.some(x=>x[1]>1000))console.log('OJO: hay líneas de más de 1000 px')}
+for(let i=i0;i<i1;i++){await p.evaluate(t=>cuadro(t),i/F);await p.screenshot({path:`${O}/${String(i).padStart(4,'0')}.png`,omitBackground:true})}await p.close()};
+const C=3;await Promise.all([...Array(C).keys()].map(c=>parte(Math.floor(N*c/C),Math.floor(N*(c+1)/C),!c)));await b.close();console.log('letras',N)})()

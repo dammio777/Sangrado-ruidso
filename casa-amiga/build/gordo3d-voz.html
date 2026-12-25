@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · «Gordo se presenta» · Gordo 3D habla (voz de ElevenLabs) y usa todas sus animaciones, sobre fondo blanco.
+     Modelo: blender/gordo3d.py · escena: blender/escena_voz.py · tiempos: blender/voz_plan.py -> assets/gordo3d-voz-data.js
+     Cuadros 4K con transparencia: python3 blender/anim.py voz <carpeta>  ·  python3 blender/meta.py <carpeta>
+     La página los busca en assets/g3d/voz/ (o en ?dir=otra/carpeta/).
+     Render 4K: DSF=2 LEVEL=5.2 MAXRATE=60M BUFSIZE=120M bash par_render.sh gordo3d-voz.html salida.mp4 4 60 -->
+<link rel="stylesheet" href="assets/local.css">
+<style>
+@font-face{font-family:'Caveat';font-weight:700;src:url('assets/Caveat-700.woff2') format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff}
+#g{position:absolute;left:0;top:0;width:1080px;height:1920px}
+svg{position:absolute;inset:0}
+#end{position:absolute;left:0;right:0;top:1432px;text-align:center;opacity:0}
+#end img{width:112px;height:112px;border-radius:50%}
+#end .a{font-family:Anton;font-size:64px;color:#161616;margin-top:12px;letter-spacing:.01em}
+#end .b{font-family:'Space Mono',monospace;font-weight:700;font-size:25px;letter-spacing:.2em;color:#555;margin-top:8px;text-transform:uppercase}
+#top{position:absolute;left:0;right:0;top:232px;text-align:center;font-family:'Space Mono',monospace;font-weight:700;font-size:24px;letter-spacing:.3em;color:#8a8a8a;text-transform:uppercase}
+</style></head><body>
+<div id="stage">
+  <div id="top">Casa Amiga presenta</div>
+  <img id="g" alt="">
+  <svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="end"><img src="assets/logo-circulo.png"><div class="a">CASA AMIGA</div><div class="b">@galeria.casaamiga</div></div>
+</div>
+<script src="assets/gordo-anim.js"></script>
+<script src="assets/gordo3d-voz-data.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), DIR = Q.get('dir') || 'assets/g3d/voz-calma/';
+document.write('<script src="' + DIR + 'meta.js"><\/script>');
+</script>
+<script>
+window.DUR = VOZ.dur;
+const A = GordoAnim, M = G3D.m, FPS = G3D.fps, INK = '#161616', CX = 540, GY = 1477;
+const F = VOZ.frases, K = VOZ.claves, fr = s => F.find(f => f.texto.startsWith(s)), tr = n => VOZ.tramos.find(x => x.n === n);
+const $ = id => document.getElementById(id), img = $('g'), r1 = n => Math.round(n * 10) / 10;
+
+// ---- globos: lo que Gordo va diciendo  [desde, hasta, líneas, alto, letra, corrimiento del piquito]
+const g = (s, lines, cy = 452, fs = 92, tail = 0) => [fr(s).t0 - .06, fr(s).t1 + .32, lines, cy, fs, tail];
+const GLOBOS = [
+  [fr('¡Hola').t0 - .06, K['el anfitrión'] - .14, ['¡Hola!', 'Yo soy Gordo'], 452, 92, 0],
+  [K['el anfitrión'] - .02, fr('Yo soy').t1 + .1, ['El anfitrión', 'de Casa Amiga'], 452, 92, 0],
+  g('Soy un malamute', ['Soy un malamute', 'de Alaska']),
+  g('¡Mírame', ['¡Mírame bien!'], 452, 100),
+  g('Aquí te muestro', ['Aquí te muestro arte,', 'diseño y marcas locales'], 452, 86),
+  g('Me pongo feliz', ['Me pongo feliz', 'cuando llegas'], 366),          // más arriba: aquí brinca
+  g('Me sorprendo', ['Me sorprendo con', 'cada pieza nueva'], 440),
+  g('Me encanta que', ['Me encanta', 'que me saluden']),
+  g('¡Y que me', ['¡Y que me', 'consientan!']),
+  g('Y amo que', ['Y amo que me rasquen', 'la pancita'], 452, 86),
+  [fr('¡Y de tanta').t0 - .06, fr('¡Y de tanta').t1 - .08, ['¡Y de tanta', 'felicidad, canto!'], 452, 92, 0],   // se va rápido: enseguida aúlla
+  g('También bailo', ['También bailo'], 452, 100),
+  g('Me siento', ['Me siento', 'a esperarte'], 520),
+  [fr('Y hago').t0 - .06, fr('Y hago').t1 - .08, ['Y hago mi siesta'], 520, 96, 0],   // se va rápido: enseguida duerme
+  g('¿Vienes', ['¿Vienes a', 'conocerme?']),
+  g('Te espero', ['Te espero en Casa Amiga,', 'en Santa Elena'], 440, 84),
+];
+GLOBOS.forEach((b, i) => { if (GLOBOS[i + 1]) b[1] = Math.min(b[1], GLOBOS[i + 1][0] - .14); });
+const fin = fr('Te espero');
+const ICONS = [[K.arte, 'cuadro', 150, 800, .95], [K['diseño'], 'hongo', 935, 800, 1], [K['diseño'] + .32, 'matera', 140, 1340, 1], [K.marcas + .1, 'taza', 940, 1450, .95]];
+const T_ICON = fr('Aquí te muestro').t1 + .25;
+
+// ---- detalles dibujados de cada animación
+const txt = (x, y, s, size, rot, op, k = 1, font = 'Caveat', w = 700) => op <= 0 || k <= 0 ? '' :
+  `<text transform="translate(${r1(x)},${r1(y)}) rotate(${r1(rot)}) scale(${r1(k * 100) / 100})" text-anchor="middle" font-family="${font}" font-weight="${w}" font-size="${size}" fill="${INK}" stroke="#fff" stroke-width="${size * .13}" stroke-linejoin="round" paint-order="stroke" opacity="${r1(op)}">${s}</text>`;
+const NOTA = [
+  `<ellipse cx="-14" cy="36" rx="21" ry="15" transform="rotate(-22 -14 36)" fill="${INK}"/><path d="M5,31 V-48 Q34,-40 40,-8" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`,
+  `<ellipse cx="-40" cy="40" rx="19" ry="14" transform="rotate(-22 -40 40)" fill="${INK}"/><ellipse cx="26" cy="26" rx="19" ry="14" transform="rotate(-22 26 26)" fill="${INK}"/><path d="M-23,36 V-40 L43,-54 V22" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-23,-40 L43,-54 V-38 L-23,-24Z" fill="${INK}"/>`,
+];
+const nota = (i, x, y, k, rot) => k <= 0 ? '' : `<g transform="translate(${r1(x)},${r1(y)}) rotate(${r1(rot)}) scale(${r1(k * 100) / 100})">${NOTA[i]}</g>`;
+const NUBE = `<path d="M-72,22 Q-114,22 -108,-14 Q-102,-50 -64,-46 Q-46,-88 0,-74 Q42,-92 64,-52 Q108,-54 106,-14 Q106,22 68,22Z" fill="#fff" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+// el aullido y las Z salen cuando Gordo termina de decir la frase (el tramo empieza antes: actúa mientras habla)
+const T_AU = Math.max(.3, fr('¡Y de tanta').t1 + .02 - tr('aullido').t0), T_Z = Math.max(.25, fr('Y hago').t1 - tr('dormido').t0);
+const life = (tt, a, b, i = .25, o = .2) => tt < a ? 0 : tt > b ? A.clamp(1 - (tt - b) / o, 0, 1) : A.back((tt - a) / i);
+const FX = {   // (tiempo dentro del tramo, duración, cabezaX, cabezaY)
+  entra: (tt, d) => { let h = ''; for (let i = 1; i < 7; i++) { const t0 = .12 + (i + .5) / 6.5 * (d - .12), u = (tt - t0) / .5; if (u > 0 && u < 1) { const p = M[Math.round(t0 * FPS)]; if (p) h += A.puff(p[2] - 104 - u * 44, p[3] - 26 - u * 26, 15 + u * 16, 1 - u); } } return h; },
+  feliz: (tt) => [[-390, -160, 1.1, .1], [395, -180, 1.25, .22], [-432, 100, .9, .4], [432, 70, 1, .52], [-440, -330, .8, .7], [445, -350, .9, .82], [-300, 300, .7, 1.0], [310, 290, .75, 1.12]]
+    .map(([x, y, s, a], i) => A.spark(540 + x, 800 + y, s * life(tt, a, a + .55, .22, .3), A.clamp(1.2 - (tt - a - .55) / .3, 0, 1), (tt - a) * 60 + i * 20)).join(''),
+  sorpresa: (tt, d, hx, hy) => txt(hx + 338, hy - 168, '!', 170, 14, 1, life(tt, .08, d - .3, .2), 'Anton', 400) + txt(hx + 424, hy - 140, '!', 108, 24, 1, life(tt, .2, d - .34, .2), 'Anton', 400),
+  saludo: (tt, d, hx, hy) => A.spark(hx + 300, hy - 150, 1.1 * life(tt, .15, d - .25, .22, .25), 1, tt * 80) + A.spark(hx - 290, hy - 120, .8 * life(tt, .3, d - .25, .22, .25), 1, -tt * 80),
+  timido: (tt, d, hx, hy) => [[-250, -40, .2], [260, -90, .35], [-190, -230, .5], [210, -260, .65]]
+    .map(([x, y, a], i) => { const u = A.clamp((tt - a) / 1.1, 0, 1); return u <= 0 || u >= 1 ? '' : A.heart(hx + x + Math.sin(u * 6 + i) * 12, hy + y - u * 120, 34 * A.clamp(u * 5, 0, 1), 1 - Math.max(0, (u - .7) / .3), (i % 2 ? 1 : -1) * 10); }).join(''),
+  pancita: (tt, d, hx, hy) => [[-300, 260, .15], [300, 230, .3], [-330, 40, .55], [320, 10, .7], [-250, -180, .95], [260, -200, 1.1]]
+    .map(([x, y, a], i) => { const u = A.clamp((tt - a) / 1.1, 0, 1); return u <= 0 || u >= 1 ? '' : A.heart(hx + x + Math.sin(u * 6 + i) * 12, hy + y - u * 120, 30 * A.clamp(u * 5, 0, 1), 1 - Math.max(0, (u - .7) / .3), (i % 2 ? 1 : -1) * 10); }).join(''),
+  aullido: (tt, d, hx, hy) => { const k = life(tt, T_AU, d - .14, .3, .12); return txt(hx + 262 + (tt - T_AU) * 22, hy - 366 - (tt - T_AU) * 40 + Math.sin(tt * 26) * 2.5, '¡Auuuu!', 114, -13, 1, k * (1 + .06 * Math.sin(tt * 9))); },
+  baila: (tt, d) => [[178, 640, 0, .05], [902, 612, 1, .2], [128, 1010, 1, .35], [952, 1000, 0, .5]]
+    .map(([x, y, n, a], i) => nota(n, x, y - Math.abs(Math.sin(Math.PI * 1.9 * tt + i)) * 34, life(tt, a, d - .2, .22, .18), Math.sin(2 * Math.PI * 1.9 * tt + i * 1.3) * 11)).join(''),
+  dormido: (tt, d, hx, hy) => { let s = ''; for (let i = 0; i < 3; i++) { const u = (((tt - T_Z) / 1.3 + i / 3) % 1 + 1) % 1; s += txt(hx + 170 + u * 150 + Math.sin(u * 7) * 14, hy - 210 - u * 270, 'Z', 54 + u * 86, -8 + u * 16, Math.sin(u * Math.PI) * A.clamp((tt - T_Z) / .2, 0, 1) * A.clamp((d - .06 - tt) / .15, 0, 1)); } return s; },
+  guino: (tt, d, hx, hy) => { const a = fr('¿Vienes').t1 - .3 - tr('guino').t0; return A.spark(hx + 232, hy - 118, 1.15 * life(tt, a + .05, a + .6, .2, .25), 1, (tt - a) * 90) + A.spark(hx + 300, hy - 30, .6 * life(tt, a + .17, a + .55, .2, .25), 1, -(tt - a) * 90); },
+};
+
+let cur = -1;
+async function frame(t) {
+  const f = Math.min(M.length - 1, Math.round(t * FPS)), m = M[f];
+  if (!m || !m[4]) { img.style.visibility = 'hidden'; return m || [540, 955, 540, GY, 0]; }
+  if (cur !== f) { img.src = DIR + 'f' + String(f).padStart(5, '0') + '.' + (G3D.ext || 'png'); cur = f; }
+  await img.decode(); img.style.visibility = 'visible';
+  return m;
+}
+window.render = async t => {
+  const m = await frame(t);
+  let h = '';
+  // al final Gordo sube un poco para dejarle espacio al logo
+  const lift = A.ease(A.clamp((t - fin.t1 - .2) / .7, 0, 1)) * 150;
+  img.style.transform = lift ? `translateY(${-lift}px)` : 'none';
+  // ---- detalles del tramo ----
+  const s = VOZ.tramos.filter(x => t >= x.t0).pop() || VOZ.tramos[0];
+  if (FX[s.n]) h += FX[s.n](t - s.t0, s.t1 - s.t0, m[0], m[1]);
+  // ---- iconos ----
+  for (const [a, name, ix, iy, sc] of ICONS) if (t >= a && t < T_ICON + .2) h += A.icon(name, ix, iy, sc * A.pop(t, a, T_ICON), Math.sin((t - a) * 2.2) * 4, A.seed(t) + ix);
+  // ---- corazones del cierre ----
+  for (let i = 0; i < 9; i++) { const t0 = fin.t1 - .45 + i * .2, u = (t - t0) / 1.5; if (u > 0 && u < 1) { const side = i % 2 ? 1 : -1, hx = CX + side * (275 + (i * 53) % 130) + Math.sin(u * 5 + i) * 18; h += A.heart(hx, GY - 420 - lift - u * 330 - (i * 37) % 120, (26 + (i * 7) % 16) * A.clamp(u * 5, 0, 1), 1 - Math.max(0, (u - .7) / .3), side * 10); } }
+  // ---- globos ----
+  for (const [a, b, lines, cy, fs, tail] of GLOBOS) if (t >= a && t < b + .2) h += A.bubble(CX, cy, lines, A.pop(t, a, b), A.seed(t) + 7, fs, tail);
+  $('s').innerHTML = h;
+  $('top').style.opacity = A.clamp(1 - (t - 1.15) / .4, 0, 1) * A.clamp(t / .3, 0, 1);
+  const e = $('end'), k = A.ease(A.clamp((t - fin.t1 - .55) / .55, 0, 1));
+  e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 30}px)`;
+};
+window.render(0);
+</script>
+</body></html>

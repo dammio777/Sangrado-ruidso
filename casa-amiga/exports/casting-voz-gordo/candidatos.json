@@ -1,0 +1,122 @@
+[
+ {
+  "n": 1,
+  "archivo": "01-Bittu.mp3",
+  "nombre": "Bittu - Heavy Kid Cartoon Character",
+  "voice_id": "4iqKdEXMW8NRF8USiS3Q",
+  "tono_hz": 225,
+  "acento": "hi/standard"
+ },
+ {
+  "n": 2,
+  "archivo": "02-Charlee.mp3",
+  "nombre": "Charlee - Enchanted Storyteller",
+  "voice_id": "Z4xMMei7qJ1IRLfYRLmE",
+  "tono_hz": 216,
+  "acento": "es/latin american"
+ },
+ {
+  "n": 3,
+  "archivo": "03-Little-Dude.mp3",
+  "nombre": "Little Dude II - Cartoon Character",
+  "voice_id": "fBD19tfE58bkETeiwUoC",
+  "tono_hz": 231,
+  "acento": "en/american"
+ },
+ {
+  "n": 4,
+  "archivo": "04-Leo-Timoteo.mp3",
+  "nombre": "Leo Timoteo - Storyteller for children",
+  "voice_id": "la6RPabI2cxKM6nIEr7B",
+  "tono_hz": 244,
+  "acento": "es/latin american"
+ },
+ {
+  "n": 5,
+  "archivo": "05-Teddy-Twinkle.mp3",
+  "nombre": "Teddy Twinkle - Cute Cartoon",
+  "voice_id": "XjGYkUkzth8BPs29fmcV",
+  "tono_hz": 250,
+  "acento": "en/american"
+ },
+ {
+  "n": 6,
+  "archivo": "06-Santy.mp3",
+  "nombre": "Santy - Cheerful, Tender and Youthfu",
+  "voice_id": "4q9aciHyS16Z2JcJdFKH",
+  "tono_hz": 264,
+  "acento": "es/latin american"
+ },
+ {
+  "n": 7,
+  "archivo": "07-Hafiz.mp3",
+  "nombre": "Hafiz - Energetic Cartoon Character",
+  "voice_id": "LkSPBLr5WF7APTCqF4ZJ",
+  "tono_hz": 290,
+  "acento": "ms/malaysian"
+ },
+ {
+  "n": 8,
+  "archivo": "08-Valf.mp3",
+  "nombre": "Valf - Young, Playful & Sarcastic",
+  "voice_id": "loY1uopAz31XyhAEhNSa",
+  "tono_hz": 325,
+  "acento": "en/american"
+ },
+ {
+  "n": 9,
+  "archivo": "09-Bhola.mp3",
+  "nombre": "Bhola - Soft, Innocent and Cheerful",
+  "voice_id": "d7G4zsIoYxHBAwkKbqs5",
+  "tono_hz": 331,
+  "acento": "hi/standard"
+ },
+ {
+  "n": 10,
+  "archivo": "10-Bholu.mp3",
+  "nombre": "Bholu - Cute, Innocent Kids Character",
+  "voice_id": "5krdMTA5HonvWAlY2vSx",
+  "tono_hz": 341,
+  "acento": "hi/standard"
+ },
+ {
+  "n": 11,
+  "archivo": "11-Amit.mp3",
+  "nombre": "Amit - Children Cartoon Character",
+  "voice_id": "NbvR1eY6Q8ivACdEO8PV",
+  "tono_hz": 344,
+  "acento": "hi/standard"
+ },
+ {
+  "n": 12,
+  "archivo": "12-Kiran.mp3",
+  "nombre": "Kiran - Very Young, Cute & Engaging",
+  "voice_id": "ss0PMu3rEfIwrYgOOl5S",
+  "tono_hz": 345,
+  "acento": "hi/standard"
+ },
+ {
+  "n": 13,
+  "archivo": "13-Omar.mp3",
+  "nombre": "Omar J – Very Young Storyteller",
+  "voice_id": "S7IsvAvEoDfui6GSZK3A",
+  "tono_hz": 363,
+  "acento": "en/indian"
+ },
+ {
+  "n": 14,
+  "archivo": "14-Bobby.mp3",
+  "nombre": "Bobby - Funny, Cute & High-Pitched",
+  "voice_id": "AMBVcbDUrtlxvHXHb36e",
+  "tono_hz": 367,
+  "acento": "es/latin american"
+ },
+ {
+  "n": 15,
+  "archivo": "15-Kavya.mp3",
+  "nombre": "Kavya - Cute & Engaging Character",
+  "voice_id": "bA58y3FqVI6b6gTNh0oT",
+  "tono_hz": 391,
+  "acento": "hi/standard"
+ }
+]

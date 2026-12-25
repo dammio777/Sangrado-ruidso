@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Video 2 · «Así cae la tarde en Santa Elena» (lento, contemplativo). Tiempos = guiones/v2.py -->
+<link rel="stylesheet" href="kit.css">
+<style>
+.lin{left:60px;right:60px;text-align:center;font-family:'Cormorant','AppleEmoji';font-style:italic;font-weight:600;font-size:86px;line-height:1.05;color:#FFF3E0;
+  text-shadow:0 3px 26px rgba(30,12,0,.6),0 1px 3px rgba(30,12,0,.4)}
+.lin .w{display:inline-block}
+.hora{font-family:'Space Mono';font-weight:700;font-size:26px;letter-spacing:.3em;color:#FFD9A8;text-shadow:0 2px 12px rgba(30,12,0,.6)}
+</style></head><body>
+<div id="st">
+  <div class="ab sar" id="sar"></div>
+  <div class="ab sab" id="sab"></div>
+  <!-- gancho -->
+  <div id="g" class="ab cen" style="top:200px">
+    <div id="gk" class="hora">5:43 P. M. · SANTA ELENA</div>
+    <div id="gt" class="ele" style="font-size:128px;margin-top:26px;text-shadow:0 4px 30px rgba(30,12,0,.55)">Así cae la tarde<br>en Santa Elena <span class="e" style="font-size:96px">🌙</span></div>
+  </div>
+  <div id="l1" class="ab lin" style="top:1380px">El frío baja de la montaña…</div>
+  <div id="l2" class="ab lin" style="top:1380px">se encienden las luces de la cabaña</div>
+  <div id="l3" class="ab lin" style="top:1380px">y adentro, el arte te espera <span class="e" style="font-size:64px">✨</span></div>
+  <div id="l4" class="ab lin" style="top:1380px">Gordo ya está en la entrada <span class="e paw" style="font-size:64px">🐾</span></div>
+  <!-- cierre -->
+  <div id="velo" class="ab velo"></div>
+  <div id="fin" class="ab cen" style="top:470px">
+    <img id="logo" src="../assets/logo-circulo.png">
+    <div id="f1" class="ele" style="font-size:118px;margin-top:40px;text-shadow:0 4px 30px rgba(30,12,0,.5)">Te esperamos <span class="e" style="font-size:86px">🧡</span></div>
+    <div id="f2" class="sh" style="font-family:Inter;font-weight:600;font-size:38px;margin-top:20px;color:#FFE9CF">Guárdalo para tu próxima tarde de montaña</div>
+    <div id="f3" style="margin-top:64px"><span class="pill"><span class="e">📍</span>Vereda El Placer, Santa Elena</span></div>
+    <div id="f4" style="margin-top:22px"><span class="pill"><img src="../assets/logo-circulo.png"><b>@galeria.casaamiga</b></span></div>
+  </div>
+</div>
+<script src="kit.js"></script>
+<script>
+['l1','l2','l3','l4'].forEach(palabras);
+// palabras que aparecen una a una, suaves, con desenfoque (sin karaoke)
+function suave(id, t, a, b) {
+  const el = $(id), ws = el.querySelectorAll('.w'), paso = Math.min(.16, (b - a - 1) / ws.length);
+  css(el, { opacity: (1 - easeIn(pr(t, b - .5, b))).toFixed(3) });
+  ws.forEach((w, i) => { const x = easeOut(pr(t, a + i * paso, a + i * paso + .7));
+    css(w, { opacity: x.toFixed(3), transform: `translateY(${((1 - x) * 18).toFixed(1)}px)`, filter: `blur(${((1 - x) * 10).toFixed(1)}px)` }); });
+}
+function setT(t) {
+  const g = vis(t, -1, 3.7, .01, .6);
+  css('g', { opacity: g.toFixed(3) });
+  css('gt', { transform: `scale(${(1.03 - .03 * easeOut(pr(t, 0, 3.5))).toFixed(4)})`, letterSpacing: `${(-.01 + .01 * pr(t, 0, 3.6)).toFixed(4)}em` });
+  css('gk', { letterSpacing: `${(.26 + .08 * easeOut(pr(t, 0, 3))).toFixed(3)}em` });
+  css('sar', { opacity: (g * .9).toFixed(3) });
+  css('sab', { opacity: vis(t, 3.8, 17.2, .6, .5).toFixed(3) });
+  suave('l1', t, 4.0, 7.3);
+  suave('l2', t, 7.5, 11.0);
+  suave('l3', t, 11.2, 14.4);
+  suave('l4', t, 14.6, 17.3);
+  css('velo', { opacity: easeOut(pr(t, 17.2, 18.0)).toFixed(3) });
+  brota('logo', t, 17.5, 99, .8, .2, .5);
+  sube('f1', t, 17.85, 99, 40, .7); sube('f2', t, 18.2, 99, 30, .6);
+  sube('f3', t, 18.6, 99, 30, .5); sube('f4', t, 18.8, 99, 30, .5);
+}
+setT(0);
+</script></body></html>

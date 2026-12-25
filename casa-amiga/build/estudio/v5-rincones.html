@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Video 5 · «Rincones de Casa Amiga» (POV + fichas de galería al ritmo). Tiempos = guiones/v5.py -->
+<link rel="stylesheet" href="kit.css">
+<style>
+.ficha{bottom:330px}
+.ficha .row{display:flex;justify-content:space-between;align-items:baseline}
+.ficha .n{font-family:'Space Mono';font-weight:700;font-size:22px;color:#C4570E;letter-spacing:.1em}
+.pov{font-family:'Space Mono';font-weight:700;font-size:30px;letter-spacing:.24em;color:#fff;background:#F29021;padding:10px 20px 10px 26px;border-radius:12px;display:inline-block}
+</style></head><body>
+<div id="st">
+  <div class="ab sar" id="sar"></div>
+  <!-- gancho -->
+  <div id="g" class="ab cen" style="top:190px">
+    <div id="gp"><span class="pov">POV</span></div>
+    <div id="gt" class="tit sh" style="font-size:88px;margin-top:28px;padding:0 60px">Encontraste una cabaña llena de arte en Santa Elena <span class="e">🏡</span></div>
+  </div>
+  <!-- fichas -->
+  <div id="k1" class="ab ficha"><div class="row"><div class="k">Café de montaña</div><div class="n">01/05</div></div><div class="v">Montaña, Frío &amp; Café</div><div class="d">Delicioso café 100% colombiano</div></div>
+  <div id="k2" class="ab ficha"><div class="row"><div class="k">Cosmética natural</div><div class="n">02/05</div></div><div class="v">Alima</div><div class="d">Para tu rutina de autocuidado</div></div>
+  <div id="k3" class="ab ficha"><div class="row"><div class="k">Retratos a lápiz</div><div class="n">03/05</div></div><div class="v">Tu mascota, convertida en obra de arte</div><div class="d">Retratos hechos a mano</div></div>
+  <div id="k4" class="ab ficha"><div class="row"><div class="k">Ilustraciones</div><div class="n">04/05</div></div><div class="v">Abeja, orquídea y diente de león</div><div class="d">Arte para tus paredes</div></div>
+  <div id="k5" class="ab ficha"><div class="row"><div class="k">Macetas</div><div class="n">05/05</div></div><div class="v">Suculentas con estilo</div><div class="d">Un pedacito de montaña para tu casa</div></div>
+  <!-- cierre -->
+  <div id="velo" class="ab velo"></div>
+  <div id="fin" class="ab cen" style="top:440px">
+    <img id="logo" src="../assets/logo-circulo.png">
+    <div id="f1" class="tit sh" style="font-size:84px;margin-top:44px">¿Cuál te llevarías? <span class="e">👇</span></div>
+    <div id="f2" class="sh" style="font-family:Inter;font-weight:600;font-size:38px;margin-top:20px;color:#FFE9CF">Guárdalo para tu próxima subida a Santa Elena</div>
+    <div id="f3" style="margin-top:60px"><span class="pill"><span class="e">📍</span>Vereda El Placer, Santa Elena</span></div>
+    <div id="f4" style="margin-top:22px"><span class="pill"><img src="../assets/logo-circulo.png"><b>@galeria.casaamiga</b></span></div>
+  </div>
+</div>
+<script src="kit.js"></script>
+<script>
+const K = [3.3, 6.0, 8.8, 11.6, 14.3, 17.0];   // cambios de plano (cada ficha vive de K[i] a K[i+1])
+function setT(t) {
+  const g = vis(t, -1, 3.3, .01, .3);
+  css('g', { opacity: g.toFixed(3) });
+  brota('gp', t, 0, 99, .5, .2, .3);
+  const k = pr(t, 0, .9); css('gt', { transform: `translateY(${((1 - easeOut(k)) * 30).toFixed(1)}px)`, filter: `blur(${((1 - easeOut(k)) * 6).toFixed(1)}px)` });
+  css('sar', { opacity: (g * .9).toFixed(3) });
+  for (let i = 0; i < 5; i++) {
+    const a = K[i] + .12, b = K[i + 1] - .02, el = $('k' + (i + 1));
+    const x = resorte(pr(t, a, a + .55), 1.1), o = Math.min(cl(pr(t, a, a + .15)), 1 - easeIn(pr(t, b - .16, b)));
+    css(el, { opacity: (t < a || t > b ? 0 : o).toFixed(3), transform: `translateY(${((1 - x) * 140).toFixed(1)}px) rotate(${((1 - x) * (i % 2 ? 2 : -2)).toFixed(2)}deg)` });
+    sube(el.querySelector('.v'), t, a + .12, 99, 26, .45);
+    sube(el.querySelector('.d'), t, a + .25, 99, 20, .45);
+  }
+  css('velo', { opacity: easeOut(pr(t, 16.9, 17.6)).toFixed(3) });
+  brota('logo', t, 17.15, 99, .7, .2, .4);
+  sube('f1', t, 17.45, 99, 40, .55); sube('f2', t, 17.7, 99, 30, .55);
+  sube('f3', t, 18.0, 99, 30, .5); sube('f4', t, 18.2, 99, 30, .5);
+}
+setT(0);
+</script></body></html>

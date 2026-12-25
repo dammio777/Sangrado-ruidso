@@ -1,0 +1,90 @@
+{
+ "dur": 8.5,
+ "f": "Shrik",
+ "c": "#FFF4DC",
+ "borde": ".115em #8a2f14",
+ "som": "0 .075em 0 #8a2f14,0 .16em .22em rgba(60,24,4,.35)",
+ "lineas": [
+  {
+   "t": [
+    "Solo necesitas",
+    "un empujoncito"
+   ],
+   "a": 0,
+   "b": 3.1,
+   "y": 190,
+   "tam": 108,
+   "ya": 1
+  },
+  {
+   "t": [
+    "para salir",
+    "de la rutina"
+   ],
+   "a": 3.5,
+   "b": 5.7,
+   "y": 190,
+   "tam": 116
+  },
+  {
+   "t": [
+    "Te esperamos",
+    "en la montaña"
+   ],
+   "a": 6.0,
+   "b": 99,
+   "y": 190,
+   "tam": 108
+  }
+ ],
+ "fin": 6.1,
+ "cancion": [
+  "lovely",
+  0.16
+ ],
+ "efectos": [
+  [
+   0.05,
+   "fichas",
+   0.6,
+   "tf"
+  ],
+  [
+   "tf+.12",
+   "clac",
+   0.7
+  ],
+  [
+   "tf+.2",
+   "fiesta",
+   0.6
+  ],
+  [
+   "tf+.2",
+   "whoosh",
+   0.35
+  ],
+  [
+   "tf+1.1",
+   "pop",
+   0.45
+  ],
+  [
+   "tf+1.4",
+   "pop",
+   0.45
+  ],
+  [
+   "tf+1.7",
+   "pop",
+   0.45
+  ],
+  [
+   6.0,
+   "brillo",
+   0.28
+  ]
+ ],
+ "tf": 3.02,
+ "fichas": 45
+}

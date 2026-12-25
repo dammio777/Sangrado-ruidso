@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Casa Amiga · «Gordo 3D» · presentación sobre fondo blanco (modelo 3D cartoon blanco y negro hecho en Blender).
+     Modelo: blender/gordo3d.py · escena: blender/escenas.py (Presentacion)
+     Cuadros 4K con transparencia: python3 blender/anim.py presentacion <carpeta>  ·  python3 blender/meta.py <carpeta>
+     La página los busca en assets/g3d/presentacion/ (o en ?dir=otra/carpeta/).
+     Render 4K: DSF=2 LEVEL=5.2 MAXRATE=60M BUFSIZE=120M bash par_render.sh gordo3d-presentacion.html salida.mp4 4 60 -->
+<link rel="stylesheet" href="assets/local.css">
+<style>
+@font-face{font-family:'Caveat';font-weight:700;src:url('assets/Caveat-700.woff2') format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#fff}
+#g{position:absolute;left:0;top:0;width:1080px;height:1920px}
+svg{position:absolute;inset:0}
+#end{position:absolute;left:0;right:0;top:1432px;text-align:center;opacity:0}
+#end img{width:112px;height:112px;border-radius:50%}
+#end .a{font-family:Anton;font-size:64px;color:#161616;margin-top:12px;letter-spacing:.01em}
+#end .b{font-family:'Space Mono',monospace;font-weight:700;font-size:25px;letter-spacing:.2em;color:#555;margin-top:8px;text-transform:uppercase}
+#top{position:absolute;left:0;right:0;top:232px;text-align:center;font-family:'Space Mono',monospace;font-weight:700;font-size:24px;letter-spacing:.3em;color:#8a8a8a;text-transform:uppercase}
+</style></head><body>
+<div id="stage">
+  <div id="top">Casa Amiga presenta</div>
+  <img id="g" alt="">
+  <svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="end"><img src="assets/logo-circulo.png"><div class="a">CASA AMIGA</div><div class="b">@galeria.casaamiga</div></div>
+</div>
+<script src="assets/gordo-anim.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), DIR = Q.get('dir') || 'assets/g3d/presentacion/';
+document.write('<script src="' + DIR + 'meta.js"><\/script>');
+</script>
+<script>
+window.DUR = 16.5;
+const A = GordoAnim, M = G3D.m, FPS = G3D.fps;
+const CX = 540, GY = 1477;          // centro y piso de Gordo en pantalla
+const T0 = .35, T1 = 2.55;          // entra caminando
+const BUB = [ // [t0, t1, líneas, alto del globo]
+  [3.05, 5.0, ['¡Hola!', 'Soy Gordo'], 452],
+  [5.3, 7.8, ['El anfitrión', 'de Casa Amiga'], 452],
+  [8.1, 11.1, ['Te muestro arte,', 'diseño y marcas locales'], 452],
+  [11.9, 14.2, ['¡Te espero en', 'Santa Elena!'], 366],   // más arriba: aquí Gordo brinca
+];
+const ICONS = [[8.35, 'cuadro', 150, 800, .95], [9.0, 'hongo', 935, 800, 1], [9.9, 'matera', 140, 1340, 1], [10.5, 'taza', 940, 1450, .95]];
+const img = document.getElementById('g');
+let cur = -1;
+// pone el cuadro 3D de ese instante; devuelve [cabezaX, cabezaY, pisoX, pisoY, hayCuadro]
+async function frame(t) {
+  const f = Math.min(M.length - 1, Math.round(t * FPS)), m = M[f];
+  if (!m || !m[4]) { img.style.visibility = 'hidden'; return m; }
+  if (cur !== f) { img.src = DIR + 'f' + String(f).padStart(5, '0') + '.png'; cur = f; }
+  await img.decode(); img.style.visibility = 'visible';
+  return m;
+}
+window.render = async t => {
+  await frame(t);
+  let h = '';
+  // al final Gordo se sienta y sube un poco para dejarle espacio al logo
+  const lift = A.ease(A.clamp((t - 14.15) / .7, 0, 1)) * 150;
+  img.style.transform = lift ? `translateY(${-lift}px)` : 'none';
+  // ---- polvito en cada pisada de la entrada ----
+  for (let i = 0; i < 8; i++) { const tt = T0 + .42 + i * .26, u = (t - tt) / .5; if (u > 0 && u < 1) { const p = M[Math.round(tt * FPS)]; if (p) h += A.puff(p[2] - 104 - u * 44, p[3] - 26 - u * 26, 15 + u * 16, 1 - u); } }
+  // ---- globos ----
+  for (const [a, b, lines, by] of BUB) if (t >= a && t < b + .2) h += A.bubble(CX, by, lines, A.pop(t, a, b), A.seed(t) + 7, 92);
+  // ---- iconos ----
+  for (const [a, name, ix, iy, sc] of ICONS) if (t >= a && t < 11.5) h += A.icon(name, ix, iy, sc * A.pop(t, a, 11.3), Math.sin((t - a) * 2.2) * 4, A.seed(t) + ix);
+  // ---- corazones ----
+  for (let i = 0; i < 9; i++) { const t0 = 11.85 + i * .3, u = (t - t0) / 1.5; if (u > 0 && u < 1) { const side = i % 2 ? 1 : -1, hx = CX + side * (270 + (i * 53) % 130) + Math.sin(u * 5 + i) * 18; h += A.heart(hx, GY - 400 - u * 330 - (i * 37) % 120, (26 + (i * 7) % 16) * A.clamp(u * 5, 0, 1), 1 - Math.max(0, (u - .7) / .3), side * 10); } }
+  document.getElementById('s').innerHTML = h;
+  document.getElementById('top').style.opacity = A.clamp(1 - (t - 2.4) / .5, 0, 1) * A.clamp(t / .4, 0, 1);
+  const e = document.getElementById('end'), k = A.ease(A.clamp((t - 14.6) / .6, 0, 1));
+  e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 30}px)`;
+};
+window.render(0);
+</script>
+</body></html>

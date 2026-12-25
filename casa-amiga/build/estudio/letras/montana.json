@@ -1,0 +1,10 @@
+{"dur":17.667,"f":"Shrik","lineas":[
+{"t": ["Así se sube", "a Casa Amiga"], "a": 0, "b": 2.35, "y": 225, "tam": 134, "ya": 1},
+{"t": ["Primero se queda", "abajo la ciudad"], "a": 2.85, "b": 5.0, "y": 250, "tam": 102},
+{"t": ["Cruzas", "las nubes"], "a": 5.3, "b": 7.3, "y": 250, "tam": 128},
+{"t": ["Empieza a", "oler a pino"], "a": 7.55, "b": 9.6, "y": 250, "tam": 124},
+{"t": ["Se llena todo", "de flores"], "a": 9.95, "b": 12.4, "y": 170, "tam": 118},
+{"t": ["¡Llegaste!"], "a": 13.72, "b": 15.5, "y": 330, "tam": 172, "paso": 0},
+{"t": ["Casa Amiga"], "a": 16.0, "b": 30, "y": 230, "tam": 150, "quieto": 1},
+{"t": ["Vereda El Placer, Santa Elena"], "a": 16.3, "b": 30, "y": 412, "tam": 62, "quieto": 1, "paso": 0.05, "som": "0 .04em 0 #6b2f08,0 .06em .14em rgba(70,28,4,.8),0 0 .4em rgba(90,40,8,.45)"}
+]}
