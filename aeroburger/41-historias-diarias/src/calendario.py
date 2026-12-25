@@ -3,7 +3,7 @@ Ningún afiche sale más de 2 veces, y entre una y otra pasan semanas, en otra h
 Escribe CALENDARIO.md y programacion.json (fecha, hora de Bogotá e imagen)."""
 import sys,os,re,json,math,random,time,datetime as dt
 D=dt.date; b=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); seg=float(sys.argv[1]) if len(sys.argv)>1 else 40; random.seed(int(sys.argv[2]) if len(sys.argv)>2 else 1)
-FEST={D(2027,1,11)}; CERR={D(2026,12,31),D(2027,1,1)}|{f+dt.timedelta(2) for f in FEST}; HORAS=['11:30','15:30','18:30']; ABRE={D(2026,12,28),D(2026,12,29)}
+FEST={D(2027,1,11)}; CERR={D(2026,12,31),D(2027,1,1)}|{f+dt.timedelta(2) for f in FEST}; HORAS=['11:30','09:30','10:30']; ABRE={D(2026,12,28),D(2026,12,29)}
 dias=[]; d=D(2026,12,25)
 while d<=D(2027,2,28):
     if d not in CERR and (d.weekday()>1 or d in FEST|ABRE): dias.append(d)
