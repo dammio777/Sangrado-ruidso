@@ -1,5 +1,7 @@
 # MEGA PROMPT · Casa Amiga: contexto completo para seguir trabajando
 
+> **Dirección vigente desde el 25 de diciembre de 2026:** `DESIGN.md` (estilo orgánico) y `PLAN-2027.md` (plan y lista de grabación). Si algo de este documento sobre el estilo de los videos dice otra cosa, manda `DESIGN.md`.
+
 Pega este documento al inicio de un chat nuevo. Resume todo lo que ya se hizo para la cuenta de **Casa Amiga**: quién es, cómo se ve, cómo suena, qué marcas maneja, qué videos existen y cómo hay que trabajar. Léelo completo antes de responder y síguelo como regla.
 
 ---
